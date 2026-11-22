@@ -5,28 +5,13 @@ description: "How staff clock in, how hours are worked out, and how managers fix
 
 ## Ways to clock in
 
-| Where | Who uses it | How |
-|-------|-------------|-----|
-| **Top bar clock** | Staff signed in to the back office | Press **Clock in**, **Break**, **End break** or **Clock out**. A live timer shows how long they've worked. |
-| **Workforce → Today** | Staff on a phone or computer | The same buttons, big, with today's worked and break time. |
-| **Kiosk tablet** | Everyone at a shared tablet | Tap your name, type your POS PIN, press the button. |
-| **POS** | Cashiers at the till | Uses the same PIN. Taps made while the POS is offline are uploaded when it reconnects. |
+Staff clock in and out on the **POS**: tap your name, type your POS PIN, press the button. The PIN is checked each time, and after 5 wrong PINs that person's PIN is locked for 15 minutes. Taps made while the POS is offline are uploaded when it reconnects.
+
+<Note>
+  The POS clock screen is on its way. Until it arrives, staff who can sign in to the back office use the clock in the top bar or **Workforce → Today**. Staff who only have a POS PIN can't clock in yet; a manager adds their hours on the timesheet. The back-office clock will be removed once the POS clock is available.
+</Note>
 
 Only the buttons that make sense are shown: someone who is clocked out sees **Clock in**, someone working sees **Break** and **Clock out**. Pressing twice by accident records one tap.
-
-### Set up the kiosk
-
-<Steps>
-  <Step title="Sign in on the tablet">
-    Sign in as someone whose role has **Run the clock-in kiosk** (managers have it).
-  </Step>
-  <Step title="Open the kiosk">
-    Click the screen icon next to the clock in the top bar. The kiosk opens full screen in a new tab.
-  </Step>
-  <Step title="Leave it running">
-    Staff tap their name and type their PIN. The PIN is checked by Duit Cloud each time. After 5 wrong PINs, that person's PIN is locked for 15 minutes. The kiosk goes back to the names after 30 seconds without a tap, so nobody stays signed in.
-  </Step>
-</Steps>
 
 ## How hours are worked out
 
@@ -42,7 +27,7 @@ For each day Workforce adds up the time between clock-in and clock-out, takes of
 
 **Example.** Raj's schedule is 9:00–18:00 with a 1-hour unpaid lunch. He clocks in at 9:00, takes a break at 13:00, comes back at 14:00 and clocks out at 19:00. He worked 9 hours: **8 h regular + 1 h overtime**.
 
-- **Work day split:** a new work day starts at 05:00 by default, so a shift from 18:00 to 02:00 counts on the day it started.
+- **Which day a shift counts on:** the business date of the outlet's POS workday that was open at clock-in, so a shift from 18:00 to 07:00 counts whole on the day the workday opened. Someone who clocks in up to 4 hours before the workday is opened (the opener) counts on that workday too. Without a POS workday, a new day starts at 05:00 (change it under **Attendance rules → Advanced**).
 - **Rounding** (optional, in **Attendance rules**) changes paid hours only. The real tap times are always kept.
 
 ### Things that need a check
