@@ -56,11 +56,22 @@ And the **Ageing** box shows 97.44 under **1-30 days**. On the Statements list h
 | **To (as of)** | Work out the ageing as of this date. It starts as today. |
 | **Search customer name or code** | Finds a customer by name or code. |
 | **Sort by** | **Most overdue (amount)**, **Longest late (days)**, **Owes the most**, **Closest to credit limit** or **Name A-Z**. |
+| **Customers** | Tick one or more customers to see only them. Type in the box at the top of the list to find a name. |
+| **Salesperson** | Tick one or more salespeople. Only invoices **they made** are counted, and only payments they took count as credit. The salesperson is the employee who made the invoice, the same as on sales orders. |
+| **Location** | Tick one or more branches. Only invoices **from those branches** are counted. Payments are not recorded per branch, so payments not yet matched to an invoice are left out of credit on account. Credit from returns at those branches still counts. |
 | **Reset** | Clears every filter. |
+
+<Note>
+  With a **Salesperson** or **Location** chosen, the amounts are only those invoices. **Credit used** and **Over credit limit** still use the customer's **whole** balance, so a customer who is over their limit is never hidden.
+</Note>
+
+**Example.** Walk-in Customer Co owes 2,683.00 in total. Tick **Location → Main Branch** and the row shows **490.00**: only the invoices made at Main Branch. Their credit limit check still uses the 2,683.00.
 
 ### Quick filters
 
-The round buttons under the filters show how many customers match each.
+The round buttons under the filters can be combined. Tick more than one to see customers who match **all** of them. For example **Overdue** + **No payment in 30 days** lists overdue customers who have not paid recently. **All customers** clears them.
+
+Each button shows how many customers you would see with it turned on.
 
 | Button | Shows customers who... |
 |--------|------------------------|
