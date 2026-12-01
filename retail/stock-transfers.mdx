@@ -1,63 +1,160 @@
 ---
 title: "Stock Transfers"
-description: "Move stock from one location to another without a sale or purchase."
+description: "Move stock from one location to another in a single step, with no sale or purchase. Includes a worked example, scan and CSV entry, and how to undo a transfer."
 ---
 
-A **Stock Transfer** moves stock from one location (branch) to another — no sale, no purchase, just relocation. Stock decreases at the source location and increases at the destination, at the same value.
+A **Stock Transfer** moves stock from one location (branch, kitchen or warehouse) to another. Nothing is sold and nothing is bought: stock goes **down** at the sending location and **up** at the receiving location, at the same value, in one step. It appears in the menu as **Instant Transfers**.
 
-<Frame>
-  <img src="/images/retail-stock-transfers.png" alt="Stock Transfer detail page showing source and destination locations" />
-</Frame>
+<Note>
+  This is the **one-step** transfer: the moment you submit, the stock is at the other location. If you want the receiving outlet to confirm what actually arrived (with short-delivery handling), use the two-step [Transfers](/inventory/transfers) instead.
+</Note>
 
-## Stock Transfer Fields
+## How a transfer works
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **From Location** | Yes | Where the stock is leaving from |
-| **To Location** | Yes | Where the stock is going to |
-| **Posting Date** | Yes | The date the transfer took effect |
-| **Items** | Yes (at least 1) | Product and quantity per line |
+A transfer has three statuses.
 
-### Item Fields
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Saved, but no stock has moved. | Edit it, **Submit** it or **Delete** it. |
+| **Submitted** | Stock has moved. The document now has its number (**TRF-00001**, **TRF-00002** and so on). | Read it, or cancel it. It cannot be edited. |
+| **Cancelled** | It was submitted, then undone. The stock moved back. | Read only. |
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Product** | Yes | The product being moved |
-| **Qty Change** | Yes | Positive quantity being moved |
-| **Rate** | Yes | The value the receiving location records this stock at |
+<Tip>
+  A draft shows a long code starting with **DRAFT-** in the **Doc No.** column. It gets its real **TRF-** number when you submit it.
+</Tip>
 
-## Create a Stock Transfer
+## Worked example
+
+*Sunrise Cafe's central kitchen sends 30 croissants to the Mall Kiosk. Each croissant is worth 1.20 in the kitchen's stock.*
+
+| | Before | After |
+|---|--------|-------|
+| Croissants at Central Kitchen | 100 | 70 |
+| Croissants at Mall Kiosk | 5 | 35 |
+| Total croissants | 105 | 105 |
+| Total value moved | | 36.00 |
+
+1. **Inventory → Instant Transfers → New transfer**.
+2. **From location** **Central Kitchen**, **To location** **Mall Kiosk**.
+3. Add **Croissant** and type **30**. The **Qty in hand** column shows 100, so you know the kitchen has enough.
+4. Click **Submit**. The kitchen goes down by 30 and the kiosk goes up by 30.
+
+You never type a cost on a transfer. The stock keeps the value it already had, so your total stock value does not change.
+
+## Create a transfer: every field
+
+Open **Inventory → Instant Transfers** and click **New transfer**.
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **From location** | Yes | Where the stock leaves from. |
+| **To location** | Yes | Where the stock goes to. It **must be different** from the From location. |
+| **Posting date** | Yes | The date the move counts for. It starts as today and **cannot be in the future**. |
+| **Notes** | No | Free text, for example "Weekly kiosk top-up". |
+
+### Lines (the items)
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Product** | Yes | The item to move. Only items that track stock can be added. |
+| **Qty** | Yes | How many to move. It must be **greater than 0**. Items sold by whole units cannot take a fraction. |
+| **Qty in hand** | Shown, not typed | How many the system says the **From location** holds now. |
+
+At the bottom you see **Total qty transferred** (shown only when every line uses the same unit, otherwise the number of **Lines**). The note beside it reminds you the move is value-neutral.
+
+### Three ways to add lines
+
+- **Scan or type.** Click the box at the top (**Scan barcode, or type name / SKU**) and scan, or type at least 2 letters and pick from the list. The keyboard button lets you type on a tablet. The camera button scans with the device camera when it is supported.
+- **Choose what a scan does.** **Type quantity** asks you to enter how many after each scan. **Count each scan (+1)** adds one every time you scan the same item.
+- **Import CSV.** Click **Import CSV** and choose a file with the columns `product_code`, `quantity`, `rate`. A header row is optional. For transfers the quantity must be above 0 and the `rate` is not used. Rows with a problem are skipped and listed.
+
+## Create a transfer: steps
 
 <Steps>
-  <Step title="Go to Retail → Stock Transfers">
-    Under Retail — Stock Operations.
-  </Step>
-  <Step title="Click New Transfer">
-    Choose the From Location and To Location.
-  </Step>
-  <Step title="Add items">
-    Product and quantity to move.
-  </Step>
-  <Step title="Submit">
-    Stock decreases at the source and increases at the destination immediately.
-  </Step>
+  <Step title="Open the list">Go to **Inventory → Instant Transfers** and click **New transfer**.</Step>
+  <Step title="Choose the two locations">Set **From location** and **To location**, and check the **Posting date**.</Step>
+  <Step title="Add the items">Scan, search or import a CSV. Set the **Qty** for each. Check **Qty in hand** so you do not send more than the From location has.</Step>
+  <Step title="Save or submit">Click **Save draft** to finish later (no stock moves). Click **Submit** to move the stock now.</Step>
 </Steps>
 
-## Frequently Asked Questions
+<Warning>
+  A transfer can only send what the From location actually holds. Even if that location allows negative stock for sales, a transfer is refused if there is not enough. Receive stock or adjust it first.
+</Warning>
+
+## What happens when you submit
+
+1. The system checks the rules again (the two locations differ, quantities are above 0, the date is not in the future).
+2. The document gets its **TRF-** number and becomes **Submitted**.
+3. Two lines go into the [Stock Ledger](/retail/stock-ledger): a **transfer out** at the From location and a **transfer in** at the To location, at the value the stock had when it left.
+4. In your accounts, the move is recorded only if **both** locations have their own inventory account set up. If they do not, no accounting entry is made (the stock still moves).
+
+## The Stock Transfers list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The transfer number (**DRAFT-...** until submitted). Click it to open. |
+| **From** | The sending location. |
+| **To** | The receiving location. |
+| **Posting date** | The date the move counts for. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+### Filters and search
+
+- **Search:** by document number.
+- **Status:** Draft, Submitted, Cancelled.
+- **Date range:** a **From** and **To** posting date.
+
+If you can only access some locations, you see a transfer when **either** end is one of yours.
+
+### Row actions
+
+What you see depends on the status and on your permissions.
+
+| Action | When it shows | What it does |
+|--------|---------------|--------------|
+| **View** | Always | Opens the document. |
+| **Modify** | Draft | Opens the draft so you can edit it. |
+| **Submit** | Draft | Moves the stock after you confirm. |
+| **Delete** | Draft | Removes the draft. No stock was moved. |
+| **Delete (cancel and reverse stock)** | Submitted | Cancels the transfer (you must give a reason) and moves the stock back. |
+
+<Note>
+  Unlike an adjustment, a transfer has no "cancel and copy to a new draft" shortcut. To fix a mistake, cancel it and create a new transfer.
+</Note>
+
+## Undoing a transfer
+
+Open the list, choose **Delete (cancel and reverse stock)** (or open the document and click **Cancel**) and type a **reason**. The reason is required and is kept for audit. The stock goes back to the From location and leaves the To location.
+
+<Warning>
+  Cancelling can fail if the stock has already left the To location (for example it was sold). The system tells you when that happens. Deal with that stock first, then try again.
+</Warning>
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Can I see how much stock arrived at the destination afterward?">
-    Yes — check [Stock Balances](/retail/stock-balances) filtered to the destination location, or trace the exact movement in [Stock Ledger](/retail/stock-ledger).
+  <Accordion title="Do I enter a cost on a transfer?">
+    No. The stock moves at the value it already had, so the receiving location records the same value that left.
   </Accordion>
-  <Accordion title="Does a transfer affect my overall inventory value?">
-    No — the total value of stock across all your locations combined stays the same; it just moves from one location's balance to another's.
+  <Accordion title="Does a transfer change my total stock value?">
+    No. The total across all locations stays the same. It only moves from one location to another.
+  </Accordion>
+  <Accordion title="Can I see how much arrived afterwards?">
+    Yes. Check [Stock Balances](/retail/stock-balances) filtered to the receiving location, or search the transfer number in the [Stock Ledger](/retail/stock-ledger).
+  </Accordion>
+  <Accordion title="When should I use the two-step Transfers instead?">
+    When the receiving outlet should confirm what arrived, or when goods take time to travel. See [Transfers](/inventory/transfers).
+  </Accordion>
+  <Accordion title="Why can I not pick the same location twice?">
+    A transfer must go between two different locations. To change the quantity at one location, use a [Stock Adjustment](/retail/stock-adjustments).
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Transfers (two-step)" icon="truck" href="/inventory/transfers">Request, send and receive with confirmation</Card>
   <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">See stock per location after a transfer</Card>
-  <Card title="Stock Adjustments" icon="sliders-horizontal" href="/retail/stock-adjustments">For corrections rather than relocations</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+  <Card title="Stock Adjustments" icon="sliders-horizontal" href="/retail/stock-adjustments">For corrections rather than moves</Card>
+  <Card title="Stock Ledger" icon="history" href="/retail/stock-ledger">See the transfer out and transfer in lines</Card>
 </CardGroup>

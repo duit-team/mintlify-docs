@@ -1,65 +1,182 @@
 ---
 title: "Goods Receipts"
-description: "What actually arrived at your door — the only step in purchasing that moves stock."
+description: "Record what physically arrived from a supplier, line by line, with batch and expiry. Covers every field, how it links to a purchase order, statuses and a worked example."
 ---
 
-A **Goods Receipt (GRN)** records what physically arrived from a supplier. It's the middle step of the buying chain (**[Purchase Order](/retail/purchase-orders) → Goods Receipt → [Purchase Invoice](/retail/purchase-invoices)**), and it's the **only** one of the three that actually increases your stock on hand. This separation matters: a supplier's invoice arriving in your inbox doesn't mean the goods are on your shelf — only a Goods Receipt confirms that, so stock can never be silently created just because a bill showed up.
+A **Goods Receipt** (also called a **GRN**, short for "goods received note") is your record of what the delivery driver actually put on your counter. You check the boxes against the supplier's **delivery note**, type in what you really received, and save it. It is the paper that answers: "what came in, and when?"
 
-<Frame>
-  <img src="/images/retail-goods-receipts.png" alt="Goods Receipt detail page showing items received against a Purchase Order" />
-</Frame>
+<Note>
+  The menu calls this screen **Purchase Receive**. It is step 2 of 6.
 
-## Goods Receipt Fields
+  [Purchase Order](/retail/purchase-orders) → **Goods Receipt** (this page) → [Purchase Invoice](/retail/purchase-invoices) → [Purchase Return](/retail/purchase-returns) → [Supplier Payment](/retail/supplier-payments) → [Supplier Statement](/retail/supplier-statements)
+</Note>
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Purchase Order** | No | Link to the PO this receipt fulfils, if any — enables "Create from PO" prefilling |
-| **Party (Supplier)** | Yes | The supplier goods were received from |
-| **Location** | Yes | Which branch/location received the stock |
-| **Posting Date** | Yes | The date goods physically arrived |
-| **Items** | Yes (at least 1) | Product, quantity received, rate, and (if the product tracks batch/expiry) batch number and expiry date |
+## Does a receipt add stock?
 
 <Warning>
-  If a product's [Stock Profile](/retail/stock-profile) has `Track Batch` and/or `Track Expiry` enabled, those fields become **required** on this receipt's line for that product — you can't submit without them.
+  **No.** A Goods Receipt records what arrived, but your **stock on hand does not go up until the supplier's [Purchase Invoice](/retail/purchase-invoices) is submitted.** The receipt screen says so at the top: *"Records what arrived. Stock is added when the supplier's invoice is submitted."*
 </Warning>
 
-## Two ways to create one
+| | **Goods Receipt** |
+|---|---|
+| Adds stock? | **No.** The invoice does it. |
+| Creates a bill you owe? | **No.** The invoice does it. |
+| Updates the purchase order? | **Yes.** The PO shows how much has arrived. |
+| Why it exists | So you can match the delivery to the bill, and spot a short delivery before you pay |
 
-**From a Purchase Order** (most common): open a submitted PO and click "Create Goods Receipt" — it prefills the supplier, location, and items with the remaining un-received quantities. **Standalone**: create a Goods Receipt directly without a PO, for stock that arrived without a formal order (less common, but supported).
+## A worked example
+
+*Golden Mill delivers against PO-00001 to the Main Branch. The delivery note number is **DN-5521**.*
+
+The PO asked for 10 bags of flour and 40 kg of sugar (plus 4 kg free). The driver brings all the flour, but only 30 kg of sugar and the 4 free kg.
+
+| Product | PO qty | Already received | Qty received | Free qty | UOM | Rate | Line total |
+|---------|--------|------------------|--------------|----------|-----|------|------------|
+| Flour 25 kg | 10 | 0 | **10** | 0 | bag | 80.00 | **800.00** |
+| Sugar | 40 + 4 free | 0 | **30** | **4** | kg | 3.50 | **105.00** |
+
+- **Net total** of the receipt: 800.00 + 105.00 = **905.00**. Free units are not charged, so they do not add to the total.
+- The system suggested 40 kg of sugar (everything still open). You typed **30** because that is what arrived. Receiving less is fine.
+- After you press **Submit**, the receipt becomes **GRN-00001** and the PO changes to **Partially received**. The sugar line shows `30 / 40 paid` and `+ 4 / 4 free`, which is 34 of the 44 expected.
+- Your **stock does not change yet**. When you create the invoice from this receipt and submit it, stock goes up by 10 bags of flour and 34 kg of sugar.
+
+When the last 10 kg of sugar arrives, you make a second receipt. The PO becomes **Fully received**.
+
+## Two ways to start a receipt
+
+| | **From a Purchase Order** (most common) | **Standalone** |
+|---|---|---|
+| How | Open a submitted PO and click **Create Goods Receipt**. Or choose the supplier on a new receipt and pick the open order. | Click **New receipt**, choose a supplier, and add the lines yourself. |
+| What is filled in | Supplier, location and every line still to come | Nothing |
+| Checks | You cannot receive more than is still open on a PO line | None against a PO |
+| List shows | **Linked** | **Standalone** |
+| Use it when | You ordered through the system | Goods arrived with no formal order |
+
+On a new receipt, once you pick a **Supplier**:
+
+- If that supplier has **one** open order, it loads by itself.
+- If it has **several**, buttons appear, for example `PO-00001 · ordered 2026-12-01 · due 2026-12-05 · 2 lines`. Click the one that arrived.
+- To change your mind, click **Pick a different order**.
+- Once an order is loaded, a **From PO** badge shows at the top.
 
 ## Create a Goods Receipt
 
 <Steps>
-  <Step title="From a submitted Purchase Order, click 'Create Goods Receipt'">
-    Or go to Retail → Goods Receipts and create one standalone.
-  </Step>
-  <Step title="Confirm or adjust the quantities received">
-    Defaults to the remaining un-received quantity per line, but you can receive less (or more, if applicable) than what was ordered.
-  </Step>
-  <Step title="Fill in batch/expiry if required">
-    Only shown for products where the Stock Profile has batch or expiry tracking on.
-  </Step>
-  <Step title="Submit">
-    Stock on hand increases immediately. The linked Purchase Order's received-% updates too.
-  </Step>
+  <Step title="Start the receipt">From a submitted PO click **Create Goods Receipt**. Or go to **Inventory → Procurement → Purchase Receive** and click **New receipt**.</Step>
+  <Step title="Check Supplier details">Confirm the **Supplier** and **Location**. Set the **Posting date** to the day the goods arrived. Type the supplier's **Delivery note no.** so you can find the paper later.</Step>
+  <Step title="Open the Items tab and count">For each line, change **Qty received** to what really arrived. Type any **Free qty**. Delete the line if that item was not delivered at all, because a quantity of zero is not allowed.</Step>
+  <Step title="Add batch and expiry if asked">Items that track batch or expiry show boxes in the **Batch / Expiry** column. Fill them in now.</Step>
+  <Step title="Submit">Click **Submit**. The receipt gets its **GRN-** number. The PO updates. Stock does not change yet.</Step>
+  <Step title="Bill it">Click **Create Invoice** on the submitted receipt to start the supplier's bill with these lines filled in.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## The Goods Receipt screen: every field
+
+Two tabs: **Supplier details** and **Items**.
+
+### Supplier details tab
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Supplier** | Yes | Who delivered. Only parties marked as a supplier are listed. |
+| **Location** | Yes | The branch or warehouse that received the goods. |
+| **Posting date** | Yes | The day the goods arrived. Starts as today. |
+| **Delivery note no.** | No | The number on the supplier's delivery order (DO). Shows in the list so you can search your paper. |
+| **Notes** | No | Anything worth recording, such as *2 bags torn, accepted*. |
+
+### Items tab: every column
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Product** | Yes | The item received. Only stock-tracked items can be chosen. |
+| **PO qty** | Auto | What the order asked for, with any free units, for example `40 + 4 free`. Shows `—` when there is no PO. |
+| **Already received** | Auto | How much of this line earlier receipts have already brought in. |
+| **Qty received** | Yes | What arrived now and is billable. Must be more than zero. |
+| **Free qty** | No | Extra units the supplier gave free. A free unit still counts towards the order being complete. |
+| **UOM** | Yes | The unit you counted in. When the line comes from a PO, it must be the unit the PO used. |
+| **Rate** | Yes | Price for one unit. Starts from the PO. You can change it. It drives the receipt's total. |
+| **Batch / Expiry** | If tracked | A **Batch no.** box and/or an **Expiry** date, shown only for products whose [Stock Profile](/retail/stock-profile) tracks them. Others show *Not tracked*. |
+| **Line total** | Auto | Qty received × Rate. |
+
+The bottom bar shows the **Net total** and the **Save draft** and **Submit** buttons.
+
+<Warning>
+  Batch and expiry are not checked when you submit the receipt, but the **invoice copies them from the receipt and cannot be submitted without them** for a tracked item. Type them here, at the time you handle the goods.
+</Warning>
+
+## Rules the system checks
+
+| Rule | What happens if broken |
+|------|------------------------|
+| The PO must be **Submitted** or **Partially received** | "Purchase order … is cancelled, cannot receive against it" |
+| You cannot receive more **paid** quantity than is still open on a PO line | "Cannot receive 50 of Sugar: only 10 is still open on purchase order PO-00001". Free units on top are never refused. |
+| A line must be the same product and unit as its PO line | The receipt is refused |
+| Only stock-tracked products | "Goods receipt lines must reference stock-tracked products" |
+| The supplier must be marked as a supplier | The receipt is refused |
+| At least one line | You cannot submit an empty receipt |
+
+## Statuses and what you can do
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Still being filled in. | Edit, **Save draft**, **Submit**. |
+| **Submitted** | The delivery is recorded and the PO is updated. | **Create Invoice**, **Cancel receipt**. Cannot edit. |
+| **Cancelled** | The receipt is void. Its quantities are taken back off the PO. | Nothing. |
+
+A draft is numbered by its supplier (`GOLDEN-MILL-0001`). It gets the real **GRN-00001** number when you submit.
+
+### Cancelling a receipt
+
+Click **Cancel receipt** on a submitted receipt and type a **reason**.
+
+- It is **refused** if a submitted invoice already uses it. The message tells you which one: *"already matched by invoice PINV-00012. Cancel that invoice first."* Cancel or convert that invoice first.
+- Cancelling takes the received quantities back off the purchase order, so the PO status goes back (for example from Partially received to Submitted). A **Closed** or **Cancelled** PO keeps its status.
+
+## The Goods Receipts list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The receipt number. Click to open. |
+| **PO ref** | **Linked** if it came from a purchase order, **Standalone** if not. |
+| **Delivery note** | The supplier's delivery note number, or `—`. |
+| **Supplier** | Who delivered. |
+| **Posting date** | The day the goods arrived. |
+| **Total** | The net total of the receipt. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+### Filters
+
+- **Search**: by document number.
+- **Status**: Draft, Submitted, Cancelled.
+- **Date range**: from and to, on the posting date.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Can I cancel a Goods Receipt after submitting it?">
-    Yes, with a reason — unless a submitted Purchase Invoice already references it, in which case you'll need to handle that invoice first. The error message will tell you exactly what's blocking the cancellation.
+  <Accordion title="The supplier delivered less than the invoice says. What do I do?">
+    Record what really arrived on the receipt. When you create the invoice from it, the invoice can only bill up to what was received. If the supplier insists on the full amount, talk to them before you pay.
   </Accordion>
-  <Accordion title="What if the supplier's invoice quantity doesn't match what I received?">
-    That's expected and fine — the Goods Receipt records what physically arrived, and the [Purchase Invoice](/retail/purchase-invoices) records what you're billed for. If they differ, it'll show up as a non-zero balance in the GR/IR Clearing account, which is exactly the point — it flags the mismatch for you to investigate.
+  <Accordion title="Can I invoice more than I received?">
+    No. For an invoice linked to a receipt, the system refuses to bill more of an item than the receipt brought in, and refuses items that were not on the receipt.
+  </Accordion>
+  <Accordion title="Can two invoices use the same receipt?">
+    No. A receipt can be matched by one submitted invoice at a time. Cancel or convert the first invoice to free it up.
+  </Accordion>
+  <Accordion title="I see GR/IR Clearing in my accounts. What is it?">
+    It is a temporary holding account for the gap between "goods arrived" and "we got billed". Receipts submitted in the past did add stock and parked its value there until the invoice cleared it. Today a new receipt records only what arrived, and the invoice adds stock and the amount owed in one step. You will mainly see GR/IR Clearing on older documents. See [Chart of Accounts](/retail/chart-of-accounts).
+  </Accordion>
+  <Accordion title="Do I need a Purchase Order first?">
+    No. Use a standalone receipt for goods that arrive without a formal order.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">The commitment this receipt fulfils</Card>
-  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">The supplier's bill, next in the chain</Card>
-  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Set up batch/expiry tracking</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Step 1: what you ordered</Card>
+  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">Step 3: the bill, and where stock goes up</Card>
+  <Card title="Purchase Returns" icon="undo-2" href="/retail/purchase-returns">Step 4: send goods back</Card>
+  <Card title="Supplier Payments" icon="banknote" href="/retail/supplier-payments">Step 5: pay what you owe</Card>
+  <Card title="Supplier Statements" icon="scroll-text" href="/retail/supplier-statements">Step 6: see what you owe each supplier</Card>
+  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Turn batch and expiry tracking on</Card>
 </CardGroup>

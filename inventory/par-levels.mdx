@@ -1,17 +1,122 @@
 ---
 title: "Par & reorder levels"
-description: "Give each outlet its own minimum and target, and see what to order."
+description: "Give each outlet its own minimum and target for every item, and see exactly what to order to get back to target."
 ---
 
-An outlet that sells 40 a day needs a different minimum than one that sells 4. **Par & Reorder** lets you set both for each item at each location.
+An outlet that sells 40 coffees a day needs a different minimum of milk than an outlet that sells 4. **Par & Reorder** lets you set a **minimum** and a **target** for each item at each location. When stock falls to the minimum, the item appears in a list with the exact quantity to order to get back to the target, grouped by supplier as a **suggested purchase order**.
 
-| Level | Meaning |
-|-------|---------|
-| **Reorder at** | When stock is at or below this, the item needs ordering |
-| **Par** | The target to refill up to. It must be at least the reorder level |
+Nothing is ordered for you. You use the suggestion as a shopping list.
 
-A location with no level of its own uses the item's general reorder level from its [stock profile](/retail/stock-profile).
+## The two numbers
 
-## What to order
+| Level | On screen | What it means |
+|-------|-----------|---------------|
+| **Minimum** | **Reorder at** | When stock is **at or below** this, the item needs ordering. |
+| **Target** | **Par (refill up to)** | How much you want on the shelf after a delivery. It must be **at least** the Reorder at number. |
 
-Pick a location. Items at or below their reorder level are listed with the quantity needed to get back to par, and grouped by each item's default supplier as **suggested purchase orders**. Nothing is ordered for you: raise a [purchase order](/retail/purchase-orders) from the suggestion.
+**How much to order** = Par minus what you have now.
+
+## A worked example
+
+*Sunrise Cafe's Main Branch uses a lot of Fresh Cream cartons. The manager sets **Reorder at 10** and **Par 40**. The default supplier is Dairy Co, and a carton costs 8.50.*
+
+| What | Number |
+|------|--------|
+| Cartons on hand today | 6 |
+| Reorder at | 10 |
+| Par | 40 |
+| **Order** | 40 − 6 = **34** |
+| Estimated cost | 34 × 8.50 = **289.00** |
+
+Cream appears in the list because 6 is at or below 10. It shows under **Dairy Co** in **Suggested purchase orders** with the line *Fresh Cream - 34* and *≈ 289.00*.
+
+*The quiet Airport kiosk uses 3 cartons a week. Its manager sets **Reorder at 3** and **Par 12**. Two outlets, same item, different levels.*
+
+## Set up in order
+
+<Steps>
+  <Step title="Make sure the item is stock-tracked">Open the item's [Stock Profile](/retail/stock-profile). Under **Reordering & defaults**, fill in **Reorder level**, **Reorder quantity** and **Default supplier**. These are the **general** levels that every outlet uses until you give it its own.</Step>
+  <Step title="Open Par & Reorder">Go to **Inventory → Par & Reorder**.</Step>
+  <Step title="Choose a location">Pick the outlet in the **Location** box. The list shows the items that are low there.</Step>
+  <Step title="Set this outlet's own level">On an item's row, click **Set level**. Enter **Reorder at** and **Par (refill up to)** and click **Save**.</Step>
+  <Step title="Order">Use the **Suggested purchase orders** cards to raise a [Purchase Order](/retail/purchase-orders) for each supplier.</Step>
+</Steps>
+
+### Set a level: every field
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Reorder at** | Yes | The minimum. At or below this, the item is low. Cannot be negative. |
+| **Par (refill up to)** | Yes | The target after a delivery. Must be **at least** Reorder at. If it is lower, the screen says *Par must be at least the reorder level*. |
+
+The level applies to **this location only**. A saved level shows *Level saved for this location*.
+
+## If an outlet has no level of its own
+
+A location without its own level uses the item's **general** numbers from its Stock Profile:
+
+- **Reorder at** = the profile's **Reorder level**.
+- **Par** = Reorder level + the profile's **Reorder quantity**.
+
+*An item with Reorder level 10 and Reorder quantity 30 uses Reorder at 10 and Par 40 at every outlet that has no level of its own.*
+
+An item whose reorder level is **0** is never listed, because it has no minimum.
+
+## The Par & Reorder screen
+
+Choose a **Location** first. Until you do, the page is empty.
+
+### The table: every column
+
+| Column | What it means |
+|--------|---------------|
+| **Item** | The stock item that is low. |
+| **On hand** | How much this location holds now. |
+| **Reorder at** | The minimum that applies here (the outlet's own, or the general one). |
+| **Par** | The target that applies here. |
+| **Order** | How much to order to get back to par (bold). |
+| **Supplier** | The item's default supplier, or a dash. |
+| **Set level** | Opens the box to set this outlet's own level. |
+
+The table only lists items **at or below** their reorder level. After you save a new level, an item that is now above its minimum **leaves the list**. That is normal: the level is saved, the item just is not low.
+
+### Suggested purchase orders
+
+Below the table, one card per supplier:
+
+| Part | What it means |
+|------|---------------|
+| **Supplier name** | The default supplier. Items without one are grouped under **No default supplier**. |
+| **≈ amount** | Estimated total: each Order quantity × the item's cost price. It is a guide, not a quote. |
+| **Lines** | *Item name - quantity to order.* |
+
+The cards are sorted with the biggest estimated total first. Under them: *Nothing is ordered automatically - raise a purchase order from these lines.*
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why is my item not in the list?">
+    Either it is not low (stock is above Reorder at), or it has no reorder level (0). Check the item's Stock Profile and this location's balance in [Stock Balances](/retail/stock-balances).
+  </Accordion>
+  <Accordion title="How do I go back to the general level for an outlet?">
+    There is no button for this on the screen yet. Set the outlet's level to the same numbers the general level gives: Reorder at = the profile's Reorder level, and Par = Reorder level + Reorder quantity.
+  </Accordion>
+  <Accordion title="What are the units?">
+    Every number is in the item's **stock unit** (pcs, g, ml). Cream sold by the carton is counted in cartons if that is the stock unit. Check the unit on the Stock Profile.
+  </Accordion>
+  <Accordion title="Is this the same as Low Stock?">
+    Close. [Low Stock](/retail/low-stock) uses one general reorder level for every location. **Par & Reorder** lets each outlet have its own minimum and target, and adds the quantity to order and the supplier cards.
+  </Accordion>
+  <Accordion title="Does it order automatically?">
+    No. It is a list. You raise the purchase order yourself.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Low Stock" icon="triangle-alert" href="/retail/low-stock">One general level for all locations</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Order from a supplier</Card>
+  <Card title="Stock Profile" icon="package" href="/retail/stock-profile">Set the general reorder level and supplier</Card>
+  <Card title="Transfers" icon="repeat" href="/inventory/transfers">Refill an outlet from the central kitchen</Card>
+</CardGroup>

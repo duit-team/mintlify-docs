@@ -1,56 +1,82 @@
 ---
 title: "Currencies"
-description: "Register the currencies your business transacts in, alongside your base currency."
+description: "Add the foreign currencies you buy or sell in. Skip this page if everything you do is in your own currency. Includes a worked example and every field explained."
 ---
 
-Every tenant has one **base currency** — the currency your accounting reports (Trial Balance, Profit & Loss) are always shown in. A **Currency** record registers any *other* currency you might deal with — a foreign supplier who bills in USD, for example. You only need this if you actually transact in more than one currency; if everything you buy and sell is in your local currency, you can skip this page entirely.
+Your business has one **base currency**: the currency your books and reports are always shown in. A **Currency** record adds any *other* currency you deal in, for example a supplier who bills you in US dollars.
 
-<Frame>
-  <img src="/images/retail-currency.png" alt="Currencies list showing MYR and USD" />
-</Frame>
+**You only need this page if you really use more than one currency.** If everything you buy and sell is in your own currency, skip it. Leave **Currency** blank on documents and nothing changes.
 
-## Currency Fields
+## Worked example
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Code** | Yes | The ISO currency code, e.g. `USD`, `MYR`, `SGD` |
-| **Name** | Yes | Display name, e.g. `US Dollar` |
-| **Symbol** | Yes | Shown next to amounts, e.g. `$` |
-| **Decimal Places** | No | How many decimal places to round/display to — `2` for most currencies |
+*Lotus Gifts (base currency **MYR**) buys ribbon from a supplier in the US who bills in **USD**.*
 
-## Create a Currency
+1. Add a currency **USD** (this page).
+2. Add your own **MYR** to the list too, so it can be picked on the exchange rate screen (see the Note below).
+3. Add an [Exchange Rate](/retail/exchange-rate): 1 USD = 4.70 MYR as of 1 Dec.
+4. Create the purchase invoice and set **Currency** to **USD**. A bill of 1,000.00 USD is worth **4,700.00 MYR** in your books.
+
+<Note>
+  The exchange rate screen only offers currencies that are on this list. Your own (base) currency does not need to be on the list for normal documents, but you must **add it here too** if you want to pick it as the *To currency* of a rate.
+</Note>
+
+## Create a currency
 
 <Steps>
-  <Step title="Go to Retail → Currencies">
-    Under Retail — Masters.
-  </Step>
-  <Step title="Click New Currency">
-    Enter the Code, Name, Symbol, and Decimal Places.
-  </Step>
-  <Step title="Save">
-    The currency is now selectable on Parties, Purchase/Sales Invoices, and Payments.
-  </Step>
-  <Step title="Add an Exchange Rate">
-    A currency alone doesn't let documents convert amounts — you also need at least one [Exchange Rate](/retail/exchange-rate) between it and your base currency.
-  </Step>
+  <Step title="Open Currencies">Go to **Retail → Currencies** and click **New currency**.</Step>
+  <Step title="Fill in the form">Type the **ISO code**, **Name**, **Symbol** and **Decimal places**.</Step>
+  <Step title="Create">Click **Create**. The page stays open on the new currency. Click **Back** to return to the list.</Step>
+  <Step title="Add a rate">The currency is not usable on documents until you add an [Exchange Rate](/retail/exchange-rate) to your base currency.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## Currency fields
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **ISO code** | Yes | The three-letter international code, such as USD, SGD, EUR. Maximum 3 letters. Each code can be added only once. |
+| **Name** | Yes | The name shown in pickers, for example "US Dollar". |
+| **Symbol** | Yes | The sign shown with amounts, for example $. |
+| **Decimal places** | No | How many decimals amounts in this currency show. Use 2 for most currencies and 0 for ones without cents such as VND or JPY. From 0 to 4. Default 2. |
+
+## The Currencies list
+
+| Column | What it means |
+|--------|---------------|
+| **Code** | The ISO code. |
+| **Name** | The currency name. |
+| **Symbol** | The symbol. |
+| **Decimals** | The decimal places. |
+
+You can search the list, switch on **Deleted** to see and **Restore** deleted currencies, and use **Import** to add many from a CSV file (see [Importing Data](/retail/importing-data)). The **⋯** menu on a row has **Edit** and **Delete**.
+
+## What changes on a foreign-currency document
+
+- You choose the **Currency** on the invoice or payment. Amounts are in that currency.
+- When you **submit**, the system looks up the latest [Exchange Rate](/retail/exchange-rate) on or before the posting date and **locks it** onto the document. Your books record the amount in base currency.
+- If no rate exists, submit is refused with a message such as "No exchange rate found for USD -> MYR on or before 2026-12-03".
+- A payment can only be matched to invoices in the **same currency**.
+- Customer credit limits, statements and ageing only count base-currency documents.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Do I need to register my own base currency here?">
-    No — your base currency is set once in your tenant's accounting settings and doesn't need a Currency record of its own. Only register *foreign* currencies.
+  <Accordion title="Do I have to add my own currency here?">
+    Not for normal use. Leave **Currency** blank on a document and it is in your base currency. Add it only if you want to pick it on the exchange rate screen.
   </Accordion>
-  <Accordion title="What happens if I create a document in a currency with no exchange rate set?">
-    The document will fail to submit — you'll need to add an [Exchange Rate](/retail/exchange-rate) for that currency (as of that document's date) first.
+  <Accordion title="What happens if I create a document in a currency with no rate?">
+    You can save the draft, but **Submit** is refused until you add a rate for that currency on or before the document's date.
+  </Accordion>
+  <Accordion title="Can I delete a currency?">
+    You can delete it, and bring it back with the **Deleted** switch and **Restore**. Documents already submitted keep the rate they were locked with.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Exchange Rates" icon="trending-up-down" href="/retail/exchange-rate">Set the conversion rate for this currency</Card>
-  <Card title="Party" icon="contact" href="/retail/party">Assign a default currency per supplier/customer</Card>
+  <Card title="Exchange Rates" icon="trending-up-down" href="/retail/exchange-rate">Set the conversion rate</Card>
+  <Card title="Customers & Suppliers" icon="contact" href="/retail/party">Note a party's usual currency</Card>
   <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">Create a foreign-currency invoice</Card>
+  <Card title="Importing Data" icon="upload" href="/retail/importing-data">Bulk-import currencies</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

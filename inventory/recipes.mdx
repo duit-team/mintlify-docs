@@ -1,61 +1,279 @@
 ---
 title: "Recipes & food cost"
-description: "Say what each dish is made of so a sale uses up its ingredients and you can see the food cost."
+description: "Say what each dish is made of so every sale takes its ingredients out of stock, and so you can see what a dish costs you and what share of the price that is."
 ---
 
-A **recipe** lists the ingredients of one portion of a dish, or of a batch of a prep item. When a dish is sold, those ingredients are taken out of the outlet's stock automatically.
+A **recipe** is the list of ingredients that go into one dish (or one batch of a prep item). When you sell the dish, the system takes those ingredients out of the outlet's stock for you. You never count "Latte" as stock: you count milk, beans and cups.
+
+A recipe also tells you what a dish **costs to make** and the **food cost %** (the share of the selling price that goes on ingredients). Use it to price your menu and to spot dishes that make too little money.
+
+<Note>
+  Working in a shop or retail business? The same screen is called **Product Kits**, with **Parts** instead of **Ingredients**. Only the words change. See [Product Kits](/retail/product-kits). This guide uses the restaurant and cafe words.
+</Note>
+
+## Two kinds of item
+
+When you write a recipe you choose **How it is made**. This is the most important choice, so read it once.
+
+| | **Made when ordered** | **Made in advance** |
+|---|---|---|
+| **Meaning** | Cooked or put together only when a customer orders it | Cooked in a batch ahead of time and kept in stock |
+| **Do you hold stock of it?** | **No.** You never count it | **Yes.** You count and move it like any ingredient |
+| **What a sale takes from stock** | Its **ingredients** | The **finished item** itself (for example sauce) |
+| **How its stock goes up** | It does not | You record a batch on [Make a Batch](/inventory/production) |
+| **Example** | A Latte, a burger, a plate of rice | A pot of tomato sauce, cooked rice, a curry paste |
+| **Use it when** | Most dishes. Choose this if you are unsure. | You really cook a batch ahead and count what is left |
+
+<Tip>
+  Not sure? Choose **Made when ordered**. You can write the recipe, sell, and see food cost with no extra work.
+</Tip>
+
+## A worked example: a Latte
+
+*Sunrise Cafe sells a **Latte** for 12.00.*
+
+| Ingredient | Quantity | Cost per unit | Line cost |
+|------------|----------|---------------|-----------|
+| Coffee beans | 18 g | 0.06 per g | 1.08 |
+| Fresh milk | 200 ml | 0.005 per ml | 1.00 |
+| Paper cup | 1 pcs | 0.20 per pcs | 0.20 |
+| **Cost of one Latte** | | | **2.28** |
+
+- **Food cost** = 2.28 ÷ 12.00 = **19.0%**.
+- Every time a Latte is sold, the system takes 18 g of beans, 200 ml of milk and 1 cup out of that outlet's stock.
+- If the price of milk goes up next month, the cost shown on screen goes up. Past sales keep the cost they had when they were sold.
 
 ## Write a recipe
 
 <Steps>
-  <Step title="Go to Inventory → Recipes & Food Cost">Click **New recipe**.</Step>
-  <Step title="Choose the item and its kind">Pick the product, then **Dish** (sold, never stocked) or **Prep item** (made in-house, stocked).</Step>
-  <Step title="Add ingredients">For each one enter the quantity in the ingredient's own unit (grams, millilitres or pieces) and its **yield %**.</Step>
-  <Step title="Save">Saving creates a **new version**. Older versions stay on record, read-only.</Step>
+  <Step title="Open Recipes & Food Cost">Go to **Inventory → Recipes & Food Cost** and click **New recipe**.</Step>
+  <Step title="Choose the item">Search for the dish or prep item under **Dish or prep item**. You can also open a product from **Menu → Products** and use its **Recipe** tab.</Step>
+  <Step title="Choose how it is made">Click **Made when ordered** or **Made in advance**.</Step>
+  <Step title="Say how much the recipe makes">Leave **Makes** at 1 for a normal dish. For a prep item, **One batch makes** is the batch size in the item's stock unit, for example 5000 ml.</Step>
+  <Step title="Add the ingredients">Click **Add ingredient**. Search the item, then type the **Quantity** (in the ingredient's own unit). Repeat for every ingredient.</Step>
+  <Step title="Save">Click **Save recipe**. A new version is saved and the cost appears at the bottom.</Step>
 </Steps>
 
-<Tip>
-  **Yield %** is what survives trimming or cooking. If 1 kg of raw chicken gives 0.8 kg usable, enter 80: a portion that needs 200 g on the plate uses 250 g of stock.
-</Tip>
+### Before you start
 
-## Import many recipes at once
+Every ingredient must already be a **stock-tracked item with a unit** (grams, millilitres or pieces). Set that up first on its [Stock Profile](/retail/stock-profile) and [Units of Measure](/retail/uom). If an ingredient is missing from the search, it is not stock-tracked yet.
 
-Go to **Inventory → Recipes & Food Cost → Import**. Download the template, fill in one row per ingredient, and choose the file.
+### The recipe screen: every field
 
-| Column | Required | Meaning |
-|--------|----------|---------|
-| **dish** | Yes | Product code or exact name of the dish or prep item |
-| **ingredient** | Yes | Product code or exact name of the ingredient |
-| **qty** | Yes | Quantity in the ingredient's own unit, per portion |
-| **kind** | First time | `dish` or `prep` |
-| **portions** | No | Portions made (a prep item: the batch size). Default 1 |
-| **yield_pct** | No | What survives trimming or cooking, 1–100. Default 100 |
-
-You see a **preview** of every recipe first: **New**, **New version**, **No change** or **Error** with the row number and reason. Nothing is saved until you click **Import**. A recipe with an error is skipped and the rest are saved. Importing the same file again changes nothing.
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Dish or prep item** | Yes (new recipe only) | The product this recipe is for. Not shown when you open an existing recipe, because the item is already fixed. |
+| **How it is made** | Yes | **Made when ordered** or **Made in advance**. See the table above. |
+| **Makes** / **One batch makes** | Yes | How much one run of this recipe produces. For a dish it is normally **1 portion**. For a prep item it is the batch size in the item's stock unit (5000 ml). It must be above zero. |
+| **Add a note** → **Note** | No | Anything useful for your team, for example *chill for 2 hours before use*. |
+| **Ingredient** | Yes | The item that is used. Search by name, code or barcode. Only stock-tracked items are offered. |
+| **Quantity** | Yes | How much of the ingredient is **in the finished portion**, in the ingredient's own unit (shown next to the box). Above zero. |
+| **Yield %** | No | How much of the ingredient is usable after trimming or cooking. Default 100. Shown after you click **Add loss %**. See the example below. |
+| **Cost** (read-only) | n/a | The cost of that line per portion, worked out from today's stock cost. Shows **no cost** if nothing has been received yet. |
+| **Remove** (bin icon) | n/a | Takes the line off. Hidden when only one line is left, because a recipe needs at least one ingredient. |
 
 <Note>
-  A product can only become a dish while nothing depends on its stock: it must not be an ingredient in another recipe, and it must hold no stock.
+  An ingredient can appear **once** in a recipe. If it appears twice, combine the quantities into one line.
 </Note>
 
-## Food cost
+### Yield %: trimming and cooking loss
 
-The recipe screen shows the **cost per portion** and the **food-cost %** of the selling price. This is an estimate from current stock cost, for pricing. The real cost of each sale is recorded at the moment of sale, so editing a recipe never changes the cost of past sales.
+**Yield %** is what survives trimming or cooking. 80 means 1 kg of raw gives 0.8 kg usable.
 
-An asterisk means an ingredient has no cost yet (nothing received), so the figure is an under-estimate.
+*A **Grilled Chicken Plate** has 200 g of chicken on the plate. Raw chicken loses 20% when trimmed and cooked.*
 
-## Modifiers
+1. Click **Add loss %**.
+2. On the chicken line enter **Quantity 200** and **Yield % 80**.
+3. A sale now takes 200 ÷ 0.80 = **250 g** of raw chicken out of stock, and the cost uses 250 g too.
 
-A modifier can change what a dish uses:
+Without the yield, your stock would drop more slowly than your real chicken use and your counts would always look short.
 
-| Effect | Example |
+### The bottom bar
+
+| Item | What it means |
+|------|---------------|
+| **Cost** | Estimated cost of one portion. A warning "(some items have no cost yet)" means at least one ingredient has no cost, so the figure is too low. |
+| **Sells for** | The product's selling price. |
+| **Food cost** | Cost ÷ selling price. Turns red above 35%. |
+| **Version** | The version number of the saved recipe. |
+| **Save recipe** / **Save changes** | Saves. Each save is a new version. |
+
+The cost shown is the cost of the **saved** version. While you have unsaved edits the cost column is greyed out. Save to see the cost of your changes.
+
+### The three tabs under the recipe
+
+These appear once the recipe is saved.
+
+| Tab | What it shows |
+|-----|---------------|
+| **If I sell one…** | Type a number to see **what selling that many takes from stock**: each stock item, the quantity, unit cost and cost, with a total. Click **Show how it breaks down** to see the levels when the recipe has sub-recipes. |
+| **Where it is used** | Every recipe that uses this item, directly or through another recipe. Columns: **Used in**, **Kind**, **Through**, **Per unit sold**. |
+| **Earlier versions (n)** | Only shown once there is more than one version. Columns: **Version**, **Ingredients**, **Saved**, and **Current** or **Read-only**. |
+
+## Recipe versions
+
+You never edit a recipe in place. Every save writes the **next version** and the old one becomes read-only history.
+
+- A sale made yesterday keeps the recipe it was sold with.
+- New sales use the new version straight away.
+- Editing a recipe never changes the cost of past sales.
+
+## Sub-recipes: a recipe inside a recipe
+
+An ingredient can have its own recipe. This is called a **sub-recipe**.
+
+*A Chicken Burger uses 20 ml of **Special Sauce**. Special Sauce is **made when ordered** and its recipe makes 100 ml from 70 ml mayonnaise and 30 ml chilli sauce.*
+
+When you sell one burger, the system looks inside the sauce and takes **14 ml of mayonnaise** (20 × 70 ÷ 100) and **6 ml of chilli sauce** (20 × 30 ÷ 100) out of stock. You write the sauce recipe once, and every dish that uses it follows when you change it.
+
+What to know:
+
+- A made-in-advance item (for example a pot of sauce you count) is **not** looked inside. A sale takes that item's own stock, and you make the stock with [Make a Batch](/inventory/production).
+- A sub-recipe can go up to **8 levels** deep (Burger → Sauce → Spice mix → ...).
+- A recipe can never contain itself, not even through another recipe. The system stops the save and shows the loop, for example *Burger -> Sauce -> Burger*.
+- In the recipe list, the **Ingredients** column shows *incl. 1 made* when one of the lines has its own recipe, and the **Has sub-recipes** chip filters for them.
+- A made-when-ordered item can only be used as an ingredient if you add it with **Import** (see below). The ingredient search in the editor offers stock-tracked items only.
+
+## Modifiers that change a recipe: add, remove, swap
+
+A topping or choice can change what a dish uses. Without a rule, choosing a modifier changes the price but not the stock.
+
+| Effect | Example | What happens in stock |
+|--------|---------|-----------------------|
+| **Adds an ingredient** | Extra shot | Adds 18 g of coffee beans for each extra shot chosen |
+| **Removes an ingredient** | No milk | Takes the milk line out of the recipe |
+| **Swaps an ingredient** | Oat milk | Replaces milk with oat milk. Same quantity, or the quantity you set |
+
+### Set up a modifier rule
+
+<Steps>
+  <Step title="Open the modifier group">Go to **Menu → Modifiers** and open the group that holds the option (for example *Milk choices*).</Step>
+  <Step title="Click Ingredient rules">On the option's row, click the soup-bowl icon (**Ingredient rules**). It only appears if your plan includes Inventory.</Step>
+  <Step title="Add a rule">Under **Add a rule**, fill in the fields below and click **Add rule**.</Step>
+</Steps>
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **What it does** | Yes | **Adds an ingredient**, **Removes an ingredient** or **Swaps an ingredient**. |
+| **Ingredient it replaces** | Swap only | The recipe ingredient that is taken out (for example Fresh milk). |
+| **Ingredient** / **Replacement ingredient** | Yes | For add and remove: the ingredient involved. For swap: the one that goes in (for example Oat milk). |
+| **Quantity** | Add: yes. Swap: optional. Not shown for remove. | Add: how much is added **per selection**, in the ingredient's unit. Swap: the quantity of the replacement. **0 keeps the quantity of the recipe line it replaces.** |
+
+The list under **Current rules** shows each rule in plain words, such as *Adds 18 of Coffee beans* or *Swaps Fresh milk for Oat milk (same quantity)*. Click the bin icon to remove one.
+
+Good to know:
+
+- A rule belongs to the modifier, so it applies to **every dish** that offers that option.
+- **Remove** and **swap** also reach sub-recipes ("No masala" also takes the masala out of a Paste). **Add** only adds to the dish's own ingredient list.
+- A dish that does not contain the removed or replaced ingredient is not changed by the rule.
+
+## Import many recipes at once (CSV)
+
+Use **Import** when you have a spreadsheet of recipes. Go to **Inventory → Recipes & Food Cost** and click **Import**.
+
+<Steps>
+  <Step title="Get the template">Click **Download template** and open it in a spreadsheet.</Step>
+  <Step title="Fill it in">One row per ingredient. Save as CSV.</Step>
+  <Step title="Choose the file">Click **Choose CSV file**. You see a preview. Nothing is saved yet.</Step>
+  <Step title="Check the preview">Fix any **Error** rows in your file and choose it again.</Step>
+  <Step title="Import">Click **Import n recipes**.</Step>
+</Steps>
+
+### The columns
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **dish** | Yes | Product code or exact name of the dish or prep item. Also accepted as `product` or `item`. |
+| **ingredient** | Yes | Product code or exact name of the ingredient. |
+| **qty** | Yes | Quantity in the ingredient's own unit, above zero. Also accepted as `quantity`. |
+| **kind** | First time only | `dish` = made when ordered. `prep` = made in advance. Write it on one row of the recipe. |
+| **portions** | No | How much the recipe makes (the batch size for a prep item). Default 1. Write it on one row of the recipe. |
+| **yield_pct** | No | Usable share, above 0 and up to 100. Default 100. |
+
+The first row must be a header. Products are found by **code first**, then by **exact name**. If a name matches more than one product, that row is refused and you must use the code. A file can hold up to 2,000 rows.
+
+Example file:
+
+```csv
+dish,kind,portions,ingredient,qty,yield_pct
+Latte,dish,1,Coffee Beans,18,100
+Latte,,,Milk,200,100
+Tomato Sauce,prep,5000,Tomato,3000,95
+Tomato Sauce,,,Onion,500,80
+```
+
+### The preview
+
+| Result | Meaning |
 |--------|---------|
-| **Add** | Extra shot adds 18 g of beans |
-| **Remove** | No milk removes the milk line |
-| **Swap** | Oat milk replaces milk, same quantity |
+| **New** | The item has no recipe yet. One will be created. |
+| **New version** | The item has a recipe and the file changes it. |
+| **No change** | The recipe in the file is the same as the current one. Importing again is safe. |
+| **Error** | Something is wrong. The **Details** column gives the row number and the reason. |
 
-## Rules
+The preview table has the columns **Recipe**, **Ingredients** (how many lines), **Result** and **Details**. A recipe with an error is skipped and the others are still saved. If some recipes failed, the dialog stays open so you can read the reasons.
 
-- A recipe cannot contain itself, directly or through another prep item.
-- A dish cannot be an ingredient. Use its own ingredients.
-- Every ingredient must be a stock-tracked product.
-- A dish without a recipe uses up nothing and appears on the [exceptions list](/inventory/usage-and-exceptions).
+Common errors: an unknown product, a quantity of zero, yield above 100, a missing **kind** the first time, an ingredient listed twice, or two recipes that use each other.
+
+<Note>
+  The dialog's help text mentions "made when ordered" and "made in advance", but the file must use the short words **dish** and **prep** in the **kind** column. (`fresh`, `made fresh`, `batch` and `made in batches` also work.)
+</Note>
+
+## The Recipes & Food Cost list
+
+| Part of the list | What it means |
+|------------------|---------------|
+| **Chips**: All, Made when ordered, Made in advance, Has sub-recipes | Quick filters. The number beside each chip is how many recipes it holds. |
+| **Item** | The dish or prep item. Click to open the recipe. |
+| **How it is made** | A coloured tag. Hover for a short explanation. |
+| **Ingredients** | Number of lines. *incl. n made* = n of them have their own recipe. |
+| **Version** | The current version, for example v3. |
+| **Cost / unit** | Estimated cost of one portion (or one stock unit for a prep item). An asterisk `*` means an ingredient has no cost yet, so the figure is too low. |
+| **Price** | The selling price of the product. |
+| **Food cost** | Cost ÷ price. Red when above 35%. A dash means there is no price. |
+| **Edit** | Opens the recipe. |
+
+## Rules to remember
+
+- Every ingredient must be a **stock-tracked** item with a unit.
+- A recipe cannot contain the item it makes, directly or through other recipes.
+- An item can only become **Made when ordered** while it holds **no stock**. If you have stock of it, bring it to zero with a [Stock Adjustment](/retail/stock-adjustments) first.
+- A dish **without a recipe** takes nothing out of stock when sold. It shows on [Stock Insights](/inventory/usage-and-exceptions) under **Problems to fix**.
+- The system never blocks a sale. If stock runs out, the item goes negative and the cost is corrected when the delivery is entered.
+- The cost on screen is an estimate from current stock cost. The real cost of each sale is recorded at the moment of sale.
+
+## Check a real sale
+
+Open the sale (a ticket in Reports, or a sales invoice) and use the **Stock used** tab (or button). It lists, line by line, what the sale took from stock and what it cost, including items used through sub-recipes. This is the quickest way to confirm that a recipe works.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where does the cost come from?">
+    From the cost of what you received. For each ingredient the system uses the average cost of the stock you hold now. If you hold none, it uses the cost price on the item's Stock Profile. If neither exists, the line shows **no cost** and the total is marked as too low.
+  </Accordion>
+  <Accordion title="I changed a recipe. Do old sales change?">
+    No. Each save is a new version. Sales already made keep the version they were sold with.
+  </Accordion>
+  <Accordion title="Why can't I find my ingredient in the search?">
+    Only stock-tracked items are offered. Open the product, set up its **Stock** tab (unit and Track stock), and search again.
+  </Accordion>
+  <Accordion title="The food cost number is red. What now?">
+    Red means above 35%. Check the ingredient quantities, raise the price, or look for a cheaper ingredient. 35% is a warning level on screen, not a rule the system enforces.
+  </Accordion>
+  <Accordion title="What is a portion for a prep item?">
+    For a prep item the recipe makes a batch, such as 5000 ml. **Cost / unit** is then the cost of one millilitre. A dish that uses 150 ml of it costs 150 times that.
+  </Accordion>
+  <Accordion title="Can I delete a recipe?">
+    The recipe screen has no delete button. Save a new version instead. Old versions stay on record.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Make a Batch" icon="boxes" href="/inventory/production">Cook a prep item ahead and put it in stock</Card>
+  <Card title="Waste" icon="ban" href="/inventory/waste">Write off a dish and its ingredients</Card>
+  <Card title="Stock Insights" icon="line-chart" href="/inventory/usage-and-exceptions">Find dishes with no recipe</Card>
+  <Card title="Product Kits (retail)" icon="boxes" href="/retail/product-kits">The same screen in retail wording</Card>
+</CardGroup>

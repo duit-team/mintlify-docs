@@ -1,82 +1,200 @@
 ---
 title: "Stock Counts"
-description: "A structured, auditable physical count — generate a count sheet, fill it in, and let the system calculate the variance."
+description: "Count what is really on the shelf, compare it with what the system expects, and post the difference. Includes full vs cycle counts, blind counts and worked examples."
 ---
 
-A **Stock Count** is a formal, structured process for physically counting what's actually on the shelf and reconciling it against what the system thinks you have — the auditable alternative to eyeballing a discrepancy and fixing it with a quick [Stock Adjustment](/retail/stock-adjustments). It has a distinct three-step lifecycle: **Generate → Fill → Submit**.
+A **Stock Count** is how you check that the stock in the system matches the stock on your shelves. You walk around, count what is physically there, and the system works out the difference (the **variance**) and corrects your stock for you.
 
-<Frame>
-  <img src="/images/retail-stock-counts.png" alt="Stock Count fill screen showing counted quantities and variance" />
-</Frame>
+<Note>
+  New to the system? Read the three short sections below first: **How a count works**, **Full count or cycle count?** and **Blind count**. Then follow the steps.
+</Note>
 
-## The lifecycle
+## How a count works
 
-### 1. Generate
+A count has three steps and three statuses.
 
-Create a new count sheet for a location. The sheet is stamped with a **cut-off time** — the moment you start counting. The system compares what you count with the quantity it held *at that moment*, so a sale made while you are counting is never mistaken for a loss or a gain. The sheet lists every stock-tracked item, including items that have never been received at this location.
+| Step | What you do | Status of the count |
+|------|-------------|---------------------|
+| **1. Generate** | Choose the location, the date and the type. The system makes a list of items to count. | **Draft** |
+| **2. Fill** | Walk the shelves and type in what you count. You can save and come back later. | **Draft** |
+| **3. Submit** | Press **Submit count**. The system works out the variance and posts it to your stock. | **Submitted** |
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Location** | Yes | Which branch/location is being counted |
-| **Count Type** | No | `Full` (every tracked product) or `Cycle` (a subset — useful for counting a section at a time) |
-| **Blind** | No | On by default. See "Blind counting" below |
-| **Products** | No | For a Cycle count, which specific products to include. Leave blank for Full |
-
-### 2. Fill
-
-Enter the actual counted quantity for each item, as you physically go through the shelf. You can save progress and come back — filling doesn't have to happen in one sitting. For items bought in packs, enter **packs and loose units** (for example 2 cartons + 5 pieces) and the system does the sum.
-
-### 3. Submit
-
-Once every item has a counted quantity, submit. The system calculates the **variance** (counted minus system quantity) per item and automatically posts the correcting stock adjustments — you don't create separate adjustments yourself.
-
-## Blind counting
-
-If **Blind** is turned on, the person doing the physical count **cannot see the system's expected quantity** while entering counts — they only see product names and an input field. This prevents unconscious bias (counting to match what you expect to see, rather than what's actually there), which is standard practice for a trustworthy physical count.
+A submitted count that was a mistake can be **cancelled** (you must give a reason). Cancelling reverses the stock correction.
 
 <Tip>
-  Turn Blind on for counts where accuracy matters most (e.g. periodic full audits) and off for quick, informal spot-checks where speed matters more than rigor.
+  Nothing changes in your stock while the count is a Draft. Stock only moves when you press **Submit count**. Take your time.
 </Tip>
 
-## Understanding variance
+## Full count or cycle count?
 
-Once submitted, each item shows its **variance** — the difference between counted and system quantity, color-coded so you can scan it quickly: **over** (you have more than expected — usually good, but worth investigating why), **under** (you have less — potential loss/damage/theft), or **exact match**.
+This is the first choice you make when you generate a count.
 
-## Create a Stock Count
+| | **Full count** | **Cycle count** |
+|---|---|---|
+| **What is counted** | Every stock-tracked item that this location holds, has ever moved, or has a par level for | Only the items you choose |
+| **When to use it** | Year-end audit, opening a new outlet, after a big problem (theft, flood) | Weekly or daily spot checks |
+| **How long it takes** | Long: plan for a quiet day | Short: minutes |
+| **You must pick items?** | No | **Yes** (at least one) |
+
+### Example 1: Full count
+
+*Sunrise Cafe closes on 31 December. The owner wants every item counted.*
+
+1. **Inventory → Stock Counts → Generate count**.
+2. Location **Main Branch**, Stock take date **31 Dec**, Count type **Full count**, Blind **on**.
+3. The sheet lists all 140 tracked items the branch deals in: milk, beans, cups, croissants and so on.
+4. Two staff count together and enter every line. Items the branch does not keep are entered as **0**.
+5. Press **Submit count**. Any difference is posted to stock.
+
+### Example 2: Cycle count
+
+*The same cafe worries that milk and oat milk disappear faster than they should. Every Monday the manager checks only those two.*
+
+1. **Generate count**, Location **Main Branch**, Count type **Cycle count**.
+2. In **Items to count**, search and add **Fresh milk** and **Oat milk**.
+3. The sheet has just two lines. Count, enter, **Submit count**. Five minutes, no need to close the shop.
+
+<Tip>
+  A good habit: one **full** count a year, plus **cycle** counts every week on your fastest-moving or most valuable items.
+</Tip>
+
+## Blind count
+
+With **Blind count** on (the default), the person counting **cannot see** the system quantity or the "Sold since last count" column while the count is a Draft. They only see the item name and a box to type in. This stops people counting what they *expect* to see instead of what is really there.
+
+After you submit, everyone can see all columns.
+
+Turn Blind **off** for a quick friendly check, when you want the counter to see the expected quantity and recount anything that looks wrong.
+
+## Generate a count: every field
+
+Open **Inventory → Stock Counts** and click **Generate count**.
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Location** | Yes | The branch, kitchen or warehouse being counted. If you can only access some locations, you only see those. |
+| **Stock take date** | Yes | The business date this count is for. It starts as today. It **cannot be in the future**. The correction posted when you submit is dated with this date, and you can filter the list by it. |
+| **Count type** | No | **Full count** (default) or **Cycle count**. See above. |
+| **Items to count** | Cycle only | Which items to count. Only stock-tracked items can be chosen. |
+| **Blind count** | No | On by default. Hides the system quantity from the counter until the count is submitted. |
+
+<Note>
+  The system quantity is taken at the moment you click **Generate** (the **cut-off time**). Choosing an earlier Stock take date changes the date written on the count and on the posting, not the moment the quantities are taken.
+</Note>
+
+<Note>
+  You can generate a Full count only if the location already has stock history, or par levels. A brand-new location has nothing to list. Choose a Cycle count and pick the items, or receive stock first.
+</Note>
+
+## Fill the count: every column
+
+Open the Draft from the list. Each row is one item.
+
+| Column | What it means |
+|--------|---------------|
+| **Product** | The item to count. |
+| **System qty** | How many the system believed you had **at the cut-off time**. Hidden on a blind Draft. |
+| **Sold since last count** | How many were sold between the **previous submitted count** of this item at this location and this count's cut-off. Hidden on a blind Draft. Shows `-` if the item has never been counted here before. Hover the number to see the starting date and time. |
+| **Counted qty** | What you actually count. This is the only column you type in. |
+| **Variance qty** | *Counted minus System.* Shown after you submit. Green = more than expected. Red = fewer than expected. |
+| **Variance value** | The money value of the variance, at cost. Shown after you submit. The total is at the bottom. |
+
+### Counting items sold in packs
+
+Some items are bought in packs (a carton of 24 cans). For those, the **Counted qty** has two boxes: **packs** and **loose units**. Type *2 CTN + 5* and the system works out 2 × 24 + 5 = **53**.
+
+Items without a pack size have a single box in their stock unit (ml, g, pcs).
+
+<Warning>
+  Every line needs a number before you can submit. If the branch does not keep an item, type **0**. Blank lines are highlighted in red when you try to submit.
+</Warning>
+
+### Saving and resuming
+
+Click **Save progress** to keep a Draft and come back later. The bar at the top shows how many items are counted (for example *3 of 40 counted, 8%*).
+
+## Understand "Sold since last count"
+
+This column helps you judge whether a variance is believable. It counts sales (POS and sales invoices) minus returns and voids. For a dish or a product kit, it counts the **parts** used up by sales.
+
+**Example.** The last count of Fresh milk was on Monday. This week the cafe sold lattes and flat whites that used **3,100 ml**.
+
+| Column | Value |
+|--------|-------|
+| System qty | 4,200 ml |
+| Sold since last count | 3,100 ml |
+| Counted qty | 4,150 ml |
+| Variance qty | **-50 ml** |
+| Variance value | **-0.25** (at 0.005 per ml) |
+
+The manager sees that 3,100 ml was sold from a large amount of stock and only 50 ml is unexplained. That is a small, believable loss (spillage while pouring). If the variance had been -1,500 ml, that would be worth investigating.
+
+## What happens when you submit
+
+1. The system **re-checks** the system quantity at the cut-off time. A sale made while you were counting is **not** treated as a loss.
+2. For each item the variance is *Counted minus System*.
+3. Each difference is posted to stock as a correction, and to your accounts as an inventory variance. A gain is valued at the current average cost.
+4. The count gets its number (**CNT-00001** and so on). A Draft shows only the word **Draft** until then.
+5. The count becomes **Submitted** and can no longer be edited.
+
+## The Stock Counts list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The count number. **Draft** until submitted. Click it to open. |
+| **Location** | Where it was counted. |
+| **Stock take date** | The business date of the count. |
+| **Type** | `full` or `cycle`. |
+| **Blind** | Crossed-eye icon = blind count. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+### Filters
+
+Use the bar above the list to find a count quickly:
+
+- **Search**: by document number.
+- **Status**: Draft, Submitted, Cancelled.
+- **Location**: one branch.
+- **Stock take date**: pick a **From** and **To** date.
+
+## Step by step
 
 <Steps>
-  <Step title="Go to Retail → Stock Counts">
-    Under Retail — Stock Operations.
-  </Step>
-  <Step title="Click Generate (not 'New')">
-    Choose the Location, Count Type, and whether it's Blind.
-  </Step>
-  <Step title="Fill in counted quantities">
-    Go through the shelf and enter what you actually count for each item. Save and resume as needed.
-  </Step>
-  <Step title="Submit">
-    The system calculates variance per item and posts the correcting adjustments automatically.
-  </Step>
+  <Step title="Open Stock Counts">Go to **Inventory → Stock Counts**.</Step>
+  <Step title="Generate">Click **Generate count**. Choose the Location and Stock take date. Choose **Full** or **Cycle** (and the items for a cycle). Leave **Blind** on for a serious count. Click **Generate**.</Step>
+  <Step title="Count">Walk the shelves and type in each Counted qty. Use **0** for items you do not keep. Click **Save progress** whenever you need a break.</Step>
+  <Step title="Submit">When every line has a number, click **Submit count**. The variance is posted.</Step>
+  <Step title="Review">Look at the Variance qty and value. The biggest red lines are where to investigate first.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="What happens to stock levels during the Fill stage, before I submit?">
-    Nothing changes yet — stock only updates when you Submit the completed count. You can safely take your time filling it in.
+  <Accordion title="What happens to stock while I am still filling the Draft?">
+    Nothing. Stock only changes when you submit.
   </Accordion>
-  <Accordion title="Can I re-count and fix a mistake before submitting?">
-    Yes — the Fill stage can be saved and edited repeatedly until you submit.
+  <Accordion title="A sale happened while we were counting. Will it show as a loss?">
+    No. The system compares your count with the quantity **at the cut-off time**, so sales made after you pressed Generate are ignored in the comparison.
   </Accordion>
-  <Accordion title="What's the difference between this and a Stock Adjustment?">
-    A Stock Adjustment is a quick, manual, one-line correction for when you already know exactly what changed. A Stock Count is the structured, blind-capable, audit-friendly process for a genuine physical recount of many items at once — and it calculates and posts the variance for you rather than you doing the math.
+  <Accordion title="Why does Sold since last count show a dash?">
+    That item has no earlier submitted count at this location, so there is no starting point. After this count is submitted, the next count will show a number.
+  </Accordion>
+  <Accordion title="Can I count more than one person at a time?">
+    Yes, as long as only one person at a time edits and saves the Draft. Split the shelves between people on paper, then one person types everything in.
+  </Accordion>
+  <Accordion title="I submitted the wrong numbers. What now?">
+    Open the submitted count and click **Cancel**, then give a reason. The correction is reversed. Then generate a new count.
+  </Accordion>
+  <Accordion title="What is the difference between a Stock Count and a Stock Adjustment?">
+    A [Stock Adjustment](/retail/stock-adjustments) is a quick one-line correction when you already know what changed. A Stock Count is the full, checkable process: many items, blind option, cut-off time, and the variance worked out for you.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Stock Adjustments" icon="sliders-horizontal" href="/retail/stock-adjustments">For quick one-off corrections instead</Card>
-  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">Check current quantities before counting</Card>
+  <Card title="Stock Adjustments" icon="sliders-horizontal" href="/retail/stock-adjustments">For quick one-off corrections</Card>
+  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">Check current quantities</Card>
+  <Card title="Product Kits" icon="boxes" href="/retail/product-kits">What a sale takes out of stock</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

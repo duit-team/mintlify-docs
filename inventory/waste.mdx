@@ -3,20 +3,137 @@ title: "Waste"
 description: "Record spoiled, dropped, expired, staff-meal and free items so their cost stops hiding inside your cost of sales."
 ---
 
-A **waste entry** writes stock off at its real cost. It is recorded straight away — there is no draft.
+A **waste entry** writes stock off because it was thrown away, dropped, eaten by staff or given away. The stock goes down at its real cost, and the entry is kept with a reason. Without it, the missing stock would show up as an unexplained loss at your next [stock count](/retail/stock-counts) and your food cost would look worse than it is.
+
+Waste is recorded **straight away**. There is no draft and no approval step.
+
+## A worked example
+
+*Sunrise Cafe, Main Branch. On Tuesday the barista drops a full jug of milk and two Lattes are made by mistake and thrown away.*
+
+**Entry 1: milk dropped**
+
+| Field | Value |
+|-------|-------|
+| Location | Main Branch |
+| Reason | Dropped / spilled |
+| Item | Fresh milk, **1,000** (ml) |
+
+**Entry 2: two wrong Lattes**
+
+| Field | Value |
+|-------|-------|
+| Location | Main Branch |
+| Reason | Other |
+| Item | Latte, **2** (portions) |
+
+For the Latte the system looks at the recipe and writes off its ingredients: 2 × 18 g beans, 2 × 200 ml milk and 2 cups. You do not have to list them. The **Cost written off** column shows the combined cost of those ingredients.
+
+<Tip>
+  Choose the **dish** (Latte) when a made item is thrown away, and the **ingredient** (milk) when raw stock is lost. Never enter both for the same event, or the cost counts twice.
+</Tip>
 
 ## Record waste
 
 <Steps>
-  <Step title="Go to Inventory → Waste">Click **Record waste**.</Step>
-  <Step title="Choose the location and the reason">**Spoiled**, **dropped**, **expired**, **staff meal**, **free**, or **other**.</Step>
-  <Step title="Add items or dishes">Quantities are in the item's stock unit. For a **dish**, enter portions: its recipe ingredients are written off.</Step>
+  <Step title="Open Waste">Go to **Inventory → Waste** and click **Record waste**.</Step>
+  <Step title="Choose the location and the reason">Pick where the waste happened and why.</Step>
+  <Step title="Add what was wasted">Search each item or dish and type the quantity. Click **Add line** for more.</Step>
+  <Step title="Record">Click **Record**. The stock goes down right away.</Step>
 </Steps>
+
+### Every field
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Location** | Yes | The outlet, kitchen or warehouse where the waste happened. If you can only use some locations, you only see those. |
+| **Reason** | Yes | One of the six reasons below. Starts as **Spoiled**. |
+| **Notes** | No | Anything useful, such as *fridge failed overnight*. |
+| **Item (search box)** | Yes, at least one line | The stock item or dish. Dishes are allowed. |
+| **Qty / portions** | Yes | For a stock item: how much, in its **stock unit** (the unit appears next to the box). For a dish: the **number of portions**. Must be above zero. |
+| **Remove** (bin icon) | n/a | Takes the line off. Disabled when only one line is left. |
+| **Add line** | n/a | Adds another item to the same entry. All lines share the one location and reason. |
+
+The entry is dated **today**. Its number starts with **WST**.
+
+### The six reasons
+
+| Reason (on screen) | Use it for |
+|--------------------|------------|
+| **Spoiled** | Food that went off |
+| **Dropped / spilled** | Accidents in the kitchen or on the floor |
+| **Expired** | Past its use-by date |
+| **Staff meal** | Food eaten by staff |
+| **Free / comp** | Food given away to a customer or guest |
+| **Other** | Anything else. Use **Notes** to say what |
 
 <Tip>
   Give staff meals and free items their own reason. Their cost then shows on its own line instead of making your food cost look worse than it is.
 </Tip>
 
-## Mistakes
+## How a dish is written off
 
-You cannot delete a waste entry. **Cancel** it with a reason: the stock goes back at the cost it left at, and both entries stay on record.
+When you choose a **dish** (Made when ordered), the system takes its **recipe ingredients** out of stock, including ingredients inside sub-recipes. The quantity you type is the number of portions.
+
+When you choose a **prep item** (Made in advance, for example sauce), it is stock like any ingredient. Enter the quantity in its own unit (ml, g, pcs).
+
+A dish with **no recipe** cannot be written off, because there is nothing to cost. The message says *Dish ... has no recipe yet, so its waste cannot be costed*. Write the recipe first.
+
+An item that is **not stock-tracked** cannot be wasted.
+
+## The Waste list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The waste number. |
+| **Date** | The date it was recorded. |
+| **Location** | Where it happened. |
+| **Reason** | A tag with the reason. |
+| **Items** | Each line as *name × quantity unit*. A dish shows *(dish)* after its portions. |
+| **Cost written off** | The total cost of everything on the entry, at the cost the stock had. |
+| **Status** | **Submitted** or **Cancelled**. |
+| **Cancel** | An action on submitted entries only. |
+
+The list is newest first and has page controls. It has no filters.
+
+## Statuses
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Submitted** | The waste is recorded and the stock has gone down. | **Cancel** it (with a reason). |
+| **Cancelled** | The entry was undone. The stock went back at the cost it left at. Both entries stay on record. | Nothing. Record a new entry if needed. |
+
+## Mistakes: cancel, never delete
+
+You cannot delete or edit a waste entry. If you made a mistake, click **Cancel**, give a reason, then record the correct entry. The stock goes back at the cost it left at, and the audit trail keeps both.
+
+## Where waste shows up
+
+- In [Stock Insights](/inventory/usage-and-exceptions) under **Used vs expected**, the **Waste** column adds up recorded waste per ingredient.
+- Retail businesses that use the accounts module also post the cost to Stock Adjustment in the accounts.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I record waste for a past date?">
+    No. The entry is dated today. If you forgot yesterday's waste, record it today and say so in **Notes**.
+  </Accordion>
+  <Accordion title="There is not enough stock to write off. What happens?">
+    It depends on the location's **Allow Negative Stock** setting. If it is off, the entry is refused. If it is on, the entry is recorded and the stock goes negative, which shows on [Stock Insights](/inventory/usage-and-exceptions) under **Problems to fix**.
+  </Accordion>
+  <Accordion title="What is the difference between Waste and a Stock Adjustment?">
+    Waste has a **reason** and lets you waste a **dish** by portions. A [Stock Adjustment](/retail/stock-adjustments) is a plain correction of a quantity. Use Waste for anything thrown away so your reports can tell the reasons apart.
+  </Accordion>
+  <Accordion title="A customer sent a dish back. Is that waste?">
+    If the food is thrown away, yes: record the dish with reason **Free / comp** or **Other**. The sale itself is handled at the POS (void or refund).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Recipes & food cost" icon="utensils-crossed" href="/inventory/recipes">What a dish is made of</Card>
+  <Card title="Stock Insights" icon="line-chart" href="/inventory/usage-and-exceptions">See waste next to expected use</Card>
+  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">Check what is really on the shelf</Card>
+  <Card title="Stock Adjustments" icon="sliders-horizontal" href="/retail/stock-adjustments">Plain quantity corrections</Card>
+</CardGroup>

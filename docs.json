@@ -123,6 +123,8 @@
               "inventory/waste",
               "inventory/recipes",
               "inventory/production",
+              "retail/product-kits",
+              "retail/build-kits",
               "inventory/par-levels",
               "inventory/usage-and-exceptions"
             ]
@@ -152,7 +154,10 @@
             "pages": [
               "retail/purchase-orders",
               "retail/goods-receipts",
-              "retail/purchase-invoices"
+              "retail/purchase-invoices",
+              "retail/purchase-returns",
+              "retail/supplier-payments",
+              "retail/supplier-statements"
             ]
           },
           {
@@ -160,7 +165,8 @@
             "icon": "file-output",
             "pages": [
               "retail/sales-invoices",
-              "retail/payments"
+              "retail/payments",
+              "retail/customer-statements"
             ]
           },
           {

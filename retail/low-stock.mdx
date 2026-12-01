@@ -1,43 +1,93 @@
 ---
 title: "Low Stock"
-description: "Products currently at or below their reorder level, so you know what to buy next."
+description: "A ready-made shopping list of items at or below their reorder level, with the quantity to order and the usual supplier. Includes how to set it up and read it."
 ---
 
-**Low Stock** lists every product whose current quantity on hand has dropped to or below its **Reorder Level** (set on the product's [Stock Profile](/retail/stock-profile)) — a ready-made shopping list for your next round of purchasing.
+**Low Stock** lists every item that has dropped to its **reorder level** or below. It is your "what do I need to buy?" list. Open it at the start of the day or before you place supplier orders, and you will not run out of things by surprise. It only shows the problem. It does **not** order anything for you.
 
-<Frame>
-  <img src="/images/retail-low-stock.png" alt="Low Stock report showing products below reorder level with their supplier" />
-</Frame>
+<Note>
+  This page works from the **Reorder level** you set on each item's [Stock Profile](/retail/stock-profile). If you set nothing, the list is only as useful as the numbers you gave it.
+</Note>
 
-## Columns
+## Open it
 
-| Column | Description |
-|--------|-------------|
-| **Product** | The product below its reorder point |
-| **Location** | Which branch/location is low |
-| **Qty On Hand** | Current quantity |
-| **Reorder Level** | The threshold that triggered this alert |
-| **Supplier** | The product's default supplier, if one is set — makes it quick to start a Purchase Order |
+Go to **Inventory → Stock → Low Stock**. The Inventory feature must be on for your account, and you need the **Stock Ledger: View** permission.
 
-<Tip>
-  This report is only as useful as your Reorder Level settings — if a product never shows up here even when you're clearly running low, double-check its Reorder Level on the [Stock Profile](/retail/stock-profile) tab.
-</Tip>
+## Set it up first
 
-## Frequently Asked Questions
+<Steps>
+  <Step title="Turn on stock tracking">Open the item's [Stock Profile](/retail/stock-profile) and make sure **Track Stock** is on.</Step>
+  <Step title="Set the Reorder level">Enter the quantity at which you want a warning. A good number is what you use while waiting for a delivery.</Step>
+  <Step title="Set the Reorder qty">Enter how many you normally order. It is shown as a hint on this page.</Step>
+  <Step title="Pick a default supplier">Choose the usual supplier so the list shows who to order from.</Step>
+</Steps>
+
+## Worked example
+
+*Sunrise Cafe's espresso beans take 3 days to arrive. The cafe uses about 4 kg a day, so the owner sets the Reorder level to 12 kg and the Reorder qty to 40 kg, with Brew Supply as the default supplier.*
+
+On Friday, Main Branch has 9 kg left. Low Stock shows:
+
+| Product | Location | Unit | On hand | Reorder level | Reorder qty | Default supplier |
+|---------|----------|------|---------|---------------|-------------|------------------|
+| Espresso beans | Main Branch | kg | 9 kg | 12 kg | 40 kg | Brew Supply |
+
+The owner calls Brew Supply (or raises a [Purchase Order](/retail/purchase-orders)) for 40 kg. When the beans arrive and are received, the item drops off this list.
+
+## The table: every column
+
+| Column | What it means |
+|--------|---------------|
+| **Product** | The item that is low. |
+| **Location** | The branch, kitchen or warehouse where it is low. The same item can appear once per location. |
+| **Unit** | The unit stock is counted in (kg, litre, pcs...). |
+| **On hand** | How many you have there now, in red. |
+| **Reorder level** | The warning point from the item's Stock Profile. The item is listed when **On hand** is equal to or below it. |
+| **Reorder qty** | The quantity you usually order. A hint only. |
+| **Default supplier** | The item's usual supplier. A yellow **No default supplier** tag means none is set on its Stock Profile. |
+
+The top of the page says how many products are at or below their reorder level. The list shows the **biggest shortfall first** and has pages of 30.
+
+### Filter
+
+**Location** (top left): choose one location, or leave it on **All locations**. If you can only access some locations, you only see those.
+
+When nothing is low you see **Nothing below reorder level**. That is good news.
+
+## Using the list
+
+<Steps>
+  <Step title="Open Low Stock">Go to **Inventory → Stock → Low Stock**.</Step>
+  <Step title="Choose a location">Pick the branch you are ordering for, or leave **All locations**.</Step>
+  <Step title="Order">Use **Default supplier** and **Reorder qty** to raise a [Purchase Order](/retail/purchase-orders) or call the supplier.</Step>
+  <Step title="Receive the delivery">When the goods arrive and are received, the quantity goes up and the item leaves the list.</Step>
+</Steps>
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Does this automatically create a Purchase Order?">
-    No — it's a read-only alert list. Use it as a checklist when manually creating your next [Purchase Order](/retail/purchase-orders).
+  <Accordion title="Does this create a Purchase Order for me?">
+    No. It is a read-only list. Use it as a checklist when you create your next [Purchase Order](/retail/purchase-orders).
   </Accordion>
-  <Accordion title="A product I know is low isn't showing here — why?">
-    Either its Reorder Level is set to `0` (meaning "never alert"), or it doesn't have a Stock Profile / isn't stock-tracked at all.
+  <Accordion title="An item I know is low is not listed.">
+    Check these in order: the item's [Stock Profile](/retail/stock-profile) has **Track Stock** on; the **Reorder level** is high enough (an item is listed only when its quantity is at or below it); and the item has had at least one stock movement at that location, because the list is built from [Stock Balances](/retail/stock-balances).
+  </Accordion>
+  <Accordion title="What if I leave the Reorder level at 0?">
+    The item is listed only once its quantity reaches **0 or below**. If you want an early warning, set a number above 0.
+  </Accordion>
+  <Accordion title="Can each location have its own reorder level?">
+    This page uses the level on the item's Stock Profile for every location. Per-location minimums and targets are set on **Par & Reorder** (see [Par & reorder levels](/inventory/par-levels)), which has its own suggested purchase orders.
+  </Accordion>
+  <Accordion title="Why does one item appear twice?">
+    It is low at two locations. Each location is its own row, so use the **Location** filter to focus on one.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Set the Reorder Level that drives this report</Card>
-  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Reorder what's listed here</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Set the Reorder level, Reorder qty and supplier</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Order what is listed here</Card>
+  <Card title="Par & reorder levels" icon="sliders-horizontal" href="/inventory/par-levels">Minimums and targets per location</Card>
+  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">See every quantity, not only the low ones</Card>
 </CardGroup>

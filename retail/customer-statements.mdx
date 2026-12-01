@@ -1,0 +1,189 @@
+---
+title: "Customer Statements"
+description: "See who owes you money, how late they are, and every invoice, return and payment for one customer. Includes the Statements (ageing) list, the Customer Statement page, and how to print."
+---
+
+Two pages help you collect money you are owed.
+
+- **Statements** (the ageing list) shows **every customer who owes you**, how old each debt is, and who is late.
+- **Customer Statement** shows **one customer's** full history: each invoice, return and payment, with a running balance.
+
+Everything is worked out from your submitted invoices, returns and payments. Nothing is typed in, and nothing is saved separately, so the numbers are always up to date.
+
+<Note>
+  **Ageing** just means "how old is the debt". An invoice due on 2 Jan that is still unpaid on 5 Jan is 3 days old (3 days overdue). Old debts are harder to collect, so we group them by age.
+</Note>
+
+## Worked example
+
+*Ahmad Hardware has a credit limit of 1,000.00 and 30-day terms.*
+
+| Date | Document | What happened | Debit | Credit | Balance |
+|------|----------|---------------|-------|--------|---------|
+| 1 Dec | | Opening balance | | | 0.00 |
+| 3 Dec | SINV-00012 | Invoice, due 2 Jan 2027 | 306.80 | | 306.80 |
+| 10 Dec | SRTN-00003 | Return of SINV-00012 | | 59.36 | 247.44 |
+| 20 Dec | PAY-00007 | Bank Transfer, applied to SINV-00012 | | 150.00 | 97.44 |
+| | | Closing balance | 306.80 | 209.36 | **97.44** |
+
+On **5 Jan 2027** the invoice is 3 days past due. His page shows:
+
+| Credit box | Amount |
+|------------|--------|
+| Terms | Net 30 days |
+| Credit limit | 1,000.00 |
+| Owes now | 97.44 |
+| Available credit | 902.56 |
+
+And the **Ageing** box shows 97.44 under **1-30 days**. On the Statements list he appears with a **Late 3d** badge.
+
+## Open the pages
+
+- Statements list: **Retail → Statements**.
+- One customer: click a customer's row on that list, or open the customer on **Retail → Customers & Suppliers** and use the **Statement** button on the **Outstanding** tab.
+
+<Warning>
+  Both pages count **base-currency documents only**. Invoices and receipts in a foreign currency are left out of these figures. They are also not available to users who are limited to specific locations, because balances cannot be split by location.
+</Warning>
+
+## The Statements (ageing) list
+
+### Filters and sorting
+
+| Control | What it does |
+|---------|--------------|
+| **Invoices from** | Only count invoices dated on or after this date. Leave empty to count all. |
+| **To (as of)** | Work out the ageing as of this date. It starts as today. |
+| **Search customer name or code** | Finds a customer by name or code. |
+| **Sort by** | **Most overdue (amount)**, **Longest late (days)**, **Owes the most**, **Closest to credit limit** or **Name A-Z**. |
+| **Reset** | Clears every filter. |
+
+### Quick filters
+
+The round buttons under the filters show how many customers match each.
+
+| Button | Shows customers who... |
+|--------|------------------------|
+| **All customers** | owe anything, or have credit on account. |
+| **Overdue** | have at least some amount past its due date. |
+| **Over credit limit** | owe more than their credit limit (only those with a limit set). |
+| **90+ days late** | have something more than 90 days overdue. |
+| **No payment in 30 days** | owe money and have not paid in the last 30 days (or never). |
+
+### Summary strip
+
+| Figure | What it means |
+|--------|---------------|
+| **Total unpaid** | Everything the listed customers owe. |
+| **Overdue** | The part that is past its due date. |
+| **Over credit limit** | How many listed customers are over their limit. |
+| **Credit on account** | Money customers have paid that is not yet matched to an invoice. |
+
+Under it, a coloured bar and five buttons show the age groups. Click a group to see only customers with money in it. Click it again, or **Show all ages**, to clear.
+
+| Age group | Meaning |
+|-----------|---------|
+| **Current** | Not yet due. |
+| **1-30 days** | Up to 30 days past due. |
+| **31-60 days** | 31 to 60 days past due. |
+| **61-90 days** | 61 to 90 days past due. |
+| **90+ days** | More than 90 days past due. |
+
+### List columns
+
+| Column | What it means |
+|--------|---------------|
+| **Customer** | Name, code and a badge: **On time**, **Late Nd** (amber, up to 60 days, red above) or **Credit** (they owe nothing but have credit). |
+| **Current, 1-30, 31-60, 61-90, 90+** | How much falls in each age group. Only groups that hold money are shown. |
+| **Total owed** | Everything unpaid by this customer. |
+| **Credit used** | What they owe less any credit on account, as a percent of their credit limit. Red when over 100%. **No limit set** if the limit is 0. |
+| **Oldest overdue** | The due date of their oldest overdue invoice, and how many days late. |
+| **Last payment** | The date of their last payment and how long ago. **Never paid** if none. |
+| **View details** | Opens that customer's statement. |
+| **Receive payment** | Opens a new [Payment](/retail/payments). |
+
+Age is counted from each invoice's **due date**, or from the invoice date if it has no due date. Credit on account is not taken off the age groups.
+
+### Export and print
+
+- **Export** downloads the list you are looking at as a CSV file (customer, code, each age group, total owed, credit on account, credit limit, oldest overdue date, days late, last payment).
+- **Print** prints the page.
+
+## The Customer Statement page
+
+### Date range
+
+Pick **From** and **To** (they start as the first of this month to today), or click **This month**.
+
+### Top tiles
+
+| Tile | What it means |
+|------|---------------|
+| **Opening balance** | What the customer owed at the start date. |
+| **Invoices** | Total of invoices in the period (adds to what they owe). |
+| **Payments & returns** | Total of payments and returns in the period (takes off what they owe). |
+| **Closing balance** | What they owe at the end date. |
+
+### Statement table
+
+| Column | What it means |
+|--------|---------------|
+| **Date** | The posting date. |
+| **Document** | The document number. Click it to open the invoice, return or payment. |
+| **Type** | **Invoice**, **Return** or **Payment**. |
+| **Details** | An invoice shows its due date. A return shows which invoice it is for. A payment shows the payment mode and which invoices it was applied to. |
+| **Debit** | Amounts that add to what they owe (invoices). |
+| **Credit** | Amounts that reduce it (payments and returns). |
+| **Balance** | The running total after that line. A **minus balance** means the customer has paid ahead. |
+
+### Boxes underneath
+
+| Box | What it shows |
+|-----|---------------|
+| **Credit** | **Terms** (Net days), **Credit limit**, **Owes now** (today), **Available credit** (limit minus what they owe, never below 0), and **Credit on account** when there is some. |
+| **Ageing** | The five age groups, **Total unpaid**, and a **No overdue** badge when nothing is late. |
+| **Open invoices** | Each unpaid invoice with what is still owed and "27 days overdue", "due in 5 days" or "due today". Click one to open it. |
+
+### Buttons
+
+| Button | What it does |
+|--------|--------------|
+| **Back** | Goes back to where you came from (or the Statements list). |
+| **Receive payment** | Opens a new payment. |
+| **Print** | Opens **Print / Preview - Statement**. Choose a template, then **Print** or **Download PDF**. If you have no statement template yet, click **Create "Statement - Minimal"** for a ready-made one. |
+
+## Steps: chase late payers
+
+<Steps>
+  <Step title="Open Statements">Go to **Retail → Statements**.</Step>
+  <Step title="Find who is late">Click **Overdue** or **90+ days late**. Sort by **Longest late (days)**.</Step>
+  <Step title="Look at one customer">Click **View details** to see which invoices are open.</Step>
+  <Step title="Send the statement">Click **Print**, choose your template, and **Download PDF** to send it.</Step>
+  <Step title="Record the money">When they pay, click **Receive payment**.</Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why is a customer missing from the list?">
+    They owe nothing and have no credit on that date, or they only deal in a foreign currency. Check the **To (as of)** date and **Invoices from** filter.
+  </Accordion>
+  <Accordion title="What is Credit on account?">
+    Money a customer paid that is not yet matched to an invoice, plus credit from a return on an invoice that was already paid. It is shown separately and is not taken off the age groups. See [Payments](/retail/payments) to match it.
+  </Accordion>
+  <Accordion title="Why does the statement not show the Opening balance I typed on the customer?">
+    The statement is built only from submitted invoices, returns and payments. The **Opening balance** field on a customer is for reference and is not added to these figures.
+  </Accordion>
+  <Accordion title="I changed the Posting date range and the numbers moved. Is that right?">
+    Yes. The opening balance is what was owed at the **From** date, and the closing balance is at the **To** date. **Owes now** and the **Ageing** box always use today.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">Where the debt starts</Card>
+  <Card title="Payments" icon="wallet" href="/retail/payments">Record money received</Card>
+  <Card title="Customers & Suppliers" icon="contact" href="/retail/party">Set terms and credit limits</Card>
+  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+</CardGroup>

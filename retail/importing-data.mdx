@@ -1,73 +1,169 @@
 ---
 title: "Importing Retail Data"
-description: "Bulk-import your master data — units, currencies, parties, stock profiles, and more — from a CSV file."
+description: "Bulk-add your units, currencies, exchange rates, customers and suppliers, chart of accounts, and product stock settings from a CSV file. Includes every column explained."
 ---
 
-Instead of creating records one at a time, most Retail master-data screens support **bulk import** from a CSV file. It's the same generic flow used everywhere else in DuitPOS (Products, Tax, Categories, and more) — if you've imported one entity before, this'll feel identical.
+Instead of adding records one at a time, you can load many at once from a **CSV file** (a spreadsheet saved as comma-separated text). The system gives you a template, checks every row **before** saving anything, and tells you exactly what is wrong.
 
-<Frame>
-  <img src="/images/retail-importing-data.png" alt="Bulk import dialog showing template download, upload, and preview steps" />
-</Frame>
+## Where the Import button is
 
-## The flow
+| List page | How to open it | Import button |
+|-----------|----------------|---------------|
+| Units of Measure | **Inventory → Units of Measure** | Yes |
+| Currencies | **Retail → Currencies** | Yes |
+| Exchange Rates | **Retail → Exchange Rates** | Yes |
+| Customers & Suppliers | **Retail → Customers & Suppliers** | Yes |
+| Chart of Accounts | `/retail/gl/accounts` (see [Chart of Accounts](/retail/chart-of-accounts)) | Yes |
+| Products and their stock settings | **Menu → Products** (**SKU → Products** in retail wording) | Yes |
+
+The small **clock** button next to **Import** opens the import history for that screen.
+
+## Worked example: import units
+
+*Sunrise Cafe wants four units at once.*
+
+1. On **Inventory → Units of Measure**, click **Import**.
+2. Click **Download Template**. Open the file and replace the example row:
+
+| code | name | allow_fraction |
+|------|------|----------------|
+| PCS | Piece | false |
+| KG | Kilogram | true |
+| L | Litre | true |
+| BOX | Box | false |
+
+3. Save as CSV. Click **Upload File** and choose it.
+4. The preview says **4 rows found, 4 valid**. Click **Import 4 valid rows**.
+
+## The steps
 
 <Steps>
-  <Step title="Click Import on the list page">
-    Available on Units of Measure, Currencies, Exchange Rates, Parties, and Chart of Accounts.
-  </Step>
-  <Step title="Download the template">
-    A CSV with the correct column headers and one example row, so you know exactly what's expected.
-  </Step>
-  <Step title="Fill it in">
-    Add one row per record. Reference columns (like a parent account's code) must match an existing record's code exactly.
-  </Step>
-  <Step title="Upload it">
-    The system parses the file and shows a **preview** — every row marked valid or invalid, with the specific reason for anything invalid, before anything is actually saved.
-  </Step>
-  <Step title="Fix and re-upload, or confirm">
-    Fix any flagged rows in your CSV and re-upload, or confirm to import just the valid rows.
-  </Step>
-  <Step title="Check Import History">
-    Once confirmed, the import runs in the background — check Import History for the final count of created/updated/failed rows, with per-row error detail if anything failed.
-  </Step>
+  <Step title="Click Import">On the list page. The **Import Data** box opens.</Step>
+  <Step title="Step 1: Download Template">The CSV has the correct column headings and an example row. Always use it.</Step>
+  <Step title="Fill it in">One row per record. Only **.csv** files are accepted.</Step>
+  <Step title="Step 2: Upload File">The system reads the file and opens **Import Preview**.</Step>
+  <Step title="Read the preview">It says how many rows were found, how many are valid, and how many have errors. Each row is marked **Valid**, **Will update existing** or **Error**, with the reason for any error.</Step>
+  <Step title="Confirm">Click **Import N valid rows**. Rows with errors are skipped. Fix them in your file and upload again.</Step>
+  <Step title="Watch progress">A panel shows progress. When it is finished, check the history (clock button) for counts of created, updated and failed rows, with a reason for each failure.</Step>
 </Steps>
 
-## What each entity's import supports
+## Preview statuses
 
-| Entity | Matched by | Notes |
-|--------|-----------|-------|
-| [Units of Measure](/retail/uom) | Code | Straightforward — code, name, allow fraction |
-| [Currencies](/retail/currency) | Code | Code, name, symbol, decimal places |
-| [Exchange Rates](/retail/exchange-rate) | Not upserted — every row always creates a new rate | Since multiple rates over time are valid, re-importing doesn't overwrite an existing rate |
-| [Parties](/retail/party) | Code | Core fields only — addresses are entered via the party's edit page after import |
-| [Chart of Accounts](/retail/chart-of-accounts) | Code | Parent accounts must already exist (or appear earlier in the same file) |
+| Status | What it means |
+|--------|---------------|
+| **Valid** | The row will be added. |
+| **Will update existing** | A record with this code already exists and **will be overwritten**. A warning shows how many rows do this. |
+| **Error** | The row has a problem (shown in red) and will not be imported. |
 
-## Importing a product's stock settings alongside the product
+## What each import accepts
 
-If your account has the Retail module enabled, the existing **Product import** (Catalog → Products → Import) automatically gains extra optional columns: `track_stock`, `uom_code`, `track_batch`, `track_expiry`, `reorder_level`, `reorder_qty`, `cost_price`, `is_sales_item`, `is_purchase_item`. Fill these in on the same row as the product itself, and its [Stock Profile](/retail/stock-profile) is created or updated automatically — no separate import step needed. Leave them blank for products you don't want to stock-track.
+### Units of Measure
 
-<Tip>
-  These extra columns only appear in the template and preview if your tenant has Retail enabled — a non-retail tenant's Product import looks exactly as it always has.
-</Tip>
+Matched by **code** (capital letters ignored). An existing code is updated.
 
-## Frequently Asked Questions
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Code** | Yes | The unit code, such as KG. |
+| **Name** | Yes | The display name. |
+| **Allow Fraction** | No | true or false. Whether 1.5 is allowed. |
+
+### Currencies
+
+Matched by **code**. An existing code is updated.
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Code** | Yes | The ISO code, such as USD. |
+| **Name** | Yes | The display name. |
+| **Symbol** | Yes | The symbol, such as $. |
+| **Decimal Places** | No | How many decimals to show. |
+
+### Exchange Rates
+
+Not matched to anything. **Every row always adds a new rate** (many rates over time are normal), so re-importing never overwrites an old rate.
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **From Currency** | Yes | The currency converted from, such as USD. |
+| **To Currency** | Yes | The currency converted to, such as MYR. |
+| **Rate** | Yes | How many units of the To currency equal 1 unit of the From currency. |
+| **As Of Date** | Yes | The date it takes effect, written YYYY-MM-DD. |
+
+### Customers & Suppliers
+
+Matched by **code** (capital letters ignored). An existing code is updated. Empty address or bank columns never wipe an address or bank account already saved.
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Code** | Yes | A unique code, such as CUST-0001. |
+| **Name** | Yes | The display name. |
+| **Is Customer** / **Is Supplier** | No | true or false. |
+| **Email**, **Phone** | No | Contact details. |
+| **Tax ID**, **Registration No.** | No | Tax and business registration numbers. |
+| **Payment Terms (Days)** | No | Days to pay. |
+| **Credit Limit** | No | The credit limit. The warn or block setting is set on the record afterwards. |
+| **Opening Balance** | No | A reference number only. |
+| **Address Line 1/2/3**, **City**, **State**, **Postal Code**, **Country**, **Country Code** | No | One **billing** address. |
+| **Bank Name**, **Bank Account No.**, **Bank Account Name** | No | Creates one default bank account. |
+| **Bank Details (free text)** | No | Used as the account number when **Bank Account No.** is empty. Helps when copying from another system. |
+
+Shipping addresses and extra bank accounts are added on the record afterwards.
+
+### Chart of Accounts
+
+Matched by **code**. An existing code is updated.
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Code** | Yes | A unique account code. |
+| **Name** | Yes | The account name. |
+| **Account Type** | Yes | asset, liability, equity, income or expense. |
+| **Normal Balance** | Yes | debit or credit. |
+| **Is Group** | No | true for a heading account. |
+| **Parent Account Code** | No | The code of the parent account. It must already exist. |
+
+### Product stock settings (with the Product import)
+
+If your account has the Retail feature on, the **Product import** template gains these optional columns. Fill them on the same row as the product and its [Stock Profile](/retail/stock-profile) is created or updated for you.
+
+| Column | What it means |
+|--------|---------------|
+| **Track Stock** | true or false. Retail products are tracked unless you say false. |
+| **Stock UOM Code** | The unit stock is counted in. A unit that does not exist yet is **created for you** (its name is the code). |
+| **Purchase UOM Code** | The unit you buy in, if different. |
+| **Conversion Factor** | How many stock units are in 1 purchase unit (default 1). |
+| **Selling UOM Code** | The unit you sell in, if different. |
+| **Selling Conversion Factor** | How many stock units are in 1 selling unit (default 1). |
+| **Track Batch**, **Track Expiry** | true or false. |
+| **Reorder Level**, **Reorder Quantity** | Low-stock point and suggested order amount. |
+| **Cost Price** | A starting cost per stock unit. |
+| **Is Sales Item**, **Is Purchase Item** | true or false. |
+| **Profit Markup %** | Profit as a percent of cost. Used to work out the selling price only when **Price** is left empty. A **Price** in the row always wins. |
+
+Products imported without any stock columns still get a default stock profile (tracking on, unit PCS) if they have none. A profile that already exists is left alone.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="What happens if I import a row that references something that doesn't exist, e.g. a UOM code that's a typo?">
-    That row is marked invalid at the preview stage with a clear message (e.g. `"XYZ" not found in uom_code`) — it won't be imported, but the rest of the file still can be.
+  <Accordion title="A row says a code was not found. What do I do?">
+    Something the row refers to does not exist, for example a parent account code. Create that first, or fix the typo, then upload again. The rest of the file can still be imported.
   </Accordion>
-  <Accordion title="Does importing overwrite existing records?">
-    Yes, for entities matched by a unique code (UOM, Currency, Party, Chart of Accounts) — if a row's code already exists, it updates that record instead of creating a duplicate. Exchange Rates are the exception (always inserted fresh, since multiple rates over time are expected).
+  <Accordion title="Does importing overwrite what I already have?">
+    For units, currencies, customers and suppliers, accounts and products, a row whose code already exists **updates** that record (the preview warns you with **Will update existing**). Exchange rates are always added fresh.
   </Accordion>
-  <Accordion title="Can I import documents like Purchase Orders or Sales Invoices this way?">
-    No — bulk import is for master data only. Transactional documents (POs, invoices, stock movements) have their own draft → submit lifecycle and aren't a good fit for a flat CSV row.
+  <Accordion title="Can I import invoices, payments or purchase orders?">
+    No. Import is for master data only. Documents go through their own draft, submit and cancel steps.
+  </Accordion>
+  <Accordion title="The file will not upload.">
+    Only **.csv** files are accepted. In your spreadsheet choose Save as, then CSV.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Units of Measure" icon="ruler" href="/retail/uom">Try the import flow here first — simplest entity</Card>
-  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Set stock settings via the Product import</Card>
+  <Card title="Units of Measure" icon="ruler" href="/retail/uom">Try the import here first</Card>
+  <Card title="Customers & Suppliers" icon="contact" href="/retail/party">Import your contact list</Card>
+  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Set stock settings with the Product import</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

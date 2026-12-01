@@ -1,65 +1,140 @@
 ---
 title: "Payments"
-description: "Record money actually received or paid out, and allocate it across one or more invoices."
+description: "Record money you receive from a customer, match it to their invoices, and see what is still owed. Includes worked examples, every field explained, and how to apply leftover credit."
 ---
 
-A **Payment** records money that actually changed hands — separate from the invoice that created the obligation. This matters because payments don't always line up 1-to-1 with invoices: one bank transfer might cover three invoices, or one invoice might be paid in two instalments. A Payment's **allocations** handle exactly that.
+A **Payment** records money that really changed hands. It is separate from the invoice that created the debt. That matters because payments do not always line up one to one with invoices: one bank transfer can cover three invoices, or one invoice can be paid in two instalments. **Matching** a payment to invoices (called **allocating**) handles exactly that.
 
-<Frame>
-  <img src="/images/retail-payments.png" alt="Payment detail page with allocations against multiple invoices" />
-</Frame>
+This guide covers **customer receipts**: money coming in from a customer. Money you pay out to a supplier has its own screen, [Supplier Payments](/retail/supplier-payments).
 
-## Payment Fields
+<Note>
+  If you choose **Pay (to supplier)** as the Direction on a new payment, the system sends you to the Supplier Payments screen automatically.
+</Note>
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Party** | Yes | The customer (if receiving) or supplier (if paying) |
-| **Payment Type** | Yes | `Receive` (money coming in, from a customer) or `Pay` (money going out, to a supplier) |
-| **Posting Date** | Yes | The date the payment happened |
-| **Amount** | Yes | The total payment amount |
-| **Payment Mode** | Yes | Which cash/bank account this posts against, e.g. `Cash`, `Bank Transfer` |
-| **Reference No.** | No | Cheque number, transaction reference, etc. |
-| **Currency** | No | Defaults to base currency; set to match the party's currency if paying/receiving in a foreign currency |
+## How a payment works
 
-### Allocation Fields (optional, one row per invoice this payment settles)
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Saved, not final. Nothing is posted to your accounts. | Edit, save again, or submit. |
+| **Submitted** | Final. The money is in your accounts and the matched invoices now owe less. It has its number, like **PAY-00007**. | Print it, apply leftover credit, or cancel it. |
+| **Cancelled** | Cancelled with a reason. The accounts entry is reversed and the invoices owe the money again. | View only. |
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Invoice** | Yes | Which Sales/Purchase Invoice this portion settles |
-| **Allocated Amount** | Yes | How much of the total payment goes toward this specific invoice |
+When you submit a receipt, the system posts for you:
 
-<Tip>
-  A payment doesn't have to be fully allocated at creation time — but any allocated amount can't exceed the invoice's remaining balance, and the system checks this at submit time.
-</Tip>
+| Account | Debit | Credit |
+|---------|-------|--------|
+| The cash or bank account of the **Payment mode** you chose | the amount | |
+| Accounts Receivable (what customers owe you) | | the amount |
 
-## Create a Payment
+<Note>
+  A **debit** and a **credit** are the two sides of every accounting entry. Money into your bank is a debit to the bank account. The customer's debt going down is a credit to Accounts Receivable. You never type these yourself.
+</Note>
+
+## Worked example 1: one payment, one invoice
+
+*Ahmad Hardware owes **SINV-00012**. After a return, the balance is 247.44. On 20 Dec he transfers 150.00 by bank.*
+
+1. Go to **Retail → Payments** and click **New payment**.
+2. **Direction** Receive, **Customer** Ahmad Hardware, **Posting date** 20 Dec, **Amount** 150.00, **Payment mode** Bank Transfer.
+3. In the table, click **Add allocation**, pick **SINV-00012** and type **150.00**.
+4. **Submit**.
+
+Result: SINV-00012 now owes 247.44 - 150.00 = **97.44**. The bar at the bottom reads Amount 150.00, Allocated 150.00, Unallocated 0.00.
+
+## Worked example 2: one payment, many invoices (oldest first)
+
+*Jade Mart owes **SINV-00020** (200.00, due 1 Dec) and **SINV-00025** (350.00, due 15 Dec). On 20 Dec she pays 600.00 in cash.*
+
+1. Create a new payment: Customer **Jade Mart**, Amount **600.00**, Payment mode **Cash**.
+2. Click **Apply to oldest invoices first**. A table shows how the money is split:
+
+| Invoice | Due | Still owed | This payment | Left after |
+|---------|-----|-----------|--------------|------------|
+| SINV-00020 | 1 Dec | 200.00 | 200.00 | 0.00 |
+| SINV-00025 | 15 Dec | 350.00 | 350.00 | 0.00 |
+
+3. Under the table: "50.00 is left over and stays as credit on the customer's account."
+4. **Submit**.
+
+The 50.00 is **credit on account**. It is matched to Jade's next unpaid invoices automatically the next time you submit a receipt from her, or when you press **Apply remaining credit** on this payment.
+
+## Create a payment
 
 <Steps>
-  <Step title="Go to Retail → Payments">
-    Under Retail — Sales & Payments.
-  </Step>
-  <Step title="Click New Payment">
-    Choose the Party, Payment Type (Receive or Pay), and Amount.
-  </Step>
-  <Step title="Add allocations (optional)">
-    Pick the invoice(s) this payment settles, and how much goes to each.
-  </Step>
-  <Step title="Submit">
-    The party's outstanding balance drops by the allocated amount(s).
-  </Step>
+  <Step title="Open Payments">Go to **Retail → Payments** and click **New payment**.</Step>
+  <Step title="Fill in the top section">Choose the **Customer**, **Posting date**, **Amount** and **Payment mode**. Add a **Reference no.** if you have one.</Step>
+  <Step title="Match it to invoices">Click **Apply to oldest invoices first** to let the system split the money, or click **Add allocation** and choose invoices yourself.</Step>
+  <Step title="Check the totals">The bottom bar shows **Amount**, **Allocated** and **Unallocated**. Unallocated must not be negative.</Step>
+  <Step title="Submit">Click **Save draft** to keep it for later, or **Submit** to post it.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## Payment fields
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Direction** | Yes | **Receive (from customer)** or **Pay (to supplier)**. Choose Receive here. It cannot be changed after the payment is saved. |
+| **Customer** | Yes | Who paid you. Only customers are listed. |
+| **Posting date** | Yes | The date the money was received. |
+| **Amount** | Yes | The total money received. It must be more than zero. |
+| **Payment mode** | Yes | How it was paid (cash, bank transfer, card...). These are your **Payment Types** (Setup → Payment Types). The payment type must have a **Cash / Bank GL Account** set, or submit fails. |
+| **Reference no.** | No | A cheque number, bank reference or slip number. |
+| **Currency** | No | Leave blank for your own (base) currency. A payment can only be matched to invoices in the **same currency**. |
+
+### Allocation table
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Invoice** | Yes | The customer's submitted sales invoice this part of the payment settles. The list shows each invoice's **full** total, not what is left. |
+| **Allocated amount** | Yes | How much of this payment goes to that invoice. It must be more than zero and cannot be more than what that invoice still owes. |
+
+<Tip>
+  You do not have to match every cent. Whatever you leave unallocated stays as **credit on the customer's account** (an advance or deposit).
+</Tip>
+
+### Buttons and notes on the form
+
+| Item | What it does |
+|------|--------------|
+| **Apply to oldest invoices first** | Needs a customer and an amount. Fills the allocation table by clearing the oldest due invoice first and shows a preview with **Still owed**, **This payment** and **Left after**. |
+| **Credit on account note** | If the customer already has unmatched credit from earlier receipts, a message says so. It is also matched automatically to their oldest unpaid invoices when you submit. |
+| **Apply remaining credit (X)** | On a submitted receipt that is bigger than what it was matched to. Matches the leftover to the customer's unpaid invoices, oldest due first. The customer's balance does not change. |
+| **Print / Preview** | Opens the receipt in your template to print or download. |
+| **Cancel payment** | Asks for a reason, then reverses the entry. Needs the cancel permission. |
+
+## The Payments list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The payment number. Click to open. |
+| **Customer/Supplier** | The other side of the payment. |
+| **Direction** | **Receive** (green) or **Pay** (orange). |
+| **Posting date** | The date of the payment. |
+| **Amount** | The money received or paid. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+Search by document number, filter by **Status**, or set a **Date range**. The **⋯** menu has **View** and **Print**.
+
+## Foreign currency
+
+If you receive money in another currency, the system uses the [Exchange Rate](/retail/exchange-rate) on or before the posting date, and locks it when you submit. If the rate for the payment differs from the rate on the invoice, the difference is posted to the **FX Gain/Loss** account for you.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="What happens if I record a payment without allocating it to any invoice?">
-    It's still recorded (money moved), but it won't reduce any specific invoice's outstanding balance until you allocate it — useful for advance payments/deposits you'll allocate later.
+  <Accordion title="What if I record a payment without matching it to any invoice?">
+    It is still recorded and the money is in your accounts. The customer gets **credit on account**. It reduces nothing until it is matched, either automatically on their next receipt or with **Apply remaining credit**.
   </Accordion>
-  <Accordion title="What's FX Gain/Loss and when does it show up?">
-    If a payment is settled on a different date (and therefore a different exchange rate) than when the original invoice was submitted, the difference between the two rates posts automatically to the FX Gain/Loss account — you don't calculate or post this manually.
+  <Accordion title="Why does submit say an allocation is too large?">
+    The amount you matched to an invoice is more than what it still owes after earlier payments and returns. Lower the amount. The Invoice list shows each invoice's full total, not the balance, so check the customer's [statement](/retail/customer-statements) for the real amount owed.
   </Accordion>
-  <Accordion title="Can I see how much a party still owes before recording a payment?">
-    Yes — the party's edit page has an Outstanding panel, and the payment form's allocation picker shows their open invoices.
+  <Accordion title="Submit failed with a message about a GL account. What is wrong?">
+    The **Payment mode** you chose has no **Cash / Bank GL Account**. Open **Setup → Payment Types**, edit that payment type, choose the account, and try again.
+  </Accordion>
+  <Accordion title="I recorded the wrong amount. How do I fix it?">
+    A submitted payment cannot be edited. Open it, click **Cancel payment** and give a reason. The invoices owe the money again. Then record a new payment.
+  </Accordion>
+  <Accordion title="Can I see how much a customer still owes before recording a payment?">
+    Yes. Open the customer on **Retail → Customers & Suppliers** and use the **Outstanding** tab, or open their [statement](/retail/customer-statements).
   </Accordion>
 </AccordionGroup>
 
@@ -67,7 +142,8 @@ A **Payment** records money that actually changed hands — separate from the in
 
 <CardGroup cols={2}>
   <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">What a customer payment settles</Card>
-  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">What a supplier payment settles</Card>
-  <Card title="Parties" icon="contact" href="/retail/party">See a party's outstanding balance</Card>
+  <Card title="Customer statements" icon="scan-eye" href="/retail/customer-statements">See balances, ageing and open invoices</Card>
+  <Card title="Supplier Payments" icon="wallet" href="/retail/supplier-payments">Paying a supplier</Card>
+  <Card title="Customers & Suppliers" icon="contact" href="/retail/party">See a customer's outstanding balance</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

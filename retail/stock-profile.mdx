@@ -1,102 +1,211 @@
 ---
 title: "Stock Profile"
-description: "Per-product settings that control whether and how a product's inventory is tracked."
+description: "The per-product settings that decide whether stock is counted, in what units, how it is costed, when to reorder, and whether it can be bought or sold. Includes worked examples and every field explained."
 ---
 
-A **Stock Profile** is what turns a regular menu/catalog product into a **stock-tracked** one — it decides whether the system counts how many units you have, how it's costed, when to reorder, and whether it can be bought, sold, or both. Every stock-tracked product needs exactly one Stock Profile. The easiest way to set one up is from the product's own **Stock** tab on its edit page (there's also a standalone list at Retail → Stock Profiles, mainly useful for a bird's-eye view across all products).
+A **Stock Profile** is what turns an ordinary product into a **stock-tracked** one. It decides whether the system counts how many you have, which unit it is counted in, what it costs, when you should reorder, and whether the product can be bought, sold or both. Each product has at most one profile.
 
-<Frame>
-  <img src="/images/retail-stock-profile.png" alt="Product Stock Profiles list showing tracking badges and reorder levels" />
-</Frame>
+The easiest place to set it up is the product's own page: **Menu → Products** (**SKU → Products** if your account uses retail wording), open the product, then the **Stock** tab. There is also a list of all profiles at **Inventory → Stock Profiles**, handy for an overview.
 
-## Stock Profile Fields
+<Note>
+  If you do not give a product a Stock Profile, it simply is not stock-tracked. Retail products you import normally get a default profile automatically (tracking on, unit PCS).
+</Note>
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Track Stock** | No (default on) | Whether inventory quantity is tracked for this product at all. Turn off for products you don't want to count (e.g. a service charge) |
-| **UOM** | Yes | The unit this product's stock is counted in, e.g. `Piece`. See [Units of Measure](/retail/uom) |
-| **Purchase UOM** | No | If you buy in a different unit than you stock/sell in (e.g. buy by the case, sell by the piece), set this plus a Conversion Factor |
-| **Conversion Factor** | No | How many stock UOM units make up one purchase UOM unit, e.g. `24` pieces per case |
-| **Cost Price** | No | A starting/reference cost. Once real purchases come in, the system's own FIFO costing takes over as the source of truth for stock value |
-| **Reorder Level** | No | **The quantity at or below which this product shows up on the [Low Stock](/retail/low-stock) report.** Set it to roughly what you'd use during your typical supplier delivery lead time — e.g. if it takes 3 days to get more stock and you sell 10/day, set Reorder Level to `30` so you're alerted with enough buffer |
-| **Reorder Qty** | No | The suggested quantity to reorder when you're low. Purely informational — shown as a hint, not automatically ordered |
-| **Default Supplier** | No | Pre-fills the supplier when creating a Purchase Order for this product |
-| **Default Purchase/Sales Tax** | No | Pre-fills the tax on purchase/sales document lines for this product |
-| **Allow Negative Stock** | No | If off (default), the system blocks a sale that would take stock below zero. Turn on only if you deliberately sell before receiving (rare) |
-| **Track Batch** | No | See "Batch & Expiry Tracking" below |
-| **Track Expiry** | No | See "Batch & Expiry Tracking" below |
-| **HSN Code** | No | Harmonized tariff/tax classification code, if your tax reporting requires it |
-| **Is Sales Item** | No (default on) | Whether this product can appear on a Sales Invoice. See "Purpose flags" below |
-| **Is Purchase Item** | No (default on) | Whether this product can appear on a Purchase Invoice. See "Purpose flags" below |
-| **Sales Account Override** | No | Optional: post this product's sales to a specific GL account instead of the category/tenant default |
-| **Purchase Account Override** | No | Optional: post this product's non-stock purchases to a specific GL account instead of the default (stock items always post to Inventory, regardless of this field) |
+## Worked example 1: buy by the carton, sell by the piece
 
-## Batch & Expiry Tracking
+*Sunrise Cafe sells bottled water. A carton holds 24 bottles and costs 19.20.*
 
-Turn these on for products where **individual batches expire** — dairy, medicine, anything with a shelf life. Once enabled:
+| Field | Value |
+|-------|-------|
+| Track stock | on |
+| Stock UOM | PCS (Piece) |
+| Purchase UOM | CTN (Carton) |
+| Conversion factor | 24 |
+| Cost price | 0.80 |
+| Reorder level | 48 |
+| Reorder quantity | 120 |
 
-- Every **Goods Receipt** line for this product **requires a batch number and expiry date**.
-- Every **sale** automatically consumes the oldest-expiring batch first — this is called **FEFO** (First-Expired, First-Out), and it's automatic, you never pick which batch to sell from.
+Buy 5 cartons: the system adds 5 x 24 = **120 bottles** to stock. Each sale takes bottles out one at a time. When stock falls to 48 or less, the bottle shows on [Low Stock](/retail/low-stock).
 
-**Worked example**: You receive Batch A (expires Jan 15) on Monday, then Batch B (expires Feb 1) on Wednesday. A sale on Thursday for 5 units automatically pulls from Batch A first, even though Batch B arrived more recently — because Batch A expires sooner.
+## Worked example 2: stock in kilograms, sell by 100 g
+
+*Rice is stocked in **KG** but sold in 100 g bags.*
+
+| Field | Value |
+|-------|-------|
+| Stock UOM | KG |
+| Selling UOM | 100G |
+| Selling conversion factor | 0.1 |
+
+Selling 3 bags takes 3 x 0.1 = **0.3 kg** out of stock.
+
+## Which setting do I use? Units or a kit
+
+Three tools look alike but solve different problems. Pick by asking: **"What am I changing?"**
+
+| You want to... | Use | Where |
+|----------------|-----|-------|
+| **Buy** in big packs but count in single pieces | **Purchase UOM + Conversion factor** | This Stock Profile |
+| **Sell** the same item in a smaller or different unit | **Selling UOM + Selling conversion factor** | This Stock Profile |
+| Sell a **bundle or combo** as its own product (a 24-pack, a gift set, 12 Cola + 12 Fanta) | **A kit** | The product's **Kit** tab, see [Product Kits](/retail/product-kits) |
+
+### Example A: buy by the carton (Purchase UOM)
+
+*You buy Cola cans from the supplier in cartons of 24.*
+
+| Field | Value |
+|-------|-------|
+| Stock UOM | PCS (one can) |
+| Purchase UOM | CTN |
+| Conversion factor | 24 |
+
+Receive **5 CTN** and the system adds **120 cans** to stock. If a carton costs 36.00, one can costs 1.50. This only changes how you **buy**. It does not change how you sell.
+
+### Example B: stock in kilograms, sell in grams (Selling UOM)
+
+*You hold rice in kilograms but customers buy by the gram.*
+
+| Field | Value |
+|-------|-------|
+| Stock UOM | KG |
+| Selling UOM | G |
+| Selling conversion factor | 0.001 (one gram is 0.001 kg) |
+
+A customer buys 250 g. The system removes 250 × 0.001 = **0.25 kg** from stock. The factor always means: **1 selling unit = this many stock units.**
+
+### Example C: a 24-can bundle
+
+*You want to sell "Cola 24-pack" and still sell single cans.*
+
+- **Use a kit.** Make the 24-pack its own product. In its **Kit** tab add *Cola can* with quantity **24**. Selling one 24-pack takes 24 cans from stock. The single can keeps its own price and stock.
+- **Selling UOM can also remove 24 per sale, but only for the product it is set on.** Set the can's Selling UOM to PACK with factor 24, and every sale of that product removes 24 × the quantity sold. At the till, selling 1 always removes 24 cans, so you could never sell a single can using that product. It also cannot mix products (12 Cola + 12 Fanta).
 
 <Tip>
-  Turn on `Track Batch`/`Track Expiry` only for products that genuinely need it. Every extra field is one more thing staff have to fill in at receiving time — don't enable it for shelf-stable items like canned goods.
+  Rule of thumb: **Selling UOM changes the unit of one product. A kit builds a new product out of other products.** For bundles and combos, use a kit.
 </Tip>
 
-## Purpose flags — Is Sales Item / Is Purchase Item
+### Where each setting applies
 
-These two flags describe what a product is *for*, and the system **enforces** them:
+| Setting | POS and kiosk sales | Retail sales invoice | Purchase invoice |
+|---------|---------------------|----------------------|------------------|
+| **Purchase UOM** | Not used | Can be chosen as the line unit | The usual line unit |
+| **Selling UOM** | Every sale of the product is multiplied by the factor. The cashier cannot choose a unit per sale. | The usual line unit | Can be chosen as the line unit |
+| **Kit** | Selling the kit product takes its parts out | Same | Not used |
 
-- Turn **off `Is Purchase Item`** for something you only ever *sell* — a made-to-order dish, a service fee. The system will reject any attempt to put it on a Purchase Invoice.
-- Turn **off `Is Sales Item`** for something you only ever *buy* — a raw ingredient, packaging material you use internally but never sell directly. The system will reject any attempt to put it on a Sales Invoice.
-
-<Warning>
-  This is a real, enforced restriction, not just a label — trying to sell a purchase-only item (or buy a sales-only item) returns an error at the point of creating the invoice.
-</Warning>
-
-## Create a Stock Profile
+## Set up a Stock Profile
 
 <Steps>
-  <Step title="Open the product's edit page">
-    Go to Catalog → Products, and open the product you want to track.
-  </Step>
-  <Step title="Go to the Stock tab">
-    Only visible if the Retail module is enabled for your account.
-  </Step>
-  <Step title="Fill in UOM at minimum">
-    UOM is the only truly required field to create the profile.
-  </Step>
-  <Step title="Set reorder level, batch/expiry, and purpose flags as needed">
-    All optional — configure what's relevant to this product.
-  </Step>
-  <Step title="Save">
-    Stock is now tracked for this product going forward.
-  </Step>
+  <Step title="Open the product">Go to **Menu → Products** and open the product.</Step>
+  <Step title="Go to the Stock tab">It is shown when the Inventory feature is on for your account.</Step>
+  <Step title="Choose the Stock UOM">This is the only required field. Create units first on [Units of Measure](/retail/uom).</Step>
+  <Step title="Set the rest as needed">Reorder level, batch and expiry, units, costs and the sales or purchase switches.</Step>
+  <Step title="Save">Click **Save stock settings**.</Step>
 </Steps>
 
-## Frequently Asked Questions
+From the list instead: **Inventory → Stock Profiles → New profile**, search for the **Product**, fill in the form and **Save**. The product cannot be changed once the profile is saved.
+
+## Every field
+
+### Tracking
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Track stock** | No (on) | Stock is counted and taken out on every sale. Turn off for things you do not count, such as a service charge. Items with this off are not offered when adding lines to a sales invoice. |
+| **Track batch** | No (off) | Every receipt line must carry a batch number. |
+| **Track expiry** | No (off) | Every receipt line must carry an expiry date, and sales take the oldest-expiring stock first. |
+
+### Purpose & accounts
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Sales item** | No (on) | The product can be put on a sales invoice. If off, the system refuses it there. |
+| **Purchase item** | No (on) | The product can be put on a purchase invoice. If off, the system refuses it there. |
+| **Sales account** | No | Send this product's sales to a specific income account. If empty, the category's income account is used, then the default Sales Income. |
+| **Purchase account** | No | For purchases of items you do not stock. Stock items always post to Inventory regardless of this field. |
+
+### Units & costing
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Stock UOM** | Yes | The unit stock is counted in, such as Piece. **It cannot be changed once the product has stock movements.** |
+| **Purchase UOM** | No | The unit you buy in, such as Carton. Leave empty to buy in the stock unit. |
+| **Conversion factor** | No (1) | How many **stock** units are in **one purchase** unit, for example 24. Must be 1 when the purchase unit is the stock unit. Needs a Purchase UOM unless it is 1. |
+| **Cost price** | No | A reference cost per stock unit. You can type it as a starting cost. Every time a **purchase invoice** is submitted, it is replaced by that invoice's cost per stock unit (including landed charges), so it always shows the **last purchase cost**. If you cancel that invoice, it goes back to the one before. Stock that arrives any other way (adjustment, opening stock, transfer) does **not** change it. It is also copied onto the product. |
+
+### Selling unit
+
+Only needed when you sell in a different unit than you stock.
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Selling UOM** | No | The unit you sell in. Leave empty to sell in the stock unit. |
+| **Selling conversion factor** | No (1) | How many **stock** units are in **one selling** unit, for example 0.1. Same rules as above. |
+
+### Reordering & defaults
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Reorder level** | No (0) | When stock is **at or below** this, the product appears on [Low Stock](/retail/low-stock). Set it to about what you sell while waiting for a delivery. If it takes 3 days and you sell 10 a day, use 30. |
+| **Reorder quantity** | No (0) | The suggested amount to order. A hint only. Nothing is ordered automatically. |
+| **Default supplier** | No | Your usual supplier for this item. Only suppliers are listed. |
+| **HSN / tax code** | No | A tax classification code if your tax reports need one. |
+| **Default purchase tax** | No | The tax usually used when buying this item. |
+| **Default sales tax** | No | The tax usually used when selling it. You still choose the tax on each invoice line. |
+| **Active** | No (on) | Turn off to set the profile aside. |
+
+## Batch and expiry tracking
+
+Turn these on for goods that expire, such as dairy or medicine. Every receipt line then needs a batch number and/or expiry date, and every sale takes the **oldest-expiring batch first**. This is called **FEFO** (first expired, first out) and is automatic.
+
+*Example: Batch A (expires 15 Jan) arrives Monday, Batch B (expires 1 Feb) arrives Wednesday. A sale of 5 units on Thursday takes from Batch A, even though B arrived later.*
+
+<Tip>
+  Turn these on only for products that really need them. Each one adds typing at receiving time. Skip it for canned goods.
+</Tip>
+
+## The Stock Profiles list
+
+| Column | What it means |
+|--------|---------------|
+| **Product** | The product name. |
+| **Tracking** | Badges: **Stock**, **Batch**, **Expiry**. |
+| **Cost price** | The profile's cost (or the product's own cost if the profile has none). |
+| **Reorder level** | The reorder point. |
+| **Status** | **Active** or **Inactive**. |
+
+Search by product name, code or **barcode**. Switch on **Deleted** to see and **Restore** deleted profiles. Profiles are also set in bulk through the Product import (see [Importing Data](/retail/importing-data)).
+
+## What the system refuses
+
+- Changing the **Stock UOM** after the product has stock movements.
+- Making a product a made-fresh item (a dish) while it still has stock. Bring stock to zero with an adjustment first.
+- Changing a recipe item back to a bought item while it still has a recipe.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="What is 'reorder level' actually for?">
-    It's the trigger point for the Low Stock report — nothing more. It doesn't block sales or auto-create a purchase order. Think of it as a "you should probably reorder soon" flag.
+  <Accordion title="What is the reorder level for?">
+    Only to trigger the **Low Stock** list. It does not block sales or create purchase orders.
   </Accordion>
-  <Accordion title="I don't understand batch/expiry — do I need it?">
-    Only if what you sell can physically expire and you need to know which specific batch a customer received (e.g. for a recall). If you sell non-perishable goods, leave both off — the product still gets normal stock tracking without the extra batch/expiry data entry.
+  <Accordion title="Where do I stop sales going below zero?">
+    That is a setting on the **location**, not the product: **Allow Negative Stock** under Setup → Locations. When it is off, a sale that needs more than is on hand is refused.
   </Accordion>
   <Accordion title="Can a product be both a sales item and a purchase item?">
-    Yes — that's the default for every new profile. Most products (you buy it, you sell it) should leave both flags on. Turn one off only for the specific one-directional cases described above.
+    Yes, that is the default. Turn one off only for items you only sell (a made-to-order dish) or only buy (packaging).
   </Accordion>
-  <Accordion title="What happens if I don't create a Stock Profile for a product at all?">
-    The product behaves exactly as before — it's not stock-tracked, doesn't appear in Stock Balances/Ledger, and can be freely used on any document without stock restrictions. Retail features are entirely opt-in per product.
+  <Accordion title="Do I need batch tracking?">
+    Only if you must know which batch a customer received, for example for a recall, or if your goods expire.
+  </Accordion>
+  <Accordion title="Where can I see every document that used a product?">
+    On the product page, open the **Linked Entries** tab. It lists its sales invoices, purchase invoices, purchase orders and goods receipts.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Units of Measure" icon="ruler" href="/retail/uom">Required before creating a profile</Card>
-  <Card title="Goods Receipts" icon="package-check" href="/retail/goods-receipts">Where batch/expiry is entered</Card>
-  <Card title="Low Stock" icon="alert-triangle" href="/retail/low-stock">See reorder-level alerts in action</Card>
-  <Card title="Importing Data" icon="upload" href="/retail/importing-data">Set stock profiles in bulk via Product import</Card>
+  <Card title="Units of Measure" icon="ruler" href="/retail/uom">Create units before profiles</Card>
+  <Card title="Low Stock" icon="alert-triangle" href="/retail/low-stock">See reorder-level alerts</Card>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">Where Sales item matters</Card>
+  <Card title="Importing Data" icon="upload" href="/retail/importing-data">Set profiles in bulk with the Product import</Card>
 </CardGroup>

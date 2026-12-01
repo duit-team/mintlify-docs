@@ -1,0 +1,193 @@
+---
+title: "Product Kits"
+description: "Say which parts go into a kit (a gift box, a bundle, a combo) so selling one automatically takes its parts out of stock and shows you what it costs."
+---
+
+A **Product Kit** is a list of **parts** that make one finished item. When you sell the kit, the system takes each part out of stock for you. You also see what one kit costs to make.
+
+<Note>
+  Restaurants and cafes use the same screen under the names **Recipes**, **Ingredients** and **Food cost**. Only the words change. This guide uses the shop words.
+</Note>
+
+## A simple example
+
+*Lotus Gifts sells a **Gift Box** for 30.00. One box contains:*
+
+| Part | Quantity |
+|------|----------|
+| Soap bar | 1 pcs |
+| Scented candle | 1 pcs |
+| Ribbon | 50 cm |
+
+You make **one** kit with these three parts. From then on, every time a Gift Box is sold, the system takes 1 soap, 1 candle and 50 cm of ribbon out of stock. You never have to count "Gift Box" as stock: it only exists when sold.
+
+## Two ways to make a kit
+
+This is the most important choice. It is the **How it is made** field.
+
+| | **Put together when sold** | **Built in advance** |
+|---|---|---|
+| **Meaning** | You assemble the kit only when a customer buys it | You build many kits ahead of time and keep them on the shelf |
+| **Is the kit itself in stock?** | **No**, you never hold any | **Yes**, you count and hold them |
+| **What a sale takes** | Its **parts** | The finished **kit** |
+| **How stock goes up** | It does not | You record it on [Build Kits](/retail/build-kits) |
+| **Example** | A Gift Box packed at the till | 50 Gift Boxes built before a festival |
+| **Use it when** | Most items. This is the right choice if unsure. | You really build and count batches ahead |
+
+<Tip>
+  Not sure? Choose **Put together when sold**. You can always change an item later, as long as nothing depends on its stock.
+</Tip>
+
+A third kind, **Bought**, is a normal item you buy from a supplier. It has no kit list.
+
+## Example: a 24-pack bundle of one item
+
+*You buy Cola cans and also want to sell a **Cola 24-pack** at one price, while still selling single cans.*
+
+<Steps>
+  <Step title="Keep the can as it is">**Cola can** is a normal stock-tracked product. Its stock unit is **PCS**. Its stock and price do not change.</Step>
+  <Step title="Create the bundle as its own product">Make a product called **Cola 24-pack** with its own price and barcode.</Step>
+  <Step title="Open its Kit tab">Keep **Put together when sold**. Click **Add part**, choose **Cola can**, and type quantity **24**.</Step>
+  <Step title="Save the kit">The kit cost shows 24 cans at the can's current cost.</Step>
+</Steps>
+
+**What happens when you sell:**
+
+| You sell | Stock of Cola can goes down by |
+|----------|-------------------------------|
+| 1 Cola 24-pack | 24 |
+| 3 Cola 24-packs | 72 |
+| 1 single Cola can | 1 |
+
+The bundle never holds stock of its own. You count, buy and transfer **cans** only.
+
+### Kit or Selling UOM?
+
+Both can take 24 cans out of stock, but they work differently:
+
+| | **Kit** (bundle as its own product) | **Selling UOM** (factor 24 on the can) |
+|---|---|---|
+| Single can still sold separately? | **Yes**, it is a different product | **No**, every sale of that product removes 24 |
+| Mix different products (12 Cola + 12 Fanta)? | **Yes** | No |
+| Shows a cost for the bundle? | **Yes** | No |
+| Own price and barcode? | **Yes** | Same product, so same price per unit |
+| Best for | Bundles, combos, gift sets | The same item sold in a different unit, such as kg stock sold in grams |
+
+See [Stock Profile](/retail/stock-profile#which-setting-do-i-use-units-or-a-kit) for the buy-by-carton and kilogram examples.
+
+## Create a kit
+
+<Steps>
+  <Step title="Open Product Kits">Go to **Inventory → Product Kits** and click **New kit**.</Step>
+  <Step title="Choose the kit item">Search for the product you sell (for example *Gift Box*).</Step>
+  <Step title="Choose How it is made">**Put together when sold** or **Built in advance**.</Step>
+  <Step title="Add the parts">Click **Add part**. For each part, search the item, type the quantity, and (if needed) click **Add loss %** to set the yield.</Step>
+  <Step title="Save">Saving creates a **version**. The cost per kit and **Cost %** appear.</Step>
+</Steps>
+
+## The kit screen: every field
+
+### At the top
+
+| Field | What it means |
+|-------|---------------|
+| **Kit item** | The product you sell or build. |
+| **How it is made** | **Put together when sold** or **Built in advance**. See the table above. |
+| **Makes** (shown as **One batch makes** for a kit built in advance) | How many kits one list makes. Normally **1**. If your list makes a batch, for example 10 candles from one pot of wax, type 10 and write the parts for the whole batch. |
+| **Note** | Anything useful for your team, for example *wrap in blue paper*. Click **Add a note** to show the box. |
+
+### The parts table
+
+| Column | What it means |
+|--------|---------------|
+| **Part** | The item used. It must be a stock-tracked item. |
+| **Quantity** | How much goes into the finished kit, in the part's own stock unit (pcs, g, ml, cm). |
+| **Yield %** | Hidden until you click **Add loss %** above the table (it opens by itself if a part already has a loss). How much of the part is **usable**. 100 means nothing is lost. 95 means 5% is lost when cutting or handling. See the example below. |
+| **Cost %** | This part's share of the kit's total cost. An asterisk means the part has no cost yet (nothing received), so the total is an under-estimate. |
+
+### Totals and tabs
+
+| Item | What it means |
+|------|---------------|
+| **Cost per kit** | Worked out from today's stock cost. For pricing guidance only: each real sale records its own real cost. |
+| **What a sale takes** | The full list of parts a sale uses, including parts of any kit inside this kit. |
+| **Where it is used** | Other kits that use this item as a part. |
+| **History** | Older versions. Each save keeps the previous list, read-only. Sales already made keep the list they were sold with. |
+
+### Example: Yield %
+
+*A gift hamper needs **1 m** of ribbon in the finished product, but 10% of the ribbon is lost trimming each end.* Enter **Quantity 100 cm, Yield 90**. The system takes 100 ÷ 0.90 = **111 cm** from stock per hamper.
+
+## A kit inside a kit
+
+A part can itself be a kit that is *put together when sold*. The system looks inside automatically.
+
+*"Premium Hamper" = 1 **Gift Box** + 1 Chocolate bar. Gift Box = Soap + Candle + Ribbon.*
+
+Selling one Premium Hamper takes: 1 Soap, 1 Candle, 50 cm Ribbon and 1 Chocolate bar. You only maintain each list once, and a change in "Gift Box" is picked up by every kit that uses it.
+
+<Note>
+  The part search on the kit screen lists stock-tracked items only, and a kit put together when sold is never stocked. To put one kit inside another, use **Import** (put both kits in the same file). Kits can be nested up to 8 levels deep. To go deeper, make an inner kit **Built in advance**.
+</Note>
+
+<Warning>
+  A kit cannot contain itself, not even through another kit. The system stops this.
+</Warning>
+
+## Import many kits at once
+
+Go to **Inventory → Product Kits → Import**, click **Download template**, fill in one row per part, and choose the file.
+
+| Column | Required | Meaning |
+|--------|----------|---------|
+| **dish** | Yes | Code or exact name of the **kit item** |
+| **ingredient** | Yes | Code or exact name of the **part** |
+| **qty** | Yes | Quantity of the part, in its own unit |
+| **kind** | First time | `dish` (or `assembled on sale`) = put together when sold. `prep` (or `assembled ahead`) = built in advance |
+| **portions** | No | Amount made (batch size). Default 1 |
+| **yield_pct** | No | 1 to 100. Default 100 |
+
+The import template uses the words *dish* and *ingredient* for kits and parts.
+
+You see a **preview** first: **New**, **New version**, **No change** or **Error** with the row number and reason. Nothing is saved until you click **Import**. A kit with an error is skipped and the rest are saved.
+
+## The Product Kits list
+
+| Part of the list | What it means |
+|------------------|---------------|
+| **Chips** (All / Put together when sold / Built in advance / Has a kit inside) | Quick filters |
+| **Parts count** | How many parts the kit has, and how many are kits themselves |
+| **Cost** | Cost per kit. A warning means a part has no cost yet. |
+
+## Rules to remember
+
+- Every part must be a **stock-tracked** product.
+- A product can become a "put together when sold" kit only while it holds **no stock** and is **not** already a part of another kit.
+- A kit without a list takes nothing out of stock when sold. It shows on the [exceptions list](/inventory/usage-and-exceptions) so you can fix it.
+- Editing a kit never changes the cost of past sales.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I sold a kit but the kit itself never shows in Stock Balances. Is that right?">
+    Yes, if it is **put together when sold**. Only the parts have stock. Use **Built in advance** if you want to count finished kits.
+  </Accordion>
+  <Accordion title="Can I change a kit's list after I have sold some?">
+    Yes. Save again to create a new version. Past sales keep the list they used. New sales use the new list.
+  </Accordion>
+  <Accordion title="What is the difference between a Product Kit and a variant or a combo in the menu?">
+    A variant or combo decides **what the customer can choose and pay**. A Product Kit decides **what leaves your stock**. They work together: the menu item is what the customer buys, the kit says which parts are used.
+  </Accordion>
+  <Accordion title="Where does the cost come from?">
+    From the cost of the parts you received. Cost per kit is an estimate for pricing. The accurate cost of each sale is recorded when it is sold.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Build Kits" icon="hammer" href="/retail/build-kits">Build kits ahead of time and put them in stock</Card>
+  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">Check parts on the shelf</Card>
+  <Card title="Stock Profile" icon="package" href="/retail/stock-profile">Make a product stock-tracked</Card>
+  <Card title="Usage and exceptions" icon="triangle-alert" href="/inventory/usage-and-exceptions">Find kits without a list</Card>
+</CardGroup>

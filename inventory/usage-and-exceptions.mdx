@@ -1,34 +1,165 @@
 ---
-title: "Usage & exceptions"
-description: "See what needs attention today and where stock went that sales do not explain."
+title: "Stock Insights (usage & exceptions)"
+description: "See what needs attention today and where stock is going missing, running out or sitting unsold, compared with what your recipes and sales say should have happened."
 ---
 
-## Exceptions
+**Stock Insights** answers three questions: *What needs fixing today?*, *Is stock disappearing that my sales do not explain?* and *What is running out or not selling?*
 
-A daily list of things to look at:
+It works because the system knows what every sale **should** have used (from your [recipes](/inventory/recipes)), what you wrote off as [waste](/inventory/waste), and what your [stock counts](/retail/stock-counts) actually found. Whatever is left over is **unexplained**.
 
-- **Negative stock** — sold before the delivery was entered. Enter the delivery and the cost of those sales is corrected automatically.
-- **Dishes and prep items with no recipe** — they use up nothing until a recipe is written.
-- **Transfers stuck in transit** — sent more than three days ago and not yet received.
+Open it at **Inventory → Stock Insights**. It has six tabs.
 
-## Expected vs actual
+| Tab | Question it answers |
+|-----|---------------------|
+| **Problems to fix** | What needs a person's attention today? |
+| **Used vs expected** | Which ingredients are going missing? |
+| **Biggest spend (ABC)** | Which items make up most of what I use? |
+| **Days left** | How long will my stock last? |
+| **Expiring soon** | What will expire or has expired? |
+| **Not moving** | What stock is just sitting there? |
 
-For each ingredient over a period:
+<Note>
+  You need the **Inventory report** permission to open this page.
+</Note>
 
-| Column | Meaning |
-|--------|---------|
-| **Expected** | What the recipes say the sales should have used |
-| **Waste** | Recorded waste |
-| **Production** | Used making prep batches (expected, not a loss) |
-| **Unexplained loss** | A stock count that came in short and nothing above explains |
-| **Variance** | (waste + unexplained loss) as a % of expected |
+## Problems to fix
 
-A count that comes in **over** is not a loss and never hides a loss on another item.
+A list of things to look at **today**. If there is nothing, the page says *Nothing needs attention today.*
+
+| Section | What it means | How to fix it |
+|---------|---------------|---------------|
+| **Negative stock** | Items sold before their delivery was entered, shown as *Item @ Location: quantity* in red. The POS never blocks a sale, so these are expected from time to time. | Enter the delivery (see [Purchase Receive](/retail/goods-receipts)). The cost of those sales is corrected automatically. |
+| **Dishes and prep items with no recipe** | A dish or prep item that has no current recipe. A dish with no recipe takes **nothing** out of stock when sold, so its ingredients are never counted down. A prep item with no recipe cannot be made on Make a Batch. Shows the item and its kind. | Write its [recipe](/inventory/recipes). |
+| **Transfers stuck in transit** | Transfers sent more than **3 days** ago and not yet received, shown as *document number - n days*. | Open [Transfers](/inventory/transfers) and receive or cancel it. |
+
+The number in brackets after each heading is how many items it holds.
+
+## Used vs expected
+
+This is the main report for controlling food cost. Choose a **From** and **To** date at the top right. It starts with the **last 30 days**.
+
+For each ingredient it compares what your recipes say the sales should have used with everything that actually left stock.
+
+| Column | What it means |
+|--------|---------------|
+| **Ingredient** | The stock item. |
+| **Expected (recipes)** | What POS sales should have used, worked out from the recipes. |
+| **Waste** | What you recorded as [waste](/inventory/waste). |
+| **Production** | What was used making batches on [Make a Batch](/inventory/production). It is expected use, not a loss. |
+| **Unexplained loss** | A stock count that came in **short** when nothing above explains it. Shows the quantity and, in brackets, its value. Red when above zero. |
+| **Variance** | (Waste + Unexplained loss) as a % of Expected. Red when above **5%**. A dash means nothing was expected, so there is nothing to compare. |
+
+Worst losses are listed first. A count that comes in **over** is not a loss and never hides a loss on another item.
+
+### A worked example
+
+*Sunrise Cafe, last 30 days, **Fresh milk** (in ml):*
+
+| Column | Value | Where it comes from |
+|--------|-------|---------------------|
+| Expected (recipes) | 3,100 | Lattes, flat whites and cappuccinos sold × their milk |
+| Waste | 200 | One jug dropped (recorded) |
+| Production | 0 | No batch used milk |
+| Unexplained loss | 50 (0.25) | A count found 50 ml less than the system expected |
+| **Variance** | **8.1%** | (200 + 50) ÷ 3,100 |
+
+Variance is above 5%, so it is red. But look at the parts: 200 ml is recorded waste (the dropped jug) and only 50 ml is unexplained. That is small and believable (spillage while pouring). If the unexplained loss had been 1,500 ml, you would investigate over-pouring, an unrecorded spill, or theft.
 
 <Tip>
-  Counts make this report honest. The more often you count, the sooner an over-portioning or unlogged spill shows up.
+  **Counts make this report honest.** Unexplained loss only appears when you count. The more often you count (even a quick cycle count of milk and your top five items), the sooner an over-portioning or unrecorded spill shows up.
 </Tip>
 
-## Other views
+### What makes variance look bad
 
-**ABC** ranks items by what they cost you (A = the few making 80% of it). **Days of cover** shows how long stock lasts at the current sales rate. **Near expiry** lists batches that have expired or will within 30 days. **Dead stock** lists items with stock but no movement for 90 days.
+| Cause | What to do |
+|-------|------------|
+| A dish with no recipe, or a recipe that is out of date | Fix the [recipe](/inventory/recipes). |
+| A missing **Yield %** (trimming loss) | Add it to the recipe line. |
+| Waste that was never recorded | Record it every day on [Waste](/inventory/waste). |
+| Over-portioning at the counter | Retrain, or use portion tools. |
+| Counting mistakes | Recount the item. |
+
+## Biggest spend (ABC)
+
+Choose a **From** and **To** date. It ranks items by the **cost of what you sold** in that period. It helps you focus on the few items that matter most.
+
+| Column | What it means |
+|--------|---------------|
+| **Item** | The stock item. |
+| **Sold cost** | The real cost of the stock that left through sales in the period. |
+| **Share** | This item's share of the total. |
+| **Cumulative** | The running total of shares, from the top down. |
+| **Class** | **A** = the few items that make up the first 80% of the cost. **B** = the next 15%. **C** = the long tail. |
+
+*Chicken and cooking oil may be class A: two items, 62% of all cost. Count them every week. Class C items, such as napkins, can be counted once a quarter.*
+
+## Days left
+
+Choose a **From** and **To** date. It shows how long your stock will last if sales continue at the rate of that period. The shortest cover comes first.
+
+| Column | What it means |
+|--------|---------------|
+| **Item** | The stock item. |
+| **On hand** | The total you hold now, across all locations. |
+| **Sold in period** | How much left through sales in the period. |
+| **Days of cover** | On hand ÷ (sold ÷ days in the period), rounded to whole days. |
+
+*Cream: 24 cartons on hand, 60 sold in 30 days (2 a day). Days of cover = 24 ÷ 2 = **12 days**.*
+
+Items that had no sales in the period are not shown, because a rate cannot be worked out.
+
+## Expiring soon
+
+Batches that have **already expired** or will expire within **30 days**. It only lists items that have **Track batch / Track expiry** turned on in their [Stock Profile](/retail/stock-profile). Items that are not tracked by batch never appear here.
+
+| Column | What it means |
+|--------|---------------|
+| **Item** | The stock item. |
+| **Batch** | The batch number from the delivery. |
+| **Expires** | The expiry date. Shown in red with *(expired)* once it has passed. |
+| **Qty** | How much of that batch is left. |
+| **Value** | What that quantity cost you. |
+
+Oldest expiry comes first. Use it to plan menu specials or to record [Waste](/inventory/waste) with reason **Expired**.
+
+## Not moving
+
+Items that you hold, but that had **no stock movement for 90 days**. Cash sitting on the shelf. Biggest value first.
+
+| Column | What it means |
+|--------|---------------|
+| **Item** | The stock item. |
+| **Qty** | How much you hold. |
+| **Value tied up** | What that stock cost. |
+| **Idle days** | Days since it last moved. *never moved* if it has not moved since it was set up. |
+
+Use it to stop reordering things you do not use, to run a special, or to write off stock that is not worth keeping.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I filter by outlet?">
+    Not on this screen: it covers every location you are allowed to see. If you are limited to certain locations, you only see those.
+  </Accordion>
+  <Accordion title="Can I change the 30 and 90 days?">
+    No. **Expiring soon** looks 30 days ahead and **Not moving** uses 90 days. The date pickers only apply to **Used vs expected**, **Biggest spend (ABC)** and **Days left**.
+  </Accordion>
+  <Accordion title="Why is an ingredient missing from Used vs expected?">
+    It only lists ingredients that had expected use, waste, batch use or a short count in the period. An item that had none of these does not appear.
+  </Accordion>
+  <Accordion title="Does Expected include retail sales invoices?">
+    No. **Expected (recipes)** counts POS sales of dishes. **Biggest spend** and **Days left** count both POS sales and sales invoices.
+  </Accordion>
+  <Accordion title="Why is Unexplained loss zero when I know stock is missing?">
+    It only shows what a stock **count** found. Do a [Stock Count](/retail/stock-counts) and submit it, then look again.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">Counts reveal unexplained loss</Card>
+  <Card title="Recipes & food cost" icon="utensils-crossed" href="/inventory/recipes">Fix dishes with no recipe</Card>
+  <Card title="Waste" icon="ban" href="/inventory/waste">Record what you throw away</Card>
+  <Card title="Transfers" icon="repeat" href="/inventory/transfers">Clear stuck transfers</Card>
+</CardGroup>

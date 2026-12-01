@@ -1,69 +1,215 @@
 ---
 title: "Stock Adjustments"
-description: "Correct the quantity on hand for damage, loss, found stock, or opening balances."
+description: "Correct the quantity of an item at one location: damage, loss, found stock or opening balances. Includes worked examples, scan and CSV entry, and how to undo a mistake."
 ---
 
-Real inventory drifts from what the system thinks — breakage, theft, counting mistakes, or stock you're entering for the first time. A **Stock Adjustment** corrects the quantity of a product at a location, up or down, with a recorded reason. It's the go-to tool for one-off corrections; for a full, structured recount of everything on a shelf, use a [Stock Count](/retail/stock-counts) instead.
+A **Stock Adjustment** changes how many of an item the system says you have at one location. You use it when you already know what is wrong: a box fell and broke, you found a case behind the shelf, or you are entering your very first stock when you start using the system. Every adjustment keeps a reason, a date and your name, so there is always a record of who changed what.
 
-<Frame>
-  <img src="/images/retail-stock-adjustments.png" alt="Stock Adjustment detail page showing a damage write-off" />
-</Frame>
+<Note>
+  Not sure what is wrong? Do a [Stock Count](/retail/stock-counts) instead. A count lists the items, you type in what you really see, and the system works out the difference for you. An adjustment is for when you already know the difference.
+</Note>
 
-## Stock Adjustment Fields
+## How an adjustment works
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Location** | Yes | Which branch/location this adjustment applies to |
-| **Adjustment Type** | Yes | `Opening` (initial stock entry), `Write Off` (damage/loss), `Damage`, `Found` (discovered extra stock), or `Correction` (general fix) |
-| **Reason** | No | A note on why this adjustment was made — useful for audit trails |
-| **Posting Date** | Yes | The date this adjustment took effect |
-| **Items** | Yes (at least 1) | Product and quantity change per line |
+An adjustment has three statuses.
 
-### Item Fields
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Product** | Yes | The product being adjusted |
-| **Qty Change** | Yes | **Signed** — a positive number increases stock (e.g. `+20` for found stock), a negative number decreases it (e.g. `-5` for damage) |
-| **Rate** | Required for positive adjustments only | The value to record this stock at. Not needed for negative adjustments — the system uses your existing FIFO cost to value what's leaving |
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Saved, but stock has **not** changed yet. | Edit it, **Submit** it or **Delete** it. |
+| **Submitted** | Stock has changed. The document now has its number (**ADJ-00001**, **ADJ-00002** and so on). | Read it, export it, or cancel it. It cannot be edited. |
+| **Cancelled** | It was submitted, then undone. The stock change was reversed. | Read only. |
 
 <Tip>
-  Use `Found` for stock you discover you have more of than the system thinks (e.g. an old miscounted delivery), and `Damage`/`Write Off` for stock that's gone. `Opening` is specifically for entering your very first stock balance when you start using the system.
+  A draft shows a long code starting with **DRAFT-** in the **Doc No.** column. It gets its real **ADJ-** number only when you submit it.
 </Tip>
 
-## Create a Stock Adjustment
+## Choose the right adjustment type
+
+The **Adjustment type** decides which way the quantity may go. The system checks this when you save.
+
+| Type | Use it for | Quantity must be |
+|------|-----------|------------------|
+| **Opening** | Entering the first stock of an item at a location when you start using the system. | Positive (adds stock) |
+| **Write-off** | Stock that is gone: stolen, expired, thrown away. | Negative (removes stock) |
+| **Damage** | Stock that was broken or spoiled. | Negative (removes stock) |
+| **Found** | Stock you have more of than the system thinks. | Positive (adds stock) |
+| **Correction** | Any other fix. It can go up or down. | Positive or negative |
+
+<Warning>
+  **Opening** can only be used **once per item per location**. If an item already has a submitted opening balance at that location, the system refuses a second one and tells you to use a **Correction** instead.
+</Warning>
+
+## Worked examples
+
+### Example 1: Damaged stock (a decrease)
+
+*Sunrise Cafe drops a tray of 6 glass bottles of syrup. They cost 12.00 each.*
+
+| | Before | After |
+|---|--------|-------|
+| Syrup bottles at Main Branch | 20 | 14 |
+
+1. **Inventory → Stock Adjustments → New adjustment**.
+2. Location **Main Branch**, Adjustment type **Damage**. Leave **Reason** empty, or pick one if your **Reasons** list has a fitting one.
+3. Add **Syrup bottle** and type **-6**.
+4. Notice the **Cost** column says **FIFO-valued**. You do not type a cost. The system takes the cost from your oldest stock first, so the loss is worth about 72.00.
+5. Click **Submit**.
+
+### Example 2: Found stock (an increase)
+
+*A cleaner finds 10 tins of tomatoes behind the shelf. They cost 3.50 each.*
+
+| | Before | After |
+|---|--------|-------|
+| Tomato tins at Main Branch | 40 | 50 |
+
+1. **New adjustment**, Location **Main Branch**, Adjustment type **Found**.
+2. Add **Tomato tin**, quantity **10**, **Cost** **3.50**.
+3. Click **Submit**. The 10 tins are added at a value of 35.00.
+
+<Note>
+  When stock **goes up** you must enter a **Cost**, because the system needs to know what the new stock is worth. When stock **goes down** you do not, because it uses your existing cost.
+</Note>
+
+### Example 3: Opening stock when you start
+
+*A new shop enters what is on the shelves on day one.*
+
+1. **New adjustment**, Location **Town Shop**, Adjustment type **Opening**, Posting date = today.
+2. Scan or add each item with its quantity and cost, for example 24 cans at 1.80.
+3. **Submit**. Do this once per item per location. Later fixes are **Corrections**.
+
+<Tip>
+  Entering many opening items? Use **Import CSV** (see below) or scan the barcodes. It is much faster than adding rows by hand.
+</Tip>
+
+## Create an adjustment: every field
+
+Open **Inventory → Stock Adjustments** and click **New adjustment**.
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Location** | Yes | The branch, kitchen or warehouse whose stock changes. If you can only access some locations, you only see those. |
+| **Posting date** | Yes | The date the change counts for. It starts as today and **cannot be in the future**. |
+| **Adjustment type** | Yes | Opening, Write-off, Damage, Found or Correction. See the table above. It starts as **Correction**. |
+| **Reason** | No | Pick one from your **Reasons** list (the list is the same one used for voids and comps). Useful for later checks. You can leave it empty and use **Notes** instead. |
+| **Notes** | No | Free text for anything else. |
+
+### Lines (the items)
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Product** | Yes | The item. Only items that track stock can be added. |
+| **Qty change** | Yes | A **signed** number. A plus number adds stock, a minus number removes it. It cannot be **0**. Items sold by whole units cannot take a fraction. |
+| **Cost** (shown as **Rate** in the table) | Only when adding stock | What each new unit is worth. Not used when removing stock: you will see **FIFO-valued**. A cost of 0 is treated as "not entered", so an increase needs a cost above 0. |
+| **Qty in hand** | Shown, not typed | How many the system says you have **now** at this location. It helps you check your number makes sense. |
+
+At the bottom you see **Net qty change** (the total, shown only when every line uses the same unit) and **Value of increases** (the money value of the lines that add stock).
+
+### Three ways to add lines
+
+- **Scan or type.** Click the box at the top (**Scan barcode, or type name / SKU**) and scan, or type at least 2 letters and pick from the list. The keyboard button lets you type on a tablet. The camera button scans with the device camera when it is supported.
+- **Choose what a scan does.** **Type quantity** asks you to enter how many after each scan. **Count each scan (+1)** adds one every time you scan, so scanning the same item three times gives 3.
+- **Import CSV.** Click **Import CSV** and choose a file with these columns: `product_code`, `quantity`, `rate`. A header row is optional. The code can also be a barcode. Negative quantities are allowed for adjustments. Rows with a problem are skipped and the system lists why (an unknown code, a repeated item, a quantity that is not a number).
+
+<Tip>
+  The **±** button on a line flips the sign, so you can turn +6 into -6 in one tap.
+</Tip>
+
+## Create an adjustment: steps
 
 <Steps>
-  <Step title="Go to Retail → Stock Adjustments">
-    Under Retail — Stock Operations.
-  </Step>
-  <Step title="Click New Adjustment">
-    Choose the Location and Adjustment Type.
-  </Step>
-  <Step title="Add items with signed quantity changes">
-    Positive to increase, negative to decrease. Add a Rate for positive changes.
-  </Step>
-  <Step title="Submit">
-    Stock on hand updates immediately, and the adjustment's value posts to the Stock Adjustment expense account.
-  </Step>
+  <Step title="Open the list">Go to **Inventory → Stock Adjustments** and click **New adjustment**.</Step>
+  <Step title="Fill the header">Choose the **Location**, check the **Posting date**, pick the **Adjustment type** and an optional **Reason**.</Step>
+  <Step title="Add the items">Scan, search or import a CSV. Set each **Qty change** (plus or minus) and the **Cost** for lines that add stock.</Step>
+  <Step title="Save or submit">Click **Save draft** to come back later (nothing changes in stock). Click **Submit** when you are sure. Stock and your accounts update at once.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## What happens when you submit
+
+1. The system checks every rule again (date, quantities, sign matches type, opening only once).
+2. The document gets its **ADJ-** number and becomes **Submitted**.
+3. Each line is added to the [Stock Ledger](/retail/stock-ledger) and your [Stock Balances](/retail/stock-balances) change.
+4. The value is posted to your accounts: stock value goes up or down, and the opposite side goes to your **Stock Adjustment** account.
+
+<Warning>
+  If removing stock would take an item below zero, the system refuses, unless that location is set to allow negative stock.
+</Warning>
+
+## The Stock Adjustments list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The adjustment number (**DRAFT-...** until submitted). Click it to open. |
+| **Location** | Where the stock changed. |
+| **Type** | Opening, write_off, damage, found or correction. |
+| **Posting date** | The date the change counts for. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+### Filters and search
+
+- **Search:** by document number.
+- **Status:** Draft, Submitted, Cancelled.
+- **Date range:** a **From** and **To** posting date.
+
+### Row actions
+
+What you see depends on the status and on your permissions.
+
+| Action | When it shows | What it does |
+|--------|---------------|--------------|
+| **View** | Always | Opens the document. |
+| **Modify** | Draft | Opens the draft so you can edit it. |
+| **Submit** | Draft | Posts it to stock after you confirm. |
+| **Delete** | Draft | Removes the draft. Stock was never touched. |
+| **Modify (cancel and copy to a new draft)** | Submitted | Cancels the document (you must give a reason) and opens a new draft with the same lines for you to correct and submit again. |
+| **Delete (cancel and reverse stock)** | Submitted | Cancels the document (you must give a reason) and reverses its stock change. |
+
+On an open document you can also use **Export PDF** and **Export Excel** (after the draft is saved).
+
+## Fixing a mistake
+
+A submitted adjustment can never be edited. To fix it:
+
+1. Open the list, find the document and choose **Modify (cancel and copy to a new draft)**.
+2. Type the **reason** (it is required and is kept for audit).
+3. The old document becomes **Cancelled** and its stock change is reversed. A new draft opens with the same lines.
+4. Correct the lines and click **Submit**.
+
+If you only want to undo it, choose **Delete (cancel and reverse stock)** instead.
+
+<Note>
+  Cancelling can fail if stock has moved again since. For example, you cannot cancel an increase if you have already sold those units and the location does not allow negative stock. The system tells you when this happens.
+</Note>
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Do I need a Rate for every adjustment?">
-    Only for positive (increasing) adjustments, since the system needs to know what value to add. Negative (decreasing) adjustments use your existing FIFO cost automatically — you don't set a rate.
+  <Accordion title="Why does it ask for a cost on some lines and not others?">
+    Adding stock needs a value, so you enter a **Cost**. Removing stock uses your existing cost (oldest first), so the cost box shows **FIFO-valued** and you type nothing.
   </Accordion>
-  <Accordion title="What's the difference between an Adjustment and a Stock Count?">
-    An Adjustment is a quick, one-line correction you make when you already know what's wrong. A [Stock Count](/retail/stock-counts) is a structured process — you generate a count sheet, physically count everything, and the system calculates the variance and posts the correcting adjustments for you automatically.
+  <Accordion title="Why was my adjustment refused because of the sign?">
+    **Write-off** and **Damage** only remove stock, so the quantity must be negative. **Found** and **Opening** only add stock, so the quantity must be positive. Use **Correction** if you are not sure.
+  </Accordion>
+  <Accordion title="Can I use a date in the past?">
+    Yes. The **Posting date** can be today or earlier, never in the future.
+  </Accordion>
+  <Accordion title="An item is missing from the product search.">
+    Only items that track stock can be adjusted. Check the item has a [Stock Profile](/retail/stock-profile) with **Track Stock** on.
+  </Accordion>
+  <Accordion title="What is the difference between an Adjustment and a Stock Count?">
+    An adjustment is a quick correction when you already know what changed. A [Stock Count](/retail/stock-counts) is the full process: many items, a blind option, and the variance worked out for you.
+  </Accordion>
+  <Accordion title="Where can I see what an adjustment did?">
+    In the [Stock Ledger](/retail/stock-ledger). Search for the **ADJ-** number. A cancelled adjustment shows its reversal there too.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">For a full physical recount instead</Card>
-  <Card title="Stock Transfers" icon="repeat" href="/retail/stock-transfers">Move stock between locations instead of adjusting</Card>
+  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">A full physical recount instead</Card>
+  <Card title="Stock Transfers" icon="repeat" href="/retail/stock-transfers">Move stock between locations</Card>
   <Card title="Stock Ledger" icon="history" href="/retail/stock-ledger">See every adjustment's history</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">Check current quantities</Card>
 </CardGroup>

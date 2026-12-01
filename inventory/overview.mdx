@@ -1,41 +1,122 @@
 ---
 title: "Inventory for restaurants and retail"
-description: "How stock, recipes, waste, production and transfers fit together, and what each one does to your cost."
+description: "How stock, recipes, waste, batches and transfers fit together, where to find each screen, and what each one does to your cost."
 ---
 
-Inventory keeps **one balance per item per location**, and moves it only through documents: receive, sell, transfer, waste, count. Every document posts at its real cost (first in, first out), so your stock value and your cost of sales always agree.
+**Inventory** keeps one count for every item at every location (outlet, central kitchen, warehouse) and changes it only through a **document**: a delivery received, a sale, a transfer, waste, a batch made, a stock count. Every document moves stock at its real cost, oldest stock first (called FIFO). That is why your **stock value** and your **cost of sales** always agree.
+
+For a cafe or restaurant it answers: *What does each dish cost me? Am I losing stock I cannot explain? What should I order?*
+
+<Note>
+  Shops see the same screens with shop words: **Recipes** are **Product Kits**, **Ingredients** are **Parts**, and **Make a Batch** is **Build Kits**. See [Product Kits](/retail/product-kits) and [Build Kits](/retail/build-kits).
+</Note>
+
+## A day in a cafe
+
+*Sunrise Cafe has a **Central Kitchen** and two outlets, **Main Branch** and **Downtown**.*
+
+| Time | What happens | Screen |
+|------|--------------|--------|
+| Morning | Milk, beans and tomatoes are delivered to the Central Kitchen. | [Purchase Receive](/retail/goods-receipts) |
+| Morning | The kitchen cooks 5 L of tomato sauce. Tomatoes go down, sauce goes up. | [Make a Batch](/inventory/production) |
+| Morning | The kitchen sends buns and sauce to Downtown. It is **in transit** until Downtown confirms. | [Transfers](/inventory/transfers) |
+| All day | Every Latte sold takes 18 g of beans and 200 ml of milk out of that outlet's stock. | [Recipes](/inventory/recipes) |
+| Afternoon | A jug of milk is dropped. The barista records it. | [Waste](/inventory/waste) |
+| Evening | The manager checks what is low at each outlet and what to order. | [Par & Reorder](/inventory/par-levels) |
+| Monday | The manager counts milk. The system shows what is unexplained. | [Stock Counts](/retail/stock-counts), [Stock Insights](/inventory/usage-and-exceptions) |
+
+## Where to find things
+
+Open the **Inventory** area. Its pages are grouped like this.
+
+| Group | Page | What it is for |
+|-------|------|----------------|
+| **Start here** | **Units of Measure** | The units you count in: kg, litre, piece, and how they convert. |
+| | **Stock Profiles** | Which items you track, and how. See [Stock Profile](/retail/stock-profile). |
+| | **Stock Counts** | Count the shelves and correct the system. See [Stock Counts](/retail/stock-counts). |
+| **Kitchen** | **Recipes & Food Cost** | What goes into each dish and what it costs. See [Recipes](/inventory/recipes). |
+| | **Make a Batch** | Record a sauce or paste you cooked ahead. See [Make a Batch](/inventory/production). |
+| | **Stock Insights** | Stock going missing, running out or not selling. See [Stock Insights](/inventory/usage-and-exceptions). |
+| **Stock** | **Stock Balances**, **Stock Ledger**, **Low Stock** | What you hold now, every movement, and what is low. |
+| | **Par & Reorder** | Minimum and target per outlet. See [Par & Reorder](/inventory/par-levels). |
+| **Procurement** | **Purchase Orders**, **Purchase Receive** | Order from suppliers and receive deliveries. |
+| **Adjust and move** | **Stock Adjustments** | Quick correction of a quantity. |
+| | **Transfers** | Request, send and receive between locations. See [Transfers](/inventory/transfers). |
+| | **Instant Transfers** | Same-day move with no confirmation. |
+| | **Waste** | Spoiled, dropped, expired, staff meals, free items. See [Waste](/inventory/waste). |
 
 ## What kind of item is it?
 
-| Kind | What it is | Example |
-|------|------------|---------|
-| **Goods** | Bought and sold as-is | A bottle of water |
-| **Ingredient** | Bought and used in recipes | Coffee beans, milk |
-| **Prep** | Made in-house and kept in stock | A batch of sauce |
-| **Dish** | Sold but never stocked | A latte |
+Most items you buy and keep are **ordinary stock items** counted in a unit (g, ml, pcs): milk, beans, cups, a bottle of water. What matters is how your **dishes and batches** are made. You choose this when you save a [recipe](/inventory/recipes).
 
-A dish has no stock balance of its own. Selling one uses up its [recipe](/inventory/recipes) ingredients at the outlet.
+| Kind | On screen | What it is | Example |
+|------|-----------|------------|---------|
+| **Stock item** | (ordinary item) | Bought and kept in stock. Used in recipes or sold as it is. | Coffee beans, milk, a bottle of water |
+| **Prep** | **Made in advance** | Cooked in a batch ahead of time and **kept in stock**. You record each batch on **Make a Batch**. | A pot of tomato sauce |
+| **Dish** | **Made when ordered** | Sold but **never stocked**. Selling one takes its ingredients out of stock. | A Latte |
+
+A dish has no stock count of its own. Selling one uses up its recipe ingredients at the outlet that sold it. A dish can contain another made-when-ordered item (a **sub-recipe**), and the system looks inside it.
+
+## Location types
+
+Each location has a **type**, set on the location's edit page under **Location type**.
+
+| Type | What it does |
+|------|--------------|
+| **Outlet** | Sells to customers and requests stock. It can also cook. |
+| **Central kitchen** | Makes prep items and supplies outlets. |
+| **Warehouse** | Stores and supplies stock. It **cannot** cook, so it is not offered on Make a Batch. |
 
 ## How stock moves
 
 <Steps>
-  <Step title="Receive">Goods arrive from a supplier into a warehouse or kitchen.</Step>
+  <Step title="Receive">Goods arrive from a supplier into a warehouse, kitchen or outlet.</Step>
+  <Step title="Make a batch (optional)">A kitchen turns raw items into a prep item. See [Make a Batch](/inventory/production).</Step>
   <Step title="Transfer">Send stock to an outlet. It sits **in transit** until the outlet confirms what arrived. See [Transfers](/inventory/transfers).</Step>
-  <Step title="Produce">A kitchen turns raw items into a prep item. See [Production](/inventory/production).</Step>
   <Step title="Sell, waste, count">Sales use up recipes, [waste](/inventory/waste) is written off with a reason, and a [stock count](/retail/stock-counts) corrects the rest.</Step>
 </Steps>
 
-<Note>
-  The POS never blocks a sale because of stock. If an item sells before its delivery is entered, the sale goes through, the item shows as negative on the [exceptions list](/inventory/usage-and-exceptions), and its cost is corrected when the delivery is entered.
-</Note>
+## Which screen do I use?
+
+| I want to... | Use |
+|--------------|-----|
+| See what a dish costs and its food cost % | [Recipes & Food Cost](/inventory/recipes) |
+| Make a sale take its ingredients out of stock | [Recipes & Food Cost](/inventory/recipes) |
+| Record the sauce I cooked this morning | [Make a Batch](/inventory/production) |
+| Record milk I dropped, or a staff meal | [Waste](/inventory/waste) |
+| Send stock to an outlet and confirm it arrived | [Transfers](/inventory/transfers) |
+| Move stock between places with no confirmation | [Instant Transfers](/retail/stock-transfers) |
+| See what to order and how much | [Par & Reorder](/inventory/par-levels) |
+| Find where stock is going missing | [Stock Insights](/inventory/usage-and-exceptions) |
+| Check the shelf against the system | [Stock Counts](/retail/stock-counts) |
+| Fix one quantity quickly | [Stock Adjustments](/retail/stock-adjustments) |
+
+## Rules that apply everywhere
+
+- **The POS never blocks a sale because of stock.** If an item sells before its delivery is entered, the sale goes through, the item shows as negative on [Stock Insights](/inventory/usage-and-exceptions), and its cost is corrected when the delivery is entered.
+- **Cancel, never delete.** A waste entry, batch or transfer is cancelled with a reason, and both entries stay on record.
+- **Stock only moves through documents.** There is no "type a new quantity" box. To fix a quantity, use a [stock count](/retail/stock-counts) or an [adjustment](/retail/stock-adjustments).
+- **A location can allow or refuse negative stock.** It is the **Allow Negative Stock** switch on the location. A transfer send is always refused when the sender does not hold enough.
+- **If you can only use some locations,** you only see the documents of those locations. A transfer shows if either end is yours.
+- **Costs shown on recipes are estimates** for pricing. The real cost of each sale is recorded at the moment of sale.
+
+## Set up in this order
+
+<Steps>
+  <Step title="Units of Measure">Create the units you count in (g, ml, pcs). See [Units of Measure](/retail/uom).</Step>
+  <Step title="Stock Profiles">Turn on stock tracking for each ingredient and item, and set its unit and reorder level. See [Stock Profile](/retail/stock-profile).</Step>
+  <Step title="Opening stock">Count what you have now with a [Stock Count](/retail/stock-counts), and receive deliveries with [Purchase Receive](/retail/goods-receipts).</Step>
+  <Step title="Recipes">Write a recipe for each dish. See [Recipes](/inventory/recipes).</Step>
+  <Step title="Day to day">Record waste, batches and transfers, and check [Stock Insights](/inventory/usage-and-exceptions) every week.</Step>
+</Steps>
 
 ## Where to start
 
 <CardGroup cols={2}>
   <Card title="Recipes & food cost" icon="utensils-crossed" href="/inventory/recipes">What each dish is made of and what it costs</Card>
   <Card title="Waste" icon="ban" href="/inventory/waste">Spoiled, dropped, staff meals and free items</Card>
-  <Card title="Production" icon="boxes" href="/inventory/production">Make sauces and other prep items</Card>
+  <Card title="Make a Batch" icon="boxes" href="/inventory/production">Make sauces and other prep items</Card>
   <Card title="Transfers" icon="repeat" href="/inventory/transfers">Request, send and receive between locations</Card>
   <Card title="Par & reorder" icon="triangle-alert" href="/inventory/par-levels">Each outlet's own minimum and target</Card>
-  <Card title="Usage & exceptions" icon="line-chart" href="/inventory/usage-and-exceptions">Where stock went that sales don't explain</Card>
+  <Card title="Stock Insights" icon="line-chart" href="/inventory/usage-and-exceptions">Where stock went that sales do not explain</Card>
 </CardGroup>

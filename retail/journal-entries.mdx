@@ -1,63 +1,111 @@
 ---
 title: "Journal Entries"
-description: "Manual double-entry postings for the rare cases the automatic documents don't cover."
+description: "Post a manual accounting entry for the rare cases the normal documents don't cover, such as an owner's capital or a bank fee. Includes worked examples and every field explained."
 ---
 
-Every retail document (a sale, a purchase, a stock adjustment) posts to your accounts automatically — you'll rarely need to touch this page. A **Journal Entry** is for the exceptions: an owner's capital injection, a correction, an accountant's year-end adjustment. Like every other posting in the system, it must be **balanced** — total debits must equal total credits — before it can be submitted.
+Every sale, purchase, payment and stock correction posts to your accounts **automatically**. You will rarely need this page. A **Journal Entry** is for the exceptions: an owner putting money into the business, a bank fee, or a correction your accountant asks for.
 
-<Frame>
-  <img src="/images/retail-journal-entries.png" alt="Journal Entries list showing draft and submitted entries" />
-</Frame>
+A journal entry is a list of **lines**. Each line moves an amount into or out of one account. The one rule: **the total of the debit side must equal the total of the credit side**.
 
-## Journal Entry Fields
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Posting Date** | Yes | The accounting date this entry takes effect |
-| **Narration** | No | A description of what this entry is for, e.g. `Owner capital injection` — shown in reports, helps anyone reviewing the books later |
-
-### Line Fields (each entry needs at least 2)
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Account** | Yes | Which account this line posts to |
-| **Debit** | No | Amount debited on this line (leave 0 if this line is a credit) |
-| **Credit** | No | Amount credited on this line (leave 0 if this line is a debit) |
-| **Party** | No | Optionally link this line to a customer/supplier, if relevant |
-| **Remarks** | No | Line-level note |
+<Note>
+  **Debit** and **credit** are just the two sides of an accounting entry. Think of every entry as "money came **from** here (credit) and went **to** there (debit)". For example, an owner puts in cash: the **Cash** account is debited (it went up) and **Owner's Capital** is credited (where the money came from).
+</Note>
 
 <Warning>
-  Total debits across all lines must equal total credits, or the entry will be rejected at submit time. The form shows you the running totals so you can catch a mismatch before submitting.
+  Chart of Accounts and Journal Entries are not in the sidebar menu in this version. Open them by adding `/retail/gl/journal-entries` (or `/retail/gl/accounts`) after `/app` in your browser address, for example `.../your-business/app/retail/gl/journal-entries`. You need the matching permission to see them.
 </Warning>
 
-## Create a Journal Entry
+## How an entry works
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Saved, not posted. Nothing is in your accounts yet. | Edit freely, save again, or submit. |
+| **Submitted** | Posted for good. It now has a number such as **JV-00004**. | View it, or cancel it. You cannot edit it. |
+| **Cancelled** | Cancelled with a reason. The accounts entry is reversed. | View only. |
+
+## Worked example 1: owner puts in cash
+
+*Siti puts 5,000.00 of her own money into the business on 1 Dec.*
+
+| Account | Debit | Credit |
+|---------|-------|--------|
+| 1300 Cash | 5,000.00 | |
+| 3100 Owner's Capital | | 5,000.00 |
+| **Total** | **5,000.00** | **5,000.00** |
+
+The bottom bar shows **Total Debit** 5,000.00, **Total Credit** 5,000.00 and **Difference** 0.00. Now you can submit.
+
+## Worked example 2: a bank fee
+
+*The bank charged 12.50 for the month. First add an expense account called **Bank Charges** in the [Chart of Accounts](/retail/chart-of-accounts) (type Expense, normal balance Debit).*
+
+| Account | Debit | Credit |
+|---------|-------|--------|
+| Bank Charges | 12.50 | |
+| 1400 Bank | | 12.50 |
+
+## Create a journal entry
 
 <Steps>
-  <Step title="Go to Retail → Journal Entries">
-    Under Retail — Accounting.
-  </Step>
-  <Step title="Click New Entry">
-    Set the Posting Date and an optional Narration.
-  </Step>
-  <Step title="Add at least two lines">
-    E.g. Debit `Cash` $5,000, Credit `Owner's Capital` $5,000.
-  </Step>
-  <Step title="Save as draft">
-    You can keep editing a draft entry freely.
-  </Step>
-  <Step title="Submit">
-    Once debits equal credits, submit to post it permanently to the ledger.
-  </Step>
+  <Step title="Open Journal Entries">Open the Journal Entries page (see the note above) and click **New entry**.</Step>
+  <Step title="Set the date and narration">Choose the **Posting date** and, if you like, write a **Narration** saying what the entry is for.</Step>
+  <Step title="Add the lines">Each entry starts with two lines. Pick an **Account** and type either a **Debit** or a **Credit** on each. Click **Add line** for more.</Step>
+  <Step title="Check the bottom bar">**Total Debit** and **Total Credit** must match. **Difference** must be 0.00.</Step>
+  <Step title="Save or submit">**Save draft** keeps it for later. **Submit** posts it.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## Entry fields
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Posting date** | Yes | The accounting date the entry takes effect. It starts as today. |
+| **Narration** | No | Why you made the entry, for example "Owner capital injection". It is shown in the list and helps anyone reviewing the books later. |
+
+## Line columns
+
+An entry needs **at least 2 lines**.
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Account** | Yes | The account to post to. Only normal accounts are listed. **Group** accounts (headings) cannot be chosen. |
+| **Debit** | One of the two | The amount debited on this line. Leave 0 if the line is a credit. |
+| **Credit** | One of the two | The amount credited on this line. Leave 0 if the line is a debit. |
+| **Customer/Supplier** | No | Link the line to a customer or supplier if it concerns them. |
+| **Remarks** | No | A note for this line. |
+
+<Warning>
+  Every line must have **exactly one** of Debit or Credit, not both and not neither. If **Difference** is not 0.00, Submit shows "Debit and credit must match" with the amount you are off by.
+</Warning>
+
+## The Journal Entries list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The entry number. Click it to open. |
+| **Posting date** | The accounting date. |
+| **Narration** | The description (cut short if long). |
+| **Status** | Draft, Submitted or Cancelled. |
+
+Search by document number or narration, filter by **Status**, or set a **Date range**.
+
+## Cancel an entry
+
+Open a submitted entry and click **Cancel entry**. You must give a reason. It reverses the entry in your accounts and the status becomes **Cancelled**. If you do not see the button, you may not have permission to cancel. After cancelling, create a new entry with the right figures.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="When would I actually use this instead of a normal document?">
-    Almost never for day-to-day operations — sales, purchases, and stock movements should always go through their own document types (Sales Invoice, Purchase Invoice, Stock Adjustment) so the stock quantities stay in sync with the accounting. Use a Journal Entry only for pure accounting entries that have no stock component, like a capital injection or a bank fee.
+  <Accordion title="When should I use a journal entry?">
+    Almost never for daily work. Sales, purchases, payments and stock changes must go through their own screens so your stock quantities and accounts stay in step. Use a journal entry only for pure accounting items with no stock, such as a capital injection or a bank fee.
   </Accordion>
-  <Accordion title="Can I edit a submitted Journal Entry?">
-    No — submitted entries are locked. Cancel it (with a reason) and create a new one instead, same as every other document in the module.
+  <Accordion title="Can I edit a submitted journal entry?">
+    No. Cancel it with a reason and create a new one.
+  </Accordion>
+  <Accordion title="Why can't I find an account in the list?">
+    Group accounts are headings and are left out. The account may also be inactive or not created yet. Add it in the [Chart of Accounts](/retail/chart-of-accounts).
+  </Accordion>
+  <Accordion title="I made a mistake in a draft.">
+    Just fix it. Drafts can be edited and saved as often as you like.
   </Accordion>
 </AccordionGroup>
 
@@ -65,5 +113,6 @@ Every retail document (a sale, a purchase, a stock adjustment) posts to your acc
 
 <CardGroup cols={2}>
   <Card title="Chart of Accounts" icon="book-open-text" href="/retail/chart-of-accounts">See every account you can post to</Card>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">The normal way to record a sale</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

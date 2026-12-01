@@ -1,76 +1,302 @@
 ---
 title: "Purchase Invoices"
-description: "The supplier's bill — what you owe, and how it reconciles against what you received."
+description: "Enter the supplier's bill: it adds the goods to your stock and records what you owe. Covers discounts, rounding, free items, every field, statuses, Duplicate and Convert to draft."
 ---
 
-A **Purchase Invoice** records the supplier's bill — the final step of the buying chain (**[Purchase Order](/retail/purchase-orders) → [Goods Receipt](/retail/goods-receipts) → Purchase Invoice**). It's what actually creates your obligation to pay: submitting one increases **Accounts Payable**. It can be created standalone, or linked to a Goods Receipt so the two reconcile automatically.
+A **Purchase Invoice** is the supplier's bill, typed into the system. Submitting it does two important things at once: it **adds the goods to your stock** and it **records the money you now owe the supplier**. Until you submit it, nothing changes.
 
-<Frame>
-  <img src="/images/retail-purchase-invoices.png" alt="Purchase Invoice detail page linked to a Goods Receipt" />
-</Frame>
+<Note>
+  The menu is **Inventory → Procurement → Purchase Invoices**. It is step 3 of 6.
 
-## Purchase Invoice Fields
+  [Purchase Order](/retail/purchase-orders) → [Goods Receipt](/retail/goods-receipts) → **Purchase Invoice** (this page) → [Purchase Return](/retail/purchase-returns) → [Supplier Payment](/retail/supplier-payments) → [Supplier Statement](/retail/supplier-statements)
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Party (Supplier)** | Yes | The supplier billing you |
-| **Location** | Yes | Which branch/location this invoice belongs to |
-| **Posting Date** | Yes | The invoice date |
-| **Goods Receipt** | No | Link to the GRN this invoice bills for — if set, this invoice doesn't move stock again (it already moved at receipt time) |
-| **External Ref No. / Date** | No | The supplier's own invoice number and date, for your records |
-| **Due Date** | No | When payment is due, often defaulted from the party's Payment Terms |
-| **Other Charges** | No | Freight, duty, or other landed costs — apportioned across the line items' stock value on a standalone (non-GRN-linked) invoice |
-| **Items** | Yes (at least 1) | Product, quantity, rate, tax per line — plus batch/expiry if the product requires it |
+  You can skip the order and the receipt and enter the bill directly.
+</Note>
 
-## Understanding GR/IR Clearing
+## What submitting an invoice changes
 
-**GR/IR Clearing** (Goods Received / Invoice Received) is a temporary holding account that exists purely to catch the gap between "goods arrived" and "we got billed for them." Here's how it works in plain terms:
+| What | What happens |
+|------|--------------|
+| **Stock** | Goes **up** at the invoice's location for every stock-tracked line. Free units are included. |
+| **What you owe the supplier** | Goes **up** by the **Grand total**. This is the amount you pay later on [Supplier Payments](/retail/supplier-payments). |
+| **Tax** | The tax on each line is recorded as input tax you can claim back. |
+| **Last cost** | Each product's last purchase cost is updated from this invoice. The next order and invoice start from it. |
+| **Non-stock lines** | A line for something you do not stock (a service) is recorded as a purchase expense instead. |
 
-1. When a Goods Receipt is submitted, stock goes up and the value is temporarily parked in GR/IR Clearing (not yet in Accounts Payable, because you haven't been billed yet).
-2. When the matching Purchase Invoice is submitted, GR/IR Clearing is cleared back out, and the real **Accounts Payable** goes up instead.
+<Warning>
+  Stock goes up when the **invoice** is submitted, not when the goods are received. A [Goods Receipt](/retail/goods-receipts) alone does not add stock.
+</Warning>
 
-If GR/IR Clearing shows a **non-zero balance** on your reports, it means one of two things: goods have arrived but you haven't recorded the supplier's invoice yet, or (less commonly) you've recorded an invoice that references a receipt that doesn't fully match. Either way, it's a useful early-warning signal, not an error.
+## A worked example
 
-<Tip>
-  A standalone Purchase Invoice (no linked Goods Receipt) moves stock directly — useful for smaller purchases where you don't need the extra PO/GRN ceremony.
-</Tip>
+*Sunrise Cafe receives Golden Mill's bill for the delivery on GRN-00001. You open the receipt and click **Create Invoice**. The lines are filled in for you, and the discount and tax are taken from the purchase order in proportion to what was delivered.*
+
+### The lines
+
+| Product | Qty | Free qty | Rate | Qty × Rate | Discount | Tax amt | Line total |
+|---------|-----|----------|------|-----------|----------|---------|------------|
+| Flour 25 kg (bag) | 10 | 0 | 80.00 | 800.00 | 0.00 | 48.00 | **848.00** |
+| Sugar (kg) | 30 | 4 | 3.50 | 105.00 | 7.50 | 0.00 | **97.50** |
+
+The sugar discount is 7.50, which is three-quarters of the 10.00 on the order, because only 30 of the 40 kg were delivered.
+
+### From the lines to the grand total
+
+The supplier also gives you **2% off the whole bill**, and charges **19.98** for delivery. You typed those in the bottom bar.
+
+| Step | Working | Amount |
+|------|---------|--------|
+| **Net total** | 800.00 + 97.50 (lines after line discount) | 897.50 |
+| **Net discount** (2%) | 2% of 897.50 | −17.95 |
+| **Tax** | 48.00 on the flour | +48.00 |
+| **Other charges** | Delivery | +19.98 |
+| *Total before rounding* | | *947.53* |
+| **Rounding** | Click **Round 0.05** to reach the nearest 0.05 | +0.02 |
+| **Grand total** | | **947.55** |
+
+### What changes when you press Submit
+
+| Where | Change |
+|-------|--------|
+| **Invoice number** | The draft `GOLDEN-MILL-0001` becomes **PINV-00001** |
+| **Stock: Flour** | +10 bags, valued at **817.81** (800.00 plus its share of delivery) |
+| **Stock: Sugar** | +34 kg (30 paid + 4 free), valued at **107.17** (105.00 plus its share of delivery). The 4 free kg share the 105.00 you paid. |
+| **You owe Golden Mill** | **947.55**, due on the invoice's **Due date** |
+| **Last cost** | Updated for flour and sugar |
+
+<Accordion title="What the accounts see (for your accountant)">
+  | Account | Debit | Credit |
+  |---------|-------|--------|
+  | Inventory Asset (stock) | 924.98 | |
+  | Input Tax Receivable | 48.00 | |
+  | Accounts Payable (what you owe Golden Mill) | | 947.55 |
+  | Round Off (net) | | 25.43 |
+  | **Total** | **972.98** | **972.98** |
+
+  The Round Off credit is the line discount 7.50 plus the Net discount 17.95, less the 0.02 rounding. **Stock keeps its full price**, so discounts do not lower your stock value. Discounts and rounding are shown as a gain in Round Off. Your delivery charge is added into the stock value of the stock lines, shared by line value.
+</Accordion>
+
+## The money rules
+
+The bottom bar of a purchase invoice works out the total in one fixed way.
+
+**Grand total = Net total − Net discount + Tax + Other charges + Rounding**
+
+| Piece | How it works |
+|-------|--------------|
+| **Line discount** | Type it as an **amount** or as a **percent** of Qty × Rate. A percent is turned into money (rounded to the currency's decimals). It cannot be more than the line's value. |
+| **Net discount** | A discount on the **whole bill**. Type an **amount** or a **percent**. A percent is taken from the net total (after line discounts). It cannot be more than the net total. |
+| **Tax** | Each line keeps its own tax. A Net discount does **not** reduce the tax, the same as on the supplier's paper invoice. |
+| **Other charges** | Delivery, duty or similar. For stock lines it is spread across them in proportion to their value and becomes part of your stock cost. With no stock lines it is booked as a purchase expense. |
+| **Rounding** | A signed amount, **at most 1.00 either way**, to match the supplier's total. The **Round 0.05** button fills in the amount that brings the total to the nearest 0.05. |
+| **Free qty** | Free units are not charged. They share the price you paid, so 10 paid at 4.00 plus 2 free is 12 units at 3.33 each, and the stock value is still 40.00. |
+
+<Note>
+  Header discount and rounding exist on **purchase** invoices only. A sales invoice does not have them.
+</Note>
+
+## Three ways to start an invoice
+
+| Start | How | Stock effect |
+|-------|-----|--------------|
+| **From a Goods Receipt** | On a submitted receipt click **Create Invoice**. | Stock goes up when the invoice is submitted. |
+| **From the New invoice screen** | Click **New invoice**, pick the **Supplier**. A box appears: *"Delivered, not invoiced yet. Pick the one this bill is for"* with that supplier's receipts, and *"Or bill straight from an order that is still open"* with its open orders. A lone delivery loads by itself. | Same. |
+| **Standalone** | Click **New invoice** and add the lines by hand. | Same. |
+
+When an invoice is linked to a receipt, the system checks that the receipt is submitted, belongs to the same supplier and location, is not already used by another submitted invoice, and that you do not bill more of an item than was received.
 
 ## Create a Purchase Invoice
 
 <Steps>
-  <Step title="From a submitted Goods Receipt, click 'Create Invoice'">
-    Or go to Retail → Purchase Invoices and create one standalone.
-  </Step>
-  <Step title="Enter the supplier's invoice number and date">
-    Under External Ref No. / Date, for your own record-keeping.
-  </Step>
-  <Step title="Confirm the items and amounts">
-    Prefilled from the Goods Receipt if linked; entered manually if standalone.
-  </Step>
-  <Step title="Submit">
-    Accounts Payable increases by the invoice total, ready to be settled with a Payment.
-  </Step>
+  <Step title="Open Purchase Invoices">Go to **Inventory → Procurement → Purchase Invoices** and click **New invoice**. Or click **Create Invoice** on a receipt.</Step>
+  <Step title="Pick the supplier and, if offered, the delivery">Choose the **Supplier**. Click the receipt or order the bill is for, if the box appears.</Step>
+  <Step title="Fill the supplier details">Check the **Location** and **Posting date**. Type the supplier's own **Reference no.** and **Reference date**. Set the **Due date** if it is not filled in.</Step>
+  <Step title="Check the lines">On **Items**, check each **Qty**, **Rate**, **Discount** and **Tax**. Add a line for anything missing.</Step>
+  <Step title="Add the whole-bill figures">In the bottom bar type the **Net discount**, **Other charges** and **Rounding** from the supplier's paper.</Step>
+  <Step title="Check the profit warnings">If a **Profit check** chip appears next to **Back**, read it before submitting.</Step>
+  <Step title="Submit">Click **Submit**. The bill gets its **PINV-** number, stock goes up, and the amount owed is recorded. **Save draft** keeps it for later instead.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## The Purchase Invoice screen: every field
+
+Two tabs: **Supplier details** and **Items**.
+
+### Supplier details tab
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Supplier** | Yes | Who billed you. Only suppliers are listed. |
+| **Location** | Yes | The branch or warehouse the stock goes into. |
+| **Posting date** | Yes | The invoice date. Starts as today. Stock is dated with it. |
+| **Due date** | No | When payment is due. If you leave it empty, it is the posting date plus the supplier's **Payment terms (days)**. A supplier with no terms leaves it blank. It drives the **Overdue** warnings and the age on [Supplier Statements](/retail/supplier-statements). |
+| **Reference no.** | No | The number printed on the supplier's invoice. It shows in lists as **Supplier inv. no.** |
+| **Reference date** | No | The date printed on the supplier's invoice. |
+| **Currency** | No | Leave on **Base currency** for normal purchases. Choose another currency for a foreign supplier. The exchange rate is fixed when you submit. |
+| **Other charges** | No | Delivery, duty and similar, added to the bill. |
+| **Notes** | No | Anything worth recording. |
+
+Below the fields you may see a grey bar: **We owe this supplier 947.55**, with any **overdue** and **Paid ahead** amounts and a **View statement** link. You see it only if you are allowed to view supplier statements.
+
+### Items tab: every column
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Product** | Yes | The item billed. Under it: **Last cost** and the stock you hold at this location. |
+| **Qty** | Yes | The paid quantity. Must be more than zero. |
+| **Free qty** | No | Free units the supplier gave. They add to stock but are not charged. |
+| **UOM** | Yes | The unit on the bill. Starts as the product's purchase unit. |
+| **Rate** | Yes | Price for one unit, before discount and tax. Starts as the last cost. |
+| **Selling price** | Auto | Shown while the invoice is a draft. Your current selling price and its **markup**. Red or amber when the new cost leaves too little profit. Click it to change the price right there, if you are allowed to edit products. |
+| **Discount** | No | Type an amount or a percent. Use the small **%** / **Amt** switch. In percent mode the money it equals is shown under the box. |
+| **Tax** | No | The tax on this line. Choosing one fills **Tax amt**. |
+| **Tax amt** | No | The tax in money. You can type over it to match the supplier's paper. |
+| **Batch / Expiry** | If tracked | Shown only when the invoice is **not** linked to a receipt, and only for products that track batch or expiry. Fill them in. A linked invoice copies them from the receipt. |
+| **Line total** | Auto | Qty × Rate − Discount + Tax amt. The bottom of the column shows the totals. |
+
+### Bottom bar
+
+| Item | What it means |
+|------|---------------|
+| **Net total** | Sum of lines after line discount, before everything else. |
+| **Net discount** | A **%** / **Amt** switch and a box. For a percent it shows the money it equals, for example `= 17.95`. |
+| **Tax** | Sum of the line tax. |
+| **Other charges** | The figure from the Supplier details tab. |
+| **Rounding** | A box (−1.00 to 1.00) and the **Round 0.05** button. |
+| **Paid** | Appears on a submitted invoice. How much has been matched to payments (cash and settlement discount). |
+| **Balance owing** | Appears on a submitted invoice. What is still unpaid. |
+| **Grand total** | The final amount of the bill. |
+
+## Profit check
+
+While you work on a draft, the system compares each product's new cost with its selling price and its category's pricing rule.
+
+| Result | What it means | Effect |
+|--------|---------------|--------|
+| **Cost reaches the selling price** | Every sale would break even or lose money. | **Blocks Submit** until you raise the selling price. |
+| **Below the category minimum markup** | Profit is thinner than your rule allows. | A warning, or a block if the category is set to block. |
+| **Below the expected markup** | Profit is below your target but above the minimum. | A warning only. |
+
+Click the **Profit check** chip to see the products with a problem. Each one has a box to set a new selling price, and a button that applies all the suggested prices at once. The check runs again when you submit.
+
+## Statuses and what you can do
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Still being written. No stock or money has moved. | Edit, **Save draft**, **Submit**. |
+| **Submitted** | The bill is real. Stock is up and the amount is owed. Cannot be edited. | **Print / Preview**, **Return items**, **Pay**, **Duplicate**, **Convert to draft**, **Cancel invoice**. |
+| **Cancelled** | The bill is void. Stock and accounts are put back. | **Duplicate** from the list. |
+
+A draft is numbered by supplier (`GOLDEN-MILL-0001`). A return draft shows `GOLDEN-MILL-R-0001`. The real number comes at submit: **PINV-** for an invoice.
+
+### The Payment column
+
+On the list, a submitted invoice also shows how paid it is.
+
+| Payment | What it means |
+|---------|---------------|
+| **Unpaid** | Nothing paid yet and the due date has not passed. |
+| **Part paid** | Some is paid, some is still owed, and the due date has not passed. |
+| **Paid** | The balance is zero. |
+| **Overdue** | There is a balance and the due date has passed, whether or not part has been paid. |
+
+### Return items
+
+Click **Return items** on a submitted invoice to send goods back. It opens a new [Purchase Return](/retail/purchase-returns) for this invoice.
+
+### Pay
+
+Click **Pay** on a submitted invoice with a balance. It opens [Supplier Payments](/retail/supplier-payments) with this supplier and this invoice already ticked. You need permission to create payments.
+
+### Duplicate
+
+**Duplicate** makes a **new draft** with the same supplier, location, lines, discounts, other charges and rounding. The posting date is today, and the supplier's reference number, reference date and goods receipt link are **not** copied. The original stays as it is. Use it for a bill you get every month.
+
+### Convert to draft
+
+**Convert to draft** is the safe way to **correct** a submitted invoice.
+
+1. A new draft is made with the same lines and header. It keeps the same date, supplier reference and goods receipt.
+2. The original invoice is **cancelled**. Its stock and accounts are put back.
+3. You land on the new draft. Edit it and submit again.
+
+You must type a reason. It is **refused** if the invoice has **payments** or **returns** against it. In that case the new draft is removed again and the original stands. Cancel the payments or returns first.
+
+### Cancel invoice
+
+**Cancel invoice** voids a submitted invoice. Stock and accounts are reversed. It is refused with payments or returns against it:
+
+- *"…has payments against it, so it cannot be cancelled. Cancel those payments first, or use Return items."*
+- *"…has returns against it, so it cannot be cancelled. Cancel those returns first."*
+
+## Rules checked when you submit
+
+| Rule | What happens if broken |
+|------|------------------------|
+| At least one line | "Cannot submit an invoice with no line items" |
+| The total must match what you were shown | "Total mismatch … Please refresh and try again" |
+| Products must have **Purchase item** switched on in their [Stock Profile](/retail/stock-profile) (checked when you save, too) | "Product(s) not marked as a purchase item" |
+| The party must be marked as a supplier | The invoice is refused |
+| The profit check must not block | "PRICE_CHECK_FAILED" with the products listed |
+| Batch and expiry for tracked products | The product needs a batch number or expiry date |
+| Linked receipt rules (above) | A message names the receipt and the problem |
+| Your accounts must be set up (Inventory, Input Tax, Round Off) | "… account is not configured" |
+
+## The Purchase Invoices list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The invoice number. Click to open. |
+| **Supplier** | Who billed you. |
+| **Supplier inv. no.** | The supplier's own invoice number (the **Reference no.**). |
+| **Posting date** | The invoice date. |
+| **Due** | The due date, or `—`. |
+| **Type** | **Regular** or **Return**. Purchase returns appear here too. |
+| **Total** | The grand total. |
+| **Balance** | What is still owed on a submitted invoice. Bold when more than zero. |
+| **Payment** | Unpaid, Part paid, Paid or Overdue. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+The **⋯** menu on each row has **View**, **Pay** (only on a submitted invoice with a balance), **Duplicate** (not for returns) and **Print**.
+
+### Filters
+
+- **Search**: by document number.
+- **Status**: Draft, Submitted, Cancelled.
+- **Date range**: from and to, on the posting date.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Can I invoice a product that isn't marked as a purchase item?">
-    No — if a product's Stock Profile has `Is Purchase Item` turned off, the system rejects any attempt to add it to a Purchase Invoice. See [Stock Profile](/retail/stock-profile).
+  <Accordion title="I made a mistake on a submitted invoice. What now?">
+    Click **Convert to draft**. You get an editable copy and the original is cancelled. If the invoice already has payments or returns, cancel those first.
   </Accordion>
-  <Accordion title="What happens to stock if I create a standalone invoice with no Goods Receipt?">
-    Stock moves at the point this invoice is submitted, exactly like a Goods Receipt would — a standalone Purchase Invoice is essentially "receipt and bill in one step."
+  <Accordion title="Why was I blocked from submitting?">
+    Most often it is the **Profit check**: a product's new cost is at or above its selling price. Raise the selling price from the chip, or check that you typed the rate correctly.
   </Accordion>
-  <Accordion title="How do I pay off a Purchase Invoice?">
-    Record a [Payment](/retail/payments) with `Payment Type = Pay`, and allocate it against this invoice.
+  <Accordion title="Can I invoice a product that is not marked as a purchase item?">
+    No. Open the product's [Stock Profile](/retail/stock-profile) and turn on **Purchase item** first.
+  </Accordion>
+  <Accordion title="Does the Net discount reduce my stock value?">
+    No. Stock keeps its full price. The discount is recorded as a gain, so what you owe goes down but the stock value does not.
+  </Accordion>
+  <Accordion title="Why does the due date stay empty?">
+    The supplier has no **Payment terms (days)**. Set them on the supplier's record under [Parties](/retail/party), or type the due date yourself.
+  </Accordion>
+  <Accordion title="How do I pay it?">
+    Click **Pay** on the invoice, or open [Supplier Payments](/retail/supplier-payments). A payment matches the invoice and the balance goes down.
+  </Accordion>
+  <Accordion title="Do foreign-currency invoices work?">
+    You can enter them, but [Supplier Payments](/retail/supplier-payments) and [Supplier Statements](/retail/supplier-statements) work in your **base currency** only. Foreign documents are left out of those pages.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Goods Receipts" icon="package-check" href="/retail/goods-receipts">Link an invoice to what arrived</Card>
-  <Card title="Chart of Accounts" icon="book-open-text" href="/retail/chart-of-accounts">See the GR/IR Clearing account</Card>
-  <Card title="Payments" icon="wallet" href="/retail/payments">Settle what you owe</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Step 1: what you ordered</Card>
+  <Card title="Goods Receipts" icon="package-check" href="/retail/goods-receipts">Step 2: what arrived</Card>
+  <Card title="Purchase Returns" icon="undo-2" href="/retail/purchase-returns">Step 4: send goods back</Card>
+  <Card title="Supplier Payments" icon="banknote" href="/retail/supplier-payments">Step 5: pay what you owe</Card>
+  <Card title="Supplier Statements" icon="scroll-text" href="/retail/supplier-statements">Step 6: what you owe each supplier</Card>
+  <Card title="Chart of Accounts" icon="book-open-text" href="/retail/chart-of-accounts">See Accounts Payable and Round Off</Card>
 </CardGroup>

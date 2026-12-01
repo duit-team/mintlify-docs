@@ -1,71 +1,194 @@
 ---
 title: "Purchase Orders"
-description: "The first step of buying from a supplier — a commitment, not yet a stock movement."
+description: "Tell a supplier what you want to buy before it arrives. Covers every field, the six statuses, free items, closing a part-delivered order and worked examples."
 ---
 
-A **Purchase Order (PO)** is a commitment to buy — "we intend to buy these items from this supplier." Creating a PO doesn't move any stock and doesn't create any bill; it's the starting point of the buying chain: **PO → [Goods Receipt](/retail/goods-receipts) → [Purchase Invoice](/retail/purchase-invoices)**. Splitting these three apart means what you *ordered*, what actually *arrived*, and what you were *billed* for can all be tracked and compared independently — they don't have to match exactly, and the system tells you when they don't.
+A **Purchase Order (PO)** is your written order to a supplier: "we want to buy these items, in these quantities, at these prices." It is a promise to buy, not a purchase yet. Creating a PO does **not** change your stock and does **not** create a bill. Use it when you want to keep track of what you ordered, so you can later compare it with what really arrived and what the supplier charged.
 
-<Frame>
-  <img src="/images/retail-purchase-orders.png" alt="Purchase Orders list showing status and received percentage" />
-</Frame>
+<Note>
+  New to buying in the system? The whole flow has six steps. This guide covers step 1.
 
-## Purchase Order Fields
+  **Purchase Order** (this page) → [Goods Receipt](/retail/goods-receipts) → [Purchase Invoice](/retail/purchase-invoices) → [Purchase Return](/retail/purchase-returns) → [Supplier Payment](/retail/supplier-payments) → [Supplier Statement](/retail/supplier-statements)
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Party (Supplier)** | Yes | Must be a party marked `Is Supplier` — see [Parties](/retail/party) |
-| **Location** | Yes | Which branch/location this stock is being ordered for |
-| **Posting Date** | Yes | The date this order was raised |
-| **Expected Date** | No | When you expect the goods to arrive — informational |
-| **Items** | Yes (at least 1) | Product, quantity ordered, UOM, rate, discount, tax per line |
+  You do not have to use every step. You can skip the PO and receive goods directly, or skip the receipt and go straight to the invoice.
+</Note>
 
-## Status lifecycle
+## What a PO does and does not do
 
-A PO starts as **Draft** (freely editable), moves to **Submitted** once you submit it, and then automatically tracks **Partially Received** or **Fully Received** as Goods Receipts are created against it — you don't set these statuses manually, they're a rollup of how much of each line has actually arrived.
+| | **Purchase Order** |
+|---|---|
+| Moves stock? | **No** |
+| Creates a bill you owe? | **No** |
+| Posts anything to your accounts? | **No** |
+| What it is for | A record of what you ordered and what has come in so far |
 
-<Tip>
-  The list page shows a received-% progress bar per row, so you can see at a glance which orders are still outstanding.
-</Tip>
+Splitting the three papers (what you **ordered**, what **arrived**, what you were **billed**) means each can be different. A supplier might send fewer bags than you ordered, or bill a different price. The system lets you see that clearly instead of hiding it.
+
+## A worked example
+
+*Sunrise Cafe orders from **Golden Mill** for the **Main Branch**.*
+
+| # | Product | Qty | Free qty | Unit | Rate | Discount | Tax | Tax amt | Line total |
+|---|---------|-----|----------|------|------|----------|-----|---------|------------|
+| 1 | Flour 25 kg | 10 | 0 | bag | 80.00 | 0.00 | Tax 6% | 48.00 | **848.00** |
+| 2 | Sugar | 40 | 4 | kg | 3.50 | 10.00 | none | 0.00 | **130.00** |
+
+How the numbers work:
+
+- Line 1: 10 × 80.00 = 800.00, minus 0.00 discount, plus 48.00 tax = **848.00**.
+- Line 2: 40 × 3.50 = 140.00, minus 10.00 discount = 130.00, no tax = **130.00**. The 4 free kg are not charged.
+
+| Total | Amount |
+|-------|--------|
+| **Net total** (lines after discount, before tax) | 930.00 |
+| **Tax total** | 48.00 |
+| **Grand total** | **978.00** |
+
+You save the order as a **Draft**, check it, and press **Submit**. It gets its real number, for example **PO-00001**, and its status becomes **Submitted**. From now on you cannot edit it.
+
+When the first delivery comes (10 bags of flour, 30 kg of sugar and the 4 free kg), you record a [Goods Receipt](/retail/goods-receipts). The PO shows the sugar as **34 / 44** received, so it becomes **Partially received**. If the supplier says the last 10 kg is not coming, you press **Close order**.
+
+## Draft numbers and real numbers
+
+| Stage | Number you see | Example |
+|-------|----------------|---------|
+| **Draft** | The supplier's name, a dash and a counter | `GOLDEN-MILL-0001` |
+| **Submitted** | The real order number | `PO-00001` |
+
+If you change the supplier on a draft, the draft gets a new number for the new supplier.
 
 ## Create a Purchase Order
 
 <Steps>
-  <Step title="Go to Retail → Purchase Orders">
-    Under Retail — Purchasing.
-  </Step>
-  <Step title="Click New Purchase Order">
-    Choose the Supplier, Location, and Posting Date.
-  </Step>
-  <Step title="Add line items">
-    Product, quantity, UOM, and rate for each item you're ordering.
-  </Step>
-  <Step title="Save as draft, then Submit">
-    Once submitted, the PO is locked for editing and ready to be received against.
-  </Step>
-  <Step title="Create a Goods Receipt from it">
-    Once goods arrive, use the "Create Goods Receipt" action on the submitted PO — it prefills the party, location, and remaining quantities.
-  </Step>
+  <Step title="Open Purchase Orders">Go to **Inventory → Procurement → Purchase Orders** and click **New order**.</Step>
+  <Step title="Fill the Supplier details tab">Choose the **Supplier** and **Location**. Check the **Posting date**. Add an **Expected date** if you know it.</Step>
+  <Step title="Open the Items tab">Click **Add line**. Search for the product. The unit and the last cost are filled in for you. Type the **Qty**, change the **Rate** if the supplier quoted a new price, and choose a **Tax** if needed.</Step>
+  <Step title="Check the totals">The bar at the bottom shows **Net total**, **Tax total** and **Grand total** as you type.</Step>
+  <Step title="Save a draft or submit">**Save draft** keeps it for later and you can keep editing. **Submit** locks the order and gives it its real number.</Step>
+  <Step title="Receive the goods">When goods arrive, open the submitted order and click **Create Goods Receipt**. The supplier, location and the quantities still to come are filled in for you.</Step>
 </Steps>
 
-## Frequently Asked Questions
+<Tip>
+  Under each product the screen shows a small **Last cost** chip and a green or amber chip with how many you have **in stock** at the chosen location. Pick the **Location** first so the stock chip shows the right branch.
+</Tip>
+
+## The Purchase Order screen: every field
+
+The screen has two tabs, **Supplier details** and **Items**. If you press Submit with a problem, the screen jumps to the tab that has it.
+
+### Supplier details tab
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Supplier** | Yes | Who you are ordering from. Only parties marked as a supplier are listed. Add one under **Retail → Masters → Customers & Suppliers** (see [Parties](/retail/party)). |
+| **Location** | Yes | The branch, kitchen or warehouse the goods are for. Stock chips and the later receipt use it. |
+| **Posting date** | Yes | The date of the order. Starts as today. |
+| **Expected date** | No | When you expect the goods. For your own information. It shows in the list so you can spot late orders. |
+| **Notes** | No | Anything your team should know, for example *deliver before 9 am*. |
+
+### Items tab: every column
+
+| Column | Required | What it means |
+|--------|----------|---------------|
+| **Product** | Yes | The item you are buying. Only stock-tracked items can be chosen. |
+| **Qty** | Yes | How many you are ordering and paying for. Must be more than zero. |
+| **Free qty** | No | Extra units the supplier gives free (a "buy 40, get 4 free" deal). Free units are not charged, but they count when working out whether the order has fully arrived. Default 0. |
+| **UOM** | Yes | The unit you order in (bag, carton, kg). It starts as the product's purchase unit. If the product has more than one unit you can switch. Where allowed, a **Create new unit** option appears. |
+| **Rate** | Yes | Price for one unit, before discount and tax. Starts as the product's last cost. |
+| **Discount** | No | A **money amount** taken off this line (not a percent). Default 0. |
+| **Tax** | No | The tax that applies to this line. Choosing one fills in **Tax amt**. Leave **No tax** if none. A **Create new tax** option appears if you are allowed to add taxes. |
+| **Tax amt** | No | The tax in money. Filled in for you when you choose a tax, and you can type over it to match the supplier's paper. |
+| **Line total** | Auto | Qty × Rate − Discount + Tax amt. You do not type this. |
+| **Received** | Auto | Appears once the order is submitted. Shows how many have arrived against the quantity ordered, for example `30 / 40 paid`, and `+ 4 / 4 free`. A bar turns green when everything has come. |
+
+<Warning>
+  A PO line discount is an **amount**, not a percent. The Purchase Invoice is where you can type a line discount as a percent and a whole-invoice discount.
+</Warning>
+
+### Bottom bar
+
+| Item | What it means |
+|------|---------------|
+| **Net total** | Sum of every line after discount, before tax. |
+| **Tax total** | Sum of the tax on every line. |
+| **Grand total** | Net total plus Tax total. This is the amount you expect to be billed. |
+| **Save draft** | Keeps the order as a Draft. |
+| **Submit** | Locks the order and gives it its **PO-** number. |
+
+## Statuses and what you can do
+
+You never set the last four statuses by hand. The system works them out from the receipts you record.
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Still being written. Nothing is committed. | Edit, **Save draft**, **Submit**. |
+| **Submitted** | Sent to the supplier. Nothing has arrived yet. | **Create Goods Receipt**, **Cancel order**. Cannot edit. |
+| **Partially received** | Some, but not all, of the quantity has arrived on submitted receipts. | **Create Goods Receipt** for the rest, **Close order**, **Cancel order**. |
+| **Fully received** | Every line has arrived, counting free units. | Nothing more to do. Go on to the invoice. |
+| **Closed** | You told the system the rest is not coming. What arrived stays. | Nothing. |
+| **Cancelled** | The order is void. | Nothing. |
+
+### Close order or Cancel order?
+
+| | **Close order** | **Cancel order** |
+|---|---|---|
+| Available when | **Partially received** only | **Submitted** or **Partially received** |
+| What happens to goods already received | They stay exactly as they are | Nothing is reversed on the receipts either. Handle them on their own screens. |
+| Typical reason | "The supplier short-shipped. The last 10 kg is not coming." | "We changed our mind. Nothing was delivered." |
+| Reason needed | Yes | Yes |
+
+<Note>
+  If nothing has arrived yet, the system tells you to **cancel** instead of closing. Both need a reason, which is kept in the history.
+</Note>
+
+If a receipt is later cancelled, the PO goes back to **Submitted** or **Partially received** to match, unless it is already **Closed** or **Cancelled**.
+
+## The Purchase Orders list
+
+Open **Inventory → Procurement → Purchase Orders**.
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The order number. Click it to open. Drafts show the supplier-based draft number. |
+| **Supplier** | Who you ordered from. |
+| **Posting date** | The order date. |
+| **Expected** | The expected delivery date, or `—`. |
+| **Total** | The grand total of the order. |
+| **Status** | One of the six statuses above. |
+
+### Filters
+
+- **Search**: by document number.
+- **Status**: pick one or more of Draft, Submitted, Partially received, Fully received, Closed, Cancelled.
+- **Date range**: from and to, on the posting date.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Does creating a PO reserve or move any stock?">
-    No. A PO is purely a commitment — stock only changes when a [Goods Receipt](/retail/goods-receipts) is submitted against it.
+  <Accordion title="Does a PO reserve or move any stock?">
+    No. Stock only goes up when the supplier's [Purchase Invoice](/retail/purchase-invoices) is submitted. A [Goods Receipt](/retail/goods-receipts) records what arrived but does not add stock on its own.
   </Accordion>
-  <Accordion title="Can I receive less than what I ordered?">
-    Yes — a Goods Receipt's quantity can be less than (or, with appropriate approval, more than) the PO line's ordered quantity. The PO's status becomes "Partially Received" until the remaining quantity is received in a later Goods Receipt, or you decide not to receive the rest.
+  <Accordion title="Can I receive less than I ordered?">
+    Yes. Receive what arrived. The PO becomes **Partially received** until the rest comes, or you **Close order**. You cannot receive more paid quantity than is still open on a line. Free units on top are never refused.
   </Accordion>
-  <Accordion title="Can I cancel a Purchase Order?">
-    Yes, while it hasn't been fully received — cancelling requires a reason, and is blocked if a Goods Receipt already exists against it (cancel or handle the receipt first).
+  <Accordion title="Can I change a PO after I submit it?">
+    No. A submitted order is read-only. If it is wrong and nothing has arrived, cancel it and make a new one.
+  </Accordion>
+  <Accordion title="Do I have to use Purchase Orders?">
+    No. You can create a Goods Receipt without a PO, or a Purchase Invoice without either. POs are most useful when you want to compare what you ordered with what arrived.
+  </Accordion>
+  <Accordion title="Why can I not pick a certain supplier?">
+    Only parties marked as a supplier appear. Open the party under **Customers & Suppliers** and tick **Supplier**.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Goods Receipts" icon="package-check" href="/retail/goods-receipts">The next step — what actually arrived</Card>
-  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">The supplier's bill</Card>
+  <Card title="Goods Receipts" icon="package-check" href="/retail/goods-receipts">Step 2: record what arrived</Card>
+  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">Step 3: the supplier's bill</Card>
+  <Card title="Purchase Returns" icon="undo-2" href="/retail/purchase-returns">Step 4: send goods back</Card>
+  <Card title="Supplier Payments" icon="banknote" href="/retail/supplier-payments">Step 5: pay what you owe</Card>
+  <Card title="Supplier Statements" icon="scroll-text" href="/retail/supplier-statements">Step 6: see what you owe each supplier</Card>
   <Card title="Parties" icon="contact" href="/retail/party">Set up your suppliers</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

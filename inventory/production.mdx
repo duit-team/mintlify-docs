@@ -1,22 +1,130 @@
 ---
-title: "Production"
-description: "Turn raw ingredients into a prep item, such as a sauce or cooked rice, at exactly what they cost."
+title: "Make a Batch (production)"
+description: "Record a sauce, paste or cooked rice you made ahead: the ingredients go down in stock and the finished batch goes up, at exactly what the ingredients cost."
 ---
 
-A **production batch** uses up the ingredients of a prep item's recipe and puts the finished prep item into stock. Its cost is what went in, so you never type a cost for a prep item.
-
-## Make a batch
-
-<Steps>
-  <Step title="Set the prep item up first">Give it a [recipe](/inventory/recipes) with kind **Prep item**. The recipe's portions are the batch size (for example 5000 ml for 5 L).</Step>
-  <Step title="Go to Inventory → Production">Click **Record batch**.</Step>
-  <Step title="Choose the kitchen and the quantity made">Quantities are in the prep item's stock unit.</Step>
-</Steps>
+Use **Make a Batch** when you cook something **before** it is sold and you want to keep it in stock: a 5 L pot of tomato sauce, a tray of cooked rice, a curry paste. The system takes the ingredients out of stock and puts the finished item in, valued at the real cost of the ingredients. You never type a cost.
 
 <Note>
-  Only a central kitchen or an outlet can produce. A warehouse stores and ships, so it is not offered.
+  Shops use the same screen under the name **Build Kits** (a gift box built ahead of a festival, for example). It is the same feature with different words. See [Build Kits](/retail/build-kits).
 </Note>
 
-## Cancelling
+## When do I need this?
 
-Cancelling a batch puts the ingredients back and removes the prep item. If some of the batch has already been used or wasted, the cancel is refused, because the prep item cannot be taken out of stock twice.
+| Your situation | Do you need Make a Batch? |
+|----------------|---------------------------|
+| You cook the item **only when a customer orders it** (a Latte, a burger) | **No.** Set the item to **Made when ordered**. See [Recipes](/inventory/recipes). |
+| You cook a **batch ahead** and count what is left (sauce, rice, paste) | **Yes.** Set the item to **Made in advance** and record each batch here. |
+
+## A worked example: tomato sauce
+
+*Sunrise Kitchen cooks **5 L of Tomato Sauce** every morning. Its recipe (**Made in advance**, **One batch makes 5000 ml**) is:*
+
+| Ingredient | Quantity in the batch | Yield % | Taken from stock |
+|------------|-----------------------|---------|------------------|
+| Tomato | 3,000 g | 100 | 3,000 g |
+| Onion | 500 g | 80 | 625 g |
+
+*Stock costs: tomato 0.004 per g, onion 0.004 per g.*
+
+On Monday the cook records **5000 ml**:
+
+| Item | Before | After |
+|------|--------|-------|
+| Tomato | 20,000 g | **17,000 g** |
+| Onion | 5,000 g | **4,375 g** |
+| Tomato Sauce | 0 ml | **5,000 ml** |
+
+- Cost of the batch = 3,000 × 0.004 + 625 × 0.004 = 12.00 + 2.50 = **14.50**.
+- **Unit cost** = 14.50 ÷ 5,000 = **0.0029 per ml**.
+- A pasta dish that uses 150 ml of sauce later takes 150 ml **from the sauce stock**, at 0.0029 per ml (0.435), not tomatoes and onions again.
+
+If the cook records **10000 ml** instead, the system doubles every ingredient. The recipe is scaled to the quantity you make.
+
+## Before you start
+
+1. The item must have a [recipe](/inventory/recipes) set to **Made in advance** (a prep item). The recipe's **One batch makes** is the batch size, in the item's stock unit.
+2. The ingredients should be in stock at the location where you cook.
+3. The location must be a **central kitchen** or an **outlet**. A warehouse stores and ships, so it is not offered. (Set this under **Locations → Location type**.)
+
+## Record a batch
+
+<Steps>
+  <Step title="Open Make a Batch">Go to **Inventory → Make a Batch** and click **Record batch**.</Step>
+  <Step title="Fill in the form">Choose where you cooked, which item, and how much you made.</Step>
+  <Step title="Record">Click **Record**. The ingredients go down and the batch goes up straight away. There is no draft.</Step>
+</Steps>
+
+### Every field
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Kitchen / outlet** | Yes | The location where you cooked. Warehouses are not in the list. |
+| **Item (made in advance)** | Yes | The prep item you made. Search by name or code. It must be set to **Made in advance** and have a recipe. |
+| **Quantity made (unit)** | Yes | How much you made, in the item's stock unit. The label shows the unit once you choose the item (for example **Quantity made (ml)**). Type 5000 for 5 L. Must be above zero. |
+| **Notes** | No | Anything to remember, such as *morning batch, new tomato supplier*. |
+
+The batch is dated **today**. Each batch gets a number starting with **PRD**.
+
+## The Make a Batch list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The number of the batch record. |
+| **Date** | The date it was recorded. |
+| **Location** | Where it was cooked. |
+| **Item made** | The prep item. |
+| **Made** | How much was made, with its unit. |
+| **Cost** | Total cost of the ingredients that went in. |
+| **Unit cost** | Cost of one unit of the finished item (Cost ÷ Made), to four decimals. |
+| **Status** | **Submitted** or **Cancelled**. |
+| **Cancel** | An action on submitted batches only. |
+
+The list is newest first and has page controls at the bottom. It has no filters.
+
+## Statuses
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Submitted** | The batch is recorded and stock has moved. | **Cancel** it (with a reason). |
+| **Cancelled** | The batch was undone. Both entries stay on record. | Nothing. Record a new batch if needed. |
+
+## Cancel a batch
+
+Cancel a batch you recorded by mistake. Click **Cancel** on its row and give a reason. The ingredients go back into stock and the finished item is removed.
+
+<Warning>
+  A cancel is **refused** if some of the batch has already been used: sold, wasted or moved. The message says how much was used, for example *1,200 of the 5,000 made in this batch has already been used, so it cannot be cancelled*. Cancel or fix whatever used it first, or correct the stock with a [Stock Adjustment](/retail/stock-adjustments).
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to use Make a Batch?">
+    No. If you only cook when a customer orders, choose **Made when ordered** on the recipe and skip this screen.
+  </Accordion>
+  <Accordion title="An ingredient was short when I recorded the batch. What happens?">
+    It depends on the location's **Allow Negative Stock** setting (under **Locations**). If it is off, the batch is refused and the message names the short ingredient: receive the stock first, or make less. If it is on, the batch is recorded and the cost is settled when the next delivery of that ingredient is entered. Check [Stock Balances](/retail/stock-balances) either way.
+  </Accordion>
+  <Accordion title="Why is my item not in the Item list?">
+    The item must be set to **Made in advance** and have a recipe. Open [Recipes & Food Cost](/inventory/recipes), choose the item, set **How it is made** to **Made in advance**, add the ingredients and save.
+  </Accordion>
+  <Accordion title="Why is my kitchen not in the Location list?">
+    Only a central kitchen or an outlet can cook. If you chose **Warehouse** as the location type, change it under **Locations**.
+  </Accordion>
+  <Accordion title="Can a batch recipe use a made-when-ordered sauce?">
+    Yes. The system looks inside that item and takes its ingredients, the same way a sale does.
+  </Accordion>
+  <Accordion title="The batch cost is based on today's ingredient cost. If prices change later, does it change?">
+    No. The batch is costed at the ingredient cost at the time you record it.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Recipes & food cost" icon="utensils-crossed" href="/inventory/recipes">Write the ingredient list first</Card>
+  <Card title="Waste" icon="ban" href="/inventory/waste">Write off a batch that spoiled</Card>
+  <Card title="Transfers" icon="repeat" href="/inventory/transfers">Send a batch from the central kitchen to an outlet</Card>
+  <Card title="Build Kits (retail)" icon="hammer" href="/retail/build-kits">The same screen in retail wording</Card>
+</CardGroup>

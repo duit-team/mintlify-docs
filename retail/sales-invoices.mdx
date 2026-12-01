@@ -1,70 +1,203 @@
 ---
 title: "Sales Invoices"
-description: "Record what you sold, including returns, and see it reflected in stock and accounting immediately."
+description: "Bill a customer for what you sold, take the goods out of stock, record the sale in your accounts, and handle returns. Includes worked examples, every field explained, and credit limits."
 ---
 
-A **Sales Invoice** records a sale to a customer — submitting one decreases stock on hand and increases **Sales Income**. It also supports **returns**, where a customer brings something back and it's linked to the original invoice it's returning against.
+A **Sales Invoice** is the bill you give a customer for goods you sold. When you submit it, three things happen at once: the goods leave your stock, the sale is recorded in your accounts, and the customer now owes you the total. The invoice does **not** record the money coming in. That is a separate step, a [Payment](/retail/payments).
 
-<Frame>
-  <img src="/images/retail-sales-invoices.png" alt="Sales Invoice detail page with items and totals" />
-</Frame>
+Use a Sales Invoice when you sell to a customer **on account** (they pay later, for example in 30 days). If a customer returns goods, you record it with the same screen as a **return**.
 
-## Sales Invoice Fields
+<Note>
+  New to the system? Read **How an invoice works** and **Worked example** first, then follow the steps.
+</Note>
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Party (Customer)** | Yes | Must be a party marked `Is Customer` — see [Parties](/retail/party) |
-| **Location** | Yes | Which branch/location this sale happened at |
-| **Posting Date** | Yes | The sale date |
-| **Currency** | No | Defaults to your base currency; set to a foreign currency if this customer pays in one |
-| **Is Return** | No | Turn on to record a return |
-| **Return Against** | Required if Is Return is on | The original Sales Invoice this return relates to |
-| **Items** | Yes (at least 1) | Product, quantity, rate, tax per line |
+## How an invoice works
+
+An invoice has three statuses.
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Saved but not final. Nothing has moved yet: no stock, no accounts. | Edit anything, save again, or submit. |
+| **Submitted** | Final. Stock has left, the sale is in your accounts and the customer owes the total. The invoice now has its number, like **SINV-00012**. | Print it, create a return, or cancel it. You can no longer edit it. |
+| **Cancelled** | The invoice was cancelled with a reason. Its stock and accounts entries are reversed. | View only. |
+
+<Tip>
+  Nothing changes in your stock or accounts while the invoice is a Draft. Take your time. A draft shows a temporary reference starting with **DRAFT-** until you submit it.
+</Tip>
+
+## Worked example: a credit sale
+
+*Lotus Gifts sells 10 **Gift Boxes** to **Ahmad Hardware**, a customer with payment terms of 30 days. The Gift Box sells for 30.00 and costs Lotus Gifts 12.00 to buy. Lotus gives a 20.00 discount, charges 6% tax, and adds 10.00 for delivery.*
+
+On **3 Dec 2026** you create the invoice with one line:
+
+| Qty | Rate | Discount | Tax | Tax amt | Line total |
+|-----|------|----------|-----|---------|------------|
+| 10 | 30.00 | 20.00 | 6% | 16.80 | **296.80** |
+
+How the numbers work out:
+
+| Step | Calculation | Result |
+|------|-------------|--------|
+| Line value | 10 x 30.00 | 300.00 |
+| Less discount | 300.00 - 20.00 | 280.00 (this is the **Net total**) |
+| Tax (6% of 280.00) | You type this in **Tax amt** | 16.80 |
+| Other charges (delivery) | You type this in the header | 10.00 |
+| **Grand total** | 280.00 + 16.80 + 10.00 | **306.80** |
+
+The due date fills in as **2 Jan 2027** (3 Dec plus the customer's 30 days). When you press **Submit**:
+
+- **Stock:** 10 Gift Boxes leave the location, valued at what they cost (10 x 12.00 = 120.00).
+- **Accounts** (posted for you, you do not enter these):
+
+| Account | Debit | Credit | Why |
+|---------|-------|--------|-----|
+| Accounts Receivable (what customers owe you) | 306.80 | | Ahmad now owes you the total |
+| Sales Income | | 290.00 | 280.00 for the goods plus 10.00 other charges |
+| Output Tax Payable (tax you owe the tax office) | | 16.80 | The tax you collected |
+| Cost of Goods Sold | 120.00 | | What the goods cost you |
+| Inventory Asset | | 120.00 | The stock that left |
+
+<Note>
+  A **debit** and a **credit** are just the two sides of every accounting entry. Every entry has the same total on both sides. You never type these yourself on an invoice. The system works them out. To send a product's sales to a different account, set a **Sales account** on its [Stock Profile](/retail/stock-profile).
+</Note>
+
+### Worked example: a return
+
+*On 10 Dec, Ahmad brings back 2 Gift Boxes.*
+
+1. Open the submitted invoice **SINV-00012** and click **Return items**.
+2. A new return opens with the same customer and location. It already lists **only what can still be returned**, with discount and tax carried over in proportion. Lower the quantity to **2**.
+3. Submit it. It is numbered **SRTN-00003**.
+
+| Part of the return | Amount |
+|--------------------|--------|
+| 2 x 30.00 | 60.00 |
+| Discount share (20.00 x 2 / 10) | -4.00 |
+| Tax share (16.80 x 2 / 10) | 3.36 |
+| **Return total** | **59.36** |
+
+The 2 boxes come back into stock at the cost they left at (12.00 each), and Ahmad now owes 306.80 - 59.36 = **247.44**. The return is shown as a credit on his [statement](/retail/customer-statements).
+
+## Create a sales invoice
+
+<Steps>
+  <Step title="Open Sales Invoices">Go to **Retail → Sales Invoices** and click **New invoice**.</Step>
+  <Step title="Fill in Customer details">Choose the **Customer**, **Location** and **Posting date**. The **Due date** fills in from the customer's payment terms. You can type another date.</Step>
+  <Step title="Add the items">Open the **Items** tab. Click **Add line**, pick the product, type the **Qty** and the **Rate** (the selling price). Add a **Discount**, choose a **Tax** and type the **Tax amt** if needed.</Step>
+  <Step title="Check the totals">The bar at the bottom shows **Net total**, **Tax total**, **Other charges** and **Grand total**.</Step>
+  <Step title="Save or submit">Click **Save draft** to come back later, or **Submit** to finish. If the customer would go over their credit limit, a message appears first (see **Credit limits** below).</Step>
+</Steps>
+
+## Header fields (Customer details tab)
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Customer** | Yes | Who you are selling to. Only people marked **Customer** appear. See [Customers & Suppliers](/retail/party). |
+| **Location** | Yes | The branch, shop or warehouse the stock leaves from. |
+| **Posting date** | Yes | The date of the sale. It is the date written on the stock and accounts entries. |
+| **Due date** | No | When the customer should pay. It fills in as the posting date plus the customer's **Payment terms (days)**. If you type your own date, it is kept. A return has no due date. |
+| **Reference no.** | No | Your customer's purchase order number or any reference you want on the invoice. |
+| **Reference date** | No | The date of that reference. |
+| **Currency** | No | Leave blank for your own (base) currency. Pick another currency if you bill in it. You then need an [Exchange Rate](/retail/exchange-rate) for it. |
+| **Other charges** | No | An extra amount added to the total, such as delivery. It is added to Sales Income. |
+| **This is a return** | No | Turn on to record goods coming back. Easier: use **Return items** on the original invoice. |
+| **Return against** | Yes, for a return | The original submitted invoice the goods came from. Only that customer's submitted, normal invoices are listed. |
+| **Notes** | No | Any note you want to keep with the invoice. |
+
+## Item lines (Items tab)
+
+| Column | What it means |
+|--------|---------------|
+| **Product** | The item sold. Only products with a [Stock Profile](/retail/stock-profile) and **Track stock** on can be picked. Under the product you see **N in stock** (or **Out of stock** in red) for the chosen location, so you can spot a shortage before you submit. |
+| **Qty** | How many you sell, in the unit shown. |
+| **UOM** | The unit you sell in (piece, kg, box). It fills in from the product's selling unit. You can change it to another unit set up for that product. |
+| **Rate** | The selling price **per unit**, before discount and tax. You type it. The system does not fill it in from the product. |
+| **Discount** | A money amount taken off this line (not a percent). It cannot be more than Qty x Rate. |
+| **Tax** | Which tax applies to the line. |
+| **Tax amt** | The tax money for the line. You type this in. Picking a tax does not fill it in on a sales invoice. |
+| **Line total** | Qty x Rate - Discount + Tax amt. It is worked out for you. |
+
+<Warning>
+  A discount or rounding on the **whole** invoice is not available on sales invoices (it is on purchase invoices). Use the line **Discount** instead.
+</Warning>
 
 ## Returns
 
-To record a customer return, create a new Sales Invoice with `Is Return` turned on and `Return Against` set to the original invoice. The items on a return are entered as positive quantities (the system handles the sign internally) — submitting it adds the stock back and reverses the appropriate portion of Sales Income.
+A return is a sales invoice with **This is a return** turned on. It must name the invoice it comes from.
 
-<Tip>
-  If you're also tracking stock on hand for a product, the invoice's line items show a quick "in stock: X" hint so you can catch an oversell before it happens, rather than only finding out when the server rejects it.
-</Tip>
+- The easy way: open the submitted invoice and click **Return items**. The return opens pre-filled with what can still be returned.
+- A return must be to the **same customer** as the original and can only contain products that were on the original.
+- You **cannot return more than was sold**, counting earlier returns. The system tells you how many can still come back.
+- Enter quantities as normal positive numbers. The system handles the direction.
+- Submitting a return puts the goods back in stock **at the cost they had when sold**, never at the selling price. It also reduces what the customer owes.
 
-## Create a Sales Invoice
+## Credit limits
 
-<Steps>
-  <Step title="Go to Retail → Sales Invoices">
-    Under Retail — Sales & Payments.
-  </Step>
-  <Step title="Click New Sales Invoice">
-    Choose the Customer, Location, and Posting Date.
-  </Step>
-  <Step title="Add line items">
-    Product, quantity, and rate for each item sold.
-  </Step>
-  <Step title="Submit">
-    Stock decreases, Sales Income increases, and the invoice is ready to be paid.
-  </Step>
-</Steps>
+On a customer's page you can choose what happens when a new invoice would take them over their **Credit limit** (see [Customers & Suppliers](/retail/party)).
 
-## Frequently Asked Questions
+| Setting on the customer | What happens when you press **Submit** |
+|-------------------------|----------------------------------------|
+| **Off - no check** (default) | The invoice goes through. |
+| **Warn - show a warning** | A box shows the limit, what they owe now, this invoice and the amount over. You can **Continue anyway** or **Cancel**. |
+| **Block - refuse** | The invoice is stopped. A user with the override permission can **Override and submit** after typing a reason (it is saved in the audit log). Others must ask a manager or reduce the invoice. |
+
+Returns, and invoices in a foreign currency, are never checked. With **Warn** or **Block**, a credit limit of 0 means the customer has no credit at all.
+
+## The Sales Invoices list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The invoice number. Click it to open. |
+| **Customer** | Who it was sold to. |
+| **Posting date** | The sale date. |
+| **Type** | **Return** or **Regular**. |
+| **Total** | The grand total. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+Use the bar above the list to search by document number, filter by **Status**, or set a **Date range** (from and to the posting date). The **⋯** menu on each row has **View** and **Print**.
+
+## Print, return and cancel
+
+- **Print / Preview** opens the invoice in one of your invoice templates. You can print it or download a PDF.
+- **Return items** (submitted, normal invoices) starts a return.
+- **Cancel invoice** asks for a reason, then reverses the stock and accounts entries. The invoice stays in the list as **Cancelled**.
+- **Stock used** (if you use Recipes) shows what each line took out of stock, including parts used inside kits.
+
+<Warning>
+  An invoice that has **payments or returns against it cannot be cancelled**. Cancel those payments or returns first. The message names which one is in the way.
+</Warning>
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Can I sell a product that isn't marked as a sales item?">
-    No — if a product's Stock Profile has `Is Sales Item` turned off, the system rejects any attempt to add it to a Sales Invoice. See [Stock Profile](/retail/stock-profile).
+  <Accordion title="Why can't I find a product when adding a line?">
+    Only products that have a Stock Profile with **Track stock** on are listed. Also, if the product's **Sales item** switch is off in its [Stock Profile](/retail/stock-profile), the system refuses to put it on a sales invoice.
   </Accordion>
-  <Accordion title="Does submitting a Sales Invoice automatically record payment?">
-    No — a Sales Invoice records the sale and what's owed; a separate [Payment](/retail/payments) records money actually received.
+  <Accordion title="Does submitting an invoice record the payment?">
+    No. A Sales Invoice records the sale and what the customer owes. Record the money when it arrives with a [Payment](/retail/payments).
+  </Accordion>
+  <Accordion title="What if there is not enough stock?">
+    That depends on the location. If **Allow Negative Stock** is off for that location (Setup → Locations), submit is refused with a message such as "Not enough stock of Gift Box at Main Branch: 6 on hand, 10 needed". If it is on (the default), the sale goes through and stock goes below zero.
   </Accordion>
   <Accordion title="How is the cost of goods sold calculated?">
-    Automatically, using FIFO (first-in, first-out) costing from your actual purchase history — you don't enter a cost manually on a sale.
+    Automatically, from your real purchase history (first in, first out). You never type a cost on a sale.
+  </Accordion>
+  <Accordion title="I made a mistake on a submitted invoice. What now?">
+    A submitted invoice cannot be edited. Cancel it (give a reason) and create a new one. If it already has a payment, cancel the payment first, or use **Return items** to give credit for part of it.
+  </Accordion>
+  <Accordion title="Do I need to set up e-invoicing?">
+    Only if your business sends e-invoices to the tax authority. When it is set up for your location, submitting a sales invoice also prepares an e-invoice from it. A problem there never stops the sale from being submitted.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Payments" icon="wallet" href="/retail/payments">Collect payment for this invoice</Card>
-  <Card title="Parties" icon="contact" href="/retail/party">Set up your customers</Card>
-  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">See stock drop after a sale</Card>
+  <Card title="Payments" icon="wallet" href="/retail/payments">Record the money you receive</Card>
+  <Card title="Customer statements" icon="file-output" href="/retail/customer-statements">See who owes what and how late</Card>
+  <Card title="Customers & Suppliers" icon="contact" href="/retail/party">Set up customers, terms and credit limits</Card>
+  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Make a product sellable and tracked</Card>
+  <Card title="Chart of Accounts" icon="book-open-text" href="/retail/chart-of-accounts">See the accounts a sale posts to</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

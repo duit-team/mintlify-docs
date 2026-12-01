@@ -1,0 +1,173 @@
+---
+title: "Purchase Returns"
+description: "Send goods back to a supplier and get credit for them. Covers how the credit is worked out, every field, statuses, and what happens to stock and to what you owe."
+---
+
+A **Purchase Return** is for goods you are sending **back** to a supplier: damaged on arrival, the wrong item, or something the supplier agreed to take back. You pick the invoice the goods came from, say how many are going back, and give a reason. When you submit, the stock leaves your shelves and the amount you owe that supplier goes **down**.
+
+<Note>
+  The menu is **Inventory → Procurement → Purchase Returns**. It is step 4 of 6.
+
+  [Purchase Order](/retail/purchase-orders) → [Goods Receipt](/retail/goods-receipts) → [Purchase Invoice](/retail/purchase-invoices) → **Purchase Return** (this page) → [Supplier Payment](/retail/supplier-payments) → [Supplier Statement](/retail/supplier-statements)
+</Note>
+
+## What a return does
+
+| What | What happens when you submit |
+|------|------------------------------|
+| **Stock** | Goes **down** at the original invoice's location. The goods leave at what they cost you. |
+| **What you owe the supplier** | Goes **down** by the **Credit from supplier**. |
+| **The original invoice** | Its **Returned** amount goes up and its **Balance** goes down. |
+| **Tax** | The tax on the returned goods is taken back, in proportion. |
+
+A return is always **against one invoice**. You cannot return more of an item than that invoice bought, less what earlier returns already took back.
+
+## A worked example
+
+*Sunrise Cafe's bill from Golden Mill was **PINV-00001**, grand total 947.55. It had 10 bags of flour at 80.00 each, with 48.00 tax on the flour, and a **2% Net discount** on the whole bill. Two bags arrive torn. You return them.*
+
+| Product | Bought | Sent back before | Return qty | Rate | Tax per bag | Credit |
+|---------|--------|------------------|------------|------|-------------|--------|
+| Flour 25 kg | 10 bag | 0 | **2** | 80.00 | 4.80 | **169.60** |
+
+- Goods: 2 × 80.00 = **160.00**.
+- Tax: 2 × 4.80 = **9.60**. The invoice's 48.00 tax on 10 bags is 4.80 per bag, so you get back its share.
+- Lines credit: 160.00 + 9.60 = **169.60**.
+- **Net discount returned:** the supplier gave 2% off the whole bill, so 2% comes off the credit too: 2% of 160.00 = **−3.20**. A percent discount stays the same percent. A discount typed as an amount is shared out by value.
+- **Credit from supplier** = 169.60 − 3.20 = **166.40**.
+
+You type the reason *"2 bags torn on arrival"* and press **Submit return**. It becomes **PRTN-00001**.
+
+| Where | Change |
+|-------|--------|
+| **Stock: Flour** | −2 bags at the invoice's location |
+| **You owe Golden Mill** | 947.55 − 166.40 = **781.15** |
+| **PINV-00001** | **Returned** 166.40, **Balance** 781.15 |
+
+<Note>
+  The **Rounding** you typed on the invoice is not carried into the return. Only the Net discount is.
+</Note>
+
+If you had **already paid** the invoice in full, the credit is not lost. It shows as **Paid ahead** on the supplier's account and is netted off what you owe that supplier. See [Supplier Statements](/retail/supplier-statements).
+
+## Create a Purchase Return
+
+<Steps>
+  <Step title="Start from the invoice (easiest)">Open the submitted [Purchase Invoice](/retail/purchase-invoices) and click **Return items**. The supplier and invoice are chosen for you. Or go to **Inventory → Procurement → Purchase Returns** and click **New return**.</Step>
+  <Step title="Pick the supplier and the invoice">Choose the **Supplier**. Then choose **Invoice the goods came from**. The list shows that supplier's submitted invoices, newest first, with their date and total.</Step>
+  <Step title="Say how many go back">Every line the invoice still allows is listed with all of it filled in. Lower **Return qty** to what you are really sending. Set a line to **0** to leave it out.</Step>
+  <Step title="Free items">If the supplier gave free units, a **Free qty** box appears. Free units can only go back together with paid ones.</Step>
+  <Step title="Write the reason">Type why the goods are going back, for example *damaged on arrival, wrong item, supplier agreed to take it back*. It is required.</Step>
+  <Step title="Submit">Click **Submit return**. Stock leaves and the credit is recorded. **Save draft** keeps it for later with nothing moved.</Step>
+</Steps>
+
+## The Purchase Return screen: every field
+
+### New return
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Supplier** | Yes | Who you are sending goods back to. Only suppliers are listed. |
+| **Invoice the goods came from** | Yes | One of that supplier's submitted purchase invoices. Pick the supplier first. If the box says *"This supplier has no submitted invoices to return against,"* there is nothing to return yet. |
+| **Reason for return (required)** | Yes | Why the goods are going back. Kept on the return. |
+
+### Lines to return: every column
+
+| Column | What it means |
+|--------|---------------|
+| **Product** | The item on the invoice. |
+| **Bought** | How many the invoice brought in (paid plus free), with the unit. |
+| **Sent back before** | How many earlier returns against this invoice already took back. |
+| **Return qty** | How many paid units go back now. You type this. It cannot be more than is still returnable. |
+| **Free qty** | How many free units go back. Shown only if free units are still returnable. Needs a paid quantity too. |
+| **Credit** | The money for this line: Return qty × Rate, less its share of the line discount, plus its share of the tax. The column total shows at the bottom. |
+
+If nothing is left, the screen says *"Everything on this invoice has already been returned."*
+
+### Bottom bar
+
+| Item | What it means |
+|------|---------------|
+| **Net discount returned** | Shown only if the invoice had a Net discount. The share of it that comes off your credit. |
+| **Credit from supplier** | The total credit for this return. |
+| **Save draft** | Keeps the return. Nothing moves. |
+| **Submit return** | Posts the return. |
+
+A note under the bar reminds you: *"The stock goes back out of the invoice's location when you submit."*
+
+## Statuses and what you can do
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Saved but not submitted. *"A draft: nothing has moved yet."* | **Submit return**, **Delete draft**. |
+| **Submitted** | Stock has left and the credit is recorded. | **Cancel return** (a reason is needed). |
+| **Cancelled** | The return is undone. Stock and the credit are put back. | Nothing. |
+
+A saved return opens read-only. It shows the **Reason**, the lines (**Product**, **Qty**, **Free qty**, **Rate**, **Credit**) and **Credit from supplier**.
+
+Return drafts are numbered by supplier with an **R**, for example `GOLDEN-MILL-R-0001`, so they never clash with invoice drafts. The real number comes at submit: **PRTN-00001**.
+
+## Rules the system checks
+
+| Rule | What happens if broken |
+|------|------------------------|
+| A return must name the invoice it is for | "A purchase return must say which invoice it is for" |
+| The invoice must be a submitted, normal invoice | The return is refused |
+| The supplier must match the invoice | "A return must be to the same party as invoice …" |
+| Items must be on the invoice | "… is not on invoice …" |
+| You cannot return more than was bought, less earlier returns | "Cannot return 5 of Flour: only 2 can still be returned against invoice PINV-00001" |
+| A reason is needed | "A purchase return needs a reason, for example damaged or wrong item. Write it in Notes." |
+| You must hold enough stock at that location | The system names the item that is short, unless the location allows negative stock |
+
+<Warning>
+  While a submitted return exists against an invoice, that invoice **cannot be cancelled or converted to a draft**. Cancel the return first.
+</Warning>
+
+## The Purchase Returns list
+
+| Column | What it means |
+|--------|---------------|
+| **Return no.** | The return number. Click to open. |
+| **Supplier** | Who you sent goods back to. |
+| **Date** | The posting date of the return (today when it was made). |
+| **Credit** | The credit from the supplier. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+### Filters
+
+- **Search**: by return number.
+- **Status**: Draft, Submitted, Cancelled.
+- **Date range**: from and to.
+
+Purchase returns also appear on the **Purchase Invoices** list with a **Return** badge in the **Type** column.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I get money back?">
+    A return gives you **credit** on the supplier's account: what you owe goes down. If the invoice is already paid, the credit shows as **Paid ahead** and is netted off what you owe that supplier. Agree with the supplier whether they refund it or use it on a future bill.
+  </Accordion>
+  <Accordion title="Can I return part of a delivery?">
+    Yes. Type just the quantity you are sending back. You can make more returns against the same invoice later, until everything is returned.
+  </Accordion>
+  <Accordion title="The stock left at a different value than the invoice price. Why?">
+    Stock goes out at what it cost you, which includes its share of delivery charges and may differ from the invoice price. A small difference is recorded in Round Off.
+  </Accordion>
+  <Accordion title="I made a return by mistake.">
+    Open it and click **Cancel return**, give a reason. Stock and the credit are put back.
+  </Accordion>
+  <Accordion title="Can I return goods without picking an invoice?">
+    No. Every return must be against a submitted invoice, so the system can check quantities and work out the credit.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">The bill you return goods against</Card>
+  <Card title="Supplier Payments" icon="banknote" href="/retail/supplier-payments">Pay what you still owe</Card>
+  <Card title="Supplier Statements" icon="scroll-text" href="/retail/supplier-statements">See the return on the supplier's account</Card>
+  <Card title="Goods Receipts" icon="package-check" href="/retail/goods-receipts">What arrived in the first place</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Where the buying flow starts</Card>
+  <Card title="Stock Ledger" icon="history" href="/retail/stock-ledger">See stock leaving</Card>
+</CardGroup>

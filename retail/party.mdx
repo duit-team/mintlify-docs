@@ -1,77 +1,142 @@
 ---
-title: "Parties"
-description: "One shared list for both your customers and your suppliers, with outstanding balance tracking."
+title: "Customers & Suppliers"
+description: "One shared list for the people you sell to and buy from. Set payment terms, credit limits, addresses and bank details, and see what each one owes. Every field explained."
 ---
 
-A **Party** is anyone you buy from or sell to — customers and suppliers live in one shared list rather than two separate ones, because the same business can be both (e.g. a supplier who's also a walk-in customer). Two checkboxes — `Is Customer` and `Is Supplier` — control which document types a party can be used on: a Sales Invoice requires the party be a customer, a Purchase Order requires the party be a supplier.
+A **Customer or Supplier** (the system also calls this a **party**) is anyone you sell to or buy from. Customers and suppliers live in **one list**, because one business can be both. Two switches, **Customer** and **Supplier**, decide where a record can be used: a Sales Invoice needs a customer, a Purchase Order needs a supplier.
 
-<Frame>
-  <img src="/images/retail-party.png" alt="Parties list showing customers and suppliers with role badges" />
-</Frame>
+<Note>
+  You must turn on **at least one** of Customer or Supplier. A record with neither is refused.
+</Note>
 
-## Party Fields
+## Worked example
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Code** | Yes | Unique internal identifier, e.g. `CUST-0001` |
-| **Name** | Yes | Display name, e.g. `Acme Trading Sdn Bhd` |
-| **Is Customer** | No | Enable to allow this party on Sales Invoices |
-| **Is Supplier** | No | Enable to allow this party on Purchase Orders/Invoices |
-| **Email / Phone** | No | Contact details |
-| **Tax ID / Registration No.** | No | For invoicing and compliance records |
-| **Billing / Shipping Address** | No | Set via the party's edit page |
-| **Payment Terms (Days)** | No | Default due-date offset for invoices to/from this party, e.g. `30` for Net 30 |
-| **Credit Limit** | No | Maximum outstanding balance allowed for this party (0 = no limit). Informational — not currently enforced as a hard block |
-| **Opening Balance** | No | Starting balance owed by/to this party, for parties you're onboarding mid-relationship |
-| **Currency** | No | Default currency for this party's documents, if different from your base currency |
+*Lotus Gifts adds **Ahmad Hardware Sdn Bhd**, a shop that buys gift boxes on credit.*
 
-<Tip>
-  A party can be **both** a customer and a supplier — turn both checkboxes on. Their outstanding receivable and payable balances are tracked independently.
-</Tip>
+| Field | Value |
+|-------|-------|
+| Code | CUST-0001 |
+| Name | Ahmad Hardware Sdn Bhd |
+| Customer | on |
+| Payment terms (days) | 30 |
+| Credit limit | 1,000.00 |
+| When over the credit limit | Warn - show a warning |
 
-## The Outstanding panel
+From now on, a sales invoice dated 3 Dec for Ahmad gets a due date of 2 Jan. If an invoice would take his balance above 1,000.00, the person submitting sees a warning first (see [Sales Invoices](/retail/sales-invoices)).
 
-Every party's edit page shows a read-only **Outstanding** panel — total amount this party owes you (receivable, if they're a customer) and total you owe them (payable, if they're a supplier). This updates automatically as invoices and payments are recorded; you never edit it directly.
-
-## Create a Party
+## Create a customer or supplier
 
 <Steps>
-  <Step title="Go to Retail → Parties">
-    Under Retail — Masters.
-  </Step>
-  <Step title="Click New Party">
-    Enter a Code and Name.
-  </Step>
-  <Step title="Set the role">
-    Turn on Is Customer, Is Supplier, or both.
-  </Step>
-  <Step title="Fill in the rest (optional)">
-    Contact info, payment terms, credit limit — all optional, add later if needed.
-  </Step>
-  <Step title="Save">
-    The party is now selectable on any matching document type.
-  </Step>
+  <Step title="Open the list">Go to **Retail → Customers & Suppliers** and click **New Customer/Supplier**.</Step>
+  <Step title="Enter the basics">Type a **Code** and **Name**.</Step>
+  <Step title="Set the role">Turn on **Customer**, **Supplier**, or both.</Step>
+  <Step title="Fill in the Details tab">Contact info, payment terms, credit limit and so on. All optional. You can add them later.</Step>
+  <Step title="Add addresses and bank details (optional)">Use the **Billing Address**, **Shipping Address** and **Bank Details** tabs.</Step>
+  <Step title="Save">Click **Save**.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## Top section
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Code** | Yes | A unique short code such as CUST-0001. Codes are unique **even if the capital letters differ** ("cust-1" and "CUST-1" are the same), and a code used by a deleted record cannot be reused. |
+| **Name** | Yes | The name shown on documents. |
+| **Customer** | One of the two | Can be billed on sales invoices. |
+| **Supplier** | One of the two | Can be billed on purchase invoices. |
+| **Active** | No | Turn off to stop using the record without deleting it. |
+
+## Details tab
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Email** | No | Contact email. Must look like a real address. |
+| **Phone** | No | Contact phone. |
+| **Tax ID** | No | Tax registration number. Used on e-invoices. |
+| **Registration no.** | No | Business registration number. Used on e-invoices. |
+| **LHDN ID type** | No | What kind of ID the registration number is: **BRN** (business), **NRIC** (individual), **Passport** or **Army ID**. Used on e-invoices. Default BRN. |
+| **Payment terms (days)** | No | How many days the customer has to pay. A new sales invoice's due date is the invoice date plus this number. 30 means "Net 30". |
+| **Credit limit** | No | The most this customer should owe you. How it is used depends on the next field. |
+| **When over the credit limit** | No | **Off - no check** (default), **Warn - show a warning**, or **Block - refuse (a manager may override)**. Only checked when a credit invoice is submitted. With Warn or Block, a limit of 0 means no credit at all. |
+| **Opening balance** | No | A number recorded for reference. It is **not** added to balances, statements or ageing. |
+| **Currency** | No | The currency this party normally trades in. You still pick the **Currency** on each document. |
+| **Notes** | No | Free notes. |
+
+## Billing Address and Shipping Address tabs
+
+Both tabs have the same fields. All are optional.
+
+| Field | What it means |
+|-------|---------------|
+| **Address line 1, 2, 3** | Street address lines. |
+| **City**, **State**, **Postal code**, **Country** | The rest of the address. |
+| **Country code** | The three-letter ISO code, for example MYS. Used on e-invoices. |
+
+## Bank Details tab
+
+Add one or more bank accounts. Click **Add bank account** for each.
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Bank name** | No | The bank. |
+| **Account no.** | Yes | The account number. |
+| **Account holder name** | No | The name on the account. |
+| **Branch** | No | The bank branch. |
+| **SWIFT / BIC** | No | The international bank code. |
+
+One account is the **default**. Click **Make default** on another to switch. **Remove** deletes an account.
+
+## Outstanding tab
+
+Shown on a saved record. It is read-only and updates by itself as invoices and payments are recorded.
+
+| Box | What it means |
+|-----|---------------|
+| **Receivable** | Owed to you, from submitted sales invoices not yet settled. |
+| **Credit on account** | Payments taken that are not yet matched to an invoice. Shown only when there is some. |
+| **Payable** | What you owe them, from submitted purchase invoices not yet settled. |
+| **Paid ahead to supplier** | Paid to a supplier beyond what you owe. Shown only when there is some. |
+
+Buttons: **Statement** (this customer's [statement](/retail/customer-statements)), **All statements** (the ageing list) and, for suppliers, **Supplier statement**. Suppliers also get tabs for **Purchases**, **Payments**, **Supplier statement** and **Supplier outstanding**. See [Supplier Statements](/retail/supplier-statements).
+
+## The Customers & Suppliers list
+
+| Column | What it means |
+|--------|---------------|
+| **Code** | The code. |
+| **Name** | The name. |
+| **Role** | **Customer** and/or **Supplier** badges. |
+| **Contact** | The email, or the phone if no email. |
+| **Credit limit** | The limit set on the record. |
+| **Status** | **Active** or **Inactive**. |
+
+Above the list: a search box, filters **Role** (Customers / Not customers), **Supplier** (Suppliers / Not suppliers) and **Status**, a **Deleted** switch to see and **Restore** deleted records, **Import** (with a history button) and **Export CSV**. The **⋯** menu on a row has **Edit**, **Open in new tab** and **Delete**.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="A supplier isn't showing up when I try to create a Purchase Order — why?">
-    Check that `Is Supplier` is enabled on that party. Only parties marked as a supplier appear in the Purchase Order/Invoice party picker.
+  <Accordion title="A supplier is missing when I create a purchase document.">
+    Check that **Supplier** is on for that record. Only suppliers appear in purchase pickers, and only customers appear in sales pickers.
   </Accordion>
-  <Accordion title="How do I see all open invoices for a party before recording a payment?">
-    The Payment form's allocation picker lists that party's submitted, unpaid invoices to allocate against — see [Payments](/retail/payments).
+  <Accordion title="What does the credit limit actually do?">
+    Nothing, unless **When over the credit limit** is set to **Warn** or **Block**. Then it is checked when you submit a sales invoice for that customer. See [Sales Invoices](/retail/sales-invoices).
   </Accordion>
-  <Accordion title="Can I bulk-import my customer/supplier list?">
-    Yes — see [Importing Data](/retail/importing-data). Note the CSV import currently covers the core fields (code, name, role, contact info, terms) — addresses are entered via the party's edit page after import.
+  <Accordion title="How do I see everything a customer has bought and paid?">
+    Open their [statement](/retail/customer-statements) from the **Outstanding** tab.
+  </Accordion>
+  <Accordion title="Can I import my customer and supplier list?">
+    Yes. See [Importing Data](/retail/importing-data). One billing address and one bank account can be imported per row. Add other addresses on the record afterwards.
+  </Accordion>
+  <Accordion title="I deleted one by mistake.">
+    Turn on the **Deleted** switch above the list and click **Restore** on the row.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Buy from a supplier party</Card>
-  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">Sell to a customer party</Card>
-  <Card title="Payments" icon="wallet" href="/retail/payments">Settle a party's outstanding balance</Card>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">Sell to a customer</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Buy from a supplier</Card>
+  <Card title="Payments" icon="wallet" href="/retail/payments">Settle a customer's balance</Card>
+  <Card title="Customer statements" icon="scan-eye" href="/retail/customer-statements">See balances and ageing</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

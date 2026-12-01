@@ -1,57 +1,133 @@
 ---
 title: "Chart of Accounts"
-description: "The ledger structure every retail document posts to, automatically."
+description: "The list of accounts your business keeps its books in. Every sale, purchase and stock change posts to these automatically. Includes the starter accounts, every field explained, and how to add your own."
 ---
 
-The **Chart of Accounts** is the list of every account your business's money and stock movements can be posted to — Cash, Inventory, Accounts Payable, Sales Income, and so on. Every retail document (a sale, a purchase, a stock adjustment) posts to two or more of these accounts automatically, in a balanced double-entry — you don't write these postings yourself. A default chart is already set up for you; this page is mainly for adding a new account or understanding what's already there.
+The **Chart of Accounts** is the list of every account your business records money in: Cash, Bank, Inventory, Sales Income, Cost of Goods Sold and so on. Think of each account as a labelled box. When you sell something, the system moves amounts between boxes for you. You do not write these postings yourself.
 
-<Frame>
-  <img src="/images/retail-chart-of-accounts.png" alt="Chart of Accounts list showing accounts grouped by type with codes" />
-</Frame>
+You only need this page to **add your own account** (for example "Bank Charges") or to understand what the system already set up.
 
-## Account Fields
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Code** | Yes | Unique numeric/alphanumeric code, conventionally banded by type: `1000`s Assets, `2000`s Liabilities, `3000`s Equity, `4000`s Income, `5000`s+ Expenses |
-| **Name** | Yes | Display name, e.g. `Accounts Payable` |
-| **Account Type** | Yes | One of `Asset`, `Liability`, `Equity`, `Income`, `Expense` — determines which financial statement it appears on |
-| **Normal Balance** | Yes | `Debit` or `Credit` — whether a debit or a credit *increases* this account. Assets/Expenses are normally Debit; Liabilities/Equity/Income are normally Credit |
-| **Is Group** | No | Group accounts organize the tree (e.g. "Current Assets" as a parent) but can't be posted to directly — only leaf accounts can |
-| **Parent Account** | No | Nests this account under a group account, for a tree structure in reports |
+<Note>
+  **Debit** and **credit** are the two sides of every accounting entry. Each account has a **normal balance**: the side that makes it go up. Cash goes up with a debit, so its normal balance is Debit. Sales Income goes up with a credit, so its normal balance is Credit.
+</Note>
 
 <Warning>
-  System accounts (the ones auto-created when your tenant was set up, e.g. Inventory Asset, GR/IR Clearing) can't be deleted — they're load-bearing for the automatic postings every document relies on. You can still add your own accounts alongside them.
+  Chart of Accounts and Journal Entries are not in the sidebar menu in this version. Open the page by adding `/retail/gl/accounts` after `/app` in your browser address, for example `.../your-business/app/retail/gl/accounts`. You need the matching permission to see it.
 </Warning>
 
-## Create an Account
+## The five account types
+
+| Type | What it holds | Examples | Normal balance |
+|------|---------------|----------|----------------|
+| **Asset** | What the business owns or is owed | Cash, Bank, Inventory, Accounts Receivable | Debit |
+| **Liability** | What the business owes | Accounts Payable, Output Tax Payable | Credit |
+| **Equity** | The owner's stake | Owner's Capital | Credit |
+| **Income** | Money earned | Sales Income | Credit |
+| **Expense** | Money spent | Cost of Goods Sold, Round Off | Debit |
+
+## The starter accounts
+
+A starter chart is created for you **the first time any document needs to post to the accounts**. It is not there before that.
+
+| Code | Name | Type | Used for |
+|------|------|------|----------|
+| 1100 | Inventory Asset | Asset | The value of the stock you hold |
+| 1200 | Accounts Receivable | Asset | What customers owe you |
+| 1300 | Cash | Asset | Cash receipts |
+| 1400 | Bank | Asset | Bank receipts |
+| 1500 | Input Tax Receivable | Asset | Tax you paid on purchases |
+| 2100 | Accounts Payable | Liability | What you owe suppliers |
+| 2150 | GR/IR Clearing | Liability | A temporary account used only for older goods receipts that already moved stock |
+| 2200 | Output Tax Payable | Liability | Tax you collected on sales |
+| 3100 | Owner's Capital | Equity | Money the owner put in |
+| 4100 | Sales Income | Income | Your sales |
+| 4200 | Discount Received | Income | Settlement discounts from suppliers |
+| 5100 | Cost of Goods Sold | Expense | What the goods you sold cost you |
+| 5200 | Purchase Expense | Expense | Purchases that are not stock, and extra charges |
+| 5300 | Stock Adjustment | Expense | Stock gains and losses from counts and adjustments |
+| 5400 | Round Off | Expense | Small rounding and discount differences |
+| 5500 | FX Gain/Loss | Expense | Currency differences when a payment is settled |
+
+The headings **1000 Assets**, **2000 Liabilities**, **3000 Equity**, **4000 Income** and **5000 Expenses** are **group** accounts that hold the others.
+
+## Worked example: add a Bank Charges account
+
+*Lotus Gifts wants bank fees tracked on their own line.*
+
+1. Open the Chart of Accounts and click **New account**.
+2. **Code** 5600, **Name** Bank Charges, **Account type** Expense, **Normal balance** Debit.
+3. **Parent (group) account**: pick **5000 - Expenses** so it sits under the other expenses.
+4. Leave **Group account** off. Click **Save**.
+
+Now you can choose Bank Charges on a [Journal Entry](/retail/journal-entries) line.
+
+## Create an account
 
 <Steps>
-  <Step title="Go to Retail → Chart of Accounts">
-    Under Retail — Accounting.
-  </Step>
-  <Step title="Click New Account">
-    Enter a Code, Name, Account Type, and Normal Balance.
-  </Step>
-  <Step title="Optionally nest it under a parent">
-    Pick a Parent Account if this belongs under an existing group.
-  </Step>
-  <Step title="Save">
-    The account is now selectable anywhere a GL account is chosen (e.g. a product's Sales Account override, a Journal Entry line).
-  </Step>
+  <Step title="Open the Chart of Accounts">Use the address in the note above, then click **New account**.</Step>
+  <Step title="Fill in the basics">Type a **Code** and **Name**. Choose the **Account type** and the matching **Normal balance**.</Step>
+  <Step title="Place it in the tree (optional)">Pick a **Parent (group) account**.</Step>
+  <Step title="Save">Click **Save**. The account can now be chosen on journal entries and in a product's Stock Profile.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## Account fields
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Code** | Yes | A unique number or code. Convention: 1000s Assets, 2000s Liabilities, 3000s Equity, 4000s Income, 5000s Expenses. Locked on system accounts. |
+| **Name** | Yes | The name shown everywhere, for example "Bank Charges". |
+| **Account type** | Yes | **Asset**, **Liability**, **Equity**, **Income** or **Expense**. It decides where the account appears in reports. Locked on system accounts. |
+| **Normal balance** | Yes | **Debit** or **Credit**: which side makes the account go up. Assets and Expenses are normally Debit. Liabilities, Equity and Income are normally Credit. Choose to match the type. |
+| **Parent (group) account** | No | Puts this account under a group heading. Only group accounts are offered. Leave as "No parent" for a top-level account. |
+| **Location** | No | Ties the account to one branch (for example a cash drawer at one shop). Leave as "All locations" for a normal account. |
+| **Group account** | No | Turn on for a heading that organises other accounts. **Group accounts cannot hold entries.** Only normal accounts can be posted to. |
+| **Active** | No | Turn off to stop using an account without deleting it. |
+
+## The Chart of Accounts list
+
+| Column | What it means |
+|--------|---------------|
+| **Code** | The account code. |
+| **Name** | The account name. Group accounts are shown in bold. |
+| **Type** | A coloured badge: asset, liability, equity, income or expense. |
+| **Normal balance** | Debit or Credit. |
+| **Flags** | **Group** for a heading. **System** for an account the system created and relies on. |
+| **Status** | **Active** or **Inactive**. |
+
+Above the list you can search accounts, filter by **Type**, and switch on **Deleted** to see deleted accounts and **Restore** them. The **⋯** menu on each row has **Edit** and **Delete**.
+
+### Buttons
+
+| Button | What it does |
+|--------|--------------|
+| **New account** | Adds an account. |
+| **Import** (with a clock button for history) | Bulk-add accounts from a CSV file. See [Importing Data](/retail/importing-data). |
+| **Backfill GL** | Only shown if you have the permission. Replays every submitted document through the accounts, skipping those already posted. It is safe to run again. Use it only if your accountant or support asks. |
+
+## System accounts
+
+System accounts are the ones the starter chart created. The posting rules depend on them, so:
+
+- Their **Code** and **Account type** are locked.
+- They **cannot be deleted**.
+- You can still rename them or add your own accounts beside them.
+
+An account that already has entries posted to it cannot be deleted either.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Do I need to set this up before using the rest of the module?">
-    No — a default chart of accounts is created automatically for every tenant. You only need this page if you want to add a custom account (e.g. a specific expense category) or override where a particular product/category posts.
+  <Accordion title="Do I need to set this up before using the module?">
+    No. The starter chart appears automatically the first time a document posts. You only come here to add your own accounts.
   </Accordion>
   <Accordion title="What is GR/IR Clearing?">
-    A temporary holding account used between receiving goods and being billed for them — see [Purchase Invoices](/retail/purchase-invoices) for a full explanation.
+    An older holding account. Goods Receipts used to put stock on the books before the supplier's bill arrived. Today stock and the amount you owe are recorded when the **supplier's invoice** is submitted, so this account is only used for older receipts. See [Purchase Invoices](/retail/purchase-invoices).
   </Accordion>
-  <Accordion title="Can I bulk-import a custom chart of accounts?">
-    Yes — see [Importing Data](/retail/importing-data). Parent accounts must already exist (or appear earlier in the same file) before a child account referencing them can be imported.
+  <Accordion title="Can I send one product's sales to a different account?">
+    Yes. Set a **Sales account** on the product's [Stock Profile](/retail/stock-profile). Otherwise the category's income account is used, then Sales Income.
+  </Accordion>
+  <Accordion title="Can I import my own chart of accounts?">
+    Yes. See [Importing Data](/retail/importing-data). A parent account must already exist before a child account can name it.
   </Accordion>
 </AccordionGroup>
 
@@ -59,7 +135,7 @@ The **Chart of Accounts** is the list of every account your business's money and
 
 <CardGroup cols={2}>
   <Card title="Journal Entries" icon="notebook-pen" href="/retail/journal-entries">Post directly to any account</Card>
-  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">See GR/IR Clearing in action</Card>
-  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Override a product's sales/purchase account</Card>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">See which accounts a sale posts to</Card>
+  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Override a product's sales account</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

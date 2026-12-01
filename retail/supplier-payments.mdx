@@ -1,0 +1,252 @@
+---
+title: "Supplier Payments"
+description: "Pay a supplier and clear their unpaid invoices. Covers part payments, early-payment discounts, paying ahead (advances), applying an advance later, every field and statuses."
+---
+
+A **Supplier Payment** records money you paid to a supplier and says which of their unpaid invoices it clears. Use it every time you pay a bill: by bank transfer, cash, cheque or card. Submitting it lowers what you owe that supplier.
+
+<Note>
+  The menu is **Inventory → Procurement → Supplier Payments**. It is step 5 of 6.
+
+  [Purchase Order](/retail/purchase-orders) → [Goods Receipt](/retail/goods-receipts) → [Purchase Invoice](/retail/purchase-invoices) → [Purchase Return](/retail/purchase-returns) → **Supplier Payment** (this page) → [Supplier Statement](/retail/supplier-statements)
+
+  Money you **receive from customers** is recorded on [Payments](/retail/payments), not here.
+</Note>
+
+## Key words
+
+| Word | Plain meaning |
+|------|---------------|
+| **Still owed** | What is left to pay on an invoice: its total, less payments matched to it, less returns made against it. |
+| **Clear** (or **match**) | Say that a payment pays an invoice, wholly or in part. |
+| **Discount taken** | Money the supplier knocks off for paying early. It is not cash. It clears the invoice on top of what you pay. |
+| **Advance** | Money you paid that is not matched to any invoice yet. It stays as credit with the supplier. |
+| **Applying an advance** | Matching that credit to invoices later. Your balance with the supplier does not change. |
+
+## A worked example: one payment, two invoices
+
+*Sunrise Cafe owes Golden Mill two invoices.*
+
+| Invoice | Supplier inv. no. | Date | Due | Invoice total | Still owed |
+|---------|-------------------|------|-----|---------------|------------|
+| PINV-00001 | GM-7710 | 5 Dec | 4 Jan | 947.55 | **781.15** (after a 166.40 return) |
+| PINV-00009 | GM-7802 | 20 Dec | 19 Jan | 500.00 | **500.00** |
+
+**Total balance owed: 1,281.15.**
+
+You pay **900.00** by bank transfer. You pick **Bank Transfer** as the **Payment method** and type **900.00** as the **Amount paid**. The system spreads it over the oldest invoices first:
+
+| Invoice | Pay now |
+|---------|---------|
+| PINV-00001 | 781.15 (cleared in full) |
+| PINV-00009 | 118.85 (part paid) |
+| **Applied to invoices** | **900.00** |
+
+| Tile | Value |
+|------|-------|
+| Total balance owed | 1,281.15 |
+| Payment amount | 900.00 |
+| Applied to invoices | 900.00 |
+| Unapplied (kept as advance) | 0.00 |
+| **Balance after** | **381.15** |
+
+You press **Submit payment**. It becomes **PAY-00001**. PINV-00001 shows **Paid**. PINV-00009 shows **Part paid** with **381.15** still owed.
+
+## Example: an early-payment discount
+
+*Golden Mill gives 2% off if you pay within 10 days. You only want to clear PINV-00001, which still owes 781.15. 2% of 781.15 is 15.62.*
+
+| Field | You type |
+|-------|----------|
+| **Amount paid** | 765.53 |
+| **Discount taken** | 15.62 |
+
+Cash paid 765.53 plus the discount 15.62 clears **781.15**, so PINV-00001 is paid in full. Only 765.53 leaves your bank.
+
+<Accordion title="What the accounts see (for your accountant)">
+  | Account | Debit | Credit |
+  |---------|-------|--------|
+  | Accounts Payable | 781.15 | |
+  | Bank (the cash or bank account of the payment method) | | 765.53 |
+  | Discount Received | | 15.62 |
+
+  If no Discount Received account is set up, the discount goes to Round Off.
+</Accordion>
+
+<Warning>
+  With a discount, the invoices you tick must add up to **exactly** the cash paid **plus** the discount. The screen warns you: *"With a discount, the invoices must be cleared by exactly payment + discount (781.15). Matched: 700.00."*
+</Warning>
+
+## Example: paying ahead, then applying the advance
+
+*Sunrise Cafe pays Golden Mill **1,000.00** when only PINV-00001 (781.15) is owed.*
+
+| Tile | Value |
+|------|-------|
+| Payment amount | 1,000.00 |
+| Applied to invoices | 781.15 |
+| **Unapplied (kept as advance)** | **218.85** |
+
+The payment is saved with 218.85 as an **Advance** (green badge in the list). On the supplier's account it shows as **Paid ahead**.
+
+Next month Golden Mill sends **PINV-00015** for 500.00. Open **Supplier Payments → New supplier payment**, choose Golden Mill, and you see **Advances already paid to this supplier**: *PAY-00002 · unapplied 218.85*. Click **Apply to invoices**. The advance clears 218.85 of PINV-00015, oldest invoice first. **281.15** is still owed. You can pay that with a new payment.
+
+You can also open the saved payment and click **Apply advance to invoices (218.85)**.
+
+## Make a payment
+
+<Steps>
+  <Step title="Start the payment">Go to **Inventory → Procurement → Supplier Payments** and click **New supplier payment**. Or click **Pay** on an invoice, or **Pay supplier** on a supplier statement. The supplier and invoice are then ticked for you.</Step>
+  <Step title="Choose the supplier">Pick the **Supplier**. Their unpaid invoices appear below, oldest due first.</Step>
+  <Step title="Fill the payment details">Choose the **Payment date** and **Payment method**. Add a **Reference no.** such as the bank transfer number.</Step>
+  <Step title="Say how much">Either type the **Amount paid**, and it spreads over the oldest invoices. Or tick the invoices you want to pay and the amount fills in. You can also type a different **Pay now** amount for any invoice.</Step>
+  <Step title="Add a discount if the supplier gave one">Type the **Discount taken**.</Step>
+  <Step title="Check the tiles">Look at **Applied to invoices**, **Unapplied (kept as advance)** and **Balance after**.</Step>
+  <Step title="Submit">Click **Submit payment**. **Save draft** keeps it without moving any money.</Step>
+</Steps>
+
+## How the amounts behave
+
+| You do this | What the screen does |
+|-------------|----------------------|
+| Type an **Amount paid** | Spreads it over the oldest invoices first, never more than each still owes. If you have ticked invoices, only those. |
+| Tick an invoice | Fills **Pay now** with its full balance and sets **Amount paid** to match, less any discount. |
+| Type a **Pay now** amount | The **Amount paid** becomes the total of the invoice amounts, less any discount. |
+| Click **Apply oldest first** | Spreads the amount plus discount over all unpaid invoices, oldest first. |
+| Pay more than is owed | The extra is **not lost**. It stays as an **Advance**. |
+| Change the supplier | Clears the amounts and shows the new supplier's invoices. |
+
+## The Supplier Payment screen: every field
+
+### Payment details
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Supplier** | Yes | Who you are paying. Only suppliers are listed. |
+| **Payment date** | Yes | The day you paid. Starts as today. |
+| **Payment method** | Yes | How you paid: Cash, Bank Transfer and so on. These are your payment types. The method's own cash or bank account is used in the accounts. A method with no cash or bank account set up will fail at submit. |
+| **Reference no.** | No | A transfer number, receipt number or similar. Shows in the list. |
+| **Amount paid** | Yes | The cash that actually leaves you. Must be more than zero. |
+| **Discount taken** | No | An early-payment discount. Not cash. Cleared on top of the amount you pay. Only supplier payments can have one. |
+| **Cheque bank** | No | Appears only when the payment method's name contains *cheque* or *check*. |
+| **Cheque date** | No | Same. The date on the cheque. |
+| **Remarks** | No | Any note. |
+
+### The five tiles
+
+| Tile | What it means |
+|------|---------------|
+| **Total balance owed** | Everything you owe this supplier right now, after taking off any credit you hold with them. |
+| **Payment amount** | The **Amount paid**. |
+| **Applied to invoices** | How much is matched to invoices. Includes the discount, and then reads **Applied (incl. 15.62 discount)**. |
+| **Unapplied (kept as advance)** | What is not matched to any invoice. Turns green when more than zero. |
+| **Balance after** | What you would still owe after this payment. Green if it goes below zero (you would have paid ahead). |
+
+### Unpaid invoices table
+
+| Column | What it means |
+|--------|---------------|
+| **Tick box** | Pay this invoice in full. The header box selects all. |
+| **Invoice** | Your invoice number (PINV-). |
+| **Supplier invoice no.** | The number printed on the supplier's own invoice. |
+| **Date** | The invoice date. |
+| **Due** | The due date. A late invoice shows how many days overdue (for example *12d overdue*) in red. |
+| **Invoice total** | The grand total of the invoice. |
+| **Still owed** | What is left on it. |
+| **Pay now** | How much of this payment goes to this invoice. You can type here. |
+
+Under the table: *"No unpaid invoices. A payment now is kept as an advance with this supplier."* appears when there is nothing to pay.
+
+### Advances already paid to this supplier
+
+Shown above the table when you have unapplied credit. Each line gives the payment number, date and unapplied amount, with an **Apply to invoices** button. Tick invoices first to choose which ones, or it clears the oldest first. **Your balance does not change.**
+
+### Bottom bar
+
+| Item | What it means |
+|------|---------------|
+| **Paid** | The Amount paid. |
+| **Discount** | The Discount taken. |
+| **Cleared on invoices** | Total matched to invoices. |
+| **Advance** | What stays unmatched. |
+
+## Rules the system checks
+
+| Rule | What the screen or server says |
+|------|--------------------------------|
+| Matched invoices cannot exceed payment plus discount | "Invoices are cleared by … which is more than payment + discount" |
+| With a discount, matched must equal payment plus discount exactly | "With a discount, the invoices must be cleared by exactly payment + discount" |
+| An invoice cannot be cleared by more than it still owes | "An invoice is cleared by more than it still owes." |
+| Supplier, payment method and an amount above zero are needed | "Pick a supplier", "Pick how you are paying", "Enter the amount you are paying." |
+| Only submitted invoices of that supplier can be paid | The payment is refused |
+| Foreign-currency invoices cannot be paid here | They do not appear on this page. It works in your base currency only. |
+
+## Statuses and what you can do
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Draft** | Saved but not paid. No money has moved. It shows a temporary `DRAFT-` number. | Edit, **Save draft**, **Submit payment**. |
+| **Submitted** | The payment is real and has its **PAY-** number. | **Print / Preview**, **Apply advance to invoices** (if some is unmatched), **Cancel payment**. |
+| **Cancelled** | The payment is undone. The invoices it paid become unpaid again. | Nothing. |
+
+<Note>
+  A submitted payment can no longer be edited. Click **Cancel payment**, type a **reason**, and make a new one.
+</Note>
+
+A submitted payment opens read-only. It lists **Invoices this payment cleared** with **Invoice**, **Supplier invoice no.**, **Date** and **Cleared**. If nothing was matched it says *"Not matched to any invoice. The whole payment stays as an advance with the supplier."*
+
+## The Supplier Payments list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The payment number. Click to open. |
+| **Date** | The payment date. |
+| **Supplier** | Who you paid. |
+| **Reference** | Your reference number, or `—`. |
+| **Amount** | The cash paid. |
+| **Discount** | The early-payment discount, or `—`. |
+| **Applied** | How much is matched to invoices (cash plus discount). |
+| **Advance** | What is left unmatched. Shows a green **Advance** badge. Not shown on a cancelled payment. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+The **⋯** menu on each row has **View** and **Print**.
+
+### Filters
+
+- **Search**: by document number.
+- **Status**: Draft, Submitted, Cancelled.
+- **Date range**: from and to.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I paid more than I owe. Is that a problem?">
+    No. The extra stays as an **Advance** on the supplier's account. Match it to a later invoice with **Apply to invoices**.
+  </Accordion>
+  <Accordion title="I paid the wrong amount.">
+    Cancel the payment with a reason and make a new one. The invoices become unpaid again until you do.
+  </Accordion>
+  <Accordion title="How do I pay several invoices at once?">
+    Tick them, or type one **Amount paid** and let it spread oldest first. You can type a different **Pay now** per invoice.
+  </Accordion>
+  <Accordion title="Where does the discount show up?">
+    On [Supplier Statements](/retail/supplier-statements), the payment line shows *discount* in its details, and the summary has a **Discount taken** tile.
+  </Accordion>
+  <Accordion title="Why is my payment method refused?">
+    The payment type has no cash or bank account set up. Ask your accountant or administrator to set it on the payment type.
+  </Accordion>
+  <Accordion title="Can I pay an invoice that has been returned in part?">
+    Yes. Only what is **still owed** after the return can be paid. A return lowers the balance first.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">The bills you are paying</Card>
+  <Card title="Purchase Returns" icon="undo-2" href="/retail/purchase-returns">Returns lower what you owe</Card>
+  <Card title="Supplier Statements" icon="scroll-text" href="/retail/supplier-statements">See the payment on the supplier's account</Card>
+  <Card title="Payments (customers)" icon="wallet" href="/retail/payments">Money received from customers</Card>
+  <Card title="Parties" icon="contact" href="/retail/party">Payment terms for each supplier</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Where the buying flow starts</Card>
+</CardGroup>

@@ -1,63 +1,84 @@
 ---
 title: "Units of Measure"
-description: "Define the units your stock is counted in — kilograms, pieces, boxes, and more."
+description: "Define the units your stock is counted in: pieces, kilograms, litres, boxes. Includes a worked example, every field explained, and what you can and cannot change once a unit is in use."
 ---
 
-A **Unit of Measure (UOM)** defines how a product's quantity is counted — `Kilogram`, `Piece`, `Box`, `Litre`, and so on. Every stock-tracked product needs a UOM assigned on its [Stock Profile](/retail/stock-profile), and every line on a Purchase Order, Goods Receipt, or Invoice records its quantity in a UOM. Get your core units set up once, before you start tracking stock.
+A **Unit of Measure (UOM)** is how you count a product: **Piece**, **Kilogram**, **Litre**, **Box**. Every product you track in stock needs a unit on its [Stock Profile](/retail/stock-profile). Every line on a purchase or sales document records its quantity in a unit.
 
-<Frame>
-  <img src="/images/retail-uom.png" alt="Units of Measure list showing Kilogram, Piece, and Box" />
-</Frame>
-
-## UOM Fields
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Code** | Yes | Short unique identifier, e.g. `KG`, `PCS`, `BOX`. Used in imports and internal references |
-| **Name** | Yes | Display name shown throughout the app, e.g. `Kilogram` |
-| **Allow Fraction** | No | Turn on for units that can be counted in decimals (e.g. `1.5 kg`). Turn off for units always counted as whole numbers (e.g. you can't sell `2.5 pieces`) |
-| **Active** | No | Inactive units are hidden from new document forms but existing documents that used them are unaffected |
+Set up your few core units **once**, before you start tracking stock.
 
 <Tip>
-  Keep your UOM list short and reusable — most businesses only need 3-5 (e.g. `Piece`, `Kilogram`, `Box`, `Litre`). You don't need a separate UOM per product.
+  Keep the list short and reusable. Most shops need only 3 to 5 units. You do not need a separate unit for each product.
 </Tip>
 
-## Create a UOM
+## Worked example
+
+*Sunrise Cafe sells coffee beans and takes delivery in sacks.*
+
+| Code | Name | Allow fractions |
+|------|------|-----------------|
+| PCS | Piece | off (you cannot sell 2.5 cups) |
+| KG | Kilogram | on (1.5 kg is fine) |
+| L | Litre | on |
+| BOX | Box | off |
+
+On the bean's Stock Profile the **Stock UOM** is **KG**. Beans are bought in 5 kg sacks, so the **Purchase UOM** is a unit called **SACK** with a conversion factor of **5**. See [Stock Profile](/retail/stock-profile).
+
+## Create a unit
 
 <Steps>
-  <Step title="Go to Retail → Units of Measure">
-    Under the Retail — Masters section in the sidebar.
-  </Step>
-  <Step title="Click New UOM">
-    Enter a Code and Name.
-  </Step>
-  <Step title="Set Allow Fraction">
-    Turn it on if this unit can be counted in fractions (weight-based units usually can; countable-item units usually can't).
-  </Step>
-  <Step title="Save">
-    The UOM is immediately available on every Stock Profile and document form.
-  </Step>
+  <Step title="Open Units of Measure">Go to **Inventory → Units of Measure** and click **New UOM**.</Step>
+  <Step title="Enter the code and name">For example **KG** and **Kilogram**.</Step>
+  <Step title="Choose Allow fractions">On for weights and volumes. Off for things you count whole.</Step>
+  <Step title="Create">Click **Create**. The page stays open on the new unit. Click **Back** to return to the list.</Step>
 </Steps>
 
-## Frequently Asked Questions
+## Unit fields
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Code** | Yes | A short unique code such as KG or PCS. Up to 32 characters. Codes are unique even if the capital letters differ ("kg" and "KG" are the same), and a code used by a deleted unit cannot be reused. |
+| **Name** | Yes | The name shown in pickers, for example "Kilogram". Up to 120 characters. |
+| **Allow fractions** | No | On (default): quantities like 1.5 are allowed. Off: whole numbers only. |
+| **Active** | No | On by default. Turn off to hide a unit from new documents without touching old ones. |
+
+<Warning>
+  Once a unit is used by a stock profile, invoice, purchase order or receipt, you **cannot switch it to whole numbers only**, because quantities already recorded may have decimals. Create a new unit instead.
+</Warning>
+
+## The Units of Measure list
+
+| Column | What it means |
+|--------|---------------|
+| **Code** | The unit code. |
+| **Name** | The unit name. |
+| **Fractions** | **Allowed**, or "Whole units only". |
+| **Status** | **Active** or **Inactive**. |
+
+Search, filter by **Status**, switch on **Deleted** to see and **Restore** deleted units, or use **Import** (with its history button) to add many from a CSV file. The **⋯** menu has **Edit** and **Delete**.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Can I have a 'purchase UOM' different from the 'stock UOM'?">
-    Yes — a product's Stock Profile has a separate `Purchase UOM` field with a `Conversion Factor`, so you can buy in cases but track/sell in individual pieces. See [Stock Profile](/retail/stock-profile) for details.
+  <Accordion title="Can I buy in one unit and sell in another?">
+    Yes. A product's Stock Profile has a **Purchase UOM** and a **Selling UOM**, each with a conversion factor. For example buy by the carton of 24 and stock and sell by the piece. See [Stock Profile](/retail/stock-profile).
   </Accordion>
-  <Accordion title="What happens if I delete a UOM that's in use?">
-    The system blocks deleting a UOM that's referenced by any Stock Profile or document — deactivate it instead (set Active to off) so it stops appearing for new documents without breaking historical records.
+  <Accordion title="Can I delete a unit that is in use?">
+    No. The message says what uses it, such as "3 stock profiles, 2 invoices". Turn **Active** off instead. It stops appearing for new documents and old records stay correct.
   </Accordion>
-  <Accordion title="Can I bulk-import my UOM list?">
-    Yes — see [Importing Data](/retail/importing-data) for the generic CSV import flow, which UOM supports.
+  <Accordion title="Can I change a product's unit later?">
+    Not once the product has stock movements. All quantities and costs already recorded are in that unit. Create a new product with the right unit instead.
+  </Accordion>
+  <Accordion title="Can I import my units?">
+    Yes. See [Importing Data](/retail/importing-data). Or import products with a **Stock UOM Code** column and any missing unit is created for you.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Assign a UOM to each product</Card>
-  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">UOM appears on every purchase line</Card>
-  <Card title="Importing Data" icon="upload" href="/retail/importing-data">Bulk-import your UOM list</Card>
+  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Give each product a unit</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Units appear on every purchase line</Card>
+  <Card title="Importing Data" icon="upload" href="/retail/importing-data">Bulk-import your units</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

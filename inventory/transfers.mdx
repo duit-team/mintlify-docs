@@ -1,30 +1,184 @@
 ---
 title: "Transfers"
-description: "Request, send and receive stock between locations, so nothing appears at an outlet that did not arrive."
+description: "Move stock between locations in steps (request, send, receive) so nothing appears at an outlet that did not really arrive."
 ---
 
-A transfer moves stock in two steps, each confirmed by the people who hold the stock.
+A **transfer** moves stock from one location to another, for example from your central kitchen to an outlet. It happens in steps, and each step is confirmed by the people who hold the stock. Stock leaves the sender when it is **sent**, travels as **in transit**, and only appears at the outlet when the outlet **confirms what actually arrived**. If less arrived, the difference is recorded as a loss with a reason, so no stock appears or disappears without a trace.
+
+<Note>
+  Moving stock between two places on the same day, with no confirmation? Use [Instant Transfers](/retail/stock-transfers) instead. This guide is about **Inventory → Transfers**, which shows request, send and receive transfers only.
+</Note>
+
+## The three steps
 
 <Steps>
-  <Step title="Request (optional)">An outlet raises a request for what it needs. Nothing moves.</Step>
-  <Step title="Send">The supplying warehouse or kitchen sends it. The stock **leaves the source and is in transit**. The quantity may differ from the request.</Step>
-  <Step title="Receive">The outlet enters what actually arrived. Only then does the stock appear at the outlet.</Step>
+  <Step title="Request (optional)">An outlet raises a request for what it needs. **Nothing moves.** The status is **Requested**.</Step>
+  <Step title="Send">The supplying warehouse or kitchen sends the stock. It **leaves the sender now** and is **in transit**. The status is **Sent**.</Step>
+  <Step title="Receive">The receiving outlet enters what actually arrived. Only then does the stock appear there. The status is **Received**.</Step>
 </Steps>
 
-## Short deliveries
+You can skip the request. A supplier can create a transfer directly (status **Draft**) and then send it.
 
-If less arrived than was sent, choose a reason: **damaged**, **lost**, **short shipped** or **other**. The missing quantity is written off as a transit loss at the cost it left at, so no value appears or disappears.
+## A worked example
 
-You cannot receive more than was sent.
+*Sunrise's **Central Kitchen** supplies the **Downtown Outlet**. On Monday the outlet needs buns and sauce.*
+
+**1. Request.** The Downtown manager clicks **New transfer / request**:
+
+| Field | Value |
+|-------|-------|
+| From (supplies the stock) | Central Kitchen |
+| To (receives it) | Downtown Outlet |
+| This is a request | On |
+| Items | Burger Bun **40** pcs, Special Sauce **2000** ml |
+
+Status: **Requested**. Stock has not moved.
+
+**2. Send.** The Central Kitchen opens the request and clicks **Send**, then **Send stock**. The 40 buns and 2,000 ml of sauce leave the kitchen's stock. They are valued at the cost they had there (buns at 0.50 each). Status: **Sent**.
+
+**3. Receive.** The driver arrives. Downtown counts: **38 buns** (2 were crushed) and all the sauce. The manager clicks **Receive**:
+
+| Item | Sent | Received | Why short? |
+|------|------|----------|------------|
+| Burger Bun | 40 pcs | **38** | damaged |
+| Special Sauce | 2000 ml | 2000 | not needed |
+
+The manager clicks **Confirm receipt**. Result:
+
+- Downtown's stock goes up by 38 buns and 2,000 ml of sauce, at the **same cost** they left at (38 × 0.50 = 19.00 for the buns).
+- The 2 missing buns (value 1.00) are written off as a **transit loss** with the reason *damaged*.
+- The list shows *Burger Bun × 38 pcs (−2 damaged)*.
+
+## Create a transfer or a request
+
+<Steps>
+  <Step title="Open Transfers">Go to **Inventory → Transfers** and click **New transfer / request**.</Step>
+  <Step title="Choose the two locations">Pick **From** (who supplies) and **To** (who receives).</Step>
+  <Step title="Choose request or transfer">Turn on **This is a request** if the outlet is asking for stock. Leave it off if the supplier is creating the transfer.</Step>
+  <Step title="Add the items">Search each item and type the quantity. Click **Add line** for more.</Step>
+  <Step title="Create">Click **Create**. Nothing has moved yet.</Step>
+</Steps>
+
+### Every field
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **From (supplies the stock)** | Yes | The location the stock leaves. |
+| **To (receives it)** | Yes | The location that receives it. Must be **different** from From. |
+| **This is a request** | No | Off by default. On = raised by the receiving outlet for the supplier to send. The status starts as **Requested** instead of **Draft**. |
+| **Notes** | No | Anything useful, such as *for Friday's event*. |
+| **Item (search box)** | Yes, at least one line | Only stock-tracked items are offered. |
+| **Qty** | Yes | How much, in the item's stock unit (shown next to the box). Above zero. |
+| **Add line** / bin icon | n/a | Add or remove a line. The same item cannot appear twice: combine the quantities. |
+
+The transfer is dated **today**. Its number starts with **TRF**.
+
+## Send
+
+On a **Draft** or **Requested** transfer, click **Send**, then **Send stock** to confirm. The stock leaves the supplying location now and stays in transit.
+
+- **Only what the sender holds can be sent.** If the sending location does not have enough, the send is refused.
+- **Only people at the sending location** can send.
+- From this screen, Send sends the quantities on the transfer. To send a different amount, cancel the request and create a new transfer with the right quantities.
+
+## Receive
+
+On a **Sent** transfer, click **Receive**. A box opens with one row per item, showing what was sent.
+
+| Part of the box | What it means |
+|-----------------|---------------|
+| **Item name and "sent n unit"** | What the sender sent. |
+| **Received quantity** | What actually arrived. It starts equal to what was sent. Change it if less arrived. Type 0 if none arrived. |
+| **Why short?** | Appears only when you enter less than was sent. You **must** choose a reason before you can confirm. |
+| **Confirm receipt** | Posts the receipt. |
+
+Loss reasons: **damaged**, **lost**, **short shipped**, **other**.
+
+- You **cannot receive more than was sent**. The system refuses it, because that would create stock from nothing.
+- **Only people at the receiving location** can confirm.
+- If you leave a short line without a reason, the screen says *Burger Bun is short - say why* (with your item name).
+
+## What the shortage does to your stock value
+
+The value is always kept in balance:
+
+*Sent value = received value + loss value*
+
+The outlet receives stock at exactly the cost it left the sender. The missing quantity is written off as a transit loss at that same cost. No value appears or disappears.
+
+## The Transfers list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The transfer number. |
+| **Date** | The date it was created. |
+| **From** | The supplying location. |
+| **To** | The receiving location. |
+| **Items** | A summary such as *Burger Bun × 38 pcs (−2 damaged)*. The text is clipped if long; hover to read it all. |
+| **Status** | The status tag. See below. |
+| **Send / Receive / Cancel** | Actions that appear only when they are allowed for that status. |
+
+The list is newest first and has page controls. It has no filters.
+
+## Statuses and what each allows
+
+| Status | What it means | Send | Receive | Cancel |
+|--------|---------------|:----:|:-------:|:------:|
+| **Requested** | An outlet asked for stock. Nothing has moved. | Yes | No | Yes |
+| **Draft** | Created by the supplier. Nothing has moved. | Yes | No | Yes |
+| **Sent** | Stock left the sender and is in transit. | No | Yes | Yes |
+| **Received** | The outlet confirmed. Stock is at the outlet. | No | No | No |
+| **Cancelled** | The transfer was stopped. | No | No | No |
+
+### Cancel
+
+Click **Cancel** and give a reason.
+
+- Cancelling a **Requested** or **Draft** transfer just closes it. Nothing had moved.
+- Cancelling a **Sent** transfer puts the stock **back at the sender**, at the cost it left at.
+- A **Received** transfer **cannot** be cancelled. If it was a mistake, move the stock back with a new transfer.
+
+## Stuck in transit
+
+A transfer that is still **Sent** after **3 days** is flagged on [Stock Insights](/inventory/usage-and-exceptions) under **Problems to fix** as *Transfers stuck in transit*. Open it and either receive it or cancel it.
 
 ## Who can do what
 
-- Only people at the **supplying** location can send.
-- Only people at the **receiving** location can confirm receipt.
-- Someone limited to specific locations sees a transfer if either end is theirs.
+| Action | Who |
+|--------|-----|
+| **Create** a transfer or request | A person who can use **either** location, with the Create permission |
+| **Send** | A person at the **supplying** location, with the Send permission |
+| **Receive** | A person at the **receiving** location, with the Receive permission |
+| **Cancel** | A person with the Cancel permission and access to either location |
+| **See** a transfer | A person limited to certain locations sees it if **either** end is theirs |
 
-A transfer still in transit after three days is flagged on the [exceptions list](/inventory/usage-and-exceptions).
+If a button is missing, ask your administrator to give your role the permission, and check that you have access to the right location.
 
-<Note>
-  The older single-step [Stock Transfers](/retail/stock-transfers) still exist and move stock instantly. Use this two-step flow when stock needs to be confirmed on arrival.
-</Note>
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to raise a request first?">
+    No. A request is optional. The supplier can create a transfer directly and send it.
+  </Accordion>
+  <Accordion title="The stock left but the outlet does not see it. Is it lost?">
+    No. It is **in transit**. It appears at the outlet only after someone there clicks **Receive** and **Confirm receipt**.
+  </Accordion>
+  <Accordion title="What if more arrived than we sent?">
+    You cannot enter more than was sent. Fix the sender's count with a [Stock Adjustment](/retail/stock-adjustments) or raise a new transfer for the extra.
+  </Accordion>
+  <Accordion title="Why was my send refused?">
+    The sending location does not hold enough of an item. Receive stock first, or send less. Sending never takes stock below zero, even if the location allows negative stock for sales.
+  </Accordion>
+  <Accordion title="Why doesn't Transfers show my old transfers?">
+    This screen lists only request, send and receive transfers. Older one-step moves are under [Instant Transfers](/retail/stock-transfers).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Make a Batch" icon="boxes" href="/inventory/production">Cook at the central kitchen, then transfer</Card>
+  <Card title="Stock Insights" icon="line-chart" href="/inventory/usage-and-exceptions">Find stuck transfers</Card>
+  <Card title="Instant Transfers" icon="repeat" href="/retail/stock-transfers">Same-day moves with no confirmation</Card>
+  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">See stock at each location</Card>
+</CardGroup>

@@ -1,0 +1,89 @@
+---
+title: "Build Kits"
+description: "Record kits you built ahead of time: the parts go down in stock and the finished kits go up, at exactly what the parts cost."
+---
+
+Use **Build Kits** when you assemble many kits **before** they are sold, for example 50 gift boxes before a festival. The system takes the parts out of stock and puts the finished kits in, valued at the real cost of the parts. You never type a cost.
+
+<Note>
+  Restaurants call this **Make a Batch** (a sauce, a pot of rice made ahead). It is the same feature with different words.
+</Note>
+
+## Example
+
+*Lotus Gifts builds **50 Gift Boxes** on Monday. One box = 1 soap + 1 candle + 50 cm ribbon.*
+
+| Before | | After you record the batch | |
+|--------|---|----------------------------|---|
+| Soap | 200 | Soap | **150** |
+| Candle | 120 | Candle | **70** |
+| Ribbon | 3,000 cm | Ribbon | **500 cm** |
+| Gift Box | 0 | Gift Box | **50** |
+
+If a soap costs 3.00, a candle 6.00 and the ribbon 0.01 per cm, each box costs 3.00 + 6.00 + 0.50 = **9.50**. The 50 boxes go into stock at 9.50 each.
+
+When one box is later sold, the system takes **one finished Gift Box** from stock, not its parts again.
+
+## Before you start
+
+1. The item needs a [Product Kit](/retail/product-kits) with **How it is made = Built in advance**.
+2. Its parts must be in stock at the location you build in.
+
+## Record a batch
+
+<Steps>
+  <Step title="Open Build Kits">Go to **Inventory → Build Kits** and click **Record batch**.</Step>
+  <Step title="Fill in the form">Choose where you built it, which kit, and how many.</Step>
+  <Step title="Save">The parts go down and the kits go up straight away.</Step>
+</Steps>
+
+## Every field
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **Kitchen / outlet** | Yes | The location where the kits were built. A warehouse can only store and ship, so it is not offered. |
+| **Item** | Yes | The kit you built. Only kits set to **Built in advance** that have a parts list are shown. |
+| **Quantity made** | Yes | How many you built, in the kit's stock unit. For a batch kit made in ml or g, use that unit (5000 for 5 L). |
+| **Notes** | No | Anything to remember, such as *festival order*. |
+
+## The Build Kits list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The number of the batch record. |
+| **Date** | The date the batch was recorded. |
+| **Location** | Where it was built. |
+| **Item made** | The kit built. |
+| **Made** | How many were built. |
+| **Cost** | Total cost of the parts used. |
+| **Unit cost** | Cost of one kit (Cost ÷ Made). |
+| **Status** | Submitted or Cancelled. A submitted batch has a **Cancel** action. |
+
+## Cancelling a batch
+
+Cancel a batch if you recorded it by mistake. The parts go back into stock and the finished kits are removed.
+
+<Warning>
+  A cancel is **refused** if some of the built kits have already been sold, wasted or moved. They cannot be taken out of stock twice. Fix that first, or record an adjustment.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to use Build Kits?">
+    No. If you assemble kits only when a customer buys, choose **Put together when sold** on the kit and skip this screen.
+  </Accordion>
+  <Accordion title="A part was short when I built. What happens?">
+    That depends on whether your business allows negative stock. If it does not, the batch is refused with a message naming the short part: receive the stock first, or build fewer. If it does, the batch is recorded and the cost is settled at the price of the next purchase. Check [Stock Balances](/retail/stock-balances) either way.
+  </Accordion>
+  <Accordion title="Can a kit built in advance contain a kit put together when sold?">
+    Yes. The system looks inside it and takes the parts of the inner kit.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Product Kits" icon="boxes" href="/retail/product-kits">Write the parts list first</Card>
+  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">Count finished kits and parts</Card>
+</CardGroup>

@@ -1,61 +1,87 @@
 ---
 title: "Exchange Rates"
-description: "Set how many units of one currency equal one unit of another, as of a specific date."
+description: "Say how many units of one currency equal one unit of another on a date, so foreign-currency documents convert correctly. Includes a worked example and every field explained."
 ---
 
-An **Exchange Rate** says "1 unit of *From Currency* is worth this many units of *To Currency*, as of this date." When you create a document in a foreign currency (e.g. a Purchase Invoice in USD, but your base currency is MYR), the system looks up the most recent applicable rate and **locks it in at submit time** — so the amount posted to your accounting books is fixed and never silently changes later, even if you add a newer rate afterward.
+An **Exchange Rate** says: "1 unit of the **From currency** is worth this many units of the **To currency**, as of this date". When you make a document in a foreign currency, the system finds the right rate and **locks it** when you submit. After that the amount in your books never changes, even if you add a newer rate later.
 
-<Frame>
-  <img src="/images/retail-exchange-rate.png" alt="Exchange Rates list showing USD to MYR at 4.70" />
-</Frame>
+You only need this page if you deal in more than one currency. Add the currency on [Currencies](/retail/currency) first.
 
-## Exchange Rate Fields
+## Worked example
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **From Currency** | Yes | The currency being converted from, e.g. `USD` |
-| **To Currency** | Yes | The currency being converted to, e.g. `MYR` |
-| **Rate** | Yes | How many units of *To Currency* equal 1 unit of *From Currency*, e.g. `4.70` |
-| **As Of Date** | Yes | The date this rate takes effect |
+*Your base currency is MYR. You add these rates for USD:*
+
+| Pair | Rate | As of |
+|------|------|-------|
+| USD → MYR | 4.65 | 1 Nov |
+| USD → MYR | 4.70 | 1 Dec |
+
+| Document | Posting date | Rate used | 1,000.00 USD becomes |
+|----------|--------------|-----------|----------------------|
+| Purchase invoice A | 20 Nov | 4.65 (latest on or before 20 Nov) | 4,650.00 MYR |
+| Purchase invoice B | 5 Dec | 4.70 (latest on or before 5 Dec) | 4,700.00 MYR |
+
+If you pay invoice B later on a day when the rate is 4.75, the extra 50.00 MYR is posted automatically to the **FX Gain/Loss** account. You do not calculate it.
+
+## Create an exchange rate
+
+<Steps>
+  <Step title="Open Exchange Rates">Go to **Retail → Exchange Rates** and click **New rate**.</Step>
+  <Step title="Choose the pair">Pick the **From currency** (for example USD) and the **To currency** (your base currency, for example MYR).</Step>
+  <Step title="Enter the rate and date">Type the **Rate** and the **As of date**. The date starts as today.</Step>
+  <Step title="Create">Click **Create rate**. The page stays open on the rate. Click **Back** to return to the list.</Step>
+</Steps>
+
+## Exchange rate fields
+
+| Field | Required | What it means |
+|-------|----------|---------------|
+| **From currency** | Yes | The currency being converted, such as USD. Only currencies on your [Currencies](/retail/currency) list are offered. |
+| **To currency** | Yes | The currency it is converted into, normally your base currency such as MYR. |
+| **Rate** | Yes | How many units of the **To** currency equal **1** unit of the **From** currency, for example 4.70. Must be more than zero. Up to 8 decimals. |
+| **As of date** | Yes | The first date this rate applies. |
 
 <Warning>
-  Rates are **not automatically inverted**. Adding `USD → MYR` at `4.70` does **not** mean the system can figure out `MYR → USD` on its own (that would be `1 / 4.70`). If you ever create documents in both directions, add both rate rows explicitly.
+  Rates are **not turned around automatically**. A USD → MYR rate of 4.70 does not give you a MYR → USD rate. Foreign documents convert **into** your base currency, so add the rate in that direction. Add the reverse pair only if you need it.
 </Warning>
 
 <Tip>
-  When a document needs a rate, the system uses the **most recent rate on or before the document's posting date** — not necessarily the newest one in the list. Keep your rates up to date if you transact in foreign currency regularly, e.g. update weekly or daily.
+  The system uses the **most recent rate on or before the document's posting date**, not the newest rate in the list. Keep rates up to date if you trade often, for example weekly or daily.
 </Tip>
 
-## Create an Exchange Rate
+## The Exchange Rates list
 
-<Steps>
-  <Step title="Go to Retail → Exchange Rates">
-    Under Retail — Masters.
-  </Step>
-  <Step title="Click New Rate">
-    Choose From Currency, To Currency, the Rate, and the date it takes effect.
-  </Step>
-  <Step title="Save">
-    The rate is now available to any document posted on or after this date, until a newer rate is added.
-  </Step>
-</Steps>
+| Column | What it means |
+|--------|---------------|
+| **Pair** | From → To, such as USD → MYR. |
+| **Rate** | The rate. |
+| **As of** | The date it takes effect. |
 
-## Frequently Asked Questions
+This list has no search box. Switch on **Deleted** to see and **Restore** deleted rates. **Import** adds many rates from a CSV file. Each imported row **always creates a new rate** and never overwrites an old one (see [Importing Data](/retail/importing-data)). The **⋯** menu on a row has **Edit** and **Delete**.
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="What happens to a document's rate if I later add a newer exchange rate?">
-    Nothing — the rate is locked into the document at the moment it's submitted. Adding a new rate afterward only affects documents submitted after that point.
+  <Accordion title="What happens to a document if I add a newer rate later?">
+    Nothing. The rate is locked on the document when it is submitted. A new rate only affects documents submitted after that.
   </Accordion>
-  <Accordion title="Where does the currency gain/loss on payment show up?">
-    If a payment is made on a different date (and therefore a different rate) than the original invoice, the difference posts automatically to the **FX Gain/Loss** account — you don't need to calculate or post it manually. See [Payments](/retail/payments).
+  <Accordion title="Submit says no exchange rate was found.">
+    There is no rate for that currency pair dated on or before the document's posting date. Add one with an earlier or equal **As of date**.
+  </Accordion>
+  <Accordion title="Where does the currency gain or loss show up?">
+    When a payment's rate differs from the invoice's rate, the difference is posted to **FX Gain/Loss** automatically. See [Payments](/retail/payments).
+  </Accordion>
+  <Accordion title="Can I change a rate I entered wrongly?">
+    Yes, edit or delete it. Documents already submitted keep the rate they were locked with. Only later documents use the corrected rate.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Currencies" icon="coins" href="/retail/currency">Register the currency first</Card>
-  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">Create a foreign-currency invoice</Card>
+  <Card title="Currencies" icon="coins" href="/retail/currency">Add the currency first</Card>
   <Card title="Payments" icon="wallet" href="/retail/payments">See FX gain/loss on settlement</Card>
+  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">Create a foreign-currency invoice</Card>
+  <Card title="Importing Data" icon="upload" href="/retail/importing-data">Bulk-import rates</Card>
   <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
 </CardGroup>

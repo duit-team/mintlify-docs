@@ -1,0 +1,231 @@
+---
+title: "Supplier Statements"
+description: "See who you owe, how late each bill is, and a full account statement for any supplier. Covers the balances page, ageing, the statement, the outstanding tab and every column."
+---
+
+**Supplier Statements** answer the question every business owner asks: **"How much do I owe, to whom, and how late is it?"** One page lists every supplier you owe with the money sorted by age. Click a supplier to open their **statement**: every invoice, return and payment, with a running balance, and their **outstanding** invoices ready to pay.
+
+<Note>
+  The menu is **Inventory → Procurement → Supplier Statements**. It is step 6 of 6.
+
+  [Purchase Order](/retail/purchase-orders) → [Goods Receipt](/retail/goods-receipts) → [Purchase Invoice](/retail/purchase-invoices) → [Purchase Return](/retail/purchase-returns) → [Supplier Payment](/retail/supplier-payments) → **Supplier Statement** (this page)
+
+  Nothing on these pages is typed in. They are worked out from your submitted purchase invoices, returns and payments, so they are always up to date.
+</Note>
+
+## Key words
+
+| Word | Plain meaning |
+|------|---------------|
+| **Ageing** | Sorting what you owe by how late it is: not yet due, 1 to 30 days late, 31 to 60, 61 to 90, and over 90. Older money is more urgent. |
+| **Overdue** | The due date has passed and the invoice is not fully paid. |
+| **Current** | Owed, but not yet due. |
+| **Paid ahead** | Credit you hold with a supplier: payments not yet matched to an invoice, and returns bigger than what the invoice still owed. |
+| **Net** | What you owe, less any credit you hold. |
+| **Statement** | The full list of what happened on the supplier's account in a period: invoices, returns, payments. |
+
+Age is counted from each invoice's **due date**. If an invoice has no due date, its invoice date is used.
+
+## A worked example: the balances page
+
+*On 31 January, Sunrise Cafe opens **Supplier Statements**. The page is set **As of** 31 Jan.*
+
+| Supplier | Current | 1–30 | 31–60 | Total owed | Paid ahead | Net | Oldest overdue | Last payment |
+|----------|---------|------|-------|------------|------------|-----|----------------|--------------|
+| **Golden Mill** | — | 1,281.15 | — | 1,281.15 | — | **1,281.15** | 04 Jan, **27 days late** | 12 Dec |
+| **Bright Dairy** | 300.00 | — | 220.00 | 520.00 | — | **520.00** | 20 Dec, **42 days late** | 02 Jan |
+| **Fresh Packaging** | — | — | — | 0.00 | 218.85 | **−218.85** | — | 28 Jan |
+| **Total · 3 suppliers** | 300.00 | 1,281.15 | 220.00 | **1,801.15** | 218.85 | **1,582.30** | | |
+
+Reading it:
+
+- Golden Mill has two invoices, PINV-00001 (781.15) due 4 Jan and PINV-00009 (500.00) due 19 Jan. Both are late, 27 and 12 days. They fall in **1–30**.
+- Bright Dairy has 300.00 not yet due and 220.00 due on 20 Dec, which is 42 days late: **31–60**.
+- Fresh Packaging was paid ahead. You owe nothing, and hold **218.85** of credit, so the **Net** is minus 218.85.
+- At the top you would see **Total we owe 1,801.15**, **Overdue 1,501.15**, **Paid ahead 218.85**.
+
+Click **Golden Mill** to open the statement.
+
+## A worked example: one supplier's statement
+
+*Golden Mill's account, 1 Dec to 31 Dec. The earlier example: one invoice, one return, one payment with an early-payment discount.*
+
+| Date | Document | Type | Details | Debit | Credit | Balance |
+|------|----------|------|---------|-------|--------|---------|
+| 01 Dec | | | Opening balance | | | 0.00 |
+| 05 Dec | PINV-00001 | Invoice | Supplier inv GM-7710 · Due 04 Jan 2027 | 947.55 | | 947.55 |
+| 08 Dec | PRTN-00001 | Return | Return of PINV-00001 | | 166.40 | 781.15 |
+| 12 Dec | PAY-00004 | Payment | Bank Transfer · discount 15.62 · applied to PINV-00001 | | 781.15 | 0.00 |
+| 31 Dec | | | Closing balance | 947.55 | 947.55 | **0.00** |
+
+The summary tiles above the table:
+
+| Tile | Value |
+|------|-------|
+| Opening · 01 Dec | 0.00 |
+| Invoiced | + 947.55 |
+| Returned | − 166.40 |
+| Paid | − 765.53 |
+| Discount taken | − 15.62 |
+| **Closing · 31 Dec** | **0.00** |
+
+Check it: 0.00 + 947.55 − 166.40 − 765.53 − 15.62 = **0.00**. The payment line's credit (781.15) is the cash 765.53 plus the discount 15.62.
+
+**Debit** means "we owe more" (an invoice). **Credit** means "we owe less" (a payment, a discount or a return).
+
+## Open the pages
+
+<Steps>
+  <Step title="Open the balances page">Go to **Inventory → Procurement → Supplier Statements**. Choose the **As of** date if you do not want today.</Step>
+  <Step title="Find who matters">Use the quick filters (**Overdue**, **90+ days late**, **Paid ahead**) or the **Sort by** list to bring the biggest problems to the top.</Step>
+  <Step title="Open a supplier">Click a row, or **View details**. The **Supplier Statement** page opens.</Step>
+  <Step title="Choose a tab">**Account statement** shows what happened. **Outstanding** shows what is unpaid now.</Step>
+  <Step title="Pay">Click **Pay supplier** (or **Pay all** / **Pay selected** on the Outstanding tab). The payment screen opens with the supplier and invoices ready.</Step>
+</Steps>
+
+<Tip>
+  The same two panels also appear as tabs on a saved supplier's record under **Retail → Masters → Customers & Suppliers**: **Purchases**, **Payments**, **Supplier statement** and **Supplier outstanding**.
+</Tip>
+
+## The balances page: every control and column
+
+### Controls
+
+| Control | What it means |
+|---------|---------------|
+| **As of** | The date the figures are for. Defaults to today. Ageing is worked out as at this date. |
+| **Search supplier name or code…** | Narrows the list by name or supplier code. |
+| **Sort by** | **Most overdue (amount)** (default), **Longest late (days)**, **We owe the most**, **Name A–Z**. |
+| **Reset** | Clears the search, date and filters. Greyed out when nothing is set. |
+| **Export** | Downloads the rows on screen as a CSV file that opens in Excel. Only if you have the export permission. |
+| **Print** | Prints the page. |
+| **Quick filters** | **All suppliers**, **Overdue**, **90+ days late**, **Paid ahead**. Each shows how many suppliers match. |
+| **Age chips** | **Current**, **1–30 days**, **31–60 days**, **61–90 days**, **90+ days**, each with its amount. Click one to show only suppliers with money in that group. Click again, or **Show all ages**, to clear it. |
+
+<Note>
+  Your search, date, filter and sort are remembered in the page address. Open a supplier and press Back, and you return to the same view.
+</Note>
+
+### Summary
+
+| Item | What it means |
+|------|---------------|
+| **Total we owe** | Everything owed to the suppliers shown. |
+| **Overdue** | The part that is past its due date. Red when more than zero. |
+| **Paid ahead** | Credit you hold with suppliers. |
+| **Age bar** | A coloured bar of the five age groups. Green is not yet due. Amber to red is progressively later. |
+
+### The table
+
+| Column | What it means |
+|--------|---------------|
+| **Supplier** | Name, supplier code and a status badge. |
+| **Current**, **1–30**, **31–60**, **61–90**, **90+** | Money in each age group. Only groups that hold money are shown. |
+| **Total owed** | What you owe the supplier on invoices. |
+| **Paid ahead** | Credit you hold with them. |
+| **Net** | Total owed less Paid ahead. Negative means you are in credit. |
+| **Oldest overdue** | The due date of the oldest late invoice, and how many days late. |
+| **Last payment** | The date of your last payment to them and how many days ago, or **Never paid**. |
+| **View details** | Opens the supplier's statement. |
+| **Pay supplier** | Opens a new payment for that supplier. Only if you can create payments. |
+
+The bottom row adds up every column for the suppliers shown.
+
+### Status badges
+
+| Badge | What it means |
+|-------|---------------|
+| **On time** | Nothing is overdue. |
+| **Late 27d** (amber) | The oldest overdue invoice is 1 to 60 days late. |
+| **Late 75d** (red) | The oldest overdue invoice is more than 60 days late. |
+| **Paid ahead** | You owe nothing but hold credit. |
+
+## The supplier statement page
+
+The header shows the supplier's code, name and phone. The buttons are **Back**, **Supplier** (opens their record) and **Pay supplier**.
+
+### Account statement tab
+
+| Control | What it means |
+|---------|---------------|
+| **From** / **To** | The period. Starts as 1 January of this year to today. |
+| **This year** | Puts the dates back to 1 January through today. |
+| **Export** | Downloads the statement as CSV. Needs the export permission. |
+| **Print** | Opens a printable statement. |
+
+| Tile | What it means |
+|------|---------------|
+| **Opening** | What you owed at the start of the period. |
+| **Invoiced** | Purchase invoices in the period. |
+| **Returned** | Purchase returns in the period. |
+| **Paid** | Cash you paid in the period. Discounts are not counted here. |
+| **Discount taken** | Early-payment discounts in the period. |
+| **Closing** | What you owe at the end of the period. |
+
+| Column | What it means |
+|--------|---------------|
+| **Date** | The posting date. |
+| **Document** | The document number. Click it to open the invoice, return or payment. |
+| **Type** | **Invoice**, **Return** or **Payment**. |
+| **Details** | The supplier's invoice number and due date, or the payment method, any discount and which invoices it cleared (*applied to …* or *on account*). |
+| **Debit** | Adds to what you owe (an invoice). |
+| **Credit** | Takes off what you owe (a payment with its discount, or a return). |
+| **Balance** | What you owe after this line. **Minus means you have paid ahead.** |
+
+### Outstanding tab
+
+| Control or tile | What it means |
+|-----------------|---------------|
+| **As of** | The date the position is for. |
+| **Export** | CSV of the open invoices. |
+| **Pay all** / **Pay selected (amount)** | Opens a new payment. Tick invoices first to pay just those. |
+| **Overdue** | Unpaid and past due. Red when more than zero. |
+| **Not yet due** | Unpaid but not due yet. |
+| **Paid ahead (advance)** | Credit you hold. |
+| **We owe · date** | The net amount owed on that date. |
+
+| Column | What it means |
+|--------|---------------|
+| **Tick box** | Select the invoice for **Pay selected**. |
+| **Document** | Your invoice number. Click to open it. |
+| **Supplier inv. no** | The supplier's own invoice number. |
+| **Date** | The invoice date. |
+| **Due** | The due date (the invoice date if none). |
+| **Due days** | In words: how many days overdue, or due in a number of days. Red when overdue. |
+| **Total** | The invoice's grand total. |
+| **Paid** | Matched to payments. |
+| **Returned** | Taken off by purchase returns. |
+| **Balance** | Still owed. |
+
+Below the table, **Paid ahead** lists any payments not yet matched to an invoice, with how much of each is **unapplied**. Click the payment number to open it and apply it.
+
+## Good to know
+
+<AccordionGroup>
+  <Accordion title="Why is my statement missing some documents?">
+    These pages count **base-currency** documents only. A yellow note appears when foreign-currency invoices or payments were left out: *"2 foreign-currency documents are not included in these balances."*
+  </Accordion>
+  <Accordion title="Why can I not see Supplier Statements?">
+    You need the **Supplier Statement: View** permission. These pages are also not available to users who are limited to certain locations, because a payment to a supplier is not tied to one location.
+  </Accordion>
+  <Accordion title="Why is a supplier's Net a minus number?">
+    You hold credit with them: a payment that is not matched to an invoice (an advance), or a return bigger than what the invoice still owed. Match an advance on [Supplier Payments](/retail/supplier-payments).
+  </Accordion>
+  <Accordion title="Do the numbers agree with Supplier Payments and the invoice list?">
+    Yes. Every page uses the same definition of "still owed": invoice total, less payments matched to it, less returns made against it.
+  </Accordion>
+  <Accordion title="An invoice shows as not overdue, but I thought it was late.">
+    Age is counted from the **due date**. Check the invoice's due date. If it was blank, the supplier had no **Payment terms (days)** and the invoice date is used instead.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Purchase Invoices" icon="file-input" href="/retail/purchase-invoices">Where the amounts owed come from</Card>
+  <Card title="Purchase Returns" icon="undo-2" href="/retail/purchase-returns">Credits that lower what you owe</Card>
+  <Card title="Supplier Payments" icon="banknote" href="/retail/supplier-payments">Pay and clear invoices</Card>
+  <Card title="Goods Receipts" icon="package-check" href="/retail/goods-receipts">What arrived</Card>
+  <Card title="Purchase Orders" icon="clipboard-list" href="/retail/purchase-orders">Where the buying flow starts</Card>
+  <Card title="Parties" icon="contact" href="/retail/party">Set each supplier's payment terms</Card>
+</CardGroup>

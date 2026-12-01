@@ -1,46 +1,87 @@
 ---
 title: "Stock Balances"
-description: "How much of each product you have right now, per location."
+description: "See how many of each item you have right now at each location, and what that stock is worth. Includes what each column means and how to read a balance."
 ---
 
-**Stock Balances** is a read-only, real-time view of exactly how much of each stock-tracked product you have, per location, and what it's worth. Every purchase, sale, adjustment, transfer, and count updates this instantly — there's nothing to configure here, it's purely a report.
+**Stock Balances** answers one question: *how many of this item do I have right now, and where?* It is a read-only screen. You cannot type in it. Every purchase, sale, adjustment, transfer, waste entry and count updates it at once, so you can trust it as your live stock list. Use it before you promise an item to a customer, before you order, or when you want to know what your stock is worth.
 
-<Frame>
-  <img src="/images/retail-stock-balances.png" alt="Stock Balances table showing quantity on hand, stock value, and average rate per product and location" />
-</Frame>
+<Note>
+  Nothing to set up here. If an item is missing, it is almost always because it does not track stock yet (see the questions at the bottom).
+</Note>
 
-## Columns
+## Open it
 
-| Column | Description |
-|--------|-------------|
-| **Product** | The stock-tracked product |
-| **Location** | Which branch/location this balance is for — the same product has a separate row per location |
-| **Qty On Hand** | Current quantity in stock |
-| **Stock Value** | Total value of the quantity on hand, at cost |
-| **Avg Rate** | Average cost per unit (Stock Value ÷ Qty On Hand) |
+Go to **Inventory → Stock → Stock Balances**. You need the **Stock Ledger: View** permission, and the Inventory feature must be on for your account.
 
-<Tip>
-  Filter and search to narrow this down to a specific product or location — useful when checking "do we have enough of X at Branch 2 right now?" before promising it to a customer.
-</Tip>
+## Worked example
 
-## Frequently Asked Questions
+*Sunrise Cafe sells fresh milk at two branches. They bought 100 litres at 1.20 and later 50 litres at 1.40 for Main Branch. Kiosk bought 20 litres at 1.20. Main Branch has since used 30 litres.*
+
+| Product | Location | Qty on hand | Avg rate | Stock value |
+|---------|----------|-------------|----------|-------------|
+| Fresh milk | Main Branch | 120 | 1.2833 | 154.00 |
+| Fresh milk | Mall Kiosk | 20 | 1.2000 | 24.00 |
+
+How to read it:
+
+- Main Branch used the **oldest** 30 litres first (at 1.20). What is left is 70 litres at 1.20 (84.00) plus 50 litres at 1.40 (70.00): 120 litres worth 154.00.
+- **Avg rate** is just **Stock value ÷ Qty on hand**.
+- Each location has its **own row**. The same item at two branches is two rows.
+
+## The table: every column
+
+| Column | What it means |
+|--------|---------------|
+| **Product** | The item. Only items that track stock appear. |
+| **Location** | The branch, kitchen or warehouse this row is for. |
+| **Qty on hand** | How many you have there now. Shown in the item's stock unit. It can be **negative** if you sold more than you had and the location allows that. |
+| **Avg rate** | The average cost of one unit (Stock value ÷ Qty on hand), with 4 decimals. |
+| **Stock value** | What the units on hand are worth, at **cost** (what you paid, not your selling price). The total is based on first-in, first-out costing: the oldest stock is used first. |
+| **Last movement** | The date of the last time this item moved at this location (a sale, a delivery, an adjustment, a transfer...). A dash means no movement date. |
+
+The top of the page says how many **product/location balances** there are.
+
+### Search and filter
+
+- **Search** by product **name**, **code** or **barcode**.
+- **Location** filter: pick one location to see only its rows.
+
+If you can only access some locations, you only see those.
+
+## How to find things
+
+<Steps>
+  <Step title="Open Stock Balances">Go to **Inventory → Stock → Stock Balances**.</Step>
+  <Step title="Narrow it down">Type a name, code or barcode in the search box, or use the **Location** filter.</Step>
+  <Step title="Read the row">Check **Qty on hand**. For the money, look at **Stock value** and **Avg rate**.</Step>
+  <Step title="Dig into a number">If a number looks wrong, open the [Stock Ledger](/retail/stock-ledger) and search for that item's movements to see exactly what changed it.</Step>
+</Steps>
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Why doesn't a product show up here at all?">
-    Only products with a [Stock Profile](/retail/stock-profile) that has `Track Stock` enabled appear here. Untracked products aren't counted.
+  <Accordion title="Why does an item not show up at all?">
+    Only items with a [Stock Profile](/retail/stock-profile) that has **Track Stock** turned on appear. Also, a row exists only after the item has had at least one movement at that location (a delivery, an adjustment, a sale and so on). An item that has never moved there has no row. Enter its first stock with an [opening adjustment](/retail/stock-adjustments).
   </Accordion>
-  <Accordion title="How is the cost/value calculated?">
-    Using FIFO (first-in, first-out) costing — the value reflects what you actually paid for the specific units still on hand, based on your purchase history, not a manually-set price.
+  <Accordion title="How is the value worked out?">
+    From what you actually paid, using first-in, first-out. The oldest units are used first, so the value left reflects the cost of the newest units still on your shelf. It is not a price you set by hand.
   </Accordion>
-  <Accordion title="Where can I see the full history of how a balance got to its current number?">
-    [Stock Ledger](/retail/stock-ledger) — the complete, append-only movement history behind every balance shown here.
+  <Accordion title="The quantity is negative. What does that mean?">
+    You sold or used more than the system thought you had, at a location that allows negative stock. Usually a delivery was not entered yet. Enter the delivery, or fix the quantity with a [Stock Adjustment](/retail/stock-adjustments) or [Stock Count](/retail/stock-counts).
+  </Accordion>
+  <Accordion title="Where do I see how a balance got to this number?">
+    In the [Stock Ledger](/retail/stock-ledger). It lists every movement behind each balance.
+  </Accordion>
+  <Accordion title="Can I change a quantity here?">
+    No. This page is read-only. Use a [Stock Adjustment](/retail/stock-adjustments) for a quick fix, a [Stock Count](/retail/stock-counts) for a recount, or a [Stock Transfer](/retail/stock-transfers) to move stock.
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Stock Ledger" icon="history" href="/retail/stock-ledger">Full movement history behind these numbers</Card>
-  <Card title="Low Stock" icon="alert-triangle" href="/retail/low-stock">See what's below reorder level</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+  <Card title="Stock Ledger" icon="history" href="/retail/stock-ledger">Every movement behind these numbers</Card>
+  <Card title="Low Stock" icon="alert-triangle" href="/retail/low-stock">What is at or below its reorder level</Card>
+  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">Recount and correct stock</Card>
+  <Card title="Stock Profile" icon="boxes" href="/retail/stock-profile">Turn on Track Stock for an item</Card>
 </CardGroup>

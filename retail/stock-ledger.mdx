@@ -1,45 +1,108 @@
 ---
 title: "Stock Ledger"
-description: "The complete, permanent, append-only history of every stock movement."
+description: "The permanent list of every stock movement: what changed, when, which document caused it, and the running balance. Includes what each column and filter means."
 ---
 
-The **Stock Ledger** is the full audit trail behind every number in [Stock Balances](/retail/stock-balances) — every single stock movement, ever, in order, and it's never edited or deleted, only added to. If you ever need to answer "what exactly happened to this product's stock over time," this is where you look.
+The **Stock Ledger** is the diary of your stock. Every time stock goes up or down (a delivery, a sale, an adjustment, a transfer, a count) the system adds one line to this list. Lines are **never edited and never deleted**. If something was a mistake, the fix is added as a new line that reverses it. That is why you can trust it. Use it when you ask: *"Why does this item show this quantity?"*
 
-<Frame>
-  <img src="/images/retail-stock-ledger.png" alt="Stock Ledger table showing a running history of stock movements with running balance" />
-</Frame>
+<Note>
+  The ledger is read-only. It is the history behind [Stock Balances](/retail/stock-balances): add up all the lines for an item at a location and you get its balance.
+</Note>
 
-## Columns
+## Open it
 
-| Column | Description |
-|--------|-------------|
-| **Product** | The product this movement affected |
-| **Location** | Which branch/location |
-| **Posting Date** | When the movement happened |
-| **Voucher Type / No.** | Which document caused this movement — e.g. `Goods Receipt GRN-0012`, `Sales Invoice SINV-0034` — click through to see the source document |
-| **Qty Change** | Signed quantity change from this single movement |
-| **Value Change** | Signed value change from this single movement |
-| **Running Qty / Value** | The running balance immediately after this movement — this is what builds up to the number shown in Stock Balances |
+Go to **Inventory → Stock → Stock Ledger**. You need the **Stock Ledger: View** permission, and the Inventory feature must be on for your account.
 
-<Tip>
-  Filter by product and location to trace a specific item's full history — useful when a balance looks wrong and you need to find exactly which document caused the discrepancy.
-</Tip>
+## Worked example
 
-## Frequently Asked Questions
+*Sunrise Cafe: why does Fresh milk at Main Branch show 70 litres? Search the ledger for the item's movements.*
+
+| Date | Voucher | Qty change | Balance qty | Value change | Balance value |
+|------|---------|-----------|-------------|--------------|---------------|
+| 01 Dec | goods receipt GRN-00012 | +100 | 100 | +120.00 | 120.00 |
+| 03 Dec | ticket TKT-00450 | -12 | 88 | -14.40 | 105.60 |
+| 04 Dec | adjustment ADJ-00007 | -6 | 82 | -7.20 | 98.40 |
+| 05 Dec | transfer out TRF-00003 | -12 | 70 | -14.40 | 84.00 |
+
+Read it from top to bottom. You can see the delivery that brought the milk in, the sales that used it, the spill that was written off, and the transfer to another branch. The last **Balance qty** (70) matches the number on the Stock Balances page.
+
+## The table: every column
+
+| Column | What it means |
+|--------|---------------|
+| **Date** | The posting date of the movement (the business date it counts for). |
+| **Product** | The item that moved. |
+| **Location** | The branch, kitchen or warehouse where it moved. |
+| **Voucher** | The document that caused the movement. A grey tag shows the kind (for example `purchase invoice`, `adjustment`, `transfer out`) followed by its number. A yellow **Reversal** tag means this line undoes an earlier line (for example when a document was cancelled). |
+| **Qty change** | How many units were added (green, with a plus) or removed (red, with a minus) by this one movement. |
+| **Balance qty** | How many you had at this location **right after** this movement. |
+| **Value change** | The money value of this movement, at cost. Green is up, red is down. |
+| **Balance value** | The total value of that item at that location right after this movement. |
+
+The top of the page shows the total number of **ledger entries**.
+
+### Filters and search
+
+| Control | What it does |
+|---------|--------------|
+| **Search** | Finds lines by **voucher number**, for example `ADJ-00007` or `GRN-00012`. |
+| **Location** | Shows only one location. |
+| **Voucher type** | Shows only one kind of document. The choices are: Purchase Invoice, Sales Invoice, Purchase Return, Sales Return, Adjustment, Transfer Out, Transfer In, Count, Opening, Ticket, Goods Receipt. |
+| **Date range** | A **From** and **To** posting date. |
+
+<Note>
+  Some movements (such as waste and production) also appear in the list but have no choice in the **Voucher type** filter. Find them by searching their document number or by date.
+</Note>
+
+If you can only access some locations, you only see those.
+
+## What each voucher type means
+
+| Voucher | Where it comes from |
+|---------|---------------------|
+| **Goods Receipt** / **Purchase Invoice** | Stock bought and received from a supplier. |
+| **Purchase Return** | Stock sent back to a supplier. |
+| **Sales Invoice** / **Sales Return** | Stock sold on an invoice, or returned by a customer. |
+| **Ticket** | Stock used by a till sale (including the parts of a recipe or kit). |
+| **Adjustment** | A [Stock Adjustment](/retail/stock-adjustments). |
+| **Transfer Out** / **Transfer In** | The two sides of a [Stock Transfer](/retail/stock-transfers): leaving one location, arriving at the other. |
+| **Count** | The difference found by a [Stock Count](/retail/stock-counts). |
+| **Opening** | Opening stock entered when you started. |
+
+## How to trace a problem
+
+<Steps>
+  <Step title="Open the ledger">Go to **Inventory → Stock → Stock Ledger**.</Step>
+  <Step title="Narrow it down">Use **Location** and **Date range**, or search a voucher number. Look for the item in the **Product** column.</Step>
+  <Step title="Read the story">Follow **Balance qty** down the page. The line where the number jumps in a way you did not expect points to the document that caused it.</Step>
+  <Step title="Fix the cause">Open that document. If it was wrong, cancel it (this adds a reversal line) or correct the stock with a [Stock Adjustment](/retail/stock-adjustments).</Step>
+</Steps>
+
+## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Can I edit or delete a ledger entry?">
-    No — the ledger is append-only by design, so it's always a trustworthy audit trail. To correct a mistake, cancel the document that caused the wrong entry (which posts a reversing entry) rather than trying to edit history.
+  <Accordion title="Can I edit or delete a ledger line?">
+    No. The ledger is permanent by design. To correct a mistake, cancel the document that caused it. A new **Reversal** line is added and the original stays visible, so there is always a clear trail.
   </Accordion>
-  <Accordion title="Every document type shows up here?">
-    Yes — Goods Receipts, Purchase/Sales Invoices, Stock Adjustments, Stock Transfers, and Stock Count variances all post here, since they're all ways stock quantity can change.
+  <Accordion title="What is a Reversal?">
+    A line the system adds to undo an earlier line when a document is cancelled. It has the opposite quantity and value. You will see both the original and the reversal.
+  </Accordion>
+  <Accordion title="Why is there a line with no quantity change?">
+    When a delivery arrives for an item you had already sold below zero, the system can add a small cost-correction line to put the right cost on those earlier sales. It is housekeeping, not a stock change.
+  </Accordion>
+  <Accordion title="Why does the ledger show a different date from when I typed it in?">
+    The **Date** is the posting date of the document (the business date it counts for), not the moment you clicked Submit.
+  </Accordion>
+  <Accordion title="Where do I see just the current quantity?">
+    On [Stock Balances](/retail/stock-balances).
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">The current snapshot this ledger builds up to</Card>
-  <Card title="Stock Adjustments" icon="sliders-horizontal" href="/retail/stock-adjustments">One of the document types that posts here</Card>
-  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+  <Card title="Stock Balances" icon="scan-eye" href="/retail/stock-balances">The current numbers this ledger adds up to</Card>
+  <Card title="Stock Adjustments" icon="sliders-horizontal" href="/retail/stock-adjustments">Fix a quantity</Card>
+  <Card title="Stock Counts" icon="clipboard-check" href="/retail/stock-counts">Recount and settle the difference</Card>
+  <Card title="Stock Transfers" icon="repeat" href="/retail/stock-transfers">Move stock between locations</Card>
 </CardGroup>
