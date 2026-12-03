@@ -1,0 +1,88 @@
+---
+title: "Credit Sales"
+description: "Load stock onto a salesman, receive what comes back, review and close each salesman's day, and report on credit sales days."
+---
+
+**Credit sales** let a salesman take stock out of your warehouse, sell it on the road, and bring back what is left with the cash they collected. The cloud admin tracks the stock each salesman holds, receives the return, and lets a reviewer check and close each salesman's day.
+
+Go to **Inventory → Credit sales**. The section needs the **inventory** plan feature.
+
+| Screen | What it is for | Permission |
+|--------|----------------|-----------|
+| **Credit Sales Loads** | Load and unload stock, move it between salesmen | **TenantApp:StockAdjustment:List** to view, **TenantApp:StockAdjustment:Create** to act |
+| **Receive Credit Sales Return** | Receive what a salesman brings back | — |
+| **Location Stock** | Stock at the warehouse and with each salesman | — |
+| **Credit Sales Day Close** | Review and close a salesman's day | **TenantApp:VanDay:Review** |
+| **Credit Sales Day Report** | Totals across days and salesmen | **TenantApp:VanDay:Review** and the **retail** plan feature |
+
+## Load stock onto a salesman
+
+1. Open **Credit Sales Loads** and pick the **Location** and **Salesman**.
+2. Open the **Load / unload** tab.
+3. Choose **Load (+)** to move free warehouse stock onto the salesman, or **Unload (−)** to take stock back.
+4. Enter the quantities, add **Notes** if you need them, and confirm.
+
+The other tabs:
+
+| Tab | What it shows |
+|-----|---------------|
+| **On the salesman** | What the salesman holds now. |
+| **Load / unload** | Load stock onto, or take it back from, the salesman. |
+| **Salesman to salesman** | Move stock from one salesman to another with **Move to salesman**. |
+| **Past loads** | Earlier loads and unloads. |
+
+## Receive a return
+
+1. Open **Receive Credit Sales Return**. Returns waiting for you are on the **Waiting** tab.
+2. Open the return and enter the **good** and **damaged** quantity for each line.
+3. Click **Receive & post**.
+
+Good stock stays at the location. Damaged stock is booked as damage. Anything missing is written off. Received returns move to the **Received** tab.
+
+## Review and close a salesman's day
+
+Open **Credit Sales Day Close** and filter by **Pending**, **Approved**, **Sent back** or **All**. Open a day to see:
+
+- **Sales**, **Collected**, **Cash to hand over** and **Return**.
+- **Cash & collections**.
+- **Expenses & advances**. Approve each one, or reject it with a reason. Advances count straight away.
+- The stock count.
+
+To approve the day:
+
+<Steps>
+  <Step title="Receive the return">The warehouse must receive the salesman's return first. Until then you see "The warehouse has not received the van return … yet".</Step>
+  <Step title="Settle the stock">If the count does not match, click **Settle stock** and choose **Adjust stock** or **Recover from salesman**.</Step>
+  <Step title="Decide the cash difference">If the cash does not match, choose **Write off** or **Recover from salesman**. The difference posts to the **Cash Over/Short** account, so that account must be set.</Step>
+  <Step title="Approve">Click **Approve & close day**.</Step>
+</Steps>
+
+If the count needs to be done again, click **Send back for recount** and enter a note. You cannot review your own day.
+
+## Credit Sales Day Report
+
+The report shows credit sales days across salesmen. It is separate from the POS Workday report.
+
+- **Filters**: **Location**, **Salesman**, and the status: **All**, **Open**, **Waiting for review**, **Approved**, **Sent back** or **Closed, not submitted**.
+- **Totals**: **Credit sales days**, **Sales**, **Returns**, **Net sales**, **Collected**, **Expenses** and **Cash difference**, plus **Collected by method**.
+- **Table**: **Date**, **Salesman**, **Sales**, **Returns**, **Net**, **Collected**, **On credit**, **Expenses**, **Cash diff** and **Status**. You can export it.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why can't I approve a day?">
+    Check that the return was received, the stock is settled and the cash difference is decided. You also cannot review a day that is your own.
+  </Accordion>
+  <Accordion title="Where does damaged stock go?">
+    It is booked as damage when you receive the return. Good stock goes back to the location.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Inventory overview" icon="warehouse" href="/inventory/overview">Back to the module overview</Card>
+  <Card title="Transfers" icon="arrow-left-right" href="/inventory/transfers">Move stock between locations</Card>
+  <Card title="Waste" icon="trash-2" href="/inventory/waste">Record damaged or wasted stock</Card>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">Credit sales to customers</Card>
+</CardGroup>

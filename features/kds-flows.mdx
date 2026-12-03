@@ -1,0 +1,165 @@
+---
+title: "Kitchen Flows"
+description: "Design how dishes move through your kitchen: stations, statuses and who bumps. Draft, publish, keep versions and restore. Plus how kitchen screens get their items."
+---
+
+A **Kitchen flow** describes how your kitchen works: where each dish goes after it is ordered, which screen shows it, which statuses it passes through, and who can move it on. The KDS screens at an outlet follow the flow published for that outlet. Outlets without a flow keep working exactly as before.
+
+A flow does not decide which items a screen receives in the first place. That comes from the kitchen display setup on [Printers](/features/printers) (see **Kitchen screens and routing** below).
+
+## Where to find it
+
+Kitchen flows open from a KDS device setup:
+
+1. Go to **Setup** and open a setup whose type is **KDS**. The setup must be saved and linked to a location. See [Device Setup](/features/setup).
+2. Open the **Kitchen flow** tab. It lists the flows of the setup's outlets.
+3. Click a flow to open it in the flow editor.
+
+| Action | Permission |
+|--------|-----------|
+| See flows | **TenantApp:KdsFlow:List** |
+| Create, edit, save drafts, delete | **TenantApp:KdsFlow:Edit** |
+| Publish and restore versions | **TenantApp:KdsFlow:Publish** |
+| Copy to another outlet, save as template | **TenantApp:KdsFlow:Template** |
+| Manage the shared sound library | **TenantApp:KdsSound:Manage** |
+
+## The flow list
+
+Each flow card shows its name, outlets, screens and a preview of its routes, with a badge:
+
+| Badge | Meaning |
+|-------|---------|
+| **Live** | A version is published and screens follow it. |
+| **Draft** | Never published. Screens are not affected. |
+| **Template** | A starting point for other outlets. Templates are never published. |
+
+Filter the list by **All**, **Live**, **Drafts** or **Templates**. If an outlet has KDS screens but no flow, a notice names it and offers to start one.
+
+The **⋯** menu on a card has **Copy to another outlet** (the copy starts as a draft), **Save as template** (the original is not changed) and **Delete**. Deleting a flow sends its outlets back to working as they did before the flow.
+
+## Create a flow
+
+<Steps>
+  <Step title="Start a new flow">
+    On the **Kitchen flow** tab, click to create a new kitchen flow. Pick a starting point: **Cafe** (one station, bump when made), **Fast casual** (a prep line and a pickup screen), **Restaurant with an expediter** (stations, pass and runner), or a saved template.
+  </Step>
+  <Step title="Name it and pick outlets">
+    Enter a **Name** and pick the **Outlets**. Each outlet uses one flow. An outlet that already has a flow cannot be added to another.
+  </Step>
+  <Step title="Edit the flow">
+    Draw and adjust the flow in the editor (see below).
+  </Step>
+  <Step title="Save and publish">
+    Click **Save draft** while you work. Click **Publish** when it is ready.
+  </Step>
+</Steps>
+
+<Tip>
+  If a KDS setup still uses the older **Bind Orders** rules, the **Kitchen flow** tab shows **Convert to a flow**. It builds a flow from the same rules. The old rules keep working until a flow is published for those outlets.
+</Tip>
+
+## The flow editor
+
+The editor has four views: **Canvas**, **Routes**, **Statuses** and **Test**.
+
+### Boxes on the canvas
+
+| Box | What it does |
+|-----|--------------|
+| **Start** | Where items enter, and the **Starting status** they have when the order is sent from the POS. Choose which order types enter the flow. Only one Start box is allowed. |
+| **Station** | A kitchen screen that moves items between statuses. Set the **Station name**, the **Screens linked** (KDS devices that show it), the **Screen view** and its rules. |
+| **Branch** | Splits items onto different paths. **Split by** **Product category**, **Product tag**, **Order type** or **Course**. Every Branch needs an "Everything else" path. |
+| **Join** | Waits for several paths before continuing: **All paths** or **Any one path**. Needs at least two paths coming in. |
+| **Finish** | Bumps the item off every screen. |
+
+Connect boxes by dragging from the dot on the right of a box to the next box. Each connection says when the item leaves, for example when it is **Ready**.
+
+### Statuses
+
+Items move through five statuses. On the **Statuses** view you can rename each one, change its colour, switch it off and reorder them.
+
+| Code | Default name |
+|------|--------------|
+| HOLD | On hold |
+| FIRE | Fired |
+| COOKING | Cooking |
+| PREPARED | Prepared |
+| READY | Ready |
+
+Bumping (COMPLETED) is the end of the flow on every screen.
+
+The **Statuses** view also holds the flow settings: **Flow name**, **Outlets using this flow**, **Flow switched on**, **Default cooking time** (minutes, used when a product has no prep time), **Show when the order was fired** and the **Sounds library**.
+
+### Screen views
+
+A station's **Screen view** decides how its screen looks: **Chef**, **Waiter**, **Runner** or **Expediter**.
+
+### Test
+
+The **Test** view runs a sample order through the flow. Add products to the **Sample order** and see **What happened** at each step.
+
+## Checks before publishing
+
+The editor checks the flow and lists errors and warnings. Errors block publishing. Warnings must be ticked before you publish. Common problems:
+
+- The flow needs a Start box and a Finish box.
+- A path never reaches Finish, or items could go round in a loop.
+- A Branch needs an "Everything else" path, and every Branch path must be connected.
+- A station has no screen linked, or has no rules, so staff can only look.
+- The last station before Finish has no way to bump items.
+- A status that is switched off is still in use.
+
+## Publish
+
+Click **Publish** and choose:
+
+| Option | What happens |
+|--------|--------------|
+| **When** | **Now**, **Next business day**, or a date and time you pick. |
+| **Note** | What changed, for example "Drinks now get their own bar screen". |
+
+Every publish is kept as a version. Screens switch as soon as they sync. Open tickets keep their status. If no outlet uses the flow yet, nothing changes until you add one.
+
+## Versions and restore
+
+Click the versions button to see every published version with its note. **Restore** publishes an old version again as a new version, so nothing is lost from the history. Your current draft is replaced by the restored version.
+
+## Kitchen screens and routing
+
+Kitchen screens are set up on [Printers](/features/printers), not in the flow:
+
+1. Create a printer device with device type **KDS**.
+2. Turn on **Kitchen Display**. This makes the destination selectable on KDS screens. Its routing rules decide which items appear.
+3. Optional: turn off **Print kitchen tickets** for a screen-only station with no printer behind it.
+4. Optional: turn on **Expeditor** to show the complete order for final review. The display ignores the routing rules. Printing still uses them.
+
+These switches are not shown for retail businesses.
+
+| | Printer routing | Kitchen flow |
+|---|---|---|
+| **Decides** | Which items reach which printer or kitchen screen. | How items move between statuses and stations, and who bumps. |
+| **Set up on** | **Printers** (routing rules on a KDS device). | A KDS setup's **Kitchen flow** tab. |
+| **Without it** | Items do not reach that screen. | Screens keep working as they did before flows. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can two outlets share one flow?">
+    Yes. A flow can have several outlets. Each outlet can only use one flow.
+  </Accordion>
+  <Accordion title="Does publishing change tickets already on the screen?">
+    No. Open tickets keep their status. Screens follow the new version as soon as they sync.
+  </Accordion>
+  <Accordion title="Can I publish a template?">
+    No. Copy it to an outlet first, then publish the copy.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Printers" icon="printer" href="/features/printers">Kitchen display devices and routing rules</Card>
+  <Card title="Device Setup" icon="monitor" href="/features/setup">KDS setups and the Kitchen flow tab</Card>
+  <Card title="Using the KDS" icon="chef-hat" href="/pos-app/kitchen-display/using-the-kds">How kitchen staff work tickets</Card>
+  <Card title="Item Tags" icon="sparkles" href="/features/item-tags">Tags a Branch can split by</Card>
+</CardGroup>

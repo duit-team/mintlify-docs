@@ -1,0 +1,123 @@
+---
+title: "Timer Profiles"
+description: "Bill products by time, such as pool tables, rooms, courts or devices. Set the pricing rules once and map them to products or categories."
+---
+
+A **Timer Profile** is a set of time-based billing rules. Map it to a product, such as "Billiards table" or "Karaoke room", and the POS bills that product by how long it is used instead of at a flat price. The product's price becomes the price of one block of time. Cashiers only start, pause and stop the timer. The profile does the maths.
+
+Go to **Menu → Timer Profiles**. The page has two tabs: **Profiles** and **Mappings**.
+
+| Action | Permission |
+|--------|-----------|
+| See profiles and mappings | **TenantApp:TimerProfile:List** |
+| Add a profile or clone one | **TenantApp:TimerProfile:Create** |
+| Edit a profile, add or change mappings, confirm the timezone | **TenantApp:TimerProfile:Update** |
+| Archive a profile | **TenantApp:TimerProfile:Archive** |
+
+## Before you start: two switches
+
+Timers bill by your business timezone, and each outlet must allow them.
+
+1. **Confirm the timezone.** The top of the Timer Profiles page shows the timezone timers will use. Click **Confirm** if it is right, or **Change in Settings** if not. Until it is confirmed, the POS refuses timed products.
+2. **Switch on Product Timers at the outlet.** Open the location in **Setup → Locations** and turn on **Product Timers**. While it is off, products with a timer profile cannot be added on the POS at that outlet. See [Locations](/features/locations).
+
+## Timer Profile Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Profile name** | Yes | A name such as "Billiards - hourly". Up to 120 characters. |
+| **Rate unit** | Yes | **Minute**, **Hour** or **Day**. Default: **Hour**. |
+| **Block length** | Yes | How many rate units make one block. The product's price is the price of one block. Default: 1. |
+| **Charge method** | Yes | **Pro-rata** (charged for the exact billable minutes) or **Per started block** (every block that starts is charged in full). A **Day** profile must use **Per started block**. Default: **Pro-rata**. |
+| **Billing day starts at** | Day only | When each billing day starts, in the outlet's local time (HH:MM). |
+| **Round up to (minutes)** | Minute and Hour | Rounds the time up, for example 5 turns 43 minutes into 45. Whole number, 1 or more. Default: 1. |
+| **Minimum charge (minutes)** | Minute and Hour | Charged even if the session is shorter. 0 means no minimum. Default: 0. |
+| **Cancel window (minutes)** | Yes | A timer stopped within this time is not charged. 0 turns it off. Default: 3. |
+| **Max time alert (minutes)** | No | Alerts the cashier once the timer passes this time. It never stops the timer. |
+| **Allow pause** | No | Lets the cashier pause the timer. Paused time is not billed. Default: on. |
+| **Start the timer when the product is added** | No | When off, the cashier taps **Start**. Default: on. |
+
+<Note>
+  With **Per started block**, rounding that does not divide the block evenly can add a block. For example, a 60-minute block with 7-minute rounding turns a 60-minute session into 63 minutes, which is 2 blocks. The page warns you, but you can still save.
+</Note>
+
+## Create a timer profile
+
+<Steps>
+  <Step title="Add a profile">
+    Go to **Menu → Timer Profiles** and click **Add Profile**.
+  </Step>
+  <Step title="Set the pricing rules">
+    Fill in the fields above.
+  </Step>
+  <Step title="Save">
+    Click **Save and continue**. The saved profile opens with its **Mappings** section.
+  </Step>
+  <Step title="Map products">
+    Click **Add mapping** and choose the products or categories that use this profile (see below).
+  </Step>
+</Steps>
+
+## Mappings
+
+A mapping links a profile to a product or a category, at one outlet or all of them.
+
+| Field | Description |
+|-------|-------------|
+| **Timer profile** | The profile to use (when you add a mapping from the **Mappings** tab). |
+| **Map to** | **Product** or **Category**. |
+| **Product** / **Category** | What the profile applies to. A product's variants use its mapping unless they have their own. |
+| **Outlet** | One outlet, or **All outlets**. |
+| **Order types** | **Dine-in**, **Takeaway**, **Delivery**, **Reservation**. New mappings start with **Dine-in** only. Leave all unticked for every order type. |
+| **Staff roles that can add it** | **Manager**, **Cashier**, **Waiter**, **Admin**, **Kitchen**. Leave all unticked for every role. |
+
+Rules:
+
+- A product can use only one profile at each outlet. A mapping for **All outlets** overlaps every outlet.
+- A mapping on a product takes priority over its category's mapping.
+- The POS looks for a mapping in this order: the item itself, its parent product (for a variant), its category, then the parent's category.
+- Use **Edit filters** to change a mapping's order types and roles, or **Remove** to delete it.
+
+The **Mappings** tab lists every mapping of every active profile.
+
+## Clone and archive
+
+Profiles are never deleted. Instead:
+
+- **Clone** copies every setting into a new profile with a name you choose. Mappings are not copied.
+- **Archive** stops the profile. An archived profile cannot be edited or mapped, and its mappings stop applying, so those products are no longer timed. Timers already running keep their rules.
+
+Filter the **Profiles** tab by **Active** or **Archived** status. To reuse an archived profile, clone it.
+
+## How it works on the POS
+
+When a cashier adds a mapped product, the cart line gets a timer card with **Start**, **Pause**, **Resume**, **Stop**, **Edit** and **Void timer**. The bill is calculated from the active time:
+
+- Time within the **Cancel window** is not charged.
+- **Minute** and **Hour** profiles round the time up, apply the minimum, then charge per started block or pro-rata.
+- **Day** profiles count billing days from **Billing day starts at**. The first day counts only after two hours of active time. Each later day counts as soon as there is any active time.
+
+See [Timers on the POS](/pos-app/orders/timers) for the cashier steps.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why does the POS say the product cannot be added?">
+    Check that **Product Timers** is on for the outlet, the timezone is confirmed, the order type and the staff member's role are allowed by the mapping, and the product does not have two profiles at that outlet.
+  </Accordion>
+  <Accordion title="Can I change a profile while timers are running?">
+    Yes. Timers already running keep the rules they started with.
+  </Accordion>
+  <Accordion title="Can I delete a profile?">
+    No. Archive it instead. It stays on record and you can clone it later.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Timers on the POS" icon="timer" href="/pos-app/orders/timers">Start, stop, edit and void timers</Card>
+  <Card title="Products" icon="box" href="/features/products">Set the price of one block</Card>
+  <Card title="Locations" icon="map-pin" href="/features/locations">Switch on Product Timers at an outlet</Card>
+  <Card title="Order Modes" icon="layers" href="/features/order-modes">The order types a mapping can allow</Card>
+</CardGroup>

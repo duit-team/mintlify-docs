@@ -1,0 +1,116 @@
+---
+title: "Item Tags"
+description: "Labels with an icon, such as Hot, Vegan or Halal, that you attach to products and modifier items."
+---
+
+**Item Tags** are short labels with a colour and an icon, such as **Hot**, **Vegan** or **Halal**. You attach them to products and to modifier items. Guests see them on the kiosk and the QR menu, and staff see them on modifier options on the POS. Use tags to flag dietary information, spice level or a signature dish without changing the item's name.
+
+You manage the list on **Menu → Item Tags**. The page needs the **ordering.tables** plan feature and the **TenantApp:ItemTag:List** permission. Creating, editing and deleting tags need **TenantApp:ItemTag:Create**, **TenantApp:ItemTag:Update** and **TenantApp:ItemTag:Delete**.
+
+## Predefined tags
+
+Every business starts with a set of predefined tags. You can edit, deactivate or delete them like your own.
+
+| Name | Code | Built-in icon |
+|------|------|---------------|
+| New | `NEW` | sparkles |
+| Signature | `SIGNATURE` | award |
+| Hot | `HOT` | flame |
+| Vegetarian | `VEGETARIAN` | salad |
+| Vegan | `VEGAN` | sprout |
+| Halal | `HALAL` | badge-check |
+| Non-veg | `NON_VEG` | drumstick |
+| Gluten free | `GLUTEN_FREE` | wheat-off |
+| Healthy | `HEALTHY` | heart |
+
+<Tip>
+  Need a promotional label such as "Bestseller"? Click **New tag** and add it yourself.
+</Tip>
+
+## Item Tag Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Name** | Yes | The label guests see, for example "Gluten free". Up to 100 characters. |
+| **Code** | No | A stable identifier used in import and export files. Leave it blank to build it from the name. The code is stored in capitals with underscores: "Gluten free" becomes `GLUTEN_FREE`. Up to 50 characters, and it must be unique. |
+| **Colour** | Yes | A 6-digit hex colour, for example `#64748B`. It colours the built-in icon and the dot shown next to the code. |
+| **Built-in icon** | No | One of 18 built-in icons. It shows when no icon image is uploaded. |
+| **Icon image (optional)** | No | An image you upload. It replaces the built-in icon. Available after the tag is saved. |
+| **Active** | No | On by default. Inactive tags are hidden from menus. |
+
+## Create an item tag
+
+<Steps>
+  <Step title="Open Item Tags">
+    Go to **Menu → Item Tags** and click **New tag**.
+  </Step>
+  <Step title="Fill in the tag">
+    Enter the **Name**. Optionally type a **Code**, pick a **Colour** and choose a **Built-in icon**.
+  </Step>
+  <Step title="Create">
+    Click **Create**. The tag appears in the list.
+  </Step>
+  <Step title="Reopen to add an image and products">
+    Click the tag's edit action. You can now upload an **Icon image** and choose the products that carry the tag.
+  </Step>
+</Steps>
+
+## Edit a tag and choose its products
+
+Open a tag with its edit action. The **Products with this tag** section lists every product that carries it.
+
+- To add a product, type in **Search a product to add…** and click the product. Only main products are listed, not variants.
+- To remove a product, remove it from the list.
+- Click **Save**. Products you added get the tag at the end of their own tag order. Products you removed lose it.
+
+The same section lists the modifier items that carry the tag. This list is read-only. Change a modifier item's tags on the modifier itself.
+
+## Attach tags to products and modifier items
+
+You can also attach tags from the item:
+
+- **Products:** open the product and use the **Tags** field. See [Products](/features/products).
+- **Modifier items:** open the modifier group, edit the item and use the **Tags** field on its **Options & tags** tab. See [Modifiers](/features/modifiers).
+
+An item can carry several tags. They show in the order you picked them.
+
+## Reorder and delete tags
+
+- Click **Reorder** to change the order of tags in the list. The button is available when you have at least two tags.
+- Click the delete action to remove a tag. It is removed from every item that carries it.
+
+## Where tags show
+
+| Place | What guests or staff see |
+|-------|--------------------------|
+| **Kiosk** | Tags on product cards and on modifier options. |
+| **QR menu** | Tags on the product card and the product detail. |
+| **POS** | Tags on modifier options when staff choose modifiers. An uploaded icon shows as a small image. Without one, the POS shows a dot in the tag's colour with the tag's code. |
+
+Only active tags reach devices. A tag that is deleted or switched off disappears from every item on the next sync.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can two tags have the same code?">
+    No. The code must be unique. If you save a tag whose code already exists, you see "An item tag with code … already exists".
+  </Accordion>
+  <Accordion title="Why can't I upload an icon image on a new tag?">
+    The image is stored against the saved tag. Create the tag first, then reopen it to upload the image.
+  </Accordion>
+  <Accordion title="I uploaded an image. Is the built-in icon still used?">
+    No. An uploaded image replaces the built-in icon wherever the tag shows.
+  </Accordion>
+  <Accordion title="Can I use tags in a kitchen flow?">
+    Yes. A **Branch** box in a [kitchen flow](/features/kds-flows) can split items by **Product tag**.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Products" icon="box" href="/features/products">Attach tags to a product</Card>
+  <Card title="Modifiers" icon="list" href="/features/modifiers">Attach tags to modifier items</Card>
+  <Card title="Kitchen flows" icon="workflow" href="/features/kds-flows">Split kitchen paths by product tag</Card>
+  <Card title="Sold Out" icon="ban" href="/features/sold-out">Hide an item for the day</Card>
+</CardGroup>

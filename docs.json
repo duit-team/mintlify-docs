@@ -82,6 +82,7 @@
               "features/order-modes",
               "features/terminals",
               "features/printers",
+              "features/kds-flows",
               "features/print-templates",
               "features/setup",
               "features/settings"
@@ -98,7 +99,11 @@
               "features/modifiers",
               "features/bulk-pricing",
               "features/price-tag-groups",
-              "features/sold-out"
+              "features/sold-out",
+              "features/item-tags",
+              "features/timer-profiles",
+              "features/bcrs-deposits",
+              "features/sku-builder"
             ]
           },
           {
@@ -129,7 +134,8 @@
               "retail/product-kits",
               "retail/build-kits",
               "inventory/par-levels",
-              "inventory/usage-and-exceptions"
+              "inventory/usage-and-exceptions",
+              "inventory/credit-sales"
             ]
           },
           {
@@ -167,9 +173,13 @@
             "group": "Retail — Sales & Payments",
             "icon": "file-output",
             "pages": [
+              "retail/sales-quotations",
+              "retail/sales-orders",
               "retail/sales-invoices",
+              "retail/sales-returns",
               "retail/payments",
-              "retail/customer-statements"
+              "retail/customer-statements",
+              "retail/invoice-templates"
             ]
           },
           {
@@ -293,7 +303,8 @@
               "pos-app/orders/void-comp-and-gift",
               "pos-app/orders/held-and-open-orders",
               "pos-app/orders/sold-out-and-labels",
-              "pos-app/orders/customers-and-e-invoice"
+              "pos-app/orders/customers-and-e-invoice",
+              "pos-app/orders/timers"
             ]
           },
           {
@@ -321,7 +332,8 @@
             "group": "Kitchen Display",
             "icon": "chef-hat",
             "pages": [
-              "pos-app/kitchen-display/using-the-kds"
+              "pos-app/kitchen-display/using-the-kds",
+              "pos-app/kitchen-display/kds-settings"
             ]
           },
           {

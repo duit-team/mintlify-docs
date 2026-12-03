@@ -1,0 +1,45 @@
+---
+title: "SKU Items and SKU numbering"
+description: "What the SKU Items screen is for retail businesses, and how to set the prefix and starting number for automatically generated product SKUs."
+---
+
+**SKU Items** is the name retail businesses see for the [Menu Builder](/features/menu-builder). It is the same screen with retail wording, and **Product SKU numbering** in Settings controls the SKU a product gets when you save it without a code.
+
+## SKU Items
+
+When your business uses retail wording, the sidebar shows **SKU** instead of **Menu** and **SKU Items** instead of **Builder**. The screen opens at `/app/sku-builder`. It works exactly like the [Menu Builder](/features/menu-builder): categories on the left, products in the middle, product detail on the right.
+
+Retail wording applies when your business type is retail, or when you have the **retail** plan feature without **ordering.tables**. If you open the other address, you are sent to the right one.
+
+## Product SKU numbering
+
+Go to **Settings** and open the **Product SKU** tab. It needs **TenantApp:Product:List** to view and **TenantApp:Product:Update** to save.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Prefix** | No | Put in front of every generated SKU, for example `SKU-`. Letters, digits, `-` and `_` only, up to 10 characters. Leave empty for digits only. |
+| **Next SKU number** | Yes | The number the next generated SKU gets. A whole number from 1 up to 999,999,999,999,999. |
+
+The box below the fields shows the next SKU, for example **Next product will get: SKU-1001**.
+
+### How numbering works
+
+- A product saved without a **SKU / Code** gets the next number, then the number moves up by one.
+- Rows in a product import whose **Code** column is blank are numbered the same way.
+- Numbers already used by existing products, including imported or deleted ones, are skipped. The page tells you when this happens.
+- Changing the settings does not change existing products.
+
+<Steps>
+  <Step title="Open the tab">Go to **Settings → Product SKU**.</Step>
+  <Step title="Set the values">Type a **Prefix** (optional) and the **Next SKU number**.</Step>
+  <Step title="Save">Click **Save changes**.</Step>
+</Steps>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Menu Builder" icon="utensils" href="/features/menu-builder">The screen behind SKU Items</Card>
+  <Card title="Products" icon="box" href="/features/products">Product codes and fields</Card>
+  <Card title="Settings" icon="settings" href="/features/settings">Other business settings</Card>
+  <Card title="Importing data" icon="upload" href="/retail/importing-data">Import products in bulk</Card>
+</CardGroup>

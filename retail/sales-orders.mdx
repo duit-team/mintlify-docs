@@ -1,0 +1,113 @@
+---
+title: "Sales Orders"
+description: "Record what a customer has agreed to buy, deliver it in one go or in parts, and let each delivery make the invoice."
+---
+
+A **Sales Order** records goods a customer has agreed to buy but has not received yet. Like a [Quotation](/retail/sales-quotations), an order moves **no stock** and posts **nothing** to your accounts. Stock and the books move only when you **deliver**. Each delivery makes and submits a [Sales Invoice](/retail/sales-invoices) for what goes out, so you can deliver an order in one go or in parts.
+
+The full path is: **Quotation → Sales Order → Sales Invoice(s)**. You can also create an order directly, without a quotation.
+
+Go to **Retail → Sales Orders**. The page needs the **retail** plan feature.
+
+| Action | Permission |
+|--------|-----------|
+| See orders | **TenantApp:SalesInvoice:List** |
+| Create an order | **TenantApp:SalesInvoice:Create** |
+| Edit or close an order | **TenantApp:SalesInvoice:Update** |
+| Deliver an order | **TenantApp:SalesInvoice:Submit** |
+
+## How an order moves
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Open** | Nothing delivered yet. | Edit, deliver or close. |
+| **Part delivered** | Some lines, or part of a quantity, have been delivered. | Deliver the rest or close. You can no longer edit it. |
+| **Delivered** | Everything on the order has been delivered. | View only. |
+| **Closed** | Closed after part of it was delivered. What was delivered stays, with its invoices. | View only. |
+| **Cancelled** | Closed before anything was delivered. | View only. |
+
+The status is worked out from the order's submitted invoices. You never type it.
+
+## Sales Order Fields
+
+The header works like a [Quotation](/retail/sales-quotations), with these differences:
+
+| Field | Description |
+|-------|-------------|
+| **SO date** | The order date. |
+| **Delivery date** | When the customer wants the goods. Shown as **Wanted by** in the list. |
+| **PO no.** | The customer's purchase order number. |
+
+Each product can be on an order once. Delivered quantities are matched to the order by product. On a saved order, each line also shows **Ordered**, **Delivered** and **Left**.
+
+## Create a sales order
+
+<Steps>
+  <Step title="Start the order">Click **New sales order** on **Retail → Sales Orders**, or click **Make sales order** on an open quotation.</Step>
+  <Step title="Fill in the header">Choose the **Customer** and **Location**, set the **SO date** and **Delivery date**, and add the **PO no.** if you have one.</Step>
+  <Step title="Add the lines">Click **Add line** and enter each product, **Qty**, **Price**, **Discount** and **Tax**.</Step>
+  <Step title="Save">Click **Save sales order**. It gets a number such as **SO-00001**.</Step>
+</Steps>
+
+An order made from a quotation shows "Made from a quotation" with a link back.
+
+## Deliver an order
+
+1. Open an **Open** or **Part delivered** order and click **Deliver**.
+2. In the **Deliver now** column, each line starts at what is left. Lower a quantity, or set it to 0, to deliver only what you have.
+3. Choose **Delivered by** (an employee, or **Me (signed-in user)**) and the **Delivery date**.
+4. Click **Deliver and invoice**.
+
+The system makes a sales invoice for the quantities delivered now and submits it. At that moment the stock leaves the location and the customer owes the amount. Discount, tax and free quantity on each line are scaled to the quantity delivered. The message shows the new invoice number, and the order lists it under **Deliveries (invoices)**.
+
+Rules:
+
+- You cannot deliver more than is left on a line.
+- If the customer would go over their credit limit, you get the same choice as on a sales invoice. See [Credit limits](/retail/sales-invoices#credit-limits).
+- Payments are recorded against the delivery invoices. See [Payments](/retail/payments).
+
+## Close an order
+
+Use this when the rest of the order will not be delivered.
+
+1. Open the order and click **Close order**.
+2. Enter a reason and confirm.
+
+What is still left will not be delivered. What was already delivered stays, with its invoices. A fully delivered order cannot be closed.
+
+## The Sales Orders list
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The order number. Click to open. |
+| **Customer** | Who ordered. |
+| **Date** | The SO date. |
+| **Wanted by** | The delivery date. |
+| **Salesperson** | Who made the order. |
+| **Total** | The grand total. |
+| **Status** | Open, Part delivered, Delivered, Closed or Cancelled. |
+
+Search by doc no. or filter by **Customer**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does saving an order take stock out?">
+    No. Stock leaves only when you deliver, through the invoice the delivery makes.
+  </Accordion>
+  <Accordion title="Can I change an order after part of it was delivered?">
+    No. An order can only be edited while it is **Open**. Close it and make a new one if the customer changes their mind.
+  </Accordion>
+  <Accordion title="What if a delivery invoice is wrong?">
+    Handle it on the invoice: create a return or cancel it as described in [Sales Invoices](/retail/sales-invoices).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sales Quotations" icon="file-text" href="/retail/sales-quotations">The offer before the order</Card>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">The invoices each delivery makes</Card>
+  <Card title="Payments" icon="wallet" href="/retail/payments">Record the money you receive</Card>
+  <Card title="Customer statements" icon="file-output" href="/retail/customer-statements">See who owes what</Card>
+</CardGroup>

@@ -1,0 +1,61 @@
+---
+title: "Sales Returns"
+description: "Take goods back from a customer against the invoice they came from, and see every return in one list."
+---
+
+A **Sales Return** records goods a customer brings back. It puts the goods back into stock at the cost they left at and reduces what the customer owes. A return is a [Sales Invoice](/retail/sales-invoices) marked as a return, so it uses the same screen and rules. The **Sales Returns** page lists only returns and gives you a quick way to start one.
+
+Go to **Retail → Sales Returns**. The page needs the **retail** plan feature and **TenantApp:SalesInvoice:List**. Starting a return needs **TenantApp:SalesInvoice:Create**.
+
+## Create a return
+
+<Steps>
+  <Step title="Start the return">Go to **Retail → Sales Returns** and click **New return**.</Step>
+  <Step title="Pick the invoice">In **Return goods from which invoice?**, search by invoice number and pick the invoice. Only submitted, normal invoices are offered.</Step>
+  <Step title="Check the lines">The return opens on the sales invoice screen with the same customer and location. It already lists only what can still be returned, with discount and tax carried over in proportion. Lower the quantities to what came back.</Step>
+  <Step title="Submit">Submit the return. It gets a number such as **SRTN-00003**.</Step>
+</Steps>
+
+You can also start a return from the invoice itself with **Return items**.
+
+## Rules
+
+- A return must name the invoice it comes from, and goes to the same customer.
+- It can only contain products that were on that invoice.
+- You cannot return more than was sold, counting earlier returns.
+- The goods come back into stock at the cost they had when sold, never at the selling price.
+- The return shows as a credit on the customer's [statement](/retail/customer-statements).
+
+See [Sales Invoices → Returns](/retail/sales-invoices#returns) for a worked example.
+
+## The Sales Returns list
+
+| Column | What it means |
+|--------|---------------|
+| **Return no.** | The return number. Click to open it on the sales invoice screen. |
+| **Customer** | Who returned the goods. |
+| **Date** | The return date. |
+| **Credit** | The return total. |
+| **Status** | Draft, Submitted or Cancelled. |
+
+Search by return number.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why is the invoice I want not in the list?">
+    Only submitted, normal invoices can be returned against. Drafts, cancelled invoices and returns are not offered.
+  </Accordion>
+  <Accordion title="What does a return change for the customer?">
+    It reduces what the customer owes. It does not record any money moving.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">The screen returns are made on</Card>
+  <Card title="Customer statements" icon="file-output" href="/retail/customer-statements">Returns show as credits</Card>
+  <Card title="Purchase Returns" icon="undo-2" href="/retail/purchase-returns">Send goods back to a supplier</Card>
+  <Card title="Payments" icon="wallet" href="/retail/payments">Record the money side</Card>
+</CardGroup>

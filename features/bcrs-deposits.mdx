@@ -1,0 +1,93 @@
+---
+title: "BCRS Container Deposits"
+description: "Charge Singapore's beverage container deposit on drinks: the deposit product, the BCRS Deposit modifier group, containers per drink, and the reports."
+---
+
+**BCRS container deposits** add Singapore's beverage container deposit to every drink you map. You set it up once with three pieces: a deposit **product** that holds the price, a **modifier group** switched to **BCRS Deposit group** that attaches the deposit, and a **Containers** count for each drink. When a cashier adds a mapped drink, a locked deposit line appears under it, shown as "BCRS Deposit (not subject to GST)".
+
+<Note>
+  The **BCRS Deposit group** switch is only offered to businesses in Singapore. A new Singapore business gets the deposit product and group created at signup; you then map your drinks.
+</Note>
+
+You need the permissions for [Products](/features/products) and [Modifiers](/features/modifiers) (**TenantApp:ModifierGroup:List** and the matching create and update permissions).
+
+## How the setup fits together
+
+| Piece | Where | What it does |
+|-------|-------|--------------|
+| **Deposit product** | **Menu → Products** | An ordinary product, for example "BCRS Deposit". Its price is the deposit per container. Set its **Tax** to **No Tax (outside the scope of tax)**. |
+| **BCRS Deposit group** | **Menu → Modifiers** | A modifier group with **BCRS Deposit group** switched on. Its one item is linked to the deposit product. |
+| **Containers** | The group's **Product mapping** tab | How many containers one unit of each drink has. The deposit line quantity is drink quantity × containers. |
+
+## Set up the deposit
+
+<Steps>
+  <Step title="Create the deposit product">
+    Go to **Menu → Products** and create the deposit product. Enter the deposit per container as its price and set **Tax** to **No Tax (outside the scope of tax)**.
+  </Step>
+  <Step title="Create the group">
+    Go to **Menu → Modifiers**, create a modifier group and switch on **BCRS Deposit group**. **Minimum** and **Maximum** are fixed at 1.
+  </Step>
+  <Step title="Link the deposit product">
+    Add one item to the group and link it to the deposit product.
+  </Step>
+  <Step title="Map the drinks">
+    Open the group's **Product mapping** tab. Add the drinks and set **Containers** for each row (1 to 99). Save.
+  </Step>
+  <Step title="Exclude dine-in where needed">
+    For outlets where dine-in drinks carry no deposit, add an exclude rule for the dine-in order mode on the group's **Availability** tab.
+  </Step>
+</Steps>
+
+## Rules
+
+- Only one BCRS Deposit group can exist. Creating a second one shows "A BCRS deposit group already exists. Edit it instead."
+- The deposit item is never printed on the kitchen ticket.
+- A drink can appear in only one row of the mapping, so it has one container count.
+- **Containers** of 0 is allowed only on a variant. It means that variant has no deposit. A product must have 1 or more.
+- A variant with no row of its own uses its parent product's containers.
+- The deposit product cannot be mapped to its own group.
+- The deposit product cannot be deleted while it is the group's item. Remove it from the group first.
+- On a drink's **Modifiers** tab the BCRS group shows read-only with its container count, for example "2 containers per unit, added automatically", and a link to the group's mapping.
+
+## How it shows on the POS and receipts
+
+- Adding a mapped drink adds a locked row under it: "BCRS Deposit (not subject to GST)". Staff cannot edit or remove it.
+- The row's quantity follows the drink: drink quantity × containers.
+- The deposit carries no tax and is not counted as sales.
+- A staff member with the **POS:Item:WaiveDeposit** permission can tap **Waive deposit** and pick a reason: **No deposit mark**, **Correction** or **Other**, with an optional note. The waiver is recorded with their name. **Restore deposit** puts it back.
+- The kiosk and QR menu also add the locked deposit line. They cannot waive it.
+
+## Reports
+
+When the BCRS group exists and the business is in Singapore, the reports add two tabs:
+
+| Tab | What it shows |
+|-----|---------------|
+| **BCRS Deposit** | By date and outlet: **Orders**, **Containers charged**, **Deposit collected**, **Containers waived**, **of which RRFS dine-in**, **Deposit waived**, **Containers refunded**, **Deposit refunded**, **Net deposit**. |
+| **BCRS Waivers** | Each waiver: who, when, outlet, ticket, drink, containers, amount and reason. Waivers made by an Availability rule show **Automatic**. |
+
+Sales reports show the deposit in its own **BCRS deposit** column, separate from sales.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why don't I see the BCRS Deposit group switch?">
+    It is only offered to businesses in Singapore. An existing BCRS group can still be edited.
+  </Accordion>
+  <Accordion title="How do I change the deposit amount?">
+    Change the price of the deposit product. There is no separate deposit rate.
+  </Accordion>
+  <Accordion title="Is the deposit taxed?">
+    No. The deposit product uses **No Tax**, so the line carries no tax and is left out of the taxable base.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Modifiers" icon="list" href="/features/modifiers">Modifier groups, mappings and availability</Card>
+  <Card title="Products" icon="box" href="/features/products">The deposit product and its Tax setting</Card>
+  <Card title="Sales Summary" icon="chart-bar" href="/reports/sales-summary">Sales totals without the deposit</Card>
+  <Card title="Order Modes" icon="layers" href="/features/order-modes">The dine-in order mode used for exclusions</Card>
+</CardGroup>
