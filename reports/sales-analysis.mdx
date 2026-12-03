@@ -1,0 +1,173 @@
+---
+title: "Sales Analysis"
+description: "Analyse sales by location, category, vendor, product and salesperson, and find your best and slowest sellers."
+---
+
+**Sales Analysis** answers "what sold, where, and who sold it". Use it to find best sellers, slow movers and top salespeople, or to compare outlets over a date range. Open it from **Reports** › **Sales** › **Sales Analysis**.
+
+You need the `TenantApp:Reports:View` permission. The **Vendor** tab only appears when your plan includes the **Retail** feature.
+
+| Tab | Use it to |
+|---|---|
+| **Location Sales** | Compare outlets, with profit |
+| **Category** | See which categories sell, optionally for one employee or shift |
+| **Vendor** | See sales by each product's default supplier (Retail only) |
+| **Product** | See every product's sales |
+| **Top Sales** | Products ranked from the highest sales down |
+| **Slow Moving** | Products ranked from the lowest sales up |
+| **Salesperson - Invoice** | List each salesperson's bills |
+| **Salesperson** | Compare salespeople, with profit |
+
+## Filters
+
+Every tab has:
+
+| Filter | What it does |
+|---|---|
+| **From** / **To** | Business date range. Defaults to the last 30 days |
+| **Location** | One location, or **All locations** |
+
+Some tabs add more:
+
+| Filter | Tabs | What it does |
+|---|---|---|
+| **Employee** | Category | One or more employees. Pick a **Location** first |
+| **Shift** | Category | One or more shifts, shown as start and end time and terminal. Pick a **Location** first |
+| **Salesperson** | Salesperson, Salesperson - Invoice | One salesperson, or **All salespeople** |
+
+On the **Category** tab, the **Employee** and **Shift** lists narrow each other. Pick an employee and only the shifts they sold on are listed, and the other way round. Changing the dates or location clears both.
+
+Click **Apply** to run the report.
+
+## What's counted
+
+Sales Analysis uses the same bills as [Sales Summary](/reports/sales-summary#which-sales-are-counted): voided and refunded bills and **Non Revenue** orders are left out, and bills are grouped by business date.
+
+The tabs add up two different things:
+
+- **Category**, **Vendor**, **Product**, **Top Sales** and **Slow Moving** add up **item lines**. Voided lines and standalone container deposits are left out.
+- **Location Sales**, **Salesperson** and **Salesperson - Invoice** add up **whole bills**.
+
+The money columns mean the same on every tab:
+
+| Column | What it means |
+|---|---|
+| **Net Sales** | Sales before tax. On item tabs, the lines' charged amount. On bill tabs, the bill total minus tax and container deposits |
+| **Tax** | Tax charged |
+| **Total (incl. tax)** | **Net Sales** + **Tax** |
+| **Profit** | Sales minus the cost of the items sold. See [how cost is worked out](/reports/sales-summary#shared-columns-and-how-theyre-calculated) |
+| **Profit %** | **Profit** as a percentage of sales. In the table rows of **Location Sales** and **Salesperson**, sales means the bill subtotal before the bill discount, as on [Sales Summary](/reports/sales-summary). The **Profit (%)** tile divides by **Net Sales** instead |
+
+## Summary tiles and chart
+
+The tiles at the top total the whole result, across every page of the table.
+
+- On **Category**, **Product**, **Top Sales** and **Slow Moving**: **Total Sales (incl. tax)**, **Quantity Sold** and **Categories** (or **Products**), the number of rows in the result.
+- On the other tabs: **Net Sales**, **Tax**, **Total (incl. tax)**, a count (**Bills**, **Invoices** or **Quantity**), **Profit Amount** and **Profit (%)**. Here **Profit (%)** is **Profit Amount** ÷ **Net Sales**.
+
+If some products have no cost price, the profit tiles say **Estimated: some items have no cost price, so profit is overstated**.
+
+Below the tiles, the **Sales Comparison** chart shows the top 12 rows of the page you're on.
+
+## Location Sales
+
+One row per location.
+
+| Column | Description |
+|---|---|
+| **Code** / **Location** | Location |
+| **Bills** | Number of bills |
+| **Net Sales**, **Tax**, **Total (incl. tax)** | See [What's counted](#whats-counted) |
+| **Profit** / **Profit %** | Sales minus cost |
+
+## Category
+
+One row per product category.
+
+| Column | Description |
+|---|---|
+| **Category** | Category name, or **Uncategorised** |
+| **Quantity** | Units sold |
+| **Net Sales**, **Tax**, **Total (incl. tax)** | Sums of the category's item lines |
+
+Use the **Employee** and **Shift** filters to see what one cashier or one shift sold. The export subtitle records which employees and shifts you picked.
+
+## Vendor
+
+One row per vendor. The vendor is the product's default supplier on its [stock profile](/retail/stock-profile). Products without one are grouped under **Unassigned Vendor**.
+
+| Column | Description |
+|---|---|
+| **Vendor** | Default supplier |
+| **Quantity** | Units sold |
+| **Net Sales**, **Tax**, **Total (incl. tax)** | Sums of the vendor's item lines |
+
+## Product, Top Sales and Slow Moving
+
+The same report sorted three ways. **Product** uses the default order, **Top Sales** sorts by **Total (incl. tax)** from highest to lowest, and **Slow Moving** sorts it from lowest to highest.
+
+| Column | Description |
+|---|---|
+| **Product Code** / **Product Name** | Product |
+| **Quantity** | Units sold |
+| **Net Sales**, **Tax**, **Total (incl. tax)** | Sums of the product's item lines |
+
+<Warning>
+  **Slow Moving** only lists products that sold at least once in the date range. A product that didn't sell at all isn't on it. To find stock that isn't moving, use the **Aging** tab in [Inventory Reports](/reports/inventory-reports#aging).
+</Warning>
+
+## Salesperson
+
+One row per salesperson per location. The salesperson is the staff member signed in on the bill.
+
+| Column | Description |
+|---|---|
+| **Location** | Location |
+| **Salesperson** | Staff member |
+| **Bills** | Number of bills |
+| **Quantity** | Items sold, without voided lines |
+| **Net Sales**, **Tax**, **Total (incl. tax)** | Sums of the salesperson's bills |
+| **Profit** / **Profit %** | Sales minus cost |
+
+## Salesperson - Invoice
+
+One row per bill. Pick a **Salesperson** to list only their bills.
+
+| Column | Description |
+|---|---|
+| **Invoice No** / **Invoice Date** | Bill number and business date |
+| **Location**, **Salesperson**, **Terminal** | Where and by whom the bill was rung up |
+| **Net Sales**, **Tax**, **Total (incl. tax)** | The bill's amounts |
+| **Profit** | Sales minus cost |
+
+The chart on this tab adds up the bills on the page by salesperson.
+
+## Export and print
+
+Every tab has an **Export** menu (**Export as CSV**, **Export as Excel**, **Export as PDF**) and a **Print** button. The export uses the filters you applied.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't the Category total match the Location Sales total?">
+    Category adds up item lines, and Location Sales adds up whole bills. A bill discount, rounding or a service charge sits on the bill, not on an item line, so it shows in Location Sales but not in Category. Voided lines are also left out of Category.
+  </Accordion>
+  <Accordion title="Why is Profit % different here from Sales Summary?">
+    Sales Analysis divides profit by **Net Sales**. [Sales Summary](/reports/sales-summary) divides it by **Total Sales**, the subtotal before the bill discount. Both use the same cost.
+  </Accordion>
+  <Accordion title="Why can't I pick an employee or shift on the Category tab?">
+    Pick a **Location** first. The **Employee** and **Shift** lists only fill in once a location and dates are set.
+  </Accordion>
+  <Accordion title="Why don't I see the Vendor tab?">
+    The Vendor tab needs the **Retail** feature on your plan.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sales Summary" icon="chart-line" href="/reports/sales-summary">Daily, monthly and yearly takings, discounts and payments</Card>
+  <Card title="Inventory Reports" icon="boxes-stacked" href="/reports/inventory-reports">Stock value, movement and aging</Card>
+  <Card title="Categories" icon="folder-tree" href="/features/categories">Set up the categories this report groups by</Card>
+  <Card title="Reports overview" icon="chart-bar" href="/reports/overview">Find the right report for your question</Card>
+</CardGroup>

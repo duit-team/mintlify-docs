@@ -1,0 +1,346 @@
+---
+title: "Sales Summary"
+description: "Daily, monthly and yearly sales, plus sales by employee, terminal, location, invoice, discount, payment, cash collection and the day end report."
+---
+
+**Sales Summary** is the cloud admin page for checking takings: today's sales, a month or year at a glance, and the detail behind them (bills, discounts, payments and till cash). Owners and managers use it at the end of the day and when they reconcile a period. Open it from **Reports** › **Sales** › **Sales Summary**.
+
+You need the `TenantApp:Reports:View` permission. Sales Summary doesn't need any plan feature.
+
+The page has 15 tabs. Each tab has its own filters, summary tiles at the top and a table.
+
+| Tab | Use it to |
+|---|---|
+| **Daily Sales** | See today's sales, one row per location |
+| **Monthly Sales** / **Yearly Sales** | Compare months or years |
+| **Sales By Employee** | See who rang up how much |
+| **Sales By Terminal** | Compare tills |
+| **Location Sales** | Compare outlets, with discount and cost |
+| **Sales By Invoice** / **Sales Invoice By Detail** | Find bills, then the items on them |
+| **Discount Summary** / **Discount Detail** | See how much you gave away in discounts, and on which bills |
+| **Payment Summary** / **Payment Detail** | See how customers paid |
+| **Daily Collection** / **Daily Collection Detail** | See cash paid into and out of the till |
+| **Day End Report** | Get one end-of-day sheet to print or export |
+
+## Which sales are counted
+
+Every tab except **Daily Collection**, **Daily Collection Detail** and the top figures of **Day End Report** reads your POS bills with the same rules:
+
+- Bills are grouped by **business date**, not by the clock time of the sale. A sale made after midnight belongs to the business date that was open on the POS. See [Business date and shifts](/pos-app/getting-started/business-date-and-shifts).
+- **Voided** and **refunded** bills are left out. **Sales By Employee**, **Sales By Invoice** and **Sales Invoice By Detail** can show them on purpose with the **Void** and **Refund** checkboxes.
+- Orders placed in a **Non Revenue** order mode (staff meals and other free items) are left out. They appear only on the [Non Revenue](/reports/non-revenue) report.
+- **Total Bills** (or **Orders**) doesn't count return bills. Their amounts are still included in the money columns.
+
+## Filters
+
+Pick your filters, then click **Apply**. The filters you see depend on the tab:
+
+| Filter | Tabs | What it does |
+|---|---|---|
+| **Business date** | Daily Sales | Fixed to today. You can't change it |
+| **Month range** | Monthly Sales | From month and to month. Defaults to the last three months |
+| **Year range** | Yearly Sales | From year and to year. Defaults to the last three years |
+| **Date range** | All other tabs | From and to business date. Defaults to today |
+| **Location** | All tabs | One location, or **All locations** |
+| **Employee** | Sales By Employee, Sales By Invoice, Sales Invoice By Detail | One employee, or **All employees** |
+| **Payment** | Sales By Invoice, Sales Invoice By Detail, Payment Detail | Bills paid (fully or partly) with that payment type |
+| **Terminal** | Sales By Invoice, Sales Invoice By Detail | Bills rung up on one terminal |
+| **Invoice / Reference** | Sales By Invoice, Sales Invoice By Detail | Part of a bill number or bill ID |
+| **Void** | Sales By Employee, Sales By Invoice, Sales Invoice By Detail | Shows only voided bills, instead of sales |
+| **Refund** | Sales By Invoice, Sales Invoice By Detail | Shows only refunded bills and return bills |
+| **Item Discount** / **Net Discount** | Sales By Invoice, Sales Invoice By Detail | Shows only bills with that kind of discount |
+| **Discount By Daily** | Discount Detail | One row per location per day, instead of one row per bill |
+
+<Note>
+  On most tabs, the summary tiles above the table add up the rows on the page of the table you're looking at. If a report runs to more than one page, export it to get the full total.
+</Note>
+
+## Shared columns and how they're calculated
+
+Most sales tabs use the same money columns:
+
+| Column | What it means |
+|---|---|
+| **Total Sales** (**Gross Sales** on Sales By Employee) | The bills' subtotal, before the bill-level discount and tax |
+| **Item Discount** | Discounts given on single items: list price × quantity, minus what the line was charged |
+| **Net Discount** | Discounts given on the whole bill |
+| **Sub Total** | **Total Sales** minus **Net Discount** |
+| **Tax** | Tax charged on the bills |
+| **Net Total** | What the customer was charged, including tax |
+| **Profit Amount** | **Total Sales** minus the cost of the items sold |
+| **Profit (%)** | **Profit Amount** as a percentage of **Total Sales** |
+
+<Note>
+  **How cost is worked out.** For a product that tracks stock, the cost is the stock cost taken out of stock for that bill. For a product that doesn't track stock, the cost is the cost price saved on the bill line, or the product's cost price if the line has none. A ≈ sign next to a profit figure means at least one product had no cost price, so that product's cost was counted as zero.
+</Note>
+
+<Warning>
+  **Profit Amount** is worked out from **Total Sales**, before the bill-level **Net Discount** is taken off. If you give large bill discounts, your real margin is lower than the **Profit (%)** shown here.
+</Warning>
+
+## Daily Sales
+
+Today's sales, one row per location. Use it to check how today is going.
+
+Tiles: **Amount** (sum of **Net Total**), **Receipts** (bills), **Average** (**Amount** ÷ **Receipts**) and **Profit (%)**.
+
+| Column | Description |
+|---|---|
+| **Date** | Business date |
+| **Code** / **Name** | Location code and name |
+| **Total Bills** | Number of bills |
+| **Total Sales**, **Item Discount**, **Net Discount**, **Sub Total**, **Tax**, **Net Total** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+| **Profit Amount** / **Profit (%)** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+
+Click **Terminal Sales →** on a row to see that location's day split by terminal: **Terminal**, **Bills**, **Sales** and **Tax**.
+
+<Tip>
+  Daily Sales always shows today. To look at an earlier day, use **Location Sales** or **Day End Report** with a date range, or open **Monthly Sales** and click **Daily Breakdown →**.
+</Tip>
+
+## Monthly Sales and Yearly Sales
+
+One row per month (or year) per location, with a bar chart of sales per period above the table.
+
+Tiles: **Total Sales** (sum of **Net Total**), **Total Orders**, **Avg Order Value** and **Best Month** (or **Best Year**), with that period's total.
+
+| Column | Description |
+|---|---|
+| **Month** / **Year** | The period |
+| **Location** | Location name |
+| **Orders** | Number of bills |
+| **Total Sales**, **Sub Total**, **Tax**, **Net Discount**, **Net Total** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+| **Profit** / **Profit %** | Same as **Profit Amount** and **Profit (%)** |
+
+On **Monthly Sales**, click **Daily Breakdown →** to see each day of that month for that location, with a chart and the orders and sales per day.
+
+## Sales By Employee
+
+One row per employee per location. The employee is the staff member signed in on the bill.
+
+Tiles: **Quantity**, **Net Total**, **Tax** and **Profit (%)**.
+
+| Column | Description |
+|---|---|
+| **Location** / **Location Name** | Location code and name |
+| **Employee Name** | Staff member on the bill |
+| **Total Bills** | Number of bills |
+| **Total Qty** | Items sold. Voided lines and standalone container deposits aren't counted |
+| **Gross Sales**, **Item Discount**, **Net Discount**, **Sub Total**, **Tax**, **Net Total** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+| **Profit Amount** / **Profit(%)** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+
+Tick **Void** to see each employee's voided bills instead of their sales.
+
+## Sales By Terminal
+
+One row per POS terminal across the date range. Use it to spot a till with unusually low or high sales.
+
+Tiles: **Total Amount**, **Total Receipts**, **Average** and **Tax**.
+
+| Column | Description |
+|---|---|
+| **Terminal** | Terminal name, as saved on the bill |
+| **Bills** | Number of bills |
+| **Sales** | Sum of **Net Total**, including tax |
+| **Tax** | Tax charged |
+
+## Location Sales
+
+One row per location across the date range, with discount and cost detail.
+
+Tiles: **Total Amount**, **Total Receipts**, **Average** and **Profit (%)**.
+
+| Column | Description |
+|---|---|
+| **Code** / **Name** | Location |
+| **Total Bills** | Number of bills |
+| **Total Sales**, **Item Discount**, **Net Discount** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+| **Discount %** | (**Item Discount** + **Net Discount**) ÷ **Total Sales** |
+| **Net Cost** | Cost of the items sold |
+| **Sub Total**, **Tax**, **Net Total** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+| **Profit Amount** / **Profit(%)** | **Total Sales** minus **Net Cost** |
+
+Click **Invoices →** to list that location's bills in the date range.
+
+## Sales By Invoice
+
+One row per bill. Use it to find a bill, or to list the bills that match a filter (for example every voided bill on one terminal).
+
+Tiles: **Total Amount**, **Total Receipts**, **Item Discount**, **Net Discount**, **Average** and **Profit (%)**.
+
+| Column | Description |
+|---|---|
+| **Id** | Start of the bill's ID |
+| **Invoice No** | Bill number |
+| **Invoice Date** | Business date |
+| **Created On** | When the bill was created |
+| **Location**, **Terminal**, **User** | Where and by whom the bill was rung up |
+| **Remarks** | The void or refund reason, if any |
+| **Item Discount**, **Net Discount**, **Sub Total**, **Tax**, **Net Total** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+| **Profit Amount** / **Profit(%)** | See [Shared columns](#shared-columns-and-how-theyre-calculated) |
+
+Click **Items →** on a bill to see its lines.
+
+## Sales Invoice By Detail
+
+One row per bill line, using the same filters as **Sales By Invoice**.
+
+Tiles: **Quantity**, **Item Discount**, **Sub Total**, **Tax Total** and **Net Total**.
+
+| Column | Description |
+|---|---|
+| **Item Code** / **Item Name** | Product |
+| **Qty** / **Unit** | Quantity sold and its unit |
+| **Unit Price** | Price per unit |
+| **Item Discount** / **Item Discount %** | Discount on the line, as an amount and a percentage |
+| **Sub Total**, **Tax Total**, **Net Total** | The line's amounts before tax, tax, and with tax |
+
+## Discount Summary
+
+Three rows: **Item Discount**, **Net Discount** and **Total Discounts**.
+
+Tiles: **Total Discounts**, **Count** and **Average**.
+
+| Column | Description |
+|---|---|
+| **Discount Type** | Item Discount, Net Discount or Total Discounts |
+| **%** | Discount as a percentage of **Total Sales** |
+| **Total** | Discount amount |
+| **% of Total** | Share of all discounts |
+| **Count** | Number of bills with that kind of discount |
+| **Average** | **Total** ÷ **Count** |
+
+Click **Details →** on **Item Discount** or **Net Discount** to list the bills with that discount.
+
+<Note>
+  A bill with both an item discount and a bill discount is counted once in each row, so the **Count** on **Total Discounts** can be higher than the number of discounted bills.
+</Note>
+
+## Discount Detail
+
+One row per discounted bill. Tick **Discount By Daily** to get one row per location per day instead (the **Invoice No** shows **Daily total**).
+
+Tiles: **Sub Total**, **Tax** and **Amount**.
+
+| Column | Description |
+|---|---|
+| **Location** | Location |
+| **Invoice No** / **Invoice Date** | Bill number and business date |
+| **Sub Total** / **Tax** | The bill's sub total and tax |
+| **Amount** | Total discount on the bill: item discount + bill discount |
+
+For automatic discounts, see [Promotions](/features/promotions).
+
+## Payment Summary
+
+One row per payment type per business date. Payments on voided or refunded bills are left out.
+
+Tiles: **Total Amount** and **Payment Rows**.
+
+| Column | Description |
+|---|---|
+| **Date** | Business date |
+| **Payment** | Payment type, such as Cash or Card |
+| **Amount** | Total paid with that type |
+
+Click **Details →** to see every payment of that type on that day.
+
+## Payment Detail
+
+One row per payment. Use the **Payment** filter to list one payment type.
+
+Tiles: **Sub Total**, **Tax** and **Amount**.
+
+| Column | Description |
+|---|---|
+| **Location** | Location |
+| **Invoice No** / **Invoice Date** | Bill number and business date |
+| **Payment** | Payment type |
+| **Sub Total** / **Tax** | The whole bill's sub total and tax |
+| **Amount** | The amount of this payment |
+
+<Warning>
+  **Sub Total** and **Tax** belong to the whole bill. A bill paid with two payment types shows the same **Sub Total** and **Tax** on both rows, so the **Sub Total** and **Tax** tiles count that bill twice. Use **Amount** to reconcile payments.
+</Warning>
+
+## Daily Collection
+
+Cash paid into or taken out of the till outside a sale, such as a float top-up or petty cash. Cashiers record these with [Till pay in and out](/pos-app/payments/till-pay-in-and-out) against a [till account](/features/till-accounts).
+
+One row per till account per shift per business date. If a till account was used on two shifts on the same day, it appears twice.
+
+Tiles: **Cash In**, **Cash Out** and **Net Movement**.
+
+| Column | Description |
+|---|---|
+| **Date** | Business date of the workday |
+| **Location** | Location |
+| **Account** | Till account |
+| **Cash In** | Money paid into the till |
+| **Cash Out** | Money taken out |
+| **Net Movement** | **Cash In** minus **Cash Out** |
+
+## Daily Collection Detail
+
+One row per till movement.
+
+| Column | Description |
+|---|---|
+| **Time** | When it was recorded |
+| **Location** / **Account** | Where, and which till account |
+| **Type** | Credit (cash in) or debit (cash out) |
+| **Employee** | Who recorded it |
+| **Remarks** | The remark, or the reason if there's no remark |
+| **Amount** | Amount moved |
+
+## Day End Report
+
+One sheet for the date range: totals, payments, voids, refunds, terminals and employees. Use it to close the day or to send a summary to the owner.
+
+| Section | What it shows |
+|---|---|
+| Top cards | **Net Sales** (with tax), **Sub Total** (Net Sales minus tax), **Tax**, **Receipts** and **Avg / Day** (Net Sales ÷ number of business dates in the range) |
+| **Payment Breakdown** | Each payment type's **Share** and **Amount** |
+| **Exceptions** | **Voided Bills** and **Refunds**: how many, and their total |
+| **Terminal Performance** | **Bills** and **Sales** per terminal |
+| **Employee Performance** | **Bills** and **Sales** per employee and location |
+| **Void Details** / **Refund Details** | Each voided or refunded bill: **Invoice**, **Employee**, **Date** and **Amount**. Shown only when there are any |
+
+Day End Report exports to CSV or PDF, or prints. It doesn't offer Excel.
+
+<Note>
+  The top cards come from your [workday](/reports/workday) totals, the same source as Workday Reports. The tables below them come from the bill reports on this page. If a figure on the cards doesn't match the tables, compare it with [Workday Reports](/reports/workday) first.
+</Note>
+
+## Export and print
+
+Every tab except Day End Report has an **Export** menu (**Export as CSV**, **Export as Excel**, **Export as PDF**) and a **Print** button. The export uses the filters you applied.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't Sales Summary match Sales Analysis?">
+    The two pages measure different things. Sales Summary's **Total Sales** is the bills' subtotal before the bill discount and tax, and its **Profit (%)** is divided by **Total Sales**. [Sales Analysis](/reports/sales-analysis) shows **Net Sales** (charged amount minus tax) and divides profit by **Net Sales**. Product and category tabs in Sales Analysis also add up item lines and leave out voided lines, while Sales Summary adds up whole bills.
+  </Accordion>
+  <Accordion title="Why doesn't Daily Sales match my POS business day report?">
+    Check that you're comparing the same business date and location. Daily Sales leaves out voided, refunded and non-revenue bills, and the cloud only shows bills that the POS has synced. See [POS reports](/pos-app/payments/pos-reports) for what the POS counts.
+  </Accordion>
+  <Accordion title="Why does a profit figure have a ≈ sign?">
+    At least one product sold in that row has no cost price and doesn't track stock, so its cost was counted as zero. Set a cost price on the product to fix future reports.
+  </Accordion>
+  <Accordion title="Where are staff meals?">
+    Orders placed in a **Non Revenue** order mode never appear on Sales Summary. See [Non Revenue](/reports/non-revenue).
+  </Accordion>
+  <Accordion title="How do I see voided bills?">
+    Open **Sales By Invoice**, tick **Void** and click **Apply**. The **Remarks** column shows the void reason. For a total of voids, see the **Exceptions** section of **Day End Report**.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Reports overview" icon="chart-bar" href="/reports/overview">Find the right report for your question</Card>
+  <Card title="Sales Analysis" icon="chart-column" href="/reports/sales-analysis">Sales by product, category, vendor and salesperson</Card>
+  <Card title="Workday Reports" icon="clock" href="/reports/workday">Shift and till reconciliation</Card>
+  <Card title="POS reports" icon="cash-register" href="/pos-app/payments/pos-reports">Business day and shift reports on the POS</Card>
+</CardGroup>

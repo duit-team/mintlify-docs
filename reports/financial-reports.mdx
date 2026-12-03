@@ -1,0 +1,192 @@
+---
+title: "Financial Reports"
+description: "Purchase and sales registers, customer and supplier outstanding, tax summary, gross margin, trial balance, profit and loss, account statement, balance sheet and cash flow."
+---
+
+**Financial Reports** are the accounting reports for businesses that use Retail: what you bought and sold on invoices, who owes you and whom you owe, and the statements built from your general ledger. Owners, accountants and finance staff use them for month-end and tax. Open them from **Reports** › **Finance and e-invoicing** › **Financial Reports**.
+
+## Who can see it
+
+- You need the `TenantApp:Reports:View` permission.
+- Your plan needs the **Retail** feature. Without it, the page says **Financial Reports are available with Retail.**
+- Users limited to specific locations don't see this page. These statements cover the whole company and can't be split by location.
+
+## Filters
+
+Pick a report from the buttons at the top, set **From** and **To**, and click **Apply**. The dates default to the last 30 days.
+
+**Account Statement** also needs an **Account**. Until you pick one, the page says **Select an account above to view its statement.**
+
+<Note>
+  Not every report uses both dates:
+
+  - **Trial Balance** and **Balance Sheet** are balances up to the **To** date. **From** is ignored.
+  - **Customer Outstanding** and **Supplier Outstanding** are what's owed today. Both dates are ignored.
+  - All other reports use **From** to **To**.
+</Note>
+
+## Where the figures come from
+
+| Reports | Source |
+|---|---|
+| Purchase Register, Sales Register, Customer Outstanding, Supplier Outstanding, Tax Summary, Gross Margin | Your submitted [purchase invoices](/retail/purchase-invoices) and [sales invoices](/retail/sales-invoices). Drafts and cancelled invoices are left out |
+| Trial Balance, Profit & Loss, Account Statement, Balance Sheet, Cash Flow | Postings in your general ledger, by posting date. See [Chart of accounts](/retail/chart-of-accounts) and [Journal entries](/retail/journal-entries) |
+
+<Warning>
+  These reports don't read POS bills directly. Sales Register and Gross Margin list sales **invoices**, not POS tickets. For POS takings, use [Sales Summary](/reports/sales-summary).
+</Warning>
+
+## Purchase Register and Sales Register
+
+One row per submitted invoice, by posting date. Use them to list what you bought or sold on invoice in a period, for example to hand to your accountant.
+
+| Column | Description |
+|---|---|
+| **Doc No.** | Invoice number |
+| **Party** | Supplier or customer |
+| **Date** | Posting date |
+| **Net** | Total before tax |
+| **Tax** | Tax |
+| **Discount / rounding / charges** | Whatever takes **Net** + **Tax** to **Total**: the header discount (shown as a negative), rounding and other charges |
+| **Total** | Invoice total |
+| **Status** | Invoice status |
+
+Below the table, **Totals for N invoices** shows **Net**, **Tax**, **Discount / rounding / charges** and **Total** across every page.
+
+## Customer Outstanding and Supplier Outstanding
+
+One row per customer (or supplier) who still owes (or is owed) money, largest first. The amounts are aged by the invoice's due date, counted from today in your business's time zone.
+
+| Column | Description |
+|---|---|
+| **Party** | Customer or supplier |
+| **Current** | Not yet due, or no due date |
+| **1-30 days** | 1 to 30 days past due |
+| **31-60 days** | 31 to 60 days past due |
+| **61-90 days** | 61 to 90 days past due |
+| **90+ days** | More than 90 days past due |
+| **Total** | Everything still open |
+
+An invoice's open amount is its total minus the payments and returns made against it. Invoices with less than 0.01 open aren't shown. To chase one customer or supplier, see [Customer statements](/retail/customer-statements) and [Supplier statements](/retail/supplier-statements).
+
+## Tax Summary
+
+Tax on submitted invoices, one row per tax code and direction (sales or purchase). Only invoice lines that carry a tax are counted.
+
+| Column | Description |
+|---|---|
+| **Direction** | Sales or purchase |
+| **Net total** | Line amount before tax: quantity × rate, minus the line discount |
+| **Tax total** | Tax charged on those lines |
+
+<Tip>
+  Sales tax minus purchase tax gives you a rough tax position for the period. This report covers invoices only. POS bills aren't included.
+</Tip>
+
+## Gross Margin
+
+One row per product sold on a submitted sales invoice. Only stock items are counted. Sales returns are subtracted.
+
+| Column | Description |
+|---|---|
+| **Product** | Product |
+| **Qty** | Quantity sold, minus returns |
+| **Revenue** | Line amount before tax: quantity × rate, minus the line discount |
+| **Cost** | Stock value taken out of stock for those lines |
+| **Margin** | **Revenue** minus **Cost**. Shown in red when negative |
+
+## Trial Balance
+
+Every ledger account with its total debits and credits up to the **To** date. Use it to check that your books balance before you run the statements.
+
+| Column | Description |
+|---|---|
+| **Code** / **Account** | Ledger account |
+| **Type** | Asset, liability, equity, income or expense |
+| **Debit** / **Credit** | Totals posted to the account |
+
+## Profit & Loss
+
+Income and expense accounts for the period, laid out as a statement:
+
+1. **Income**, then **Total income**.
+2. **Cost of goods sold**, then **Total cost of goods sold**. An expense account counts as cost of goods sold if its code is `5100` or its name contains "cost of goods", "cost of sales" or "COGS".
+3. **Gross profit (income less cost of goods sold)**.
+4. **Expenses** (all other expense accounts), then **Total expenses**.
+5. **Net profit (gross profit less expenses)**.
+
+Income is shown as credits minus debits, and expenses as debits minus credits, so normal amounts are positive. An amount in red has the opposite sign, for example a refund larger than the income in that account.
+
+The export lists each account with its **Code**, **Account**, **Type** and **Amount**.
+
+## Account Statement
+
+Every posting to one account in the period, oldest first. Use it to trace how an account reached its balance.
+
+| Column | Description |
+|---|---|
+| **Date** | Posting date |
+| **Voucher** | Type of document that posted it |
+| **Voucher No.** | Document number |
+| **Debit** / **Credit** | Amount posted |
+| **Balance** | Running total of debits minus credits |
+| **Remarks** | Remarks on the posting |
+
+<Note>
+  **Balance** starts from zero on the **From** date. It doesn't include postings before the period. To see the full balance, set **From** to the date you started using the ledger.
+</Note>
+
+## Balance Sheet
+
+Asset, liability and equity balances up to the **To** date.
+
+| Column | Description |
+|---|---|
+| **Code** / **Account** | Ledger account |
+| **Type** | Asset, liability or equity |
+| **Balance** | Assets as debits minus credits. Liabilities and equity as credits minus debits |
+
+The report adds a **Retained Earnings (Current)** row: all income minus all expenses up to the **To** date. DuitPOS doesn't post closing entries, so this row is what makes assets equal liabilities plus equity.
+
+## Cash Flow
+
+Money moving through your cash and bank accounts, one row per month. A cash or bank account is any ledger account that a [payment type](/features/payment-types) settles into.
+
+| Column | Description |
+|---|---|
+| **Period** | Month |
+| **Cash in** | Debits to those accounts |
+| **Cash out** | Credits to those accounts |
+| **Net change** | **Cash in** minus **Cash out** |
+
+This shows cash movement only. It doesn't split cash into operating, investing and financing activities.
+
+## Export and print
+
+Every report has an **Export** menu (**Export as CSV**, **Export as Excel**, **Export as PDF**) and a **Print** button. The export uses the dates you applied and, for Account Statement, the account.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't Profit & Loss match Sales Summary?">
+    They read different records. [Sales Summary](/reports/sales-summary) adds up POS bills. Profit & Loss adds up postings in your general ledger, which come from invoices, payments, stock movements and journal entries. Use Sales Summary for POS takings and Profit & Loss for your accounts.
+  </Accordion>
+  <Accordion title="Why doesn't my outstanding report change when I change the dates?">
+    Customer Outstanding and Supplier Outstanding always show what's owed today. The **From** and **To** dates don't apply to them.
+  </Accordion>
+  <Accordion title="An expense shows under Expenses but it's really cost of goods sold. How do I fix it?">
+    Profit & Loss treats an account as cost of goods sold if its code is `5100` or its name includes "cost of goods", "cost of sales" or "COGS". Rename the account in your [chart of accounts](/retail/chart-of-accounts).
+  </Accordion>
+  <Accordion title="Why can't I open Financial Reports?">
+    You need the `TenantApp:Reports:View` permission and the **Retail** feature. Users limited to specific locations can't open this page.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Chart of accounts" icon="sitemap" href="/retail/chart-of-accounts">The ledger accounts these reports use</Card>
+  <Card title="Journal entries" icon="book" href="/retail/journal-entries">Post manual adjustments to the ledger</Card>
+  <Card title="Sales invoices" icon="file-invoice" href="/retail/sales-invoices">The invoices behind Sales Register and Gross Margin</Card>
+  <Card title="Purchase invoices" icon="file-invoice-dollar" href="/retail/purchase-invoices">The invoices behind Purchase Register</Card>
+</CardGroup>

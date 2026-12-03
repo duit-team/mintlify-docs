@@ -196,9 +196,14 @@
             "icon": "chart-bar",
             "pages": [
               "reports/overview",
+              "reports/sales-summary",
+              "reports/sales-analysis",
               "reports/sales-reports",
               "reports/tickets-and-voids",
               "reports/workday",
+              "reports/financial-reports",
+              "reports/inventory-reports",
+              "reports/non-revenue",
               "reports/import-history"
             ]
           },

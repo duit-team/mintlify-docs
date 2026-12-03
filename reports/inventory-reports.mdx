@@ -1,0 +1,242 @@
+---
+title: "Inventory Reports"
+description: "Stock on hand and its value, stock movements, average cost, aging, batches and expiry, purchase cost changes, stock takes and transfers."
+---
+
+**Inventory Reports** show what stock you hold, what it's worth and how it moved. Store managers and buyers use them to value stock, find items that aren't moving, check expiry dates and follow up on stock takes and transfers. Open them from **Reports** › **Operations** › **Inventory Reports**.
+
+## Who can see it
+
+- You need the `TenantApp:Reports:View` permission.
+- Your plan needs the **Retail** feature. Without it, the page says **Inventory Reports are available with Retail.**
+
+The reports read your stock balances and stock ledger, which Retail keeps up to date from goods receipts, invoices, POS sales, adjustments, counts and transfers. See [Stock balances](/retail/stock-balances) and [Stock ledger](/retail/stock-ledger).
+
+| Tab | Use it to |
+|---|---|
+| **Inventory Stock** | See quantity and value on hand, today or on a past date |
+| **Movement** | List every stock movement |
+| **Daily Movement** | See stock in, out and closing per day |
+| **Stock & Movement** | See opening, received, issued and closing for this month |
+| **Average Cost** | Follow how each movement changed the average cost |
+| **Aging** | Find stock that hasn't moved for a while |
+| **FIFO Expiry** | List batches by expiry date |
+| **Cost Variation** | Spot purchase cost increases |
+| **Stock Take** | Review counted against system quantities |
+| **Transfer Summary** / **Transfer Detail** | Review stock moved between locations |
+| **Batch Movement** | List movements of batch-tracked stock |
+| **Batch Stock** | See stock on hand per batch |
+
+## Filters
+
+Each tab has its own filters. Set them and click **Apply**. **Clear** resets them.
+
+Common filters:
+
+| Filter | What it does |
+|---|---|
+| **Product** | Part of a product code or name |
+| **Location** | One or more locations. Leave empty for all |
+| **Vendor** (or **Supplier**) | The product's default supplier on its [stock profile](/retail/stock-profile) |
+| **Category** | Product category |
+| **From** / **To** | Date range |
+
+## Inventory Stock
+
+Quantity and value for each product at each location.
+
+Leave **From** empty to see stock as at the **To** date (today by default). Set **From** as well to add **Opening Qty**, **Received** and **Issued** columns for that period.
+
+Tiles: **Total Qty**, **Total Value** and **Selling Value**.
+
+| Column | Description |
+|---|---|
+| **Product Code** / **Product Name** | Product |
+| **Location** | Location |
+| **UOM** | Stock unit |
+| **Qty** | Quantity on hand |
+| **Reserved** | Quantity reserved, so not free to sell |
+| **Available** | **Qty** minus **Reserved** |
+| **Avg Cost** | Average cost per unit |
+| **Stock Value** | Value of the stock at cost |
+| **Sell Price** | Product's selling price |
+| **Sell Value** | **Qty** × **Sell Price** |
+| **Min Qty** | Reorder level from the stock profile |
+| **Last Movement** | When stock last moved in or out |
+| **Opening Qty** / **Received** / **Issued** | Only when **From** is set: stock at the start of the period, and stock in and out during it |
+
+Checkboxes:
+
+| Checkbox | What it does |
+|---|---|
+| **Exclude Zero** | Hides rows with zero quantity. On by default |
+| **Below Min Qty** | Shows only rows where **Qty** is below **Min Qty** |
+| **Exclude Negative** | Hides rows with negative quantity |
+| **Only Negative** | Shows only rows with negative quantity. Turns off **Exclude Zero** and **Exclude Negative** |
+
+<Tip>
+  Negative stock usually means sales were recorded before a goods receipt was posted. Tick **Only Negative** to find it, then check the [stock ledger](/retail/stock-ledger) for that product.
+</Tip>
+
+## Stock & Movement
+
+The same report as **Inventory Stock**, with **From** set to the first day of this month. It opens with the **Opening Qty**, **Received** and **Issued** columns already showing.
+
+## Movement
+
+One row per stock movement, newest first. **From** and **To** default to the last seven days.
+
+Filter by **Voucher Type**: Purchase Invoice, Sales Invoice, Purchase Return, Sales Return, Adjustment, Transfer Out, Transfer In, Count, Opening, Ticket (a POS sale) or Goods Receipt.
+
+| Column | Description |
+|---|---|
+| **Date** | When it was posted |
+| **Type** | Voucher type |
+| **Voucher #** | Document number |
+| **Product** / **Location** | What moved, and where |
+| **Qty** | Quantity in (+) or out (−) |
+| **Balance** | Quantity at that location after this movement |
+| **Rate** | Cost per unit of the movement |
+
+## Daily Movement
+
+One row per product per location per day.
+
+| Column | Description |
+|---|---|
+| **Date** | Day |
+| **Product** / **Location** | Product and location |
+| **Received** | Stock in that day |
+| **Issued** | Stock out that day |
+| **Net** | **Received** minus **Issued** |
+| **Closing** | Quantity at the end of the day |
+
+## Average Cost
+
+The same movements as **Movement**, showing how each one changed the average cost. Use it to explain why a product's cost jumped.
+
+| Column | Description |
+|---|---|
+| **Date**, **Type**, **Voucher #**, **Product**, **Location**, **Qty** | As on **Movement** |
+| **Posting Rate** | Cost per unit of this movement |
+| **Avg Cost After** | Average cost after this movement |
+| **Stock Value After** | Stock value after this movement |
+
+## Aging
+
+How long stock has sat at each location since it last moved. Any movement, in or out, resets the age.
+
+Filters: **Product**, **Location**, **Vendor**, **Min Age (days)**, **Max Age (days)** and **Exclude Zero**.
+
+Tiles: **Total Qty** and **Total Value**.
+
+| Column | Description |
+|---|---|
+| **Product** / **Location** | Product and location |
+| **Qty** / **Value** | Quantity and stock value |
+| **Last Movement** | When stock last moved |
+| **Age** | Days since **Last Movement** |
+| **Bucket** | **0–30 days**, **31–60 days**, **61–90 days**, **90+ days**, or **No movement** if stock has never moved |
+
+## FIFO Expiry and Batch Stock
+
+Both list stock on hand per batch. **FIFO Expiry** only shows batches that have an expiry date. Both sort by expiry date, soonest first, so the batch to sell first is at the top.
+
+Filters: **Product**, **Location**, **Vendor**, **Category**, **Expiring Within (days)** and **Exclude Expired**.
+
+| Column | Description |
+|---|---|
+| **Product** / **Location** | Product and location |
+| **Batch #** | Batch number |
+| **Expiry** | Expiry date |
+| **Qty** | Quantity in the batch |
+| **Rate** | Cost per unit |
+| **Value** | Stock value of the batch |
+
+## Batch Movement
+
+The **Movement** report for batch-tracked stock only, with **Batch #** and **Expiry** columns added.
+
+## Cost Variation
+
+One row per stock item on each submitted purchase invoice, with the change from the last time you bought it. Purchase returns aren't included. **From** defaults to the first day of this month.
+
+Filters: **Product**, **Supplier**, **Location**, **From** and **To**.
+
+| Column | Description |
+|---|---|
+| **Date** / **Invoice** | Posting date and invoice number |
+| **Supplier** | Supplier |
+| **Product** / **Location** | Product and receiving location |
+| **Qty** | Quantity bought |
+| **Purchase Rate** | Price per unit on the invoice |
+| **Other Charges** | Charges shared out to this line, such as freight |
+| **Landed Cost** | Cost per unit in your currency, including shared charges |
+| **Previous Cost** | **Landed Cost** of this product at this location on the previous purchase invoice |
+| **Change** / **Change %** | **Landed Cost** minus **Previous Cost**, as an amount and a percentage. Shown in red when the cost went up |
+
+**Change %** is blank on the first purchase of a product at a location, because there's no previous cost to compare.
+
+## Stock Take
+
+One row per counted product on each [stock count](/retail/stock-counts).
+
+Filters: **Product**, **Location**, **Status** (Draft, Submitted or Cancelled), **From**, **To** and **Only Variance**.
+
+| Column | Description |
+|---|---|
+| **Doc #** | Stock count number |
+| **Counted** | When it was counted |
+| **Location** / **Status** | Location and count status |
+| **Product** | Product |
+| **System Qty** | Quantity the system expected |
+| **Counted Qty** | Quantity counted |
+| **Variance Qty** / **Variance Value** | Difference, as a quantity and at cost |
+
+## Transfer Summary and Transfer Detail
+
+Stock moved between locations. See [Stock transfers](/retail/stock-transfers).
+
+Filters: **Location (from or to)**, **Status** (Draft, Submitted or Cancelled), **From** and **To**. **Transfer Detail** also has **Product**.
+
+**Transfer Summary** has one row per transfer:
+
+| Column | Description |
+|---|---|
+| **Doc #** / **Date** | Transfer number and date |
+| **From** / **To** | Sending and receiving locations |
+| **Status** | Transfer status |
+| **Items** | Number of lines |
+| **Total Qty** | Total quantity |
+
+**Transfer Detail** has one row per transfer line, with **Product**, **Qty** and **Rate** instead of **Items** and **Total Qty**.
+
+## Export and print
+
+Every tab has an **Export** menu (**Export as CSV**, **Export as Excel**, **Export as PDF**) and a **Print** button. The export uses the filters you applied.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why is Stock Value different from Sell Value?">
+    **Stock Value** is what the stock cost you. **Sell Value** is **Qty** × the product's current selling price. The gap is your potential gross margin on the stock you hold.
+  </Accordion>
+  <Accordion title="A product sells every day but shows 90+ days on Aging. Why?">
+    Aging looks at each location separately. Check the **Location** column: the old stock is probably at a location that doesn't sell the product, such as a warehouse.
+  </Accordion>
+  <Accordion title="Why is Change % blank on Cost Variation?">
+    It's the first purchase of that product at that location, so there's no previous cost to compare with.
+  </Accordion>
+  <Accordion title="Where do I find items that aren't selling?">
+    Use **Aging** here for stock that hasn't moved. **Slow Moving** in [Sales Analysis](/reports/sales-analysis) only lists products that sold at least once.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Stock balances" icon="scale-balanced" href="/retail/stock-balances">What you hold now, per location</Card>
+  <Card title="Stock ledger" icon="list" href="/retail/stock-ledger">Every stock movement in detail</Card>
+  <Card title="Stock counts" icon="clipboard-check" href="/retail/stock-counts">Count stock and post the variance</Card>
+  <Card title="Inventory overview" icon="boxes-stacked" href="/inventory/overview">Recipes, waste, transfers and stock insights</Card>
+</CardGroup>
