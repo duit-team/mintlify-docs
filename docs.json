@@ -251,6 +251,7 @@
             "pages": [
               "pos-app/index",
               "pos-app/getting-started/logging-in",
+              "pos-app/getting-started/business-date-and-shifts",
               "pos-app/getting-started/app-layout",
               "pos-app/getting-started/order-modes",
               "pos-app/getting-started/barcode-scanning"
@@ -273,7 +274,9 @@
               "pos-app/orders/taking-an-order",
               "pos-app/orders/variants-and-modifiers",
               "pos-app/orders/force-price-and-quantity",
-              "pos-app/orders/void-comp-and-gift"
+              "pos-app/orders/void-comp-and-gift",
+              "pos-app/orders/held-and-open-orders",
+              "pos-app/orders/sold-out-and-labels"
             ]
           },
           {
@@ -292,7 +295,9 @@
             "pages": [
               "pos-app/payments/settling-a-bill",
               "pos-app/payments/order-history",
-              "pos-app/payments/refunds-and-payment-changes"
+              "pos-app/payments/refunds-and-payment-changes",
+              "pos-app/payments/till-pay-in-and-out",
+              "pos-app/payments/pos-reports"
             ]
           },
           {

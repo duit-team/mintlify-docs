@@ -1,0 +1,76 @@
+---
+title: "POS reports"
+description: "View, print and export business day, shift and item reports on the POS"
+---
+
+Check today's takings or close-out figures right on the POS, without opening the cloud.
+
+## Open reports
+
+You need the `POS:Report:View` permission.
+
+- Right after you sign in with your PIN, tap **Reports**.
+- While selling, tap **Functions**, then **Reports**.
+
+## Choose a report
+
+Pick a tab at the top:
+
+| Tab | What it shows |
+|---|---|
+| **Business Day** | Totals for one business day at this location |
+| **Shift** | Totals for one shift |
+| **Item** | Item sales for a business day, for all shifts or one shift |
+
+## Pick the day and shift
+
+1. Set the date range. Tap **Today**, **Yesterday** or **Last 7 days**, or open the date picker for **Last 30 days** or a custom range.
+2. Under **Select Business Day**, choose a business day in that range.
+3. On the **Shift** tab, choose the shift under **Select Shift**. On the **Item** tab, choose **All Shifts** or one shift.
+
+If nothing is listed, the POS shows **No workdays available** or **No shifts in range**. Widen the date range.
+
+<Tip>
+  On the **Item** tab, tap **Compress View** for a shorter list.
+</Tip>
+
+## Choose what to include
+
+Use the **Include in Report** list on the right to tick the sections you want. Unticked sections are hidden on screen and left out when you print or export.
+
+| Section | Tabs |
+|---|---|
+| **Sales Summary**, **Order Modes**, **Payment Methods**, **Category Sales**, **Item Sales**, **Ticket Tags**, **Manual Discounts** | All tabs |
+| **Adjustments & Rounding**, **Till Account**, **Exchanges**, **Non Revenue** | **Business Day** and **Shift** |
+
+## Print or export
+
+- Tap **Print** to print the report.
+- Tap **Export PDF** to save it as a PDF.
+
+Both use the sections you ticked.
+
+<Note>
+  The POS builds some sections from the tickets on this device. If the device doesn't have every ticket for the day, the report says so. The summary then shows the cloud totals, and the other sections only cover this device's tickets.
+</Note>
+
+For reports across locations and longer periods, use [Workday Reports](/reports/workday) in the cloud.
+
+See [POS app permissions](/setup/permissions#pos-app-permissions) for the report permission.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Workday Reports" icon="chart-bar" href="/reports/workday">
+    Business days and shifts in the cloud
+  </Card>
+  <Card title="Sales Reports" icon="chart-line" href="/reports/sales-reports">
+    Sales summaries across locations
+  </Card>
+  <Card title="Business date and shifts" icon="calendar-clock" href="/pos-app/getting-started/business-date-and-shifts">
+    Open and close business days and shifts
+  </Card>
+  <Card title="Till pay in and pay out" icon="wallet" href="/pos-app/payments/till-pay-in-and-out">
+    Record the till movements shown in reports
+  </Card>
+</CardGroup>

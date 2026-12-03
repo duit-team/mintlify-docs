@@ -5,16 +5,46 @@ description: "A quick tour of the DuitPOS screen"
 
 ## The side menu
 
-The left-hand menu is available from anywhere in the app:
+The left-hand menu is available from anywhere in the app. It shows only the items your role allows. This is the layout on tablets and desktops (screens 768 px wide or more):
 
-| Icon | Name | What it does |
+| Name | What it does | Hidden without |
 |---|---|---|
-| 🔲 | **Tables** | Opens the floor plan — your main screen for dine-in service |
-| 🛍️ | **Orders** | Shows all past and active orders, with search and filters |
-| 🔔 | **Incoming** | Shows incoming Kiosk or QR orders waiting to be claimed |
-| ⏸️ | **Hold** | Access held orders you've paused mid-sale |
-| ⚙️ | **Setting** | App and device settings |
-| 🗂️ | **Mode** | Switch between Dine In, Takeaway, and other order modes |
+| Your initials | Switch to another staff member | `POS:Employee:Switch` (the initials still show, but tapping does nothing) |
+| **Menu** | Opens the menu to take orders. Not shown in dine-in. Shows **SKU Items** in a retail order mode | `POS:Menu:Access` |
+| **Tables** | Opens the floor plan — your main screen for dine-in service. Dine-in only | `POS:FloorPlan:View` |
+| **Search** | Searches the menu, or open bills in dine-in | `POS:Menu:Access` (`POS:FloorPlan:View` in dine-in) |
+| **Open** | Lists open table bills. Dine-in only. See [Held and open orders](/pos-app/orders/held-and-open-orders#open-tables) | `POS:FloorPlan:ViewOpenTables` |
+| **Setting** | App and device settings. Always shown: without `POS:Settings:Access` it only offers Resync, fullscreen and theme | — |
+| **Functions** | Opens the list of extra actions below | `POS:Menu:Access` |
+| **Mode** | Switch between Dine In, Takeaway, and other order modes | `POS:OrderMode:Switch` |
+| **Switch** | Switch this device to a kitchen display, kiosk or queue display. Only shown when your business has those devices | `POS:Device:Switch` |
+| **Business Date** | Shows the current business date | — |
+| **End Shift** | Count the drawer and end your shift. See [Business date and shifts](/pos-app/getting-started/business-date-and-shifts#end-your-shift) | `POS:Shift:Close` |
+
+## Functions
+
+Tap **Functions** to open more actions. **Orders**, **Incoming**, **Hold** and **Last Transaction** live here on tablets and desktops.
+
+| Action | What it does | Hidden without |
+|---|---|---|
+| **Price Check** | Look up an item's price | — |
+| **Open Drawer** | Open the cash drawer. See [Till pay in and pay out](/pos-app/payments/till-pay-in-and-out) | `POS:Payment:Process` |
+| **Till Account** | Record cash in or cash out | `POS:Payment:Process` |
+| **Reports** | Open POS reports. See [POS reports](/pos-app/payments/pos-reports) | `POS:Report:View` |
+| **Sold Out** | Mark items sold out and set stock limits. See [Sold out and labels](/pos-app/orders/sold-out-and-labels) | `POS:Product:ManageSoldOut` |
+| **Print Labels** | Print product barcode labels | `POS:Product:PrintLabel` |
+| **Price Tag** | Choose a price tag group. Only shown when your business has price tag groups. See [Price Tag Groups](/features/price-tag-groups) | — |
+| **Tags** | Add ticket tags. Only shown when ticket tag groups apply | — |
+| **Exchange** | Start an exchange | `POS:Order:Exchange` |
+| **E-Invoice** | Print an e-invoice QR for a completed order. Malaysia only, when e-invoicing is set up | `POS:Order:View` |
+| **Last Transaction** | Reprint the last completed transaction | `POS:Order:View` |
+| **Hold** | Open held orders. See [Held and open orders](/pos-app/orders/held-and-open-orders) | `POS:HeldOrder:View` |
+| **Incoming** | Shows incoming Kiosk orders waiting to be claimed. Only when your business has a kiosk | `POS:Incoming:View` |
+| **Orders** | Shows past and active orders, with search and filters. See [Order History](/pos-app/payments/order-history) | `POS:Order:View` |
+
+<Note>
+  **Open Drawer** and **Till Account** are also hidden on a terminal with **Allow to collect payment** switched off. See [Terminals](/features/terminals#allow-to-collect-payment). For the full permission list, see [POS app permissions](/setup/permissions#pos-app-permissions).
+</Note>
 
 ## The floor plan
 
