@@ -1,0 +1,218 @@
+---
+title: "Wallet Cards"
+description: "Give staff a card with a meal allowance that refills on a schedule, set spending limits, adjust balances with a reason, and let staff tap to pay for staff meals on the POS."
+---
+
+**Wallet cards** are staff cards with a balance. Each staff member taps their card at the POS to pay for a staff meal. The balance refills on the schedule of their card type, for example 500.00 on the 1st of every month. You set the allowance and spending limits once per card type, give each person a card, and see every movement on the card statement and in **Reports** › **Cards**.
+
+<Note>
+  This page covers **Settings** › **Team** › **Cards** and **Card types**: staff wallet cards. **Customers** › **Card Types** is a different thing: kinds of customer. See [Card types](/features/card-types).
+</Note>
+
+Wallet cards don't need a plan feature.
+
+## Card types
+
+Open **Settings** › **Team** › **Card types**. You need the `TenantApp:WalletCardType:List` permission (**Cards — card types List**). A card type sets how much its cards refill, when, and what they may spend.
+
+The list shows each card type's **Allowance**, **Limits** and number of **Cards**. **Default** marks the default card type. An allowance of 0 shows **Not set yet**.
+
+### Card Type Fields
+
+| Field | Description |
+|-------|-------------|
+| **Name** | Required. The card type's name, e.g. `Kitchen staff` |
+| **Code** | Required. Unique. Saved in capitals |
+| **Card number prefix** | New card numbers start with this. Up to 8 characters. Defaults to `6836` |
+| **Colour** | **amber**, **graphite**, **blue** or **green**. The preview shows how the card looks |
+| **Amount each period** | The allowance, e.g. `500`. Until you set it, cards of this type start with nothing |
+| **Refill every** | **Month** (on the 1st of every month), **Week** (every Monday), **Day** (every morning), or **Never** (once, when the card is given out) |
+| **At the end of each period** | **Reset to the amount**: leftover is cleared and everyone starts fresh. **Carry over**: leftover is added to the next period |
+| **Carry over at most** | Shown for **Carry over**. Caps how much is carried over. Leave blank for no cap |
+| **Per meal** / **Per day** / **Per week** / **Per month** | Spending limits. Leave blank for no limit. A tap over a limit is declined at the POS |
+| **Offline, per meal** | The most one tap may take while the POS is offline. Leave blank for no cap |
+| **Refund to card when an order is voided or refunded** | The amount goes back on the same card. On by default |
+| **Default card type** | New and imported people get this type |
+| **Active** | Inactive card types cannot be given to new cards |
+
+The sentence at the top of the page sums up your choices, e.g. **Each person gets RM 500.00 on the 1st of every month. Unused balance is cleared at the end of the period.**
+
+### Create a card type
+
+<Steps>
+  <Step title="Go to Settings → Team → Card types">
+    Click **New card type**. You need the **Cards — card types Create** permission.
+  </Step>
+  <Step title="Fill in the details">
+    Enter a **Name** and **Code**, and choose a **Colour**.
+  </Step>
+  <Step title="Set the allowance and limits">
+    Enter the **Amount each period**, choose **Refill every** and what happens **At the end of each period**. Add any spending limits.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+To edit a card type, click the **Edit** (pencil) icon next to it. You need the **Cards — card types Update** permission.
+
+### Card type rules
+
+- The default card type must be active.
+- You cannot delete the default card type. Make another type the default first.
+- You cannot delete a card type that cards still use. Move them to another type first.
+
+## Cards
+
+Open **Settings** › **Team** › **Cards**. You need the `TenantApp:WalletCard:List` permission (**Cards — List**).
+
+The tiles at the top show:
+
+| Tile | What it shows |
+|------|---------------|
+| **Active cards** | Cards in use, and how many staff have no card yet |
+| **Issued this month** | Allowances credited |
+| **Spent this month** | Spent on meals, and the number of meals |
+| **Balance on all cards** | The total balance on every card |
+
+The list shows each card's **Person**, **Card** number and NFC UID, **Type**, **Balance**, **Status** and when it was **Last used**. A card given to no one shows **Not given to anyone**.
+
+- **Search** by name, card number or UID.
+- Filter by **Type** or **Status** (**Active**, **Blocked** or **Lost**).
+- Click **No NFC card yet** to see cards with no physical card linked.
+
+### Give staff their cards
+
+- New and imported staff get a card of the default card type.
+- **Issue missing cards** gives a card of the default card type to every staff member who has none. It shows when someone is missing a card.
+- **Staff and cards** imports staff from a spreadsheet. See [Employees](/features/employees).
+
+These need the **Cards — Create** permission.
+
+### Link the NFC card
+
+Click a card to open it. Under **NFC card**, tap the card on a USB reader or type its **Card UID**, then click **Save**. On a device with NFC in the browser, click **Tap card to read** and hold the card to the back of the device.
+
+Replacing the card keeps the balance and history. The old card stops working. A UID can only belong to one person. You need the **Cards — Update** permission.
+
+### Adjust a balance
+
+You need the **Cards — Adjust** permission.
+
+1. Open the card and click **Adjust balance**.
+2. Enter an **Amount**. A positive amount adds money, a negative one takes it, e.g. `20` or `-5`. It cannot be zero.
+3. Enter a **Reason**, e.g. `Overtime dinner`. It is kept on the card statement.
+4. Click **Apply**.
+
+### Other card actions
+
+| Action | What it does | Permission |
+|--------|--------------|------------|
+| **Change card type** | Moves the card to another active card type | Cards — Update |
+| **Block card** | Stops the card working. Choose **Blocked for now** or **Lost or stolen**, and add a **Note** if you want | Cards — Update |
+| **Unblock card** | The card works at the POS again | Cards — Update |
+
+The card panel also lists the card type's rules: **Refill**, **At period end**, **Limits** and **Offline meal**.
+
+## The card statement
+
+The **Statement** on a card lists every movement, newest first:
+
+| Line | Meaning |
+|------|---------|
+| **Meal #order** | A meal paid with the card |
+| **Refund** | Money given back to the card |
+| **Allowance** | The allowance credited for a period |
+| **Unused balance cleared** | Leftover cleared at the end of a period |
+| **Adjustment** | A manual adjustment, shown with its reason |
+| **Card change** | The NFC card was replaced |
+
+A line can carry a flag:
+
+| Flag | Meaning |
+|------|---------|
+| **Card blocked** | The card was blocked when it was tapped offline |
+| **Over … limit** | The tap went over a spending limit |
+| **Below zero** | The tap took the balance below zero |
+| **Refunded after reset** | The refund landed after the period was reset |
+
+An offline tap is always recorded, because the meal already happened. A broken rule is flagged instead of declined.
+
+### Refund a meal
+
+Click **Refund** next to a meal. Enter an **Amount**, part of the meal is fine, and an optional **Reason**, then click **Refund to card**. You cannot refund more than is left on the meal. You need the **Cards — Adjust** permission.
+
+## How it works on the POS
+
+A staff card pays for orders in a **Non Revenue** order mode, such as "Staff Meal". See [Non Revenue](/reports/non-revenue#how-an-order-becomes-non-revenue).
+
+To set it up, add the **Card** processor to a payment type in [Payment Types](/features/payment-types). Its options are:
+
+- **Allow typing the card number if the reader fails**. On by default.
+- **Print the staff name and balance left on the receipt**. On by default.
+
+On the POS:
+
+1. Ring up the order in the non-revenue order mode and go to payment.
+2. The screen shows **Tap your card** and how much will come off the card.
+3. The staff member taps their card. The POS checks the card, its limits and balance, takes the meal value off the card, and completes the order by itself.
+
+If the reader fails, tap **Enter card number instead**, type the **Card number** and tap **Charge**.
+
+- A declined tap shows **Card declined** and why, e.g. **Not enough balance** or **Limit reached**. The order stays open. Tap **Try another card**.
+- A blocked card, or a card given to no one, is declined.
+- While the POS is offline, it checks the card against its saved copy and approves the tap. The cloud flags any broken rule when the tap syncs.
+- If the order cannot be placed, the money goes back on the card.
+- Discounts, promotions and split bill are not offered on a staff card payment.
+
+Taking a card payment needs the **Payment — Process** permission.
+
+### Voids, refunds and returns
+
+When **Refund to card when an order is voided or refunded** is on:
+
+- Voiding or refunding an order paid with a staff card puts the whole amount back on the card.
+- A return puts back the share of the meal that the returned items are worth.
+
+## Card reports
+
+**Reports** › **Cards** shows every card order and movement. You need the `TenantApp:Reports:View` permission.
+
+| Tab | What it shows |
+|-----|---------------|
+| **By staff** | Meals per person per day. The person is whoever tapped their card, not the cashier |
+| **Orders** | One row per meal: what it was worth, what the card paid, and what was given back |
+| **Balances** | Every card with its balance now, and what it spent in the dates you choose |
+| **Transactions** | Every movement on every card: refills, meals, refunds, adjustments |
+| **Monthly** | Per person per month: credited, spent, refunded, cleared at the end, and the closing balance |
+
+Filter by **From** and **To** dates and by location. On **Transactions**, tick **Only meals with no order yet** to find taps that aren't linked to an order. Export the report from the bar at the top.
+
+The [Non Revenue](/reports/non-revenue) report shows the same staff meals alongside other free orders.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="When does the allowance refill?">
+    On the schedule of the card type: the 1st of every month, every Monday, or every morning. A card is also refilled the first time it is tapped in a new period.
+  </Accordion>
+  <Accordion title="A staff member lost their card. What do I do?">
+    Open their card and click **Block card**, choosing **Lost or stolen**. When they get a new card, link its UID under **NFC card**. The balance and history stay.
+  </Accordion>
+  <Accordion title="Why was a tap approved even though the card was over its limit?">
+    The POS was offline. Offline taps are always approved and the broken rule is flagged on the card statement as **Over … limit** or **Below zero**. Set **Offline, per meal** to cap offline taps.
+  </Accordion>
+  <Accordion title="Can I give someone extra money for one month?">
+    Yes. Click **Adjust balance** on their card, enter a positive amount and a reason.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Non Revenue" icon="gift" href="/reports/non-revenue">Staff meals and other free orders</Card>
+  <Card title="Payment Types" icon="credit-card" href="/features/payment-types">Add the Card processor to a payment type</Card>
+  <Card title="Order Modes" icon="route" href="/features/order-modes">Set up a Non Revenue order mode</Card>
+  <Card title="Employees" icon="user-check" href="/features/employees">The staff who carry cards</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">The Cards permissions</Card>
+</CardGroup>

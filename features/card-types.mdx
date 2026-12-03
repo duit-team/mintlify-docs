@@ -1,0 +1,103 @@
+---
+title: "Card Types"
+description: "Set up the kinds of customer and wristband you serve, such as Student, Member or Day Pass, with their code prefix and the rules that go with them."
+---
+
+**Card types** are the kinds of customer or wristband you serve: Student, Member, Day Pass, Staff and so on. Every [customer](/features/customers) has one. A card type sets the code prefix for its cards, e.g. `STU-0001`, and rules such as whether its customers can hold plans or need a name. Open it from **Customers** › **People** › **Card Types**.
+
+<Note>
+  This page covers **Customers** › **Card Types**: kinds of customer. The **Card types** under **Settings** › **Team** are staff wallet cards with a balance. They are a different thing. See [Wallet cards](/features/wallet-cards).
+</Note>
+
+You need the `TenantApp:CustomerType:List` permission (**Card Types — List**), and your plan needs the `crm` feature.
+
+## Card Type Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Code** | Yes | A unique identifier, up to 40 characters, e.g. `student`. Letters, digits, `-` and `_` only. It is saved in lowercase |
+| **Name** | Yes | The name staff see, up to 120 characters, e.g. `Student` |
+| **Code prefix** | No | Up to 20 characters, e.g. `STU`. Letters, digits, `-` and `_` only. It is saved in capitals. Codes of this type must start with the prefix, and new customers are numbered from it: `STU-0001`, `STU-0002` |
+| **Colour** | No | The card or wristband colour. It shows next to the type on the customer list |
+| **Temporary card** | No | A reusable walk-in card, such as a day-pass wristband. Its customers need no name or phone and are matched by their scanned code. Off by default |
+| **Can hold plans** | No | Prepaid plans and passes can be sold to this type. On by default |
+| **Plans end the same day** | No | Plans sold to this type end at the close of the business date, e.g. day passes. Off by default |
+| **Hide from customer lists** | No | Keeps these cards out of the default customer list and search. They are still found when scanned. Off by default |
+| **Active** | No | On by default. New customers can only be given an active card type |
+
+## How codes are numbered
+
+When you create a customer and leave **Code** empty, the next number is generated from the card type:
+
+- The prefix is the card type's **Code prefix**. With no prefix, the card type's own **Code** is used, in capitals.
+- The number is one more than the highest number already used with that prefix, padded to four digits: `STU-0001`, `STU-0002`, … `STU-0010`.
+
+When you type or scan a code yourself, it must start with the card type's prefix. A code that doesn't is refused with **Code must start with STU for this card type**.
+
+## Create a card type
+
+<Steps>
+  <Step title="Go to Card Types">
+    Click **Card Types** in the sidebar, under **Customers** › **People**.
+  </Step>
+  <Step title="Click New card type">
+    Enter a **Code** and a **Name**. Add a **Code prefix** if you want numbered cards, e.g. `STU`.
+  </Step>
+  <Step title="Set the rules">
+    Switch on the rules that apply, such as **Temporary card** for a day-pass wristband.
+  </Step>
+  <Step title="Save">
+    Click **Create**.
+  </Step>
+</Steps>
+
+You need the **Card Types — Create** permission.
+
+## Edit a card type
+
+Click the **Edit** (pencil) icon next to a card type, change the fields and click **Save changes**. You need the **Card Types — Update** permission.
+
+The list shows each card type's **Kind** (**Temporary card** or **Permanent**), **Prefix**, its **Rules** (**Holds plans**, **Same-day**, **Hidden in lists**) and **Status**.
+
+## Business rules
+
+- A card type code must be unique, including deleted card types. You cannot reuse the code of a deleted card type.
+- You cannot change a card type's code while customers use it.
+- You cannot delete a card type that customers use. Move them to another card type first, or switch off **Active**.
+- Making a card type inactive doesn't change its existing customers. They keep it, but new customers cannot be given it.
+- A customer of a type with **Can hold plans** switched off cannot buy a plan. The sale is refused with a message such as **Day Pass cards cannot hold "Level 1"**.
+- Plans sold to a type with **Plans end the same day** switched on end on the day they start.
+
+## The Member card type
+
+Your account comes with a **Member** card type, code `MEMBER`, prefix `MEM`. Members who join your loyalty programme get it automatically. See [Loyalty](/features/loyalty#how-members-join).
+
+<Warning>
+  Don't rename the code of the **Member** card type or delete it. Sign-up looks for the code `MEMBER`. Without it, new members cannot join.
+</Warning>
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="What's the difference between Temporary card and Hide from customer lists?">
+    **Temporary card** means the card needs no name or phone. **Hide from customer lists** keeps the cards out of the default customer list and search. A day-pass wristband usually has both on.
+  </Accordion>
+  <Accordion title="Can I change the prefix after customers have codes?">
+    Yes. Existing codes don't change. But the prefix is checked whenever you save a customer with a code, so an existing customer whose code doesn't start with the new prefix cannot be saved until you change their code.
+  </Accordion>
+  <Accordion title="Why can't I delete a card type?">
+    Customers still use it. The message says how many, e.g. **This card type is used by 12 customer(s) and cannot be deleted.** Move them to another card type, or switch off **Active** instead.
+  </Accordion>
+  <Accordion title="Where do I limit which card types can buy a plan?">
+    On the product's **Plan** tab, under **Who can buy it**. See [Service plans](/features/service-plans#set-up-a-plan).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Customers" icon="contact" href="/features/customers">The customers and cards of each type</Card>
+  <Card title="Service Plans" icon="ticket" href="/features/service-plans">Plans and passes sold to card types</Card>
+  <Card title="Loyalty" icon="gift" href="/features/loyalty">The Member card type and sign-up</Card>
+  <Card title="Wallet Cards" icon="credit-card" href="/features/wallet-cards">Staff cards with a balance, a different kind of card type</Card>
+</CardGroup>

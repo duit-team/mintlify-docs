@@ -1,0 +1,61 @@
+---
+title: "Customers & E-Invoices"
+description: "Add a guest's name and phone number to an order, and print an e-invoice QR for a completed order"
+---
+
+Your POS setup can ask for the customer's name before you take payment. In Malaysia, you can also print an e-invoice QR for an order so the customer can claim their e-invoice.
+
+## Add the customer's name
+
+The **Customer** step only appears when **Ask for the customer's name** is **Optional** or **Required** on your POS setup. See [Setup](/features/setup).
+
+1. Add items to the cart and go to payment.
+2. The **Customer** box opens. Enter the **Name**.
+3. If your setup also asks for it, enter the **Phone number**. It is always optional.
+4. Tap **Save**.
+
+The name and phone are saved on the order. They print on the receipt only if your receipt template includes them.
+
+<Note>
+  This step records a guest's name and phone number. It doesn't look up or link a customer from your [Customers](/features/customers) list.
+</Note>
+
+## Skip the customer step
+
+When the step is **Optional**, tap **Skip** if the customer doesn't want to give their name.
+
+When it is **Required**, you can't skip it. You must enter a name to take payment. If you tap **Cancel**, the payment stops and the POS shows **Enter the customer's name to take payment.**
+
+## Change the customer's name
+
+1. In the cart, tap the customer button next to the order. It shows the customer's name, or **Add customer** when there is none.
+2. Change the **Name** or **Phone number**.
+3. Tap **Save**.
+
+## Print an e-invoice QR
+
+Use this when a customer asks for an e-invoice for an order from today's workday. **E-Invoice** is only in **Functions** in Malaysia, when e-invoicing is set up, and needs the `POS:Order:View` permission.
+
+1. Tap **Functions** › **E-Invoice**.
+2. Find the order in the list, or search by order number.
+3. Tap **Print**.
+
+The POS prints the order's receipt with a claim QR. The customer scans it and enters their tax details on the claim page. The QR is valid for 24 hours. After that the customer can no longer claim it.
+
+Each order in the list shows its state:
+
+| Shows | Meaning |
+|---|---|
+| **Claim by …** | A QR was printed and can still be claimed. Tap **Reprint** to print the same QR again |
+| **Expired — print again for a new QR** | The 24 hours have passed. Tap **Print** for a new QR |
+| **Claimed by the customer** | The customer has claimed it. There is nothing left to print |
+
+<Tip>
+  You can only print an order that was rung up on this terminal. Otherwise the POS shows **This order was not rung up on this terminal.**
+</Tip>
+
+<Note>
+  If no workday is open, the list says **No open workday. Start the day to print e-invoices.** See [Business date and shifts](/pos-app/getting-started/business-date-and-shifts).
+</Note>
+
+For what happens after the customer claims it, see [E-Invoices](/features/e-invoicing).

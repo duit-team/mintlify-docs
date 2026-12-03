@@ -192,6 +192,17 @@
             ]
           },
           {
+            "group": "Customers & Loyalty",
+            "icon": "heart-handshake",
+            "pages": [
+              "features/customers",
+              "features/card-types",
+              "features/loyalty",
+              "features/service-plans",
+              "features/wallet-cards"
+            ]
+          },
+          {
             "group": "Reports",
             "icon": "chart-bar",
             "pages": [
@@ -281,7 +292,8 @@
               "pos-app/orders/force-price-and-quantity",
               "pos-app/orders/void-comp-and-gift",
               "pos-app/orders/held-and-open-orders",
-              "pos-app/orders/sold-out-and-labels"
+              "pos-app/orders/sold-out-and-labels",
+              "pos-app/orders/customers-and-e-invoice"
             ]
           },
           {
