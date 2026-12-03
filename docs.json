@@ -80,6 +80,7 @@
               "features/brands",
               "features/locations",
               "features/order-modes",
+              "features/terminals",
               "features/printers",
               "features/print-templates",
               "features/setup",
@@ -95,7 +96,9 @@
               "features/products",
               "features/label-templates",
               "features/modifiers",
-              "features/bulk-pricing"
+              "features/bulk-pricing",
+              "features/price-tag-groups",
+              "features/sold-out"
             ]
           },
           {
@@ -175,6 +178,8 @@
             "pages": [
               "features/payment-types",
               "features/tax",
+              "features/promotions",
+              "features/till-accounts",
               "features/transaction-types",
               "features/reasons"
             ]

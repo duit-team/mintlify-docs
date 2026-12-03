@@ -1,0 +1,168 @@
+---
+title: "Terminals"
+description: "Register each POS register, link it to locations, and control blind cash counts and whether it can take payments."
+---
+
+**Terminals** are the registers in your business: the counter POS, a second till, a waiter's order-taking tablet. Each POS device picks one terminal when it starts, and every shift and sale it records belongs to that terminal. Use terminals to decide where a register can be used, which printer it prints to, whether cashiers count cash blind at the end of a shift, and whether the register is allowed to take payments at all.
+
+## Where to find terminals
+
+Terminals are managed inside each location, so there is no **Terminals** item in the sidebar. You reach them in two ways:
+
+- **From a location (recommended).** Go to **Setup → Locations**, open a location and select the **Terminals** tab. Here you create terminals for that location, link existing ones, unlink them and open a terminal to edit it.
+- **From the full list.** On the **Locations** page, click **All terminals**. This lists every terminal you can see, including terminals that no location uses yet.
+
+<Note>
+  When you open a terminal from a location's **Terminals** tab, the back button returns you to that location instead of the terminal list.
+</Note>
+
+## Terminal Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Code** | Yes | A short unique identifier, e.g. `TERM01`. You cannot reuse the code of a deleted terminal |
+| **Name** | Yes | The name staff see when they pick a terminal on the POS, e.g. `Register 1` |
+| **Printer** | No | The printer this terminal prints to. Leave it as **No printer** if it has none. See [Printers](/features/printers) |
+| **Locations** | No | The locations this terminal can be used at, and its role at each one. See [Locations and roles](#locations-and-roles) |
+| **Blind Shift** | No | Off by default. When on, cashiers count the cash without seeing the expected total when they close a shift on this terminal |
+| **Allow to collect payment** | No | On by default. Switch it off for order-taking devices: the terminal then cannot take payments, even for staff who have the payment permissions |
+| **Lock ordering when Master is lost** | No | On by default. Only shown when the terminal is a Slave at one or more locations. See [Lock ordering when the Master is lost](#lock-ordering-when-the-master-is-lost) |
+| **Active** | No | On by default. Inactive terminals are hidden from the POS terminal picker |
+
+## Create a terminal
+
+<Steps>
+  <Step title="Open the location">
+    Go to **Setup → Locations**, open the location and select the **Terminals** tab.
+  </Step>
+  <Step title="Click New terminal">
+    Enter a **Code** and a **Name**. If the location uses the Master / Slave model, also choose whether the terminal is a Master or which Master it follows.
+  </Step>
+  <Step title="Save">
+    Click **Create terminal**. The terminal is created at this location. You can link it to more locations afterwards.
+  </Step>
+</Steps>
+
+You can also create a terminal from **All terminals** by clicking **New terminal**. That form has every field, including **Locations**.
+
+To add a terminal that already exists to a location, open the location's **Terminals** tab and pick it from **Link existing terminal…**.
+
+## Edit a terminal
+
+<Steps>
+  <Step title="Open the terminal">
+    On the location's **Terminals** tab, click **Edit** next to the terminal. From **All terminals**, click the **Edit** (pencil) icon.
+  </Step>
+  <Step title="Change the fields">
+    Update the printer, locations, cash and payment settings as needed.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**. The POS picks up the new settings the next time it loads its setup or picks a terminal.
+  </Step>
+</Steps>
+
+## Locations and roles
+
+The **Locations** field lists every location the terminal belongs to. For each location you also set the terminal's role there. What you see depends on how the location runs its devices:
+
+- **Locations on the Master / Slave model** show a card per location with a **Master** / **Slave** switch.
+  - A **Master** runs its own business day and shift. It has three settings: **Auto start shift** (starting the shift also opens the business day), **Auto end day** (ending the shift also closes the business day) and **Allow future dates** (after a day closes, the next one may be dated ahead of today).
+  - A **Slave** follows a Master. Choose the Master under **Follows**, and choose **Own shift** or **Joins Master's shift**.
+- **Other locations** show a table with a **Master** switch, **Workday Start** (**Auto** or **Manual**) and **Shift Mode** (**Own Shift** or **Join Shift**). A master always runs its own shift.
+
+When you make a terminal the master of a location that already has one, you are asked to confirm. The previous master becomes a slave once you save.
+
+See [Master & Slave POS Setup](/pos-app/multi-device/master-and-slave-setup) for how the devices connect on the POS.
+
+## Blind shift
+
+With **Blind Shift** on, the shift summary on the POS hides every figure that would give away the expected cash: sales, taxes, tickets, totals per order mode and per employee, and till movements are blurred. The labels stay readable, so the cashier knows what to count.
+
+<Tip>
+  Turn on **Blind Shift** on registers where you want an honest cash count. The manager compares the count with the expected total afterwards in [Workday Reports](/reports/workday).
+</Tip>
+
+## Allow to collect payment
+
+Switch **Allow to collect payment** off for devices that only take orders, such as a waiter's tablet. On that terminal the POS removes payment-taking for everyone, whatever their role allows:
+
+- **Settle**, fast pay and split bill are hidden.
+- **Open Drawer** and **Till Account** are hidden under **Functions**, because they need the payment permission too.
+
+Other actions, such as voids, discounts and changing the payment of a completed order, still follow the employee's own permissions.
+
+The terminal list shows **No payments** in the **Payments** column for these terminals.
+
+<Note>
+  The POS remembers this setting for its terminal. If the device is offline, it keeps behaving the way the cloud last said.
+</Note>
+
+## Lock ordering when the Master is lost
+
+This setting applies at the locations where the terminal is a **Slave**. When it is on and the Slave loses its own network connection to its Master, a full-screen lock stays up until it reconnects. This stops the Slave from taking orders that cannot reach the Master. It has no effect on a Master.
+
+## How it works on the POS
+
+<Steps>
+  <Step title="Pick a location">
+    When a device signs in, it asks for the location if the account has more than one.
+  </Step>
+  <Step title="Pick a terminal">
+    The **Select a Terminal** screen lists the active terminals of that location. A terminal that another device is using shows **In use** and cannot be picked. A terminal whose device stopped responding shows **Unreachable**.
+  </Step>
+  <Step title="Start working">
+    The device uses that terminal's settings: blind shift, payment collection and the Slave lock.
+  </Step>
+</Steps>
+
+- If a location has exactly one terminal, it is free, and it is not set to join a shift, the POS picks it automatically.
+- Picking a terminal needs an internet connection. Offline, the POS shows **Can't Load Locations Without a Connection** and a **Retry** button.
+- If a location has no terminals, the POS shows **No terminals configured for this location**.
+
+## Deactivate, unlink or delete
+
+| Action | Where | Effect |
+|--------|-------|--------|
+| **Deactivate** | Terminal edit page, **Active** off | Hidden from the POS terminal picker. Not allowed while the terminal has an active shift |
+| **Unlink** | Location's **Terminals** tab | Removes the terminal from this location only. The terminal itself is kept |
+| **Delete** | **All terminals**, or the location's tab | Removes the terminal |
+
+<Warning>
+  You cannot delete a terminal that has an active shift: end the shift first. A Master that still has Slaves following it cannot be deleted either: move or unlink the Slaves first. On a location's **Terminals** tab you can only delete a terminal that is used at that location alone. Use **Unlink** for terminals shared with other locations.
+</Warning>
+
+Deleted terminals can be shown with the deleted toggle on **All terminals** and restored from there.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why can't I find Terminals in the sidebar?">
+    Terminals are managed inside each location. Open **Setup → Locations**, then a location's **Terminals** tab. To see every terminal at once, click **All terminals** on the **Locations** page.
+  </Accordion>
+  <Accordion title="A staff member has the payment permissions but cannot settle bills. Why?">
+    Check the terminal they are using. If **Allow to collect payment** is off, nobody can take payments on that terminal. Switch it on, or have them settle the bill on another register.
+  </Accordion>
+  <Accordion title="Why does the POS say a terminal is In use?">
+    Another device has already picked that terminal. Each terminal can be used by one device at a time. Choose a free terminal, or create another terminal for the new device.
+  </Accordion>
+  <Accordion title="Why can't I deactivate or delete a terminal?">
+    The terminal has an active shift. End the shift on the POS first, then try again.
+  </Accordion>
+  <Accordion title="Can one terminal be used at several locations?">
+    Yes. Add each location to the terminal's **Locations** field, or link the terminal from each location's **Terminals** tab. You set its role separately at each location.
+  </Accordion>
+  <Accordion title="I can't change a terminal's name or printer. Why?">
+    If your account only has access to some locations, you can change the terminal itself only when you have access to a location where it is the master. You can still change its settings at your own locations.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Locations" icon="map-pin" href="/features/locations">Set up the locations your terminals belong to</Card>
+  <Card title="Printers" icon="printer" href="/features/printers">Add the printer a terminal prints to</Card>
+  <Card title="Master & Slave POS Setup" icon="tablet-smartphone" href="/pos-app/multi-device/master-and-slave-setup">Connect several POS devices at one location</Card>
+  <Card title="Workday Reports" icon="chart-bar" href="/reports/workday">Review shifts and sales per terminal</Card>
+  <Card title="Till Accounts" icon="wallet" href="/features/till-accounts">Record cash in and cash out on a terminal</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">What the Terminals permissions allow</Card>
+</CardGroup>

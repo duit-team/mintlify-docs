@@ -72,7 +72,10 @@ Permissions are grouped by feature area. They are assigned to **roles**, not ind
 | Permission | What it allows |
 |-----------|----------------|
 | Reports — View | Access all report pages |
+| Reports — Export | Download report data |
 | Workday Reports — View | Access shift-level reconciliation reports |
+| Workday / Shifts — Create / List / Update / Close / Report | Business days (workdays) and their reports |
+| Workday / Shifts — Open / Close / List (shifts) | Open, close and list the shifts inside a business day |
 | Import History — View | See bulk import logs |
 
 ### Online Ordering
@@ -88,6 +91,122 @@ Permissions are grouped by feature area. They are assigned to **roles**, not ind
 |-----------|----------------|
 | E-Invoicing — View | Access e-invoice documents |
 | E-Invoicing Settings — Update | Configure your business TIN and environment (Sandbox/Production) |
+
+### Setup: business, devices and printing
+
+| Permission | What it allows |
+|-----------|----------------|
+| Areas & Floors — List / Create / Update / Delete / Export | The floor areas your tables sit in |
+| Dine Tables — List / Create / Update / Delete / Export | Tables on the floor plan — see [Tables](/features/tables) |
+| Terminals — List / Create / Update / Delete / Export | Registers, their locations, blind shift and payment settings — see [Terminals](/features/terminals) |
+| Kitchen Displays — List / Create / Update / Delete | Kitchen display stations |
+| Kitchen Flow Builder — List / Edit / Publish / Template | The kitchen flow of each outlet |
+| Kitchen Flow Builder — Manage (sounds) | Kitchen display sounds |
+| Label Templates — List / Create / Update / Delete / Print | Product label layouts — see [Label Templates](/features/label-templates) |
+| Invoice Templates — List / Create / Update / Delete | Invoice layouts |
+
+### Catalog
+
+| Permission | What it allows |
+|-----------|----------------|
+| Item Tags — List / Create / Update / Delete | Tags you attach to products |
+| Bulk Import — Create / List | Import data from a file and see past imports |
+| Product Pricing & Availability — List / Create / Update / Delete / Export | Per-location and per-channel product prices and availability, including the [Sold Out](/features/sold-out) page |
+| Modifier Pricing & Availability — List / Create / Update / Delete | Per-location and per-channel modifier prices and availability, including sold-out modifiers |
+| Timer Profiles — List / Create / Update / Archive | Timer profiles for timed products |
+
+### Operations
+
+| Permission | What it allows |
+|-----------|----------------|
+| Charges — List / Create / Update / Delete | Charges |
+| Promotions — List / Create / Update / Delete / Export | Discounts, deals, happy hours and member offers — see [Promotions](/features/promotions) |
+| Tickets — Create / List / Void / Settle / ChangePayment / Refund / CancelRefund / Return / SendReceipt | Tickets (orders) and what can be done to them |
+| Tickets — Live | Live orders |
+| Reasons — List / Create / Update / Delete / Export | Void, comp and gift reasons — see [Reasons](/features/reasons) |
+| Ticket Tag Groups — List / Create / Update / Delete / Export | Ticket tags — see [Ticket Tag Groups](/features/ticket-tag-groups) |
+| Price Tag Groups — List / Create / Update / Delete / Export | Price levels and their product prices — see [Price Tag Groups](/features/price-tag-groups) |
+| Till Accounts — List / Create / Update / Delete / Export | Till accounts — see [Till Accounts](/features/till-accounts). On the POS, **Update** and **Delete** also let staff edit or delete a till transaction of the current shift |
+
+### Customers
+
+| Permission | What it allows |
+|-----------|----------------|
+| Customers — List / Create / Update / Delete / Export | Customer records |
+| Card Types — List / Create / Update / Delete / Export | Customer card types |
+| Plans & Entry — List / ManageRules / Entry / Grant / AdjustBalance / ExtendPackage / RefundUsed / Override / Reconcile | Customer plans and entry |
+| Loyalty — List / AdjustPoints / ManageVouchers / ManageSignupCodes / ManageSettings | Loyalty points, vouchers, sign-up codes and settings |
+| Cards — List / Create / Update / Adjust | Cards and their balances |
+| Cards — card types List / Create / Update / Delete | The types of card you issue |
+
+### Inventory
+
+| Permission | What it allows |
+|-----------|----------------|
+| Recipes & Food Cost — List / Create / Update / Delete | Recipes — see [Recipes](/inventory/recipes) |
+| Production — Create / List / Cancel | Production runs — see [Production](/inventory/production) |
+| Usage & Exceptions — View | Usage and exceptions reports — see [Usage & Exceptions](/inventory/usage-and-exceptions) |
+| Par & Reorder Levels — List / Update | Par and reorder levels — see [Par Levels](/inventory/par-levels) |
+| Waste — Create / List / Cancel | Waste records — see [Waste](/inventory/waste) |
+
+### Retail
+
+| Permission | What it allows |
+|-----------|----------------|
+| UOM — List / Create / Update / Delete / Export | Units of measure — see [UOM](/retail/uom) |
+| Currency — List / Create / Update / Delete | Currencies — see [Currency](/retail/currency) |
+| Exchange Rates — List / Create / Update / Delete | Exchange rates — see [Exchange Rate](/retail/exchange-rate) |
+| Parties (Customers/Suppliers) — List / Create / Update / Delete / Export | Customers and suppliers — see [Party](/retail/party) |
+| Product Stock Profiles — List / Create / Update / Delete / Export | Stock settings per product — see [Stock Profile](/retail/stock-profile) |
+| Stock Ledger & Balances — View / Export | Stock movements and balances — see [Stock Ledger](/retail/stock-ledger) |
+| Purchase Orders — List / Create / Update / Delete / Submit / Cancel | See [Purchase Orders](/retail/purchase-orders) |
+| Goods Receipts — List / Create / Update / Delete / Submit / Cancel | See [Goods Receipts](/retail/goods-receipts) |
+| Purchase Invoices — List / Create / Update / Delete / Submit / Cancel | See [Purchase Invoices](/retail/purchase-invoices) |
+| Sales Invoices — List / Create / Update / Delete / Submit / Cancel / OverrideCredit | See [Sales Invoices](/retail/sales-invoices) |
+| Payments — List / Create / Update / Delete / Submit / Cancel | See [Payments](/retail/payments) |
+| Supplier Statements — View / Export | See [Supplier Statements](/retail/supplier-statements) |
+| Stock Adjustments — List / Create / Update / Delete / Submit / Cancel | See [Stock Adjustments](/retail/stock-adjustments) |
+| Stock Transfers — List / Create / Update / Delete / Submit / Cancel / Receive | See [Stock Transfers](/retail/stock-transfers) |
+| Stock Counts — List / Create / Update / Delete / Submit / Cancel | See [Stock Counts](/retail/stock-counts) |
+| Chart of Accounts — List / Create / Update / Delete | See [Chart of Accounts](/retail/chart-of-accounts) |
+| Journal Entries — List / Create / Update / Delete / Submit / Cancel | See [Journal Entries](/retail/journal-entries) |
+| General Ledger Administration — Backfill | Rebuild general ledger entries |
+
+### Finance
+
+| Permission | What it allows |
+|-----------|----------------|
+| Franchise Fee / Royalty Deduction — View / Generate / Regenerate / Export / ConfigureEmail / Approve | Franchise fee and royalty statements |
+
+### Connect
+
+| Permission | What it allows |
+|-----------|----------------|
+| Messaging (WhatsApp) — ManageWhatsApp / InboxView / InboxReply | Set up WhatsApp, read the inbox and reply |
+| Messaging (SMS) — View / Manage | SMS messaging |
+| Alerts — View / Manage / Receive | Alerts |
+
+### Workforce
+
+Clock-in, timesheet, leave, roster and people permissions are described in [Workforce](/workforce/overview#who-can-do-what).
+
+### Integrations
+
+| Permission | What it allows |
+|-----------|----------------|
+| Channel Integrations — View / Configure / TestConnection / PushMenu / ToggleAvailability | Connections to outside ordering channels |
+| Data Feeds — List / Create / Update / Delete / Run / ViewPayload | Data feeds |
+| AI Assistant — Connect / Manage | The AI assistant |
+
+### System and workspace
+
+| Permission | What it allows |
+|-----------|----------------|
+| Dashboard (sales overview) — Dashboard | The sales overview on the dashboard |
+| Notifications — List | Notifications |
+| Program Settings — List / Create / Update / Delete | Program settings |
+| Remote Diagnostics — View / Pull | Remote diagnostics of devices |
+| Audit Log — View | The audit log |
 
 ### Platform Admin (Root Users Only)
 
@@ -115,6 +234,128 @@ These permissions only apply to **root admin** accounts and are separate from th
 <Warning>
   Never grant the **Users — Delete** or **Roles — Delete** permissions to roles unless you fully trust those users. Misuse can remove accounts (including your own admin account) from the system. Always keep at least one active admin user with full access.
 </Warning>
+
+## POS app permissions
+
+These permissions control what staff can do on the POS after they sign in with their PIN. In the role editor they sit under **Terminals → POS**.
+
+### How the POS applies permissions
+
+- A staff member with **no role** gets **full access** on the POS.
+- A staff member whose roles grant no POS permissions at all gets no POS access.
+- A staff member with several roles gets every permission of every role combined.
+- A staff member whose only role is **POS Full Access (migrated)**, with all its permissions still ticked, gets full access.
+- The POS keeps a copy of each staff member's permissions. After you change a role, run **Resync** on the POS (**Settings → Resync**). The signed-in staff member's new permissions apply without signing in again.
+- A terminal with **Allow to collect payment** switched off denies **Payment — Process**, **Payment — Settle** and **Payment — SplitBill** to everyone, whatever their role. See [Terminals](/features/terminals#allow-to-collect-payment).
+
+<Warning>
+  Because staff with no role get full access, give every POS staff member a role that matches their job.
+</Warning>
+
+### Ordering
+
+| Permission | What it allows |
+|-----------|----------------|
+| Menu — Access | Open the menu to take orders |
+| Order Mode — Switch | Change the order mode, e.g. from dine-in to takeaway |
+| Orders — View | Open the **Orders** page |
+| Orders — RetrySync | Retry sending an order that did not sync |
+| Orders — ViewQR | Show an order's QR code |
+| Orders — ChangePayment | Change the payment of a completed order |
+| Orders — Refund | Refund a completed or voided order |
+| Orders — CancelRefund | Cancel a refund |
+| Orders — Recall | Send a completed order's ticket back to the kitchen display |
+| Orders — Reopen | Reopen a completed order of the same shift to edit it and complete it again |
+| Orders — Void | Void an order from the **Orders** page |
+| Orders — SendReceipt | Send the receipt by WhatsApp, when WhatsApp is set up |
+| Orders — Exchange | Start an exchange |
+| Items — Void | Void an item that was already sent to the kitchen |
+| Items — Comp | Give an item free to the customer |
+| Items — Gift | Give an item to staff |
+| Items — WaiveDeposit | Waive an item's deposit |
+| Items — Move | Move items between tickets |
+| Items — Takeaway | Mark items on a table bill as takeaway |
+| Items — ForcePrice | Add products that need a price entered when sold |
+| Items — ChangePrice | Change an item's price, or approve another staff member's price change |
+| Items — SkipKitchen | Mark an item as done so it is not sent to the kitchen |
+| Held Orders — View / Resume / Delete / Print | See, resume, delete and print held orders |
+| Incoming Orders — View | Open the incoming orders list |
+| Incoming Orders — Claim | Claim an incoming order |
+| Product Timers — Operate | Start, pause, resume and stop product timers |
+| Product Timers — Move | Move a product timer |
+| Product Timers — EditTime | Change a timer's time |
+| Product Timers — Override | Void a timer and other manager actions |
+| Reports — View | Open reports on the POS |
+
+### Payment and floor plan
+
+| Permission | What it allows |
+|-----------|----------------|
+| Payment — Process | Check out orders. Also needed for **Open Drawer** and **Till Account** under **Functions** |
+| Payment — ApplyDiscount | Apply a discount |
+| Payment — ApplyPromotion | Open **Promotions** and apply or remove a promotion — see [Promotions](/features/promotions) |
+| Payment — SplitBill | Split a bill |
+| Payment — Settle | Settle a table bill |
+| Floor Plan — View | Open the floor plan |
+| Floor Plan — ViewOpenTables | See the open bills banner and the open tables page |
+| Floor Plan — ManageTable | Open or select a table |
+| Floor Plan — Move Table | Move a bill to another table |
+| Floor Plan — MergeTickets | Merge bills |
+| Floor Plan — PrintBill | Print a table's bill |
+| Floor Plan — PrintKitchenOrder | Reprint the kitchen order for items already sent to the kitchen |
+
+### Session and device
+
+| Permission | What it allows |
+|-----------|----------------|
+| Shift — Open | Start a shift. Without it, staff can only join a shift that is already running |
+| Shift — Close | End the shift |
+| Employee — Switch | Switch to another staff member |
+| Device — Switch | Switch this device to a kitchen display, kiosk or queue display |
+| POS Settings — Access | Open the POS settings |
+| POS Settings — ManagePrinters | Set up printers on the POS |
+| POS Settings — ResyncData | Run **Resync** |
+| POS Settings — ClearData | Clear the data on the device |
+
+<Note>
+  Staff who can neither open nor close a shift are asked for their PIN again after every completed order. This makes sure each order is recorded against the person who took it.
+</Note>
+
+### Stock
+
+| Permission | What it allows |
+|-----------|----------------|
+| Products — ManageSoldOut | Open **Functions → Sold Out** to mark items sold out, add stock limits and restock — see [Sold Out](/features/sold-out) |
+| Products — PrintLabel | Open **Functions → Print Labels** |
+| Stock — View | Check stock in the price checker's staff mode |
+| Stock — Take | Do a stock take in the price checker's staff mode |
+
+## Kitchen Display permissions
+
+These permissions control what staff can do on a kitchen display. In the role editor they sit under **Terminals → KDS**.
+
+| Permission | What it allows |
+|-----------|----------------|
+| Tickets — View | See the tickets on the kitchen display, including completed ones |
+| Tickets — UpdateStatus | Change a ticket's status, e.g. start or bump it |
+| Settings — Access | Open the kitchen display settings |
+| Settings — Configure (stations) | Set up kitchen stations and departments |
+| Session — Exit | Leave the kitchen display |
+
+See [Using the KDS](/pos-app/kitchen-display/using-the-kds).
+
+## Kiosk permissions
+
+These permissions control what a self-service kiosk can do. In the role editor they sit under **Terminals → Kiosk**.
+
+| Permission | What it allows |
+|-----------|----------------|
+| Menu — Access | Open the menu and start an order |
+| Payment — Process | Pay for the order on the kiosk |
+| Payment — MoveToPOS | Send the order to the POS counter with **Move to POS Counter**, so the customer pays the cashier |
+| Settings — Access | Open the kiosk settings |
+
+See [Kiosk & KDS Devices](/pos-app/multi-device/kiosk-and-kds-devices).
 
 ## Frequently Asked Questions
 

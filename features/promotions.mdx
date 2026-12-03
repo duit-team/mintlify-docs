@@ -1,0 +1,247 @@
+---
+title: "Promotions"
+description: "Create discounts, buy-and-get deals, happy hours and members-only offers, with schedules, conditions and rules per location."
+---
+
+**Promotions** are the discounts and deals you run: 10% off drinks, a bill discount above a minimum spend, buy two get one free, or happy-hour prices between 3 pm and 6 pm. A promotion for **Everyone** is applied by the cashier on the POS or Kiosk, or automatically when it qualifies. A **Members only** promotion is a customer offer: signed-in members see it when they order online and use it themselves, and it can cost loyalty points. Use promotions instead of manual discounts so that every deal follows the same rules and shows up by name in your sales.
+
+## Promotion types
+
+| Type | What it does |
+|------|--------------|
+| **Item discount** | A percentage or fixed amount off the categories or products you choose |
+| **Bill discount** | A percentage or fixed amount off the whole ticket |
+| **Buy X get Y free** | Buy a number of qualifying items and get items free |
+| **Buy X get Y value off** | Buy a number of qualifying items and get items at a percentage or amount off |
+| **Fixed % per item** | Its own discount percentage per category or product, or entered by the cashier |
+| **Fixed amount per item** | Its own amount off per unit for each category or product, or entered by the cashier |
+| **Happy hour** | Sells items at a price tag group's prices during the scheduled time windows |
+
+## Promotion Fields
+
+The edit page is split into tabs. Which tabs you see depends on the promotion type.
+
+### General tab
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Code** | Yes | A unique identifier, up to 64 characters, e.g. `DRINKS10`. You cannot reuse the code of a deleted promotion |
+| **Name** | Yes | The promotion's name, up to 200 characters, e.g. `10% off drinks` |
+| **Promotion type** | Yes | One of the [promotion types](#promotion-types) |
+| **Caption** | No | A short text shown to the cashier on the POS, up to 200 characters |
+| **Start date** | No | Leave blank to start immediately |
+| **End date** | No | Leave blank to run with no end date. Must be on or after the start date |
+| **Priority** | No | Higher applies first when the POS auto-applies promotions. Defaults to `0` |
+| **Auto apply** | No | The POS applies it by itself while it is inside its schedule. The cashier can still remove it |
+| **Availability** | Yes | **Everywhere (unless a rule disables it)** or **Only where a rule enables it**. See [Rules tab](#rules-tab) |
+| **Description** | No | A note for your team |
+| **Active** | No | On by default. Inactive promotions are not synced to the POS |
+
+### Schedules tab
+
+A promotion runs whenever any of its schedules matches. With no schedules, it runs all day, every day of the promotion period.
+
+| Field | Description |
+|-------|-------------|
+| **Dates** | From and to dates for this schedule. Blank dates use the promotion's own start and end date. The dates must sit inside the promotion's start and end date |
+| **Days** | The days of the week. No days selected means every day |
+| **Time windows** | One or more start and end times. No time windows means all day. An end time earlier than the start time runs past midnight, e.g. `22:00`–`02:00`. The start and end time cannot be the same |
+
+### Conditions tab
+
+Leave a condition blank for no condition. **Happy hour** has no conditions.
+
+| Promotion type | Field | Description |
+|----------------|-------|-------------|
+| **Bill discount** | **Minimum ticket total** | Ticket subtotal needed before the promotion applies |
+| **Bill discount** | **Minimum item quantity** | Total number of items needed on the ticket |
+| All other types | **Minimum item price** | An item must cost at least this much, including modifiers, to qualify |
+| All other types | **Minimum quantity per item** | An item line needs at least this quantity to qualify |
+
+For item-level promotions, each item is checked on its own: only items that meet every condition get the promotion.
+
+### Discount settings tab
+
+This tab is named after the promotion type, or **Buy & get** for the buy-and-get types.
+
+| Field | Used by | Description |
+|-------|---------|-------------|
+| **Discount type** | Item discount, Bill discount, Buy X get Y value off | **Percentage %** or **Fixed amount** |
+| **Discount (%)** / **Discount amount** | Item discount, Bill discount | Must be greater than 0. A percentage cannot exceed 100 |
+| **Discount on each get item (%)** / **Amount off each get item** | Buy X get Y value off | The discount on each item the customer gets |
+| **Maximum discount** | All except the buy-and-get types | Caps the discount this promotion can give on one ticket. Leave blank for no limit |
+| **Buy quantity** | Buy-and-get types | Qualifying items the customer must buy. A whole number of at least 1 |
+| **Free quantity** / **Get quantity** | Buy-and-get types | Items given free, or discounted, for each set bought. A whole number of at least 1 |
+| **Price tag** | Happy hour | The [price tag group](/features/price-tag-groups) whose prices apply during the time windows |
+
+### Items tab
+
+Choose the items the promotion covers. Each row has a **Category** and an optional **Product**:
+
+- Pick only a category to include every product in it.
+- Pick a category and a product to include that product only.
+- Pick **All categories** to include every product.
+
+| Promotion type | What you set |
+|----------------|--------------|
+| **Item discount** | **Items**: at least one category or product |
+| **Fixed % per item** / **Fixed amount per item** | **Items**, each with a **Discount %** or **Amount off / unit** |
+| **Buy X get Y free** / **Buy X get Y value off** | **Buy items** (at least one) and **Free items** or **Get items**. Leave the free or get items empty to give the cheapest buy items instead |
+
+**Bill discount** and **Happy hour** have no **Items** tab.
+
+<Note>
+  For **Fixed % per item** and **Fixed amount per item**, either give every item a preset discount, or leave them all blank. When they are all blank, the cashier enters the discount at checkout.
+</Note>
+
+## Create a promotion
+
+<Steps>
+  <Step title="Go to Setup → Promotions">
+    Click **Promotions** in the sidebar, under **Setup → Money**.
+  </Step>
+  <Step title="Click New promotion">
+    On the **General** tab, enter a **Code** and a **Name** and choose the **Promotion type**.
+  </Step>
+  <Step title="Fill in the other tabs">
+    Add schedules, conditions, the discount settings and the items. If a field on another tab is missing, the page opens that tab when you save.
+  </Step>
+  <Step title="Choose who can use it">
+    On the **Customers** tab, keep **Everyone** for a POS promotion, or choose **Members only** for a customer offer.
+  </Step>
+  <Step title="Save">
+    Click **Create**. The **Rules** tab appears once the promotion is saved.
+  </Step>
+</Steps>
+
+## Edit a promotion
+
+Click the **Edit** (pencil) icon next to a promotion on the **Promotions** list, change the fields and click **Save changes**. The list shows each promotion's **Type**, **Audience**, **Period** and **Schedule**.
+
+## Happy hour
+
+A happy hour sells items at a price tag group's prices during its time windows.
+
+- Choose a **Price tag** on the **Happy hour** tab.
+- Add at least one schedule, and give every schedule at least one time window.
+- Items without a price in the price tag keep their normal price.
+- If the cashier has picked a price tag group for the order, that group's prices are used instead.
+
+## Rules tab
+
+Rules turn a promotion on or off for a **Location**, **Order Mode** or **Channel**. The channel can be **POS** or **Kiosk**.
+
+- With **Availability** set to **Everywhere (unless a rule disables it)**, the promotion runs everywhere. Add a rule with **Enable promotion for this context** switched off to stop it in one place.
+- With **Only where a rule enables it**, the promotion only runs where an enabled rule matches.
+
+<Steps>
+  <Step title="Open the Rules tab">
+    Open a saved promotion and select **Rules**.
+  </Step>
+  <Step title="Click Add rule">
+    Pick at least one of **Location**, **Order Mode** or **Channel**.
+  </Step>
+  <Step title="Enable or disable">
+    Set **Enable promotion for this context** on or off, then click **Add rule**.
+  </Step>
+</Steps>
+
+When several rules match, the most specific one wins. You cannot add two rules for the same location, order mode and channel.
+
+## Members-only offers
+
+On the **Customers** tab, set **Audience** to **Members only — a customer offer they choose to use**. Members-only offers are never sent to the POS. Signed-in members see them on the online ordering page and in their rewards, and apply them themselves.
+
+Only **Item discount**, **Fixed % per item** and **Fixed amount per item** can be members-only offers.
+
+### Eligibility rules
+
+A member must meet **every** rule you fill in. Leave a rule blank to skip it. With no rules, any signed-in member can use the offer. Eligibility is checked live from the member's own data, so there is nothing to issue or assign.
+
+| Field | Description |
+|-------|-------------|
+| **Needs at least (points)** | They must hold this many points. Nothing is spent unless you set a points cost |
+| **Uses per customer** | How many times each member can use it. `1` means once only. Blank means unlimited |
+| **New members only: joined within (days)** | For a welcome offer, e.g. `30` |
+| **Loyal members: member for at least (days)** | Must be shorter than the new-member window if you set both |
+| **Orders placed at least** | Minimum number of orders the member has placed |
+| **Total spent at least** | Minimum the member has spent in total |
+| **Order must total at least** | Checked against the order being placed |
+| **First order only** | Only members who have not placed an order yet |
+| **Birthday month only** | Needs a birthday on the member's profile |
+| **Card types** | Only these cards qualify. Leave all unticked for any card |
+
+Points, days, orders and uses must be whole numbers. The **In plain words** box sums up the rules you set, and **Clear all rules** empties them.
+
+### Points
+
+| Field | Description |
+|-------|-------------|
+| **Costs (points)** | The points each use costs. Leave blank to make it free to use |
+| **Hide until they qualify** | Off: members see the offer locked, with what they still need, e.g. `640 / 1000 points`. On: the offer is hidden until they qualify |
+
+How points and uses work:
+
+- The member needs enough points to apply the offer, even if you set no **Needs at least (points)** rule.
+- The points are spent when the order is paid.
+- If the order is voided or refunded, the points are returned.
+- A use is counted from the member's orders. A voided or refunded order does not count, so it gives the use back.
+- The limits are checked again when the order is placed. If the member no longer qualifies, the order is refused with a message such as **You have already used this offer.** or **You no longer have enough points for this offer.**
+
+<Warning>
+  Eligibility rules and a points cost only work for **Members only** offers. You cannot save them on a promotion for **Everyone**.
+</Warning>
+
+## How it works on the POS
+
+The POS loads the promotions for its location, order modes and channel. Promotions that start later are kept too, and the POS checks each one against its own business date and schedule.
+
+<Steps>
+  <Step title="Open Promotions">
+    On the payment screen, tap **Promotions**. When promotions are applied, the button shows the total saved, e.g. **Promos −5.00**.
+  </Step>
+  <Step title="Apply or remove">
+    Tap **Apply** next to a promotion, or **Remove** to take one off. For a promotion without a preset value, enter the **Discount %** or **Amount off** first.
+  </Step>
+  <Step title="Done">
+    Tap **Done**. The **Total savings** shows what the bill saves.
+  </Step>
+</Steps>
+
+- A promotion that does not qualify yet says why, for example **Spend 5.00 more to unlock** or **Add 1 more qualifying item(s) to unlock**. Outside its schedule it shows **Not available at this time**.
+- Promotions apply automatically when the POS setup setting **Auto-apply eligible promotions** is on, or when the promotion's own **Auto apply** is on. A promotion that needs the cashier to enter a value is never applied automatically.
+- The cashier needs the **Payment — ApplyPromotion** permission to see the **Promotions** button. The button is not shown for exchange or return orders.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't my promotion show on the POS?">
+    Check that it is **Active**, that its audience is **Everyone**, that today is inside its dates and schedule, and that no rule disables it for this location, order mode or channel. If **Availability** is **Only where a rule enables it**, it needs an enabled rule that matches. Then run **Resync** on the POS.
+  </Accordion>
+  <Accordion title="Can the cashier remove an auto-applied promotion?">
+    Yes. Open **Promotions** on the payment screen and tap **Remove**.
+  </Accordion>
+  <Accordion title="Why can't I choose Members only for my promotion?">
+    Only **Item discount**, **Fixed % per item** and **Fixed amount per item** can be customer offers. Change the promotion type first.
+  </Accordion>
+  <Accordion title="A member's order was refunded. Do they get the offer back?">
+    Yes. A voided or refunded order does not count as a use, and any points the offer cost are returned.
+  </Accordion>
+  <Accordion title="Can I run a promotion only in the evening on weekdays?">
+    Yes. Add a schedule on the **Schedules** tab, select **Mon** to **Fri** under **Days** and add a time window such as `17:00`–`22:00`.
+  </Accordion>
+  <Accordion title="Can I delete a promotion?">
+    Yes. Click the delete icon on the **Promotions** list. The promotion is no longer offered at the POS. To pause it instead, switch off **Active**.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Price Tag Groups" icon="tag" href="/features/price-tag-groups">Set the prices a happy hour uses</Card>
+  <Card title="Products" icon="box" href="/features/products">Choose the products a promotion covers</Card>
+  <Card title="Order Modes" icon="route" href="/features/order-modes">Limit a promotion to an order mode with a rule</Card>
+  <Card title="QR Setup" icon="qr-code" href="/online-ordering/qr-setup">The online ordering page where members use offers</Card>
+  <Card title="Settling a Bill" icon="credit-card" href="/pos-app/payments/settling-a-bill">Apply promotions on the POS payment screen</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can apply promotions on the POS</Card>
+</CardGroup>
