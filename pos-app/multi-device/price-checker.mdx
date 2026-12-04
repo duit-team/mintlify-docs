@@ -1,0 +1,113 @@
+---
+title: "Price checker"
+description: "Let shoppers check prices themselves, and let staff check stock and count shelves on the same device"
+---
+
+A **Price Checker** is a self-service screen on the shop floor. Shoppers scan an item and see its price. Staff can sign in on the same device to check stock or do a stock take.
+
+## Set up a price checker
+
+1. Sign in to DuitPOS on the device and choose your location.
+2. Tap **Price Checker**.
+3. Wait while the device downloads your products. The price check screen opens when it's done.
+
+The **Price Checker** role only appears at a location that has an active Price Checker setup in the cloud. See [Device Setup](/features/setup). The price checker doesn't connect to a Master POS: prices come from the products saved on the device.
+
+<Tip>
+  Changed a price in the cloud? Open the settings icon (top right) and tap **Resync Now** under **Sync**.
+</Tip>
+
+## Check a price
+
+Shoppers hold the item's barcode or QR code under the scanner. The screen shows:
+
+- The **Shelf Price**, and **Your Price** with how much you save when a discount applies. Tap **Why this price** to see the offer.
+- The **Unit** and whether the item is **In Stock** or **Out of Stock**.
+- Other sizes or packs under **Also available as**.
+
+The result goes back to the start screen by itself after 25 seconds. Tap **Check Another** to go back sooner.
+
+### When the scanner can't read the code
+
+- Tap **Enter Barcode** and type the number printed under the barcode, then tap **Check Price**.
+- Tap **Search Product** and type at least 2 letters of the product name.
+
+If no product matches, the screen shows **We couldn't find that item** with **Try Again**, **Type the Numbers** and **Search**. It returns to the start after 15 seconds.
+
+If the scanner stops responding, the screen shows **Scanner unavailable**. Shoppers can still look up a price by number or name, or tap **Try the Scanner Again**.
+
+## Settings
+
+Tap the settings icon in the top right corner to open **Price Checker Settings**:
+
+- **Resync Now** downloads products and prices again.
+- **Enter Fullscreen** or **Exit Fullscreen**.
+- **Theme**: **Dark** or **Light**.
+- **Exit** leaves the price checker and returns to role selection.
+
+<Note>
+  The settings icon isn't protected by a PIN. Place the device where shoppers can't easily reach the corner, or use your device's own kiosk mode.
+</Note>
+
+## Staff mode
+
+Staff sign in from the price check screen to work with stock. Tap **Staff**, then enter your 4-digit PIN.
+
+What you can do depends on your role:
+
+| Task | Permission |
+|------|------------|
+| **Check stock** | `POS:Stock:View` |
+| **Stock take** | `POS:Stock:Take` |
+
+If you have both, tabs at the top switch between them. If you have neither, you see **No stock access**. Ask a manager to add the permissions to your role. See [Permissions](/setup/permissions).
+
+Staff mode doesn't sign you out by itself. Tap **Sign out** when you're done.
+
+<Warning>
+  After 3 wrong PINs, staff sign-in locks with **Sign-in locked**. A supervisor taps **Supervisor unlock** and enters their PIN. They need the `POS:Settings:Access` permission. Restarting the app also clears the lock.
+</Warning>
+
+### Check stock
+
+1. Tap **Check stock**.
+2. Scan an item, or type a barcode, code or name and tap **Find**.
+3. Read the **Available qty** at this location, in pieces and cartons when the product has a pack size. **Shelf price** shows too.
+
+Stock comes live from the cloud. With no connection you see **Qty unavailable — no connection to the server**. Products that don't track stock show **Stock is not tracked for this product**.
+
+### Do a stock take
+
+1. Tap **Stock take**.
+2. Scan a product or its shelf label.
+3. Type the quantity you count under **Counted on shelf**. For products sold in packs, you can count full packs and loose pieces separately. The screen shows the **Variance** against the system quantity.
+4. Tap **Save count**, or **Skip** to leave the item out. Scan the item again to change its count, then tap **Update count**.
+5. Repeat for each item. **This session** lists everything you counted, with the number of items, units and variances.
+6. Tap **Finish and submit**.
+
+The count goes to the back office as a draft cycle count for a manager to review. See [Stock Counts](/retail/stock-counts).
+
+<Tip>
+  No connection when you submit? The count is saved on the device and uploads by itself when the connection is back. You see **{count} stock take(s) waiting to upload — tap to retry** until it's sent. A count is never dropped and never sent twice.
+</Tip>
+
+## Time clock on the price checker
+
+When Workforce is on for your account, the price check screen also shows **Time clock**. Staff can clock in, take a break and clock out there without signing in. See [Time clock station](/pos-app/multi-device/time-clock-station).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Stock Counts" icon="clipboard-list" href="/retail/stock-counts">
+    Review and post the counts staff send in
+  </Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">
+    Give staff Stock View or Stock Take
+  </Card>
+  <Card title="Device Setup" icon="settings" href="/features/setup">
+    Create the Price Checker setup for your location
+  </Card>
+  <Card title="Kiosk & KDS Devices" icon="tablet-smartphone" href="/pos-app/multi-device/kiosk-and-kds-devices">
+    Every device role in one table
+  </Card>
+</CardGroup>

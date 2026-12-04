@@ -1,0 +1,88 @@
+---
+title: "Queue display"
+description: "Set up a screen that shows customers which orders are being prepared and which are ready to collect"
+---
+
+A **Queue Display** is a customer-facing screen in your waiting area. It shows order numbers moving from **Preparing** to **Ready for Pick Up**, and it can call each number out loud. It gets its orders from the Master POS at the same location.
+
+## Before you start
+
+- The location needs an active **Queue** setup in the cloud. The **Queue Display** role only appears on devices at a location that has one. See [Device Setup](/features/setup).
+- The display and the Master POS must be on the same network.
+
+## Set up a queue screen
+
+1. Sign in to DuitPOS on the display device and choose your location.
+2. Tap **Queue Display**.
+3. The **Connect to POS** window looks for the Master on your network. Tap the Master under **Masters found on this network**, or type its address under **POS IP Address**.
+4. Tap **Test** if you want to check the address first. You see **POS reachable at {ip}** when it works.
+5. Tap **Connect**.
+
+The display downloads its setup from the cloud, then opens the queue board.
+
+<Tip>
+  If no Master answers, you see **No Master answered. Enter its IP address below.** Check that the Master POS is open and on the same Wi-Fi.
+</Tip>
+
+## What customers see
+
+The board follows the **Queue Layout** chosen in the location's Queue setup in the cloud:
+
+| Layout | What it shows |
+|--------|---------------|
+| **Existing Queue Display** | **Ready for Pick Up** on the left, **Preparing** on the right |
+| **Ready Orders Only** | Only **Ready for Pick Up**, full screen |
+| **Branded Stage** | Ready and Preparing with your logo, photos or video in between |
+
+- Each column shows how many orders it holds, for example **3 orders**.
+- When the kitchen marks an order ready, its number moves to **Ready for Pick Up**. If the Queue setup turns on the ready popup, the number also shows large in the middle of the screen.
+- When an order is called for one item while other items are still cooking, it shows in both columns. The **Preparing** card says how many items are left, for example **2 left**.
+- Each number shows exactly as the Queue setup's numbering made it, prefix included. An order without one shows letters from the location name and its number instead, for example **MS-012** for "Main Street".
+
+When the Master ends its shift, a banner at the top tells customers whether the numbers will be cleared or carried to the next shift.
+
+## Sound and announcements
+
+Sound settings are kept on each display. Tap the connection status or the settings icon in the header to open **Queue Connection**, then use **Sound and voice**:
+
+- **Voice announcements** says each number aloud when it is preparing and when it is ready, for example "Order number 12. Ready for pick up."
+- **Bell sound** rings a bell before each announcement.
+- **Choose the bell** picks the bell: **Classic**, **Double**, **Bell** or **Urgent**. On Android you can also pick **Android ringtone**. Tap the play button to hear it.
+
+Both switches are on by default. The **Ready Orders Only** layout doesn't announce orders that are only being prepared.
+
+<Note>
+  The Queue setup's **Call sound** can replace the display's own bell. When it is set to **Each display's own bell (default)**, the bell you choose here is used.
+</Note>
+
+## Display settings
+
+On **Queue Connection** you can also:
+
+- **Connect** or **Disconnect** from the Master using the **WebSocket Server URL**.
+- Tap **Resync Now** to pull the Queue setup (numbering, layout, ready popup) from the cloud again.
+- Choose the **Look of this display**: **Classic (dark)**, **POS (light)** or **POS (slate)**.
+- Under **Branding files on this device**, add a **Logo**, **Stage photos and videos** and a **Call sound** from the device itself. These files stay on the device and are never uploaded. When nothing is added, the ones from the Queue setup are used.
+- Change the **Language**.
+
+## Leave the queue display
+
+- Tap **Exit** in the header to go back to role selection.
+- While a shift is open, **Switch** lets you move this device to another role. You need the `POS:Device:Switch` permission.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Master & Slave POS Setup" icon="network" href="/pos-app/multi-device/master-and-slave-setup">
+    Find the Master's address and connect devices
+  </Card>
+  <Card title="Device Setup" icon="settings" href="/features/setup">
+    Queue numbering, layout and branding in the cloud
+  </Card>
+  <Card title="Kiosk & KDS Devices" icon="tablet-smartphone" href="/pos-app/multi-device/kiosk-and-kds-devices">
+    Every device role in one table
+  </Card>
+  <Card title="Using the Kitchen Display" icon="chef-hat" href="/pos-app/kitchen-display/using-the-kds">
+    How the kitchen marks orders ready
+  </Card>
+</CardGroup>

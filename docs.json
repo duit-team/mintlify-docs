@@ -314,7 +314,9 @@
               "pos-app/settings/settings-overview",
               "pos-app/settings/printers",
               "pos-app/settings/card-terminal",
-              "pos-app/settings/customer-display"
+              "pos-app/settings/customer-display",
+              "pos-app/settings/gkash-softpos",
+              "pos-app/settings/offline-sync-and-reconciliation"
             ]
           },
           {
@@ -341,7 +343,20 @@
             "icon": "tablet-smartphone",
             "pages": [
               "pos-app/multi-device/master-and-slave-setup",
-              "pos-app/multi-device/kiosk-and-kds-devices"
+              "pos-app/multi-device/kiosk-and-kds-devices",
+              "pos-app/multi-device/queue-display",
+              "pos-app/multi-device/price-checker",
+              "pos-app/multi-device/time-clock-station"
+            ]
+          },
+          {
+            "group": "Credit Sales App",
+            "icon": "truck",
+            "pages": [
+              "pos-app/credit-sales/getting-started",
+              "pos-app/credit-sales/quotes-and-invoices",
+              "pos-app/credit-sales/payments-and-returns",
+              "pos-app/credit-sales/day-and-close-day"
             ]
           },
           {

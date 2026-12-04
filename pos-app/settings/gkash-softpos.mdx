@@ -1,0 +1,82 @@
+---
+title: "GKash SoftPOS"
+description: "Take card, tap-to-phone and e-wallet QR payments through the SoftPOS by GKash app on an Android POS"
+---
+
+GKash SoftPOS turns an Android POS device into a card terminal. When you pay with a GKash payment type, the POS opens the **SoftPOS by GKash** app on the same device. The customer pays there, and the POS completes the order when GKash approves.
+
+## Before you start
+
+- GKash payments only work in the **Android** app. Elsewhere you see **GKash payments are only available in the Android app.**
+- Install the SoftPOS by GKash app on the device. **Staging** uses the GKash demo app, **Production** the live app.
+- In the cloud, add the **GKash** processor to a payment type and choose its **Default Terminal Payment Method**. See [Payment Types](/features/payment-types#attach-a-processor).
+- You need the `POS:Settings:Access` permission to open **Setting**.
+
+## Enter your GKash credentials
+
+The credentials are saved on this device only. Set them up on every device that takes GKash payments.
+
+1. Tap **Setting** in the side menu, then **GKash SoftPOS**.
+2. Under **SoftPOS Credentials**, enter the **Username** and **Password** of your GKash SoftPOS login.
+3. Choose the **Environment**: **Staging** or **Production**.
+4. Tap **Test Connection**. On success you see **Login successful — {count} terminal(s) found.**
+5. Under **Terminal**, pick the GKash terminal for this device. Leave it on **Auto (first terminal on the account)** to use the first one.
+6. Tap **Save**.
+
+<Tip>
+  The terminal list only loads after **Test Connection**. If you change the username, password or environment, test again to reload it.
+</Tip>
+
+## Take a GKash payment
+
+1. At checkout, tap the payment type that has the GKash processor.
+2. The POS opens SoftPOS by GKash. What the customer does depends on the payment type's **Default Terminal Payment Method**:
+   - **Card Payment (EMV Reader)**: insert or tap the card.
+   - **Tap-to-Phone**: tap the card or phone on the device.
+   - **E-Wallet Scan**: show their e-wallet QR code to be scanned.
+   - A **QR Display** method, such as **DuitNow QR Display** or **Touch'N Go QR Display**: scan the QR code shown on the screen with their e-wallet app.
+3. When GKash approves, you see **Payment Successful** and the order completes.
+
+If a customer display is connected, it shows the customer what to do and the result.
+
+To stop a payment before the customer pays, tap **Cancel**.
+
+<Note>
+  Some methods can't be used on the POS. **MCash QR Display** and **Atome QR Display** have no app-to-app version, so a payment with one of them shows **This payment method isn't supported by GKash App-to-App.** **Finexus DuitNow QR Display** and **SarawakPay QR Display** aren't supported either.
+</Note>
+
+## When a payment fails
+
+The POS shows **Payment Failed** with **What GKash reported**: the **Status**, **Message**, **Trace no.** and how long it took. Tap **Close** and try again, or use another payment method.
+
+Common messages:
+
+| Message | What to do |
+|---------|------------|
+| **Payment was cancelled in the GKash app.** | The payment was stopped in the GKash app. Try again. |
+| **No terminal found on this GKash account.** | Check the account in **GKash SoftPOS** and run **Test Connection**. |
+| **Terminal {id} is not on this GKash account.** | Pick another terminal under **Terminal**, or choose **Auto**. |
+| GKash returned no reason after a tap payment | No card was read. Check that NFC is on and supported on this device, or use a QR method. |
+
+The full details are in the day's file under **Setting → Support Logs**.
+
+## What's kept with the payment
+
+For an approved payment, the POS keeps what GKash reported with the order, such as the transaction and trace numbers. Full card numbers are never kept: only the first 6 and last 4 digits. The details can print on the receipt.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Payment Types" icon="credit-card" href="/features/payment-types">
+    Add the GKash processor and choose its method
+  </Card>
+  <Card title="Settling a bill" icon="receipt" href="/pos-app/payments/settling-a-bill">
+    Take payment at checkout
+  </Card>
+  <Card title="Offline sync and reconciliation" icon="refresh-cw" href="/pos-app/settings/offline-sync-and-reconciliation">
+    Find charges that have no matching order
+  </Card>
+  <Card title="Settings" icon="settings" href="/pos-app/settings/settings-overview">
+    Every setting on this device
+  </Card>
+</CardGroup>

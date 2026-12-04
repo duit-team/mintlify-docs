@@ -3,6 +3,27 @@ title: "Kiosk & KDS Devices"
 description: "Connecting self-order kiosks and kitchen display screens"
 ---
 
+## All device roles
+
+After you sign in to DuitPOS on a device and choose its location, you pick what the device does. A role only appears when the location has exactly one active setup of its type in the cloud ([Device Setup](/features/setup)). **Kiosk** uses the **Go** setup type and **Customer Display** the **Cliq** type. **Time Clock** appears at every location once Workforce is on, with or without a setup.
+
+| Role | What it does | Connects to the Master | Guide |
+|------|--------------|------------------------|-------|
+| **Point of Sale** | Cashier workstation for taking orders and payments | Master, or a Slave of one | [Master & Slave POS Setup](/pos-app/multi-device/master-and-slave-setup) |
+| **Kiosk** | Self-service ordering for customers | Yes, or continue without | [Kiosk devices](#kiosk-devices) |
+| **Kitchen Display** | Kitchen order display for food preparation | Yes | [Using the Kitchen Display](/pos-app/kitchen-display/using-the-kds) |
+| **Queue Display** | Order status screen for customers | Yes | [Queue display](/pos-app/multi-device/queue-display) |
+| **Customer Display** | Second screen showing the order to the customer | Yes | [Customer Display](/pos-app/settings/customer-display) |
+| **Price Checker** | Shoppers check prices; staff check stock | No | [Price checker](/pos-app/multi-device/price-checker) |
+| **Time Clock** | Staff clock in, take breaks and clock out | No | [Time clock station](/pos-app/multi-device/time-clock-station) |
+| **Sales** | A salesman's phone for credit sales | No | [Credit Sales app](/pos-app/credit-sales/getting-started) |
+
+A device that connects to the Master looks for it on your network. Tap the Master under **Masters found on this network**, or type its address under **POS IP Address**, then tap **Connect**.
+
+<Note>
+  The **Kitchen Display** role needs the `KDS:Ticket:View` permission for the signed-in user.
+</Note>
+
 ## Kiosk devices
 
 A Kiosk lets guests place their own orders from a tablet or self-service station.

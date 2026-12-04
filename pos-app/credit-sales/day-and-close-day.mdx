@@ -1,0 +1,121 @@
+---
+title: "Your day and closing the day"
+description: "Start your shift, follow your day and expenses, end the shift with a cash and stock count, and send what is waiting"
+---
+
+Your shift is your van day. You start it with the cash you take out, sell and collect during the day, then count the cash and stock and hand it in. The office reviews it in [Credit Sales Day Close](/inventory/credit-sales).
+
+## Start your shift
+
+After you sign in with no shift open, **Start shift** opens. Every screen except **Settings** waits until the shift is open.
+
+1. Count the cash you take on the van.
+2. Enter it as the **Opening Float**. Tap a quick amount (0, 100, 200 or 500) or type it.
+3. Tap **Start shift**.
+
+Starting the shift also opens the van's business day.
+
+If you can't start, the app says why:
+
+- **This terminal is not set up as a van (Master). Ask the office.**
+- **Another salesman opened this van's day. They must close it first.**
+- **Your last shift's end is still waiting to be sent. Get a signal, then start the new shift.**
+
+<Tip>
+  No signal? The shift starts on the phone and is sent when the signal is back: **Shift started on the phone. It is sent when the signal is back.** The phone must have reached the cloud at least once before, or you see **No signal, and this phone has not seen its van's setup yet. Get a signal once to start.**
+</Tip>
+
+## Follow your day
+
+Tap **Shift** in the menu. The page shows:
+
+- **Shift open** since when, with the **Opening Float** and **Cash in hand**.
+- **Sales**, **Collected** and **On credit** for the shift, and **Payments by method**.
+- **Stock on the van**: what's left on the van.
+- **My day**: your invoices, payments, returns and refunds in this shift, newest first. Filter by **Invoices**, **Payments** or **Returns**.
+
+The totals and **My day** need a signal. Without one, the last list stays and you see **No signal: this list may be out of date.**
+
+## Record an expense
+
+An expense is money you paid out of the van's cash, such as fuel or parking. It lowers the cash you hand in, and the office approves or rejects it.
+
+1. On the **Shift** page, under **Expenses**, tap **Add expense**.
+2. Choose **What was it for**, and enter the **Amount**, a **Note**, and optionally the **Receipt no.**
+3. Tap **Save expense**.
+
+Each expense shows **Waiting**, **Approved** or **Rejected**. A rejected one shows why, and it no longer lowers your cash. If you typed the wrong amount, tap **Cancel expense** while it's still **Waiting**, then add it again.
+
+If you see **No expense types are set up yet**, ask the office to add expense accounts under [Till Accounts](/features/till-accounts).
+
+With no signal, the expense is saved on the phone and shows **Waiting to send** until it's sent. This works as long as the phone has seen the expense types before.
+
+## End your shift
+
+You need a signal to see the expected cash. Have your cash and the van stock ready.
+
+1. Tap **End shift** in the menu, or on the **Shift** page.
+2. **Van stock**: check what's left on the van against the **Expected** quantity. Change only what differs. Under **Back to warehouse**, enter what goes back. Tap **Next**.
+3. **Count the cash**: count every note and coin in your bag under **Notes** and **Coins**. The app shows the **Expected** cash, what you **Counted**, and whether you are **Short by**, **Over by** or the **Cash balances**. Tap **Next**.
+4. If the cash is short, choose why: **Counting error**, **Change given wrongly** or **Other (write a note)**.
+5. Enter your PIN to submit.
+
+You see **Day submitted**. The office reviews it, and you sign in again to open your next day.
+
+The expected cash already takes off your expenses, and includes any advance the office gave you.
+
+### The end-of-shift slip
+
+When the day is submitted, the phone prints a slip on your Credit Sales printer. It shows your sales, returns, collections by method, the cash count and the van stock. Tap **Print slip** to print it again. If printing fails or no printer is set up, the shift still ends.
+
+The slip's layout is the **Van End Shift Report** template in the back office.
+
+### End with no signal
+
+If there's no signal, the app keeps your count and ends the shift on the phone:
+
+- The expected cash isn't known, so the difference is worked out when the count is sent. A reason for a shortage is optional.
+- The stock count uses the van stock saved on the phone.
+- You see **Shift ended on the phone. It is sent to the office when the signal is back.** Keep the app open on a signal for a moment so it can send.
+- No slip prints.
+
+A banner on Home and the **Shift** page shows the kept start or end until it's sent. Tap **Send now** to try again.
+
+### The office sent your day back
+
+If the office asks for a recount, you see **The office sent your last day back for a recount.** Tap **Count again** and count the cash again. A recount needs a signal.
+
+While the office is still reviewing, you see **Your last day is waiting for the office to review it.**
+
+## The outbox
+
+Invoices, payments, quotations, orders and expenses made with no signal wait in the outbox with a temporary number. The phone sends them by itself when you open the app, when the signal returns, and when you leave with **Send, then leave**. Each one is sent once, even if it's tried more than once.
+
+Open the outbox by tapping **{count} waiting** on Home.
+
+- **Waiting for signal**: tap **Send now** to try straight away.
+- **Refused by the office**: the office didn't accept it, for example because of the credit limit. The reason shows. Fix it in the back office (or ask the office), then tap **Send again**.
+- **Saved under another company**: items from another company that used this phone. They're never sent to your company.
+
+To delete an item that shouldn't exist, tap **Discard**, then **Tap again to discard**.
+
+<Warning>
+  Anything waiting exists only on this phone. Don't discard it unless you're sure. Clearing the POS data or ending a shift doesn't delete it.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Getting started" icon="smartphone" href="/pos-app/credit-sales/getting-started">
+    Sign in, Home, printers and permissions
+  </Card>
+  <Card title="Payments and returns" icon="wallet" href="/pos-app/credit-sales/payments-and-returns">
+    Collect money and take goods back
+  </Card>
+  <Card title="Credit Sales in the back office" icon="truck" href="/inventory/credit-sales">
+    Review and close the salesman's day
+  </Card>
+  <Card title="Till Accounts" icon="wallet" href="/features/till-accounts">
+    Set up expense accounts for drivers
+  </Card>
+</CardGroup>

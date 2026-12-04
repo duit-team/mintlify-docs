@@ -1,0 +1,87 @@
+---
+title: "Offline sync and reconciliation"
+description: "Find shifts that didn't reach the cloud, and terminal charges that have no matching order"
+---
+
+Two pages under **Setting** help you clean up after a lost connection or a crash. **Offline Sync Issues** lists shifts that started or ended offline and haven't reached the cloud. **Payment Reconciliation** lists card terminal charges with no matching order.
+
+You need the `POS:Settings:Access` permission to open **Setting**.
+
+## Offline Sync Issues
+
+When the POS can't reach the cloud, you can still start and end shifts. The device keeps a record of each one and sends it when the connection is back. It retries by itself every time the device reconnects, whether or not anyone opens this page.
+
+### Check for stuck shifts
+
+1. Tap **Setting** in the side menu, then **Offline Sync Issues**.
+2. The page tries to send everything waiting as soon as it opens.
+3. Each shift shows its business date, when it started and ended, and the status of its **Start** and **End**:
+   - **Pending**: waiting to send.
+   - **Failed**: the cloud refused it. The reason shows in red.
+   - **Synced**: it reached the cloud.
+
+When nothing is waiting, you see **Nothing pending** and **Every offline shift start/end has synced to the server.**
+
+### Retry a shift
+
+Tap **Retry Now** on the shift. If you're online and it still fails, read the reason under the shift.
+
+### Discard a shift
+
+**Discard** removes the record from this device only. It never changes anything in the cloud.
+
+1. Tap **Discard**.
+2. Tap **Tap again to discard** within 4 seconds to confirm.
+
+**Discard** only appears while the shift's start hasn't reached the cloud.
+
+<Warning>
+  If the shift's start is **Synced** but its end keeps failing, the shift is real in the cloud and **Discard** won't help. Close it from the **Business Date** page instead. See [Recover a stuck shift](/pos-app/getting-started/business-date-and-shifts#recover-a-stuck-shift).
+</Warning>
+
+## Payment Reconciliation
+
+Sometimes a card terminal approves a charge, but the POS crashes or loses its connection before the order is saved. The customer has paid, but there is no order. **Payment Reconciliation** finds these charges so you can deal with them.
+
+The POS checks for them every time the app starts. It reads the terminal log for today only.
+
+### Review flagged charges
+
+1. Tap **Setting** in the side menu, then **Payment Reconciliation**.
+2. **Unresolved** lists the charges still waiting for a decision. **All** shows every flag on record, including resolved ones.
+3. Each flag shows the reference, the amount, when it was found, and the reason:
+   - **No response from terminal**: a charge request was logged, but no response ever came. The app likely crashed or lost connection during the payment.
+   - **Approved, but no order was created**: the terminal approved the charge, but no order carries a matching reference.
+
+To check again now, tap **Re-run Scan**. You see how many new charges were found, or **No new orphaned payments found.**
+
+### Resolve a charge
+
+The POS can't rebuild the missing order: the terminal only knows the amount and reference, not what was in the cart. Decide what to do first, for example refund the customer or enter the order again by hand. Then:
+
+1. Tap **Resolve** on the flag.
+2. Optionally, write what happened, for example "refunded" or "re-entered the order".
+3. Tap **Confirm Resolve**.
+
+The flag moves out of **Unresolved** and shows when it was resolved.
+
+<Note>
+  Payment Reconciliation doesn't compare against the terminal's end-of-day settlement report. Check that report with your card provider separately.
+</Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Business date and shifts" icon="calendar-clock" href="/pos-app/getting-started/business-date-and-shifts">
+    Start, end and recover shifts
+  </Card>
+  <Card title="Card Terminal" icon="credit-card" href="/pos-app/settings/card-terminal">
+    Connect a card terminal to this device
+  </Card>
+  <Card title="Refunds and payment changes" icon="rotate-ccw" href="/pos-app/payments/refunds-and-payment-changes">
+    Refund a customer
+  </Card>
+  <Card title="Settings" icon="settings" href="/pos-app/settings/settings-overview">
+    Every setting on this device
+  </Card>
+</CardGroup>

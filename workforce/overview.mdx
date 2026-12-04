@@ -20,23 +20,45 @@ The taps themselves are the record. Hours, overtime and warnings are always work
 ## Set it up
 
 <Steps>
-  <Step title="Check your attendance rules">
-    Open **Workforce → Attendance rules**. The rules are filled in from your account's country, for example Malaysia: overtime after 8 hours a day or 45 a week, overtime ×1.5, rest day ×2, public holiday ×2 and overtime on a public holiday ×3. Change any value to match your contracts.
+  <Step title="Check your pay and overtime rules">
+    Open **Workforce → Pay & overtime rules**. The rules are filled in from your account's country, for example Malaysia: overtime after 8 hours a day or 45 a week, overtime ×1.5, rest day ×2, public holiday ×2 and overtime on a public holiday ×3. Change any value to match your contracts.
   </Step>
-  <Step title="Choose who has a timesheet">
-    Under **Who has a timesheet**, tick the roles whose people clock in, for example **Cashier** and **Manager**. Only people with a ticked role appear on timesheets, get reminders and can use the clock.
+  <Step title="Choose who clocks in">
+    Under **Who clocks in**, tick the roles whose people clock in, for example **Cashier** and **Manager**. Only people with a ticked role appear on timesheets, get reminders and can use the clock.
   </Step>
-  <Step title="Add a work schedule">
-    Open **Workforce → Schedules** and add your usual hours, for example "Day shift, 9:00–18:00, Monday to Saturday, 1 hour unpaid lunch". The schedule decides what counts as overtime. See [Schedules and holidays](/workforce/schedules-and-holidays).
+  <Step title="Add your working hours">
+    Open **Workforce → Working hours** and add your usual hours, for example "Day shift, 9:00–18:00, Monday to Saturday, 1 hour unpaid lunch". The schedule decides what counts as overtime. See [Schedules and holidays](/workforce/schedules-and-holidays).
   </Step>
   <Step title="Import your public holidays">
-    Open **Workforce → Holidays**, click **New calendar** and import your country's list (for Malaysia, pick your state).
+    Open **Workforce → Public holidays**, click **New calendar** and import your country's list (for Malaysia, pick your state).
   </Step>
 </Steps>
 
 <Tip>
-  The owner's full access doesn't include a timesheet, so owners don't get clock reminders. If you also work shifts and want to clock in, tick a role you hold under **Who has a timesheet**.
+  The owner's full access doesn't include a timesheet, so owners don't get clock reminders. If you also work shifts and want to clock in, tick a role you hold under **Who clocks in**.
 </Tip>
+
+## Dashboard
+
+**Workforce → Dashboard** shows who is working, how hours are going, and what needs a look. You need the **See everyone's timesheets** permission.
+
+Pick a day or period at the top. If you manage more than one outlet, choose one or **All my outlets**.
+
+- **Working now**, **Late**, **Didn't come in** and **Shifts later**. Working now only shows when the dates include today.
+- **Hours**: worked and planned hours, split into regular, overtime, public holiday and paid leave. Click **Show as table** to see the figures.
+- **Live now**: who is clocked in or on a break. It updates every minute. **Not in yet** and **Late today** list people who haven't turned up for a planned shift, with a link to find cover.
+- **Things to check**: missing clock-outs, very long shifts, breaks that were too long, outside their times or never ended, automatic clock-outs, leave and profile updates waiting for a decision, and work permits. When a pay cycle has ended and not everyone is approved, a banner links to **Approvals**. Click a line to open it.
+- **Coming up**: who is on leave in these dates and the 7 days after, and public holidays.
+
+## Today
+
+**Workforce → Today** shows your own clock. You need the **Clock in from back office** permission and a role under **Who clocks in**.
+
+- Whether you're **Working**, **On a break** or **Clocked out**, with a running timer.
+- **Worked today** and **Breaks today**.
+- Your shifts from the shift planner.
+
+You clock in and out on the POS or the time clock at the staff entrance, not here. See [Clock in and timesheets](/workforce/clock-and-timesheets#ways-to-clock-in). If your last shift has no clock-out, Today tells you to ask a manager to add it.
 
 ## Country rules
 
@@ -57,18 +79,20 @@ Permissions come from roles (**Settings → Roles → Workforce**). A person can
 
 | Permission | Lets someone |
 |------------|--------------|
-| Has a timesheet | Appear on timesheets and use the clock (set through **Who has a timesheet**) |
-| Clock in from the back office | Use the clock in the top bar and on **Today** |
-| Clock other people in and out | Clock in for someone from the back office |
-| Clock staff in on the POS | Give this to the user the POS terminal signs in with, so staff can clock in there with their PIN |
-| See everyone's timesheets | See timesheets of people at their outlets |
-| Fix clock-ins and log hours | Add, change or remove entries (a reason is always required) |
-| Approve and reopen pay periods | Lock the month's hours for payroll |
-| Export timesheets | Download Excel or CSV |
+| Clocks in | Appear on timesheets and use the clock (set through **Who clocks in**) |
+| Clock in from back office | Open **Today** and **My profile** |
+| Clock others in | See other people's live clock status |
+| Clock-in device | Give this to the user a POS, price checker or time clock station signs in with, so staff can clock in there |
+| See everyone's timesheets | See timesheets of people at their outlets, and the **Dashboard** |
+| Fix clock times | Add, change or remove entries (a reason is always required) |
+| Approve pay cycles | Lock the month's hours for payroll |
+| Export | Download Excel or CSV |
 | Request own leave / Approve leave / Set up leave types | Leave |
-| Draw and publish rosters | Roster |
-| Change attendance settings | Rules, schedules and holidays |
-| See and change IC, bank and statutory numbers | Sensitive profile details |
+| Plan shifts | Shift planner |
+| Pay & overtime rules | Rules, working hours, public holidays and clock-in devices |
+| View profiles / Edit profiles | See or change staff profiles. **Edit profiles** also approves **Profile updates** and links cards and badges. |
+| IC, bank, EPF & SOCSO numbers | Sensitive profile details |
+| Manage departments | **Departments** |
 
 A manager limited to some outlets only sees the people who work at those outlets.
 

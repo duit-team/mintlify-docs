@@ -1,0 +1,131 @@
+---
+title: "Customers, quotes and invoices"
+description: "Find a customer, make quotations, sales orders and credit invoices, and share them"
+---
+
+This page shows you how to find a customer, make a credit invoice, offer a price with a quotation, take an order, and send any of them to the customer.
+
+## Find a customer
+
+1. Tap **Customers**.
+2. Search by name, code or phone, or filter by **All**, **Owing** or **Overdue**.
+3. Tap a customer to open their **Account Statement**.
+
+Each customer shows what they owe and anything overdue. To keep up to 4 favourites at the top, tap the pin on a customer. You can switch between **Card view** and **List view**.
+
+### The account statement
+
+The statement shows the customer's **Payment terms**, **Credit limit**, **Available credit**, **Ageing** and **Open invoices**, and every invoice, payment and return in the period with the balance after each line.
+
+- Choose **This month**, **Custom** dates, or **Open items only**.
+- Tap **New invoice** or **Receive payment** to start one for this customer.
+- Tap **Share statement** to send or print it. See [Share or print a document](#share-or-print-a-document).
+
+<Note>
+  The phone keeps 12 months of each customer's statement. Offline, you see the saved copy, and older dates need a signal.
+</Note>
+
+## Make a credit invoice
+
+You need the `TenantApp:SalesInvoice:Create` permission.
+
+1. Tap **New**, then **New invoice**. Or tap **Credit Sales** in the menu.
+2. Tap the customer. Their outstanding balance, available credit and overdue amount show at the top.
+3. Under **Details**, check the **Invoice date**. The **Due date (auto)** follows the customer's payment terms. Add a **Reference** such as a PO or DO number if you need one.
+4. Under **Items**, search a product or barcode, or scan it. Press Enter to add the first match.
+5. Set each line's **Qty**, **UOM**, **Price** and **Disc**. Each line shows how much is on your van.
+6. Under **Summary**, add **Remarks** (printed on the invoice) or **Additional charges** if needed.
+7. Under **Credit payment**, choose:
+   - **Full credit**: the whole amount goes on the customer's account.
+   - **Part pay now, rest on credit**: enter the **Amount paid now** and the payment method. The rest goes to outstanding.
+8. Tap **Save**, or **Save & Share** to send it straight away.
+
+The **Invoice saved** screen shows the total, due date and the customer's new balance, and whether the invoice was **Sent to the office** or is **Waiting for signal**. Tap **Done** to go Home. It goes Home by itself after 10 seconds unless you tap the screen.
+
+<Note>
+  Without the `TenantApp:SalesInvoice:Submit` permission, the invoice is saved as a draft: **Draft {no} saved. Someone with permission has to submit it.**
+</Note>
+
+### Van stock
+
+You can only sell what is on your van. If a line asks for more, you see **Only {qty} of {name} on the van.** Products that aren't on the van are hidden or shown with a warning, depending on **Settings → Products not on the van**.
+
+### Credit limit
+
+If the invoice takes the customer over their credit limit, the app tells you by how much:
+
+- **Credit limit warning**: tap **Continue anyway** to save, or **Go back** to change the invoice.
+- **Over the credit limit**: the invoice is blocked. With the `TenantApp:SalesInvoice:OverrideCredit` permission, enter a **Reason for overriding the limit** and tap **Override and save**. The reason is kept in the audit log. Without it, ask a manager or reduce the invoice.
+
+Which one you see depends on the customer's credit control in the back office.
+
+### No signal
+
+With no signal, the invoice is saved on the phone with a temporary number such as `OFF-INV-0001`. It counts in the customer's figures straight away and is sent when you're back online. The phone checks the credit limit itself, and the back office checks again when the invoice arrives. See [The outbox](/pos-app/credit-sales/day-and-close-day#the-outbox).
+
+## Quotations and sales orders
+
+A **quotation** offers a price. A **sales order** is the customer saying yes, for delivery later. Neither moves stock or changes the customer's balance. The invoice is made when you deliver. See [Sales Quotations](/retail/sales-quotations) and [Sales Orders](/retail/sales-orders) for the back-office side.
+
+### Make a quotation or order
+
+1. Tap **New**, then **New quotation** or **New sales order**.
+2. Pick the customer and add items, as for an invoice. There's no credit check or van stock limit.
+3. Set **Valid until** for a quotation, or the **Delivery date** for an order.
+4. Tap **Save quotation** or **Save sales order**.
+
+With no signal, it is saved on the phone with a temporary number such as `OFF-QTN-0001` or `OFF-SO-0001` and sent later. The list shows it at the top as **Waiting to send**.
+
+### Work with quotations and orders
+
+Open **Quotations & orders** from the menu. Switch between **Quotations** and **Orders**, and tick **Open only** to hide finished ones. Tap one to open it.
+
+| Action | What it does | Permission |
+|--------|--------------|------------|
+| **Make a sales order** | Turns an open quotation into an order | `TenantApp:SalesInvoice:Create` |
+| **Deliver** | Delivers all or part of an order and makes an invoice for what goes out | `TenantApp:SalesInvoice:Submit` |
+| **Withdraw quotation** | The customer can no longer accept it. It stays on record. | `TenantApp:SalesInvoice:Update` |
+| **Close order** | What is left won't be delivered. What was delivered stays. | `TenantApp:SalesInvoice:Update` |
+| **Share or print** | Sends or prints it with its own quotation or order layout | — |
+
+These actions need a signal. To change a saved quotation or order, withdraw or close it and make a new one.
+
+### Deliver an order
+
+1. Open the order and tap **Deliver**.
+2. For each line, enter how much goes out now. The app shows what is **Left** and how much is on your van.
+3. Tap **Deliver and invoice**.
+
+The app makes and submits an invoice for what you delivered. It checks your van stock and the customer's credit limit, as for any invoice. An order can never be delivered past what is left. The order shows **Part delivered** until everything is out, then **Delivered**.
+
+## Share or print a document
+
+After saving, or from any invoice, payment, statement or quotation, tap the share option. Under **Send via**, choose:
+
+- **WhatsApp**: check the number and message. If your back office has WhatsApp Business set up, tick **The customer agreed to receive this message** and tap **Send WhatsApp**. Otherwise, tap **Open WhatsApp**: it opens on the phone with the message ready, and you press send there.
+- **Email**: check **To**, **Subject** and **Message**. Tap **Send email** when the back office sends email, or **Open mail app** to use the phone's mail app.
+- **Print**: pick the printer and tap **Print**.
+- **Preview**: see the document before sending.
+
+Nothing prints or opens by itself after you save.
+
+<Tip>
+  Offline, you can still print, preview, and open WhatsApp or mail on the phone. Sending through the back office needs a signal.
+</Tip>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Getting started" icon="smartphone" href="/pos-app/credit-sales/getting-started">
+    Sign in, Home, printers and permissions
+  </Card>
+  <Card title="Payments and returns" icon="wallet" href="/pos-app/credit-sales/payments-and-returns">
+    Collect money and take goods back
+  </Card>
+  <Card title="Sales Quotations" icon="file-text" href="/retail/sales-quotations">
+    Quotations in the back office
+  </Card>
+  <Card title="Credit Sales in the back office" icon="truck" href="/inventory/credit-sales">
+    Loads, returns and day close
+  </Card>
+</CardGroup>

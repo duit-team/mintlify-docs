@@ -1,0 +1,137 @@
+---
+title: "Getting started with Credit Sales"
+description: "Set up a salesman's phone, sign in with your PIN, and find your way around the Credit Sales app"
+---
+
+The **Sales** role turns a phone into a salesman's van app. You sell to customers on credit, collect payments, take returns, and share invoices and statements, even with no signal. The back office loads stock onto your van and reviews your day. See [Credit Sales](/inventory/credit-sales) for the back-office side.
+
+## Before you start
+
+The back office sets up:
+
+- An active **Credit Sales** setup for the van location. The **Sales** role only appears at a location that has one. See [Device Setup](/features/setup).
+- A terminal for each van (for example **Van 01**) at that location, set as **Master**. See [Terminals](/features/terminals#locations-and-roles).
+- A role for each salesman that includes `TenantApp:SalesInvoice:Create`, with a POS PIN.
+- Stock loaded onto the van. See [Load stock onto a salesman](/inventory/credit-sales#load-stock-onto-a-salesman).
+
+## Set up the phone
+
+You do this once per phone.
+
+1. Sign in to DuitPOS on the phone and choose the van's location.
+2. Tap **Sales**.
+3. Pick the van's terminal. The phone keeps this terminal from now on.
+
+The PIN screen opens.
+
+## Sign in
+
+1. Enter your 4-digit PIN.
+2. If no shift is open, **Start shift** opens. See [Start your shift](/pos-app/credit-sales/day-and-close-day#start-your-shift).
+
+Your PIN is checked on the phone, so you can sign in with no signal.
+
+- Only staff whose role has `TenantApp:SalesInvoice:Create` can sign in. If nobody qualifies, you see **No salesmen for this location. Ask the office to give your role the Sales permissions.** Tap **Refresh** after the office fixes it.
+- After 5 wrong PINs, the phone locks for 15 minutes.
+- Ending your shift or leaving the role signs you out.
+
+<Note>
+  Invoices and payments are recorded in the cloud under the salesman who signed in, not the phone's login. The van day totals use this.
+</Note>
+
+## Find your way around
+
+On a phone, the bottom bar has **Home**, **Customers**, the raised **New** button, **Payments** and **More**. On a wider screen, the same items are in a menu on the left.
+
+| Item | What it's for |
+|------|---------------|
+| **Home** | Today's figures and who to visit |
+| **Quotations & orders** | Price offers and orders to deliver later |
+| **Credit Sales** | Make a credit invoice |
+| **Sales return** | Take goods back against an invoice |
+| **Payments** | Collect money from a customer |
+| **Customers** | Find a customer and open their statement |
+| **Shift** | Your open shift, expenses and **End shift** |
+
+**New** offers **New invoice**, **Receive payment**, **New quotation** and **New sales order**. Some items only appear when your role allows them. See [Permissions](#permissions).
+
+## Home
+
+Home shows:
+
+- **Today**: what you **Invoiced** and **Collected**, with the number of invoices and payments. Tap a figure to see the list.
+- **Total outstanding** across your customers, and how many owe money.
+- **To collect**: overdue amounts and what is **Due today**.
+- **Receivables by age**: not yet due, overdue up to 60 days, and overdue over 60 days.
+- **Needs attention**: customers with overdue balances. Tap **Call** to phone one.
+- **Who owes the most**.
+- **Waiting to send**, when something hasn't reached the office yet.
+- **Recent activity**. Tap **View all** for every invoice and payment.
+
+The top of Home shows whether you're **Online** or **Offline**, or **{count} waiting** when items are still waiting to send. See [The outbox](/pos-app/credit-sales/day-and-close-day#the-outbox).
+
+<Tip>
+  **Live updates paused · tap to refresh** means the live link to the back office is down. Changes made by the office reach the phone when it's back. Tap the bar to refresh now.
+</Tip>
+
+## Set up a printer
+
+You need the `POS:Settings:ManagePrinters` permission.
+
+1. Open **Settings** (in **More** on a phone), then **Printers**.
+2. Printers under **Set up in the back office** come from the cloud with the Credit Sales print template. If one shows **Tap to set up connection**, tap it and enter its connection details.
+3. To use a printer that isn't in the back office, tap **Add Printer** under **Added on this device**.
+
+Invoices, receipts, statements and the end-of-shift slip print on these printers. If none is set up, you see **No Credit Sales printer is set up on this device.** when you try to print.
+
+## Settings
+
+Open **Settings** from the menu, or from **More** on a phone. Settings is the one screen you can open before starting a shift.
+
+- **Printers**: see above.
+- **Language** and **Theme** (**Light** or **Dark**).
+- **Fullscreen Mode**.
+- **Re-sync Data**: download the latest customers, balances, printers and print templates. You need the `POS:Settings:ResyncData` permission. The page also shows when the phone last synced, how many customers and items are on it, and anything waiting to send.
+- **Products not on the van**: **Hide** them, or **Show with warning**.
+
+## Leave Credit Sales
+
+Tap **Exit** at the top of the screen. If items are still waiting to send:
+
+- With a signal, tap **Send, then leave** to send them first, or **Leave anyway**.
+- Without a signal, they stay safely on the phone and are sent the next time you open Credit Sales with internet.
+
+Tap **Stay** to go back.
+
+## Permissions
+
+| Action | Permission |
+|--------|------------|
+| Sign in, make invoices, quotations, orders and returns | `TenantApp:SalesInvoice:Create` |
+| Submit an invoice straight away (without it, the invoice stays a draft for the office) | `TenantApp:SalesInvoice:Submit` |
+| Override a blocked credit limit | `TenantApp:SalesInvoice:OverrideCredit` |
+| Withdraw a quotation or close an order | `TenantApp:SalesInvoice:Update` |
+| See customer statements | `TenantApp:SalesInvoice:List` |
+| See the customer list on Home | `TenantApp:Party:List` |
+| Receive payments | `TenantApp:Payment:Create` and `TenantApp:Payment:Submit` |
+| Manage printers | `POS:Settings:ManagePrinters` |
+| Re-sync data | `POS:Settings:ResyncData` |
+
+See [Permissions](/setup/permissions) to change a role.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Quotes and invoices" icon="file-text" href="/pos-app/credit-sales/quotes-and-invoices">
+    Find customers, make quotations, orders and invoices
+  </Card>
+  <Card title="Payments and returns" icon="wallet" href="/pos-app/credit-sales/payments-and-returns">
+    Collect money and take goods back
+  </Card>
+  <Card title="Your day and closing the day" icon="calendar-clock" href="/pos-app/credit-sales/day-and-close-day">
+    Start and end your shift, and the outbox
+  </Card>
+  <Card title="Credit Sales in the back office" icon="truck" href="/inventory/credit-sales">
+    Loads, returns and day close
+  </Card>
+</CardGroup>

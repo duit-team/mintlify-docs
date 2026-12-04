@@ -37,20 +37,20 @@ On **Leave → Balances**, managers can give someone more days for a year.
 
 <Steps>
   <Step title="Plan the week">
-    Open **Workforce → Roster**, pick the outlet and week, and add shifts. New shifts are drafts (dashed): staff can't see them yet. **Copy last week** saves time.
+    Open **Workforce → Shift planner**, pick the outlet and week, and add shifts. New shifts are drafts (dashed, **Not sent to staff yet**): staff can't see them yet. **Copy last week** saves time.
   </Step>
-  <Step title="Publish">
-    Click **Publish N changes**. Each person gets a message, and the shifts appear on their **Today** page.
+  <Step title="Send to staff">
+    Click **Send N changes to staff**. Each person gets a message, and the shifts appear on their **Today** page.
   </Step>
   <Step title="Follow the day">
-    Each shift shows **On time**, **Late**, **Left early** or **No-show** by comparing it with the clock. Late and left early count after the grace minutes in your rules (5 by default).
+    Each shift shows **On time**, how many minutes late, how many minutes early someone left, **Didn't come in** or **On leave**, by comparing it with the clock. Late and left early count after the grace minutes in your rules (5 by default).
   </Step>
 </Steps>
 
-When someone doesn't turn up, click **Find cover** on their shift. Duit Cloud lists who is free, best first, and who isn't (and why). Pick someone and the shift is published to them.
+When someone doesn't turn up, click **Find a replacement** on their shift. Duit Cloud lists who is free, best first, and who isn't (and why). Pick someone and the shift is sent to them. You can also reach this from **Not in yet** on the [Workforce dashboard](/workforce/overview#dashboard).
 
 <Note>
-  The roster plans who works when. Pay and overtime still follow the work schedules and your attendance rules.
+  The shift planner plans who works when. Pay and overtime still follow the working hours and your **Pay & overtime rules**.
 </Note>
 
 ## Staff profiles
@@ -59,13 +59,58 @@ Open a person's profile from **Workforce → Timesheets** (their name) or from *
 
 | Tab | Contains | Who can edit |
 |-----|----------|--------------|
-| **Details** | Work details, personal details, contact and emergency contact, residency and work pass | The person edits their own contact and emergency details. Managers with profile access edit the rest. |
-| **Bank and statutory** | IC, bank account, EPF, SOCSO, EIS and tax numbers | Only roles with **See and change IC, bank and statutory numbers**. The person sees their own numbers masked (•••5678). |
+| **Details** | Work details, personal details, contact and emergency contact, residency and work permit | The person edits their own contact and emergency details. Managers with profile access edit the rest. |
+| **Bank, EPF & SOCSO** | IC, bank account, EPF, SOCSO, EIS and tax numbers | Only roles with **IC, bank, EPF & SOCSO numbers**. The person sees their own numbers masked (•••5678). |
 | **Documents** | Contracts, IC copies, medical certificates (PDF, photos or Word, up to 10 MB), with an optional expiry date | Managers with profile access. Staff can upload their own. |
+
+Above the tabs, **Working hours and days off** shows which working hours apply to the person and their weekly days off. Roles with **Pay & overtime rules** change the working hours, and roles that plan shifts change the days off.
 
 Documents are private: there is no public link. Every download goes through Duit Cloud, which checks who is asking each time.
 
-**Departments** (**Workforce → Departments**) group people and give each group a head. A department head can switch the timesheet to **Managed by me** to see only their department.
+### My profile
+
+**Workforce → My profile** opens your own profile: your details, documents and work setup. You need the **Clock in from back office** permission. You edit your own contact and emergency details here. Your bank, IC and statutory numbers show masked.
+
+## Departments
+
+**Workforce → Departments** groups people, like Kitchen, Front of house or Bar, and gives each group a head. Timesheets, leave and the shift planner can be filtered by department. You need the **Manage departments** permission (`TenantApp:People:Departments`).
+
+1. Click **Add department**.
+2. Enter a **Name**, choose a **Colour**, and optionally pick a **Head** and add a **Description (optional)**.
+3. Click **Add department**.
+4. Click **Members** on the department, then **Add people**. Search for people and add them. Everyone belongs to one department at most. To take someone out, click **Remove**.
+
+Use **Edit** to change a department and **Delete** to remove it. If people are still in it, the delete dialog asks you to move them to another department first.
+
+A department head can switch the timesheet to **Managed by me** to see only their department.
+
+## Profile updates
+
+Staff can fill in their own details on their phone, and a manager checks them before they're used.
+
+### Ask someone to update their details
+
+You need the **Edit profiles** permission (`TenantApp:People:ProfileEdit`).
+
+1. Open the person's profile and click **Get update link**.
+2. Send them the link (click **Copy**) or let them scan the QR code. A link lasts 7 days.
+
+Staff can also update their details from a time clock: after they clock in or out, the device shows a QR code that works once, for 10 minutes. See [Time clock station](/pos-app/multi-device/time-clock-station#update-your-details-from-the-station).
+
+The person opens the link on their own phone, types their POS PIN, and fills in their contact, bank and IC details or adds photos of their documents.
+
+- Contact and emergency details save straight away.
+- Identity, bank and statutory numbers and documents wait for a manager.
+
+### Approve or reject changes
+
+1. Open **Workforce → Profile updates**. **Waiting** lists what people sent, **From a link** or **From the time clock**.
+2. Check each change: the table shows the **Field**, what it is **Now**, and the **New** value. Click a document to download and check it.
+3. Click **Approve**, or **Reject** and give a **Reason (optional)**.
+
+You need the **Edit profiles** permission to decide. Changes to IC, bank, EPF and SOCSO numbers also need **IC, bank, EPF & SOCSO numbers**. Nobody can approve their own changes: someone else has to check them.
+
+Decided updates move to **Approved** or **Rejected**. Waiting updates also show on the person's profile and on the [Workforce dashboard](/workforce/overview#dashboard).
 
 ## Outlet opening days
 
