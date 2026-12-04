@@ -52,7 +52,8 @@
               "getting-started/create-account",
               "getting-started/first-login",
               "getting-started/setup-checklist",
-              "getting-started/dashboard-overview"
+              "getting-started/dashboard-overview",
+              "setup/downloads"
             ]
           },
           {
@@ -60,7 +61,8 @@
             "icon": "shield-check",
             "pages": [
               "setup/users-and-roles",
-              "setup/permissions"
+              "setup/permissions",
+              "setup/audit-log"
             ]
           },
           {
@@ -81,6 +83,7 @@
               "features/locations",
               "features/order-modes",
               "features/terminals",
+              "setup/remote-diagnostics",
               "features/printers",
               "features/kds-flows",
               "features/print-templates",
@@ -239,11 +242,23 @@
             ]
           },
           {
+            "group": "Messaging & Integrations",
+            "icon": "plug",
+            "pages": [
+              "features/messaging",
+              "features/alerts",
+              "online-ordering/delivery-integration",
+              "features/data-feeds",
+              "features/ai-connections"
+            ]
+          },
+          {
             "group": "E-Invoicing",
             "icon": "file-text",
             "pages": [
               "features/e-invoicing",
-              "features/submit-invoice"
+              "features/submit-invoice",
+              "features/vietnam-e-invoice"
             ]
           },
           {
@@ -252,6 +267,9 @@
             "pages": [
               "features/tenants",
               "features/tenant-operations",
+              "features/tenant-audit",
+              "features/franchise-fee",
+              "features/country-format-settings",
               "features/db-servers",
               "features/root-users",
               "features/lhdn-admin"
