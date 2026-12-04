@@ -1,0 +1,191 @@
+---
+title: "Messaging"
+description: "Send receipts by email or WhatsApp, connect your WhatsApp Business number and Twilio SMS account, manage WhatsApp templates and reply to customers in the Messages inbox."
+---
+
+**Messaging** is where you talk to customers. You send or resend receipts by email or WhatsApp, connect your own WhatsApp Business number and Twilio SMS account, register the WhatsApp templates Meta has approved, and read and answer WhatsApp messages from customers in one inbox. All of these pages sit under **Messaging** in the sidebar.
+
+## Pages at a glance
+
+| Page | What it does | Permission needed |
+|------|--------------|-------------------|
+| **Messages** | WhatsApp conversations with your customers | `TenantApp:Messaging:InboxView` (replying also needs `TenantApp:Messaging:InboxReply`) |
+| **Connect** | Send or resend a receipt for a past order | `TenantApp:Reports:View` to open the page, `TenantApp:Ticket:SendReceipt` to send or resend |
+| **WhatsApp Settings** | Your Meta WhatsApp Business credentials | `TenantApp:Messaging:ManageWhatsApp` |
+| **SMS Settings** | Your Twilio account, used for owner alerts by SMS | `TenantApp:Sms:View` to see, `TenantApp:Sms:Manage` to change and test |
+| **WhatsApp Templates** | Templates Meta approved for receipt delivery | `TenantApp:Messaging:ManageWhatsApp` |
+
+None of these pages needs a plan feature. The **Messaging** area also links to **Automatic Messages** (see [Service Plans](/features/service-plans)) and **Alerts** (see [Alerts](/features/alerts)), which do.
+
+---
+
+## Connect: send or resend a receipt
+
+**Connect** lists your orders so you can send a customer their receipt after the sale. By default it shows the last 30 days.
+
+<Frame>
+  <img src="/images/messaging-connect.png" alt="The Connect page listing recent orders with date filters and receipt actions." />
+</Frame>
+
+<Steps>
+  <Step title="Find the order">
+    Set the **From** and **To** dates and click **Apply**. The table shows **Order #**, **Date**, **Status**, **Location** and **Total**.
+  </Step>
+  <Step title="Open it">
+    Click the order number or **Send Receipt** on its row. A panel opens with the order and its **Delivery History**.
+  </Step>
+  <Step title="Send the receipt">
+    Click **Send Receipt**. Tick **Email**, **WhatsApp** or both, check the **Customer Name**, **Email** and **Phone (WhatsApp)**, and click **Send**. You see **Receipt queued for delivery**.
+  </Step>
+</Steps>
+
+The email address and phone number are filled in from the order when the customer gave them. If the order had no contact details, the ones you enter are saved on the order.
+
+### Delivery history
+
+Each send is listed with its **Channel**, **Recipient**, **Status** and **Sent** time. Click **Resend** to send the same receipt again.
+
+| Status | Meaning |
+|--------|---------|
+| **QUEUED** | Waiting to be sent |
+| **SENT** | Handed to the email or WhatsApp provider |
+| **DELIVERED** | WhatsApp reports it reached the phone |
+| **READ** | WhatsApp reports the customer opened it |
+| **FAILED** | Not sent. The error is shown under the status |
+
+<Note>
+  A WhatsApp receipt needs an active WhatsApp configuration and a default receipt template that Meta has approved. Without them, sending fails with a message telling you which part is missing.
+</Note>
+
+---
+
+## WhatsApp Settings
+
+Connect your own Meta WhatsApp Business number so receipts and replies come from your business. You find these values in Meta Business Suite under **WhatsApp → API Setup**. The token must be a System User permanent access token for this WhatsApp Business Account.
+
+<Frame>
+  <img src="/images/messaging-whatsapp-settings.png" alt="The WhatsApp Settings form with empty fields for your Meta WhatsApp Business details." />
+</Frame>
+
+### WhatsApp Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **WABA ID** | Yes | Your WhatsApp Business Account ID |
+| **Phone Number ID** | Yes | The ID Meta gives the sending number |
+| **Display Phone Number** | No | The number as customers see it |
+| **Access Token** | No | The System User permanent access token. After saving, it shows as `••••••`. Leave it like that to keep the saved token |
+| **Active** | No | Inactive settings are never used for sending |
+
+Click **Save**. Then click **Test Connection** to check the credentials with Meta. A green bar shows when they were **Last verified**.
+
+### Webhook setup
+
+To receive customer messages and delivery updates, add a webhook once in the Meta App Dashboard. The page shows the **Callback URL** to use, ending in `/api/webhooks/whatsapp`. Subscribe to `messages` and `message_template_status_update`.
+
+---
+
+## WhatsApp Templates
+
+WhatsApp only lets a business start a conversation with a template that Meta has approved. Receipts use one of these templates. You create the template in Meta Business Suite first, then register it here.
+
+<Frame>
+  <img src="/images/messaging-whatsapp-templates.png" alt="The WhatsApp Templates page where you register templates approved in Meta." />
+</Frame>
+
+<Steps>
+  <Step title="Add the template">
+    Click **Add Template**. Enter the exact **Template Name** (for example `order_receipt`) and **Language Code** (for example `en_US`) you used in Meta, then click **Add**.
+  </Step>
+  <Step title="Sync its status">
+    Click **Sync from Meta**. DuitPOS pulls each template's approval status and body text.
+  </Step>
+  <Step title="Set the default">
+    When a template shows **APPROVED**, click **Set as Default**. A star marks the template used for receipts.
+  </Step>
+</Steps>
+
+Templates you add here are registered as **UTILITY** templates with a **DOCUMENT** header, so the receipt PDF is attached.
+
+| Status | Meaning |
+|--------|---------|
+| **APPROVED** | Meta approved it. It can be the default receipt template |
+| **PENDING** | Waiting for Meta |
+| **REJECTED** / **DISABLED** | Meta refused or switched it off. The reason shows under the status |
+| **PAUSED** | Meta paused it |
+
+If **Sync from Meta** fails, check your **WhatsApp Settings** credentials first.
+
+---
+
+## SMS Settings
+
+Connect your own Twilio account to send owner alerts by SMS. SMS is used for [Alerts](/features/alerts) only, not for receipts.
+
+### SMS Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Account SID** | Yes | From the Twilio Console → **Account Info**. Starts with `AC` followed by 32 characters |
+| **Auth Token** | Yes | After saving, shows as `••••••`. Leave it to keep the saved token |
+| **From number** | One of the two | A Twilio number in international format, such as `+60123456789` |
+| **Messaging Service SID** | One of the two | Starts with `MG`. Used instead of the **From number** when set |
+| **Active** | No | When off, SMS alerts are not sent and people cannot verify SMS numbers |
+
+You must enter a **From number** or a **Messaging Service SID**. Click **Save**, then **Test Connection**. Each SMS alert is at most 2 parts.
+
+People who only have `TenantApp:Sms:View` see the settings but cannot change or test them.
+
+---
+
+## Messages inbox
+
+**Messages** shows WhatsApp conversations with your customers. Pick a conversation on the left to read it, and type in **Type a reply** to answer. Press **Enter** to send, or **Shift+Enter** for a new line.
+
+<Frame>
+  <img src="/images/messaging-inbox.png" alt="The Messages inbox for WhatsApp conversations with customers." />
+</Frame>
+
+If WhatsApp is not set up yet, the page shows **Set up WhatsApp to receive messages** with a link to **WhatsApp Settings**.
+
+### The 24-hour reply window
+
+WhatsApp lets you reply freely only within 24 hours of the customer's last message.
+
+- While the window is open, the conversation shows how long is left, for example **Open · &lt;1h left**.
+- When it closes, the conversation shows **Window closed** and the reply box says **Window closed — the customer needs to message you first**.
+
+### Opted-out customers
+
+When a customer sends the stop keyword, the conversation is marked **Opted out**.
+
+---
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why does my WhatsApp receipt fail?">
+    Check three things: **WhatsApp Settings** is **Active**, a template is set as default on **WhatsApp Templates**, and that template's status is **APPROVED**. The error under **FAILED** in **Delivery History** tells you which one is missing.
+  </Accordion>
+  <Accordion title="Can I send receipts by SMS?">
+    No. Receipts go by email or WhatsApp. SMS is used for owner alerts.
+  </Accordion>
+  <Accordion title="Why can't I reply to a customer?">
+    Either the 24-hour window has closed, or your role lacks `TenantApp:Messaging:InboxReply`. Once the customer messages you again, the window reopens.
+  </Accordion>
+  <Accordion title="Where do automatic messages for plans and loyalty come from?">
+    They use the same WhatsApp connection. Set them up on **Automatic Messages** (see [Service Plans](/features/service-plans)) and in [Loyalty](/features/loyalty).
+  </Accordion>
+  <Accordion title="I changed my access token. What do I type?">
+    Replace `••••••` in **Access Token** with the new token and click **Save**. Leaving `••••••` keeps the old token.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Alerts" icon="bell-ring" href="/features/alerts">Owner alerts on Telegram, WhatsApp or SMS</Card>
+  <Card title="Service Plans" icon="calendar-check" href="/features/service-plans">Automatic WhatsApp messages for plans</Card>
+  <Card title="Loyalty" icon="gift" href="/features/loyalty">WhatsApp membership and points</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can send receipts and reply to messages</Card>
+</CardGroup>

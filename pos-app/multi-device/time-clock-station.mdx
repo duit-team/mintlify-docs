@@ -1,0 +1,115 @@
+---
+title: "Time clock station"
+description: "Set up a shared device where staff clock in, take breaks and clock out with a PIN, card or badge"
+---
+
+A **Time Clock** device is a tablet at the staff entrance that only clocks people in and out. Staff don't sign in to it: they identify themselves with their PIN, an NFC card or a QR badge, and press one button. The taps become their hours in [Workforce](/workforce/clock-and-timesheets).
+
+## Before you start
+
+- **Workforce** must be on for your account. The **Time Clock** role appears at every location once it is.
+- The user you sign in to DuitPOS with on the tablet needs the **Clock-in device** permission (`TenantApp:Attendance:Kiosk`).
+- Staff only appear if their role is ticked under **Who clocks in** in **Workforce → Pay & overtime rules**.
+- To use cards or badges, link them first in the cloud under **Workforce → Time clock**. See [Set up the time clock](/workforce/clock-and-timesheets#set-up-the-time-clock).
+
+You can put several time clock devices at one location.
+
+## Set up the station
+
+1. Sign in to DuitPOS on the tablet and choose your location.
+2. Tap **Time Clock**.
+
+The station opens on **Who's clocking?** straight away. It downloads the location's staff list so it can keep working offline, and it keeps the screen on while it's open.
+
+<Tip>
+  To change how the station works, add a **Time clock** device in the cloud under **Workforce → Time clock → Clock-in devices**. Without one, the station uses the defaults below.
+</Tip>
+
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| **Ways to identify**: **PIN**, **Card**, **Scan** | All on | Which ways staff can identify. At least one stays on. |
+| **Go back to the start after** | 20 seconds | 10, 20 or 30 seconds without a tap before the station returns to **Who's clocking?** |
+| **Staff can take breaks here** | On | Shows the break button. When it's off, breaks are only clocked on the POS. |
+
+## Clock in or out
+
+1. On **Who's clocking?**, use any way that's switched on. You don't need to pick one first:
+   - **Card**: tap your card on the reader.
+   - **Scan**: show the QR code on your badge to the scanner.
+   - **PIN**: type your 4-digit PIN, the same one you use on the POS.
+2. Your time card opens. It shows whether you're **Clocked out**, **Working** or **On a break**, your shift for today and your punches so far.
+3. Tap the button you need. Only the buttons that make sense are shown:
+   - **Clock in** when you're clocked out.
+   - **Start break** or **Clock out** while you're working.
+   - **End break** while you're on a break.
+4. To clock out, tap again to confirm. The card shows how long you worked today.
+
+The station confirms the tap, for example **Clocked in at 09:02**. Tap **Next person** or wait, and it goes back to the start.
+
+<Note>
+  If you're on a break, end it before you clock out. The station shows **End your break before clocking out**.
+</Note>
+
+## Take a break
+
+1. Identify yourself and tap **Start break**.
+2. Under **Which break?**, pick a break, for example **Lunch** with its length and whether it's paid, or **Other** for an unpaid break with no set length.
+3. When you come back, identify yourself again and tap **End break**.
+
+If you go over the break's length, the card shows **Over break limit by {m} min**.
+
+## PIN safety
+
+- With a connection, your PIN is checked by Duit Cloud. After 5 wrong tries, the PIN is locked for 15 minutes.
+- Without a connection, the station checks the PIN against the staff list it saved. 5 wrong tries lock it for 15 minutes too.
+
+## Working offline
+
+When the connection drops, the station shows **Offline** and keeps working. Taps are saved on the device with **No connection: saved on this device, it uploads on its own.**
+
+A brand-new station needs a connection once to download its staff list. Until then you see **No connection**.
+
+## Update your details from the station
+
+After you clock in or out, the station can show a QR code under **Update your details**. Scan it with your phone camera, enter your PIN, and fill in your contact, bank and IC details or add photos of your documents. The code works once, for 10 minutes. A manager checks what you send under **Workforce → Profile updates**.
+
+- If your profile is missing details, the QR code shows by itself after you clock in.
+- Otherwise, tap **Update my details** on the confirmation screen.
+
+The QR code only appears when the station is online.
+
+## If something goes wrong
+
+| Message | What to do |
+|---------|------------|
+| **Card not recognised** | The card isn't linked to anyone. Use your PIN, or ask a manager to link it. |
+| **Badge not recognised** | The badge is no longer valid. Use your PIN, or ask a manager for a new badge. |
+| **Could not read the code** | Hold the badge flat and steady in front of the scanner, or use your PIN. |
+| **No time clock for you yet** | Your role isn't set up to clock in. Ask a manager. |
+| **The outlet is closed today** | You can't clock in on a closed day. A manager can add your hours. |
+| **This month is locked** | The hours for this pay cycle are approved. Ask a manager. |
+| **Time clock is off** | The signed-in user can't run the time clock. Ask a manager. |
+| **That took too long** | Tap your card, scan your badge or type your PIN again. |
+
+If your last shift has no clock-out, the card tells you. You can still clock in, and a manager fixes the missing time on your timesheet.
+
+## Leave the station
+
+Press and hold the exit button in the corner for 2 seconds. The station returns to role selection. A short tap does nothing, so nobody leaves it by accident.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Clock in and timesheets" icon="clock" href="/workforce/clock-and-timesheets">
+    Link cards and badges, and see how taps become hours
+  </Card>
+  <Card title="Price checker" icon="scan-barcode" href="/pos-app/multi-device/price-checker">
+    The price checker has a time clock too
+  </Card>
+  <Card title="Workforce overview" icon="users" href="/workforce/overview">
+    Turn on Workforce and choose who clocks in
+  </Card>
+  <Card title="Kiosk & KDS Devices" icon="tablet-smartphone" href="/pos-app/multi-device/kiosk-and-kds-devices">
+    Every device role in one table
+  </Card>
+</CardGroup>

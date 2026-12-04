@@ -1,0 +1,84 @@
+---
+title: "Non Revenue"
+description: "Staff meals, gifts and other free orders, kept out of sales and reported on their own."
+---
+
+**Non Revenue** lists orders that weren't sales: staff meals, gifts and other free items. They never appear in sales, tax or payment totals, so this report is the one place to see how much you gave away and to whom. Managers use it to keep an eye on staff meal allowances. Open it from **Reports** › **Sales** › **Non Revenue**.
+
+You need the `TenantApp:Reports:View` permission. The report doesn't need any plan feature.
+
+## How an order becomes non-revenue
+
+An order is non-revenue when the cashier places it in an order mode that has **Non Revenue** switched on.
+
+<Steps>
+  <Step title="Create a non-revenue order mode">
+    Open [Order Modes](/features/order-modes), add a mode such as "Staff Meal" and switch on **Non Revenue**. Only the POS offers this mode. Kiosk and Cliq never do.
+  </Step>
+  <Step title="Ring up the order on the POS">
+    The cashier picks that order mode for the order.
+  </Step>
+  <Step title="Review it here">
+    The order shows on this report under the business date it was placed, and is left out of every sales report.
+  </Step>
+</Steps>
+
+<Note>
+  This is different from giving away a single item. When a cashier marks one item on a normal order as **Comp** or **Gift** (see [Void, comp and gift](/pos-app/orders/void-comp-and-gift)), the order is still a sale. That item shows on the **Item Reason Summary** report under its [reason](/features/reasons), not here.
+</Note>
+
+## Filters
+
+<Frame>
+  <img src="/images/non-revenue.png" alt="Non Revenue report with From and To dates, the outlet filter and the table of non-revenue orders, empty for the chosen dates" />
+</Frame>
+
+| Filter | What it does |
+|---|---|
+| **From** / **To** | Business date range. Defaults to the last 30 days |
+| Location | One or more locations, or all |
+
+The report updates as soon as you change a filter.
+
+## Columns
+
+One row per business date per employee.
+
+| Column | Description |
+|---|---|
+| **Date** | Business date |
+| **Employee** | Who the order was for. If a staff card paid for it, the card holder. Otherwise, the cashier signed in on the order. **Unknown** if neither is known |
+| **Orders** | Number of non-revenue orders |
+| **Items (Qty)** | Total quantity of items on those orders |
+| **Value (not revenue)** | What the orders would have cost, as saved by the POS. It isn't counted as revenue anywhere |
+
+Voided orders are left out.
+
+The line above the table (**This page:** orders, items and value) adds up the rows on the page you're looking at. Export the report for the total over every page.
+
+## Export and print
+
+Use the **Export** menu (**Export as CSV**, **Export as Excel**, **Export as PDF**) or **Print** at the top right. The export uses the dates and locations you picked and includes every page.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't a staff meal show in Sales Summary?">
+    By design. An order in a **Non Revenue** order mode isn't a sale, so it's left out of [Sales Summary](/reports/sales-summary), [Sales Analysis](/reports/sales-analysis), Workday totals, tax and payments. It shows only here.
+  </Accordion>
+  <Accordion title="I gifted an item but it isn't on this report. Why?">
+    Gifting one item on a normal order doesn't make the order non-revenue. Check the **Item Reason Summary** report in [Tickets & Voids](/reports/tickets-and-voids) instead.
+  </Accordion>
+  <Accordion title="Why does an order show Unknown as the employee?">
+    No staff card paid for the order and no cashier was saved on it.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Order modes" icon="utensils" href="/features/order-modes">Switch on Non Revenue for a staff meal mode</Card>
+  <Card title="Void, comp and gift" icon="gift" href="/pos-app/orders/void-comp-and-gift">Give away single items on a normal order</Card>
+  <Card title="Reasons" icon="tags" href="/features/reasons">Reason codes for void, comp and gift</Card>
+  <Card title="Tickets & Voids" icon="receipt" href="/reports/tickets-and-voids">Item Reason Summary for voids, comps and gifts</Card>
+</CardGroup>

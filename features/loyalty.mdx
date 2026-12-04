@@ -1,0 +1,182 @@
+---
+title: "Loyalty"
+description: "Reward members with points on every paid order, a welcome voucher when they join, and members-only offers. Set the points rate, consent wording and sign-up codes."
+---
+
+**Loyalty** turns your customers into members. Members earn points on every paid order, get a welcome voucher when they join on WhatsApp, and can use members-only offers. Members sign in on your online ordering page to see their points, vouchers and orders. You set the points rate and the welcome voucher once in **Loyalty Settings**, and print **Sign-up Codes** so people can join from a table or counter.
+
+Both pages are under **Customers** › **Loyalty**. Your plan needs the `loyalty` feature.
+
+## Loyalty Settings
+
+Open **Customers** › **Loyalty** › **Loyalty Settings**. You need the `TenantApp:Loyalty:ManageSettings` permission (**Loyalty — ManageSettings**).
+
+<Frame>
+  <img src="/images/loyalty-settings.png" alt="The Loyalty Settings page with the points rate, welcome voucher and consent wording." />
+</Frame>
+
+| Field | Description |
+|-------|-------------|
+| **Points per currency unit** | Points a member earns for each 1 they spend, e.g. `1` gives 1 point per 1 spent. Between `0` and `1000`. `0` turns points off. New accounts start at `0` |
+| **Type** (Welcome voucher) | **No welcome voucher**, **Percentage off**, **Fixed amount off** or **Free item** |
+| **Percentage off** / **Amount off** | The voucher's value. Shown for **Percentage off** and **Fixed amount off** |
+| **Minimum spend** | Optional. The order must reach this amount to use the voucher |
+| **Valid for (days)** | Optional. Days the voucher lasts from the day it is issued. Leave empty for no expiry. At least `1` |
+| **Shown to the customer at sign-up** | The consent wording members agree to when they join, up to 2,000 characters |
+
+Click **Save changes**.
+
+<Note>
+  Have your consent wording reviewed for each country you launch in before you go live.
+</Note>
+
+## How points are earned
+
+A member earns points when an order linked to them is paid:
+
+- Points = (order subtotal − discounts) × **Points per currency unit**, rounded down to a whole number. For example, with a rate of `1`, a 25.80 order with a 2.00 discount earns 23 points.
+- If the order is voided or refunded, the points it earned are taken back.
+- With a rate of `0`, no points are earned.
+
+Today an order is linked to a member when a signed-in member places it on your [online ordering page](/online-ordering/qr-setup#member-sign-in). Members see **Points are added once your order is paid** in their cart.
+
+## How points are spent
+
+Points are spent on **Members only** promotions that have a points cost:
+
+- The points are taken when the order is paid.
+- If the order is voided or refunded, the points are returned.
+
+Set the cost and who qualifies on the promotion's **Customers** tab. See [Members-only offers](/features/promotions#members-only-offers).
+
+## How members join
+
+There are two ways to join. Both give the new member the **Member** [card type](/features/card-types#the-member-card-type) and a code such as `MEM-000142`.
+
+### With a sign-up code on WhatsApp
+
+1. The customer sends a WhatsApp message to your WhatsApp Business number that contains the word `CODE` and a sign-up code, e.g. `CODE K7PM`. Put this ready message on your printed material.
+2. If their phone number isn't a member yet, a member is created with their WhatsApp name and phone number, and **Marketing opt-in** on.
+3. They receive your welcome voucher, if you set one, and a WhatsApp welcome message with a link to their member page.
+
+Messages from unknown numbers without a valid sign-up code get no reply.
+
+### By creating an account online
+
+On your online ordering page, a customer can tap **Create account** and enter their name, email, a password of at least 8 characters, and a mobile number if they want. Their email must not already have an account. **Marketing opt-in** stays off.
+
+<Note>
+  The welcome voucher is only issued to members who join with a sign-up code on WhatsApp.
+</Note>
+
+## Sign-up Codes
+
+Sign-up codes are short codes for table tents, counter posters and delivery-bag inserts. Each code belongs to one location and has a type that says where it is placed. Open **Customers** › **Loyalty** › **Sign-up Codes**. Viewing needs the **Loyalty — List** permission. Creating and deleting codes needs **Loyalty — ManageSignupCodes**.
+
+<Frame>
+  <img src="/images/loyalty-signup-codes.png" alt="The New code dialog for a sign-up code, with the location, type and label filled in." />
+</Frame>
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Location** | Yes | The outlet this code belongs to |
+| **Type** | Yes | Where you'll put it: **Table**, **Counter**, **Delivery bag**, **Ad** or **Website** |
+| **Label** | No | A name for your team, up to 160 characters, e.g. `Table 4` or `Front counter` |
+
+The **Code** is generated for you: four letters and digits, e.g. `K7PM`. Letters and digits that are easy to misread, such as `0`, `O`, `1` and `I`, are never used.
+
+<Steps>
+  <Step title="Click New code">
+    Choose the **Location** and **Type**, and add a **Label** if you want.
+  </Step>
+  <Step title="Create">
+    Click **Create**. The new code appears in the list.
+  </Step>
+  <Step title="Copy the code">
+    Click the copy icon next to the code to use it on your printed material.
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a sign-up code stops it working. Printed material that uses it can no longer sign people up.
+</Warning>
+
+## A member's points and vouchers
+
+Open a member from **Customers**. The **Loyalty** section needs the **Loyalty — List** permission. It shows their points balance and their vouchers, with each voucher's **Code**, **Offer**, **Status** and **Expires** date.
+
+<Frame>
+  <img src="/images/customer_loyalty.png" alt="The Loyalty section on a member's page, showing their points balance and an active voucher." />
+</Frame>
+
+A voucher's status is **active**, **used**, **expired** or **cancelled**.
+
+### Issue a voucher
+
+You need the **Loyalty — ManageVouchers** permission.
+
+1. Click **Issue voucher**.
+2. Choose the **Type**: **Percentage off** or **Fixed amount off**, and enter the value.
+3. Add a **Minimum spend** or an **Expires** date if you want.
+4. Click **Issue voucher**.
+
+The voucher gets an eight-character code and can be used once.
+
+### Cancel a voucher
+
+Click **Cancel** next to an active voucher. A used voucher cannot be cancelled.
+
+## WhatsApp keywords
+
+Once a member has joined, they can message your WhatsApp Business number:
+
+| They send | They get |
+|-----------|----------|
+| A message containing **POINTS** | Their points balance |
+| A message containing **VOUCHER** | How many active vouchers they have |
+| **STOP** | **Marketing opt-in** is switched off, and they get a confirmation |
+| Anything else, such as **MENU** or **MY CARD** | A fresh link to their member page |
+
+Each reply is an automatic message that you switch on with an approved WhatsApp template. See [Automatic messages](/features/service-plans#automatic-messages).
+
+## The member page
+
+Signed-in members have their own pages on your online ordering site:
+
+- **Home**: points balance, number of orders, vouchers and total spent, recent points activity and recent orders.
+- **Rewards**: **Offers** they qualify for or that are still locked, their **Points** history, and their **Vouchers**.
+- **Orders**: their earlier orders.
+- **Profile**: their name, email and birthday. They cannot change their mobile number. Only you can, on the customer's record.
+
+See [QR setup](/online-ordering/qr-setup#member-sign-in) for how members sign in.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Do members earn points on POS orders?">
+    Only on orders linked to a member. The POS **Customer** step records a guest's name and phone, not a member, so POS orders don't earn points today.
+  </Accordion>
+  <Accordion title="Can a member earn and spend points on the same order?">
+    Yes. When the order is paid, the points cost of the offer is taken and the points for the order are added.
+  </Accordion>
+  <Accordion title="Why didn't a new member get a welcome voucher?">
+    Check that **Type** under **Welcome voucher** is set and has a value, and that they joined with a sign-up code on WhatsApp. Members who create an account online don't get one.
+  </Accordion>
+  <Accordion title="What happens to points when an order is refunded?">
+    The points it earned are taken back, and any points it spent on an offer are returned.
+  </Accordion>
+  <Accordion title="How do I run a members-only offer?">
+    Create a promotion and set its audience to **Members only** on the **Customers** tab. See [Members-only offers](/features/promotions#members-only-offers).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Promotions" icon="percent" href="/features/promotions">Members-only offers that cost points</Card>
+  <Card title="Customers" icon="contact" href="/features/customers">Member records and their loyalty panel</Card>
+  <Card title="Card Types" icon="credit-card" href="/features/card-types">The Member card type</Card>
+  <Card title="QR Setup" icon="qr-code" href="/online-ordering/qr-setup">The online ordering page where members sign in</Card>
+  <Card title="Service Plans" icon="ticket" href="/features/service-plans">Automatic WhatsApp messages</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can change loyalty settings and vouchers</Card>
+</CardGroup>

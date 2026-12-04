@@ -1,0 +1,90 @@
+---
+title: "Held and open orders"
+description: "Put an order on hold, resume it later, and find open table bills"
+---
+
+Hold an order to park it while you serve someone else. Held orders and open table bills stay on the device until you come back to them.
+
+## Hold an order
+
+1. Add items to the cart.
+2. Tap **Hold** at the bottom of the cart.
+
+The cart clears and the order moves to **Held Orders**.
+
+<Note>
+  If your business uses ticket tags that must be filled in before an order closes, the POS asks for them before it holds the order.
+</Note>
+
+## Find a held order
+
+Tap **Functions**, then **Hold**.
+
+The **Held Orders** page lists every held order with its number, items, total, the staff member and how long ago it was held. Use the search box to find an order by order number, table, item, staff or ticket tag.
+
+You need the `POS:HeldOrder:View` permission to open this page.
+
+## Resume a held order
+
+1. On **Held Orders**, find the order.
+2. Tap **Resume**.
+
+The order opens in the cart, ready to add items or take payment. You need the `POS:HeldOrder:Resume` permission.
+
+<Warning>
+  If you already have an order in the cart, the page shows **Active order #{number} will be held when you resume another order.** Resuming puts your current order on hold.
+</Warning>
+
+## Print a held order
+
+Tap the printer icon on the order card. The POS prints a slip with the items and total. On a Slave terminal with no shared printer, the slip prints on the Master's printer and the POS shows **Bill sent to the cashier's printer**.
+
+You need the `POS:HeldOrder:Print` permission.
+
+## Delete a held order
+
+1. Tap the bin icon on the order card.
+2. Tap **Confirm Delete**.
+
+You need the `POS:HeldOrder:Delete` permission.
+
+<Note>
+  You can't delete a held order that has a product timer. Resume it, stop the timer, and have a manager void it first.
+</Note>
+
+## Open tables
+
+In dine-in, bills sent to the kitchen but not yet settled show on the **Open Tables** page.
+
+1. Tap **Open** in the side menu.
+2. Find the bill. Search by table, area or item.
+3. Tap **Go to Table**.
+
+The floor plan opens on that bill. You add items, send to the kitchen and settle from there. You need the `POS:FloorPlan:ViewOpenTables` permission.
+
+<Tip>
+  A table can have more than one open bill. **Go to Table** opens the exact bill you picked.
+</Tip>
+
+## Held orders when a shift ends
+
+When you end a shift with held orders or open table bills, the POS asks whether to carry them to the next shift or clear them. See [Business date and shifts](/pos-app/getting-started/business-date-and-shifts#pending-orders).
+
+See [POS app permissions](/setup/permissions#pos-app-permissions) for every held order permission.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Taking an order" icon="clipboard-list" href="/pos-app/orders/taking-an-order">
+    Build an order in the cart
+  </Card>
+  <Card title="Settling a bill" icon="credit-card" href="/pos-app/payments/settling-a-bill">
+    Take payment and close the order
+  </Card>
+  <Card title="Opening a table" icon="armchair" href="/pos-app/floor-plan/opening-a-table">
+    Start a dine-in bill from the floor plan
+  </Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions#pos-app-permissions">
+    Who can view, resume, print and delete held orders
+  </Card>
+</CardGroup>

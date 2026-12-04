@@ -1,0 +1,158 @@
+---
+title: "Sold Out"
+description: "Mark products, variants and modifiers sold out, set an optional stock limit, and sell items out automatically on a schedule."
+---
+
+**Sold Out** lets you stop selling an item the moment it runs out, with no setup needed. Switch a product, variant or modifier to sold out and it can no longer be ordered. Add a **stock limit** to count down as you sell, so the item sells out by itself when the last portion goes. Use **schedules** to sell items out at set times, for example desserts only after 4 pm. Staff can do the same from the POS, so the kitchen can stop an item without a manager.
+
+## Where to find it
+
+Click **Sold Out** in the sidebar, under **Menu → Availability**. The page has four tabs: **Products**, **Variants**, **Modifiers** and **Schedules**.
+
+Use the filters at the top to choose where your changes apply:
+
+| Filter | Description |
+|--------|-------------|
+| **Location** | The locations to change. Leave empty to change the default for all locations |
+| **Channel** | The channels to change. **POS** is selected when the page opens. Leave empty to change all channels |
+| **Status** | **Sold out only** shows only items that are sold out |
+| **Category** | Show the products of one category (Products tab) |
+
+When you select several locations or channels, a change applies to every combination you selected.
+
+## Products tab
+
+<Frame>
+  <img src="/images/sold_out.png" alt="Products tab of Sold Out with the POS channel filter, sold-out toggles and stock limits" />
+</Frame>
+
+| Column | Description |
+|--------|-------------|
+| **Code** | The product code |
+| **Product** | The product name |
+| **Status** | A switch showing **Available**, **Sold out**, or **Sold out at 2/3** when the selected locations differ |
+| **Stock Limit** | **Add limit** to set a quantity. Once set, shows **Stock left: 12 / 20** |
+
+### Mark a product sold out
+
+<Steps>
+  <Step title="Choose where">
+    Select the **Location** and **Channel** in the filters.
+  </Step>
+  <Step title="Switch Status">
+    Turn on the **Status** switch for the product. It shows **Sold out**.
+  </Step>
+  <Step title="Put it back on sale">
+    Turn the switch off again when the item is back. It shows **Available**.
+  </Step>
+</Steps>
+
+To change many products at once, select their rows and choose **Sold out selected** or **Back in stock**.
+
+### Set a stock limit
+
+A stock limit is an optional quantity. Each sale counts it down, and the item sells out by itself when **Stock left** reaches `0`.
+
+<Steps>
+  <Step title="Click Add limit">
+    In the **Stock Limit** column, click **Add limit**. With several locations selected, the button reads **Set limit (3 locations)** and sets the same quantity everywhere.
+  </Step>
+  <Step title="Enter the quantity">
+    Type a whole number and press Enter.
+  </Step>
+</Steps>
+
+<Warning>
+  When **Stock left** is `0`, the item stays sold out. You cannot switch it back to available until you raise the stock limit.
+</Warning>
+
+## Variants and Modifiers tabs
+
+The **Variants** and **Modifiers** tabs have the same **Status** switch for each variant and modifier option. They have no stock limit.
+
+## Schedules tab
+
+A schedule sells categories or products out automatically at set times, for example desserts from 12:00 to 16:00. The items go back on sale when the window ends. Every channel follows the same rule. All times are in your workspace's time zone, which the tab shows.
+
+<Frame>
+  <img src="/images/sold_out_schedules.png" alt="Schedules tab showing a running schedule that sells out the Demo Desserts category Monday to Friday, 08:00 to 16:00" />
+</Frame>
+
+### Schedule Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Name** | Yes | E.g. `Afternoon: no desserts` |
+| **Sell out** | Yes | **Whole categories** or **Specific products**, then choose at least one. A whole category includes every product in it, including ones added later |
+| **Days** | Yes | At least one day of the week |
+| **From** / **Until** | Yes | The time window. An end time earlier than the start runs past midnight |
+| **Locations** | No | Leave as **All locations** to apply everywhere |
+| **Channels** | No | Leave as **All channels** to apply to every channel |
+| **Let staff put an item back** | No | On by default. On: if staff mark an item back in stock during the window, it stays available until the window ends, and the schedule resumes the next day. Off: the item stays sold out for the whole window |
+
+### Create a schedule
+
+<Steps>
+  <Step title="Open the Schedules tab">
+    Go to **Menu → Sold Out** and select **Schedules**.
+  </Step>
+  <Step title="Click New schedule">
+    Fill in the fields above.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+You can pause or resume a schedule at any time. Pausing it puts the items it holds back on sale. Deleting a schedule does the same.
+
+## How it works on the POS
+
+On the POS, a sold-out item cannot be added to an order. Tapping it shows **Item is sold out**.
+
+Staff can manage sold-out items from **Functions → Sold Out**. This needs the **Products — ManageSoldOut** permission.
+
+| Action | What it does |
+|--------|--------------|
+| **Mark sold out** / **Unmark** | Switches the product sold out or back to available |
+| **Add limit** | Sets a stock limit for this location on the POS channel |
+| **Restock** | Adds a **Quantity to add** to the stock left |
+| **Edit** / **Delete** | Changes or removes a stock limit |
+| **Mark all sold out** / **Back in stock** | On the **Variants** tab, changes every variant of a product at once |
+
+- The POS can only edit or delete stock limits for its own location and the POS channel. Limits set in Admin for all locations or all channels show **Set in Admin — you can restock or mark sold out, but not edit or delete.**
+- Changes made offline show **Waiting to sync** and are sent when the connection returns. When two changes conflict, the most recent one wins.
+- When an order is voided, cancelled or refunded on the POS, the stock it used is given back to the stock limit.
+
+<Tip>
+  Give your kitchen lead the **Products — ManageSoldOut** permission so they can sell out an item from the POS the moment it runs out.
+</Tip>
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="I switched an item back to available but it is still sold out on the POS. Why?">
+    Check the filters. The page opens on the **POS** channel. A sold-out setting for a specific location wins over the default. Also check that the stock limit is above `0` and that no schedule is holding the item sold out. Then run **Resync** on the POS.
+  </Accordion>
+  <Accordion title="Do I have to set a stock limit?">
+    No. A stock limit is optional. Without one, the **Status** switch alone decides whether the item is available.
+  </Accordion>
+  <Accordion title="Why can't staff edit a stock limit on the POS?">
+    The limit was set in Admin for all locations or all channels. Staff can still restock it or mark it sold out. Change or delete it on the **Sold Out** page.
+  </Accordion>
+  <Accordion title="Does a schedule sell out items on the online ordering page too?">
+    Yes. Every channel follows a schedule unless you limit it with **Channels**.
+  </Accordion>
+  <Accordion title="Who can use the Sold Out page?">
+    Staff whose role has the **Product Pricing & Availability** permissions. Viewing needs **List**; changing needs **Update**.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Products" icon="box" href="/features/products">Manage the products you sell</Card>
+  <Card title="Modifiers" icon="list" href="/features/modifiers">Set up the modifier options you can sell out</Card>
+  <Card title="Bulk Pricing" icon="tag" href="/features/bulk-pricing">Prices and availability per location and channel</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can manage sold-out items</Card>
+</CardGroup>

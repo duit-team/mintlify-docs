@@ -1,0 +1,120 @@
+---
+title: "Audit Log"
+description: "See who changed what, when and from where, export the log, and read records that moved to the archive."
+---
+
+**Audit Log** records who changed what in your business, when, and from where: every created, updated or deleted record, and every sign-in. Use it to find out who changed a price, removed a product or signed in from an unknown device. Each entry shows the fields that changed, with their value before and after.
+
+## Who can use it
+
+| Requirement | Detail |
+|-------------|--------|
+| Permission | `TenantApp:AuditLog:View` |
+| Plan feature | None |
+| Where | **Settings → Audit Log** |
+
+<Note>
+  Actions on a sale, such as voids or discounts, are on the ticket itself: **Reports › Tickets › Activity**. See [Tickets and Voids](/reports/tickets-and-voids).
+</Note>
+
+## What is logged
+
+| Action | Shown as |
+|--------|----------|
+| A record was created | **Created** |
+| A record was changed | **Updated** |
+| A record was deleted | **Deleted** |
+| A deleted record was restored | **Restored** |
+| Many records changed at once | **Bulk change** |
+| Someone signed in | **Signed in** |
+| Someone signed out | **Signed out** |
+| A sign-in failed | **Failed sign-in** |
+
+An entry that was refused or failed carries a **Denied** or **Failed** badge.
+
+## Audit Log Fields
+
+Click an entry to open its details.
+
+| Field | Description |
+|-------|-------------|
+| **When** | Date and time, in your business time zone |
+| **Who** | The person, or **System** for automatic changes |
+| **IP address** | Where the request came from, when known |
+| **Device** | The device or browser used |
+| **Source** | Which app made the change |
+| **Reason** | The reason given, when there is one |
+| **Record id** | The ID of the changed record |
+| **Request id** | The ID of the request, for support |
+| **Field / Before / After** | Each field that changed and its old and new value |
+
+Hidden values, such as passwords, show only that the field changed.
+
+## Filters
+
+<Frame>
+  <img src="/images/audit-log.png" alt="The Audit Log page filtered to product changes." />
+</Frame>
+
+| Filter | What it does |
+|--------|--------------|
+| **Live** / **Archived** | Read recent records, or a month from the archive |
+| Date range | **Last 24 hours**, **Last 7 days**, **Last 30 days** or **Last 90 days** |
+| Modules | **All activity**, or one area such as **Sign-ins**, **Customers**, **Kitchen display** or **E-invoicing** |
+| Search | **Search by name, code or record id** |
+| Action | **All actions**, or one action from the table above |
+
+The list shows 50 entries at a time. Click **Load more** for the next ones.
+
+## Export
+
+Click **Export CSV** to download what the filters show. The export includes live and archived rows together, for up to 92 days and 200,000 rows. Click **JSON** instead to download one JSON object per line, with every field. If the export fails, try a shorter range or fewer filters.
+
+## Archive
+
+Older months move from the live log to compressed archive storage. They are still readable:
+
+<Steps>
+  <Step title="Switch to Archived">
+    Select **Archived**.
+  </Step>
+  <Step title="Pick the month">
+    Choose the **Archived month**. You can read one month at a time.
+  </Step>
+</Steps>
+
+If a month shows nothing, either nothing was archived for it, or it is still in the live log.
+
+## For platform admins: Tenant Audit
+
+<Warning>
+  **Tenant Audit** is for **root administrators** only. Find it under **Platform → Tenant Audit**. See [Tenant Audit](/features/tenant-audit).
+</Warning>
+
+Root admins can open any tenant's audit log, ticket activity exports and archive storage. Reading a tenant's log is itself recorded in that tenant's log as a support access.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="How do I find who changed a product's price?">
+    Search for the product's name or code, set **Action** to **Updated**, and open the entry. **Before** and **After** show the old and new price.
+  </Accordion>
+  <Accordion title="Why can't I find something from last year?">
+    It has moved to the archive. Select **Archived** and pick the month.
+  </Accordion>
+  <Accordion title="Where are voids and refunds?">
+    On the ticket: **Reports › Tickets › Activity**.
+  </Accordion>
+  <Accordion title="Does DuitPOS support see my audit log?">
+    A root administrator can open it. Each time they do, it is recorded in your log.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Users and Roles" icon="users" href="/setup/users-and-roles">Give someone access to the audit log</Card>
+  <Card title="Tickets and Voids" icon="ban" href="/reports/tickets-and-voids">Actions on each sale</Card>
+  <Card title="Remote Diagnostics" icon="stethoscope" href="/setup/remote-diagnostics">Pull logs from a device</Card>
+  <Card title="Tenant Audit" icon="history" href="/features/tenant-audit">Root view across tenants</Card>
+</CardGroup>

@@ -1,0 +1,125 @@
+---
+title: "Till Accounts"
+description: "Set up the accounts cashiers use to record cash put into or taken out of the till during a shift."
+---
+
+**Till Accounts** name the reasons cash moves in or out of the drawer outside a sale: a float top-up, a supplier paid from the till, a petty-cash purchase. On the POS, the cashier picks a till account, enters the amount and adds a remark. Each movement is recorded against the shift, so the expected cash at the end of the shift is right and you can see where every amount went.
+
+<Frame>
+  <img src="/images/till_accounts.png" alt="Till Accounts list showing each account's name, type and active status" />
+</Frame>
+
+## Till Account Fields
+
+<Frame>
+  <img src="/images/till_account_edit.png" alt="Till account edit form with Account Name, Account Type and Active" />
+</Frame>
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Account Name** | Yes | The name the cashier picks on the POS, e.g. `Float Top-up` or `Petty Cash`. Must be unique |
+| **Account Type** | Yes | **Income**, **Expense**, **Accrual Income** or **Accrual Expense**. Decides whether the movement is cash in or cash out |
+| **Active** | No | On by default. Inactive accounts are hidden from the POS |
+
+### Account types
+
+| Account Type | On the POS |
+|--------------|------------|
+| **Income** | **Cash In**: money put into the till |
+| **Accrual Income** | **Cash In**: money put into the till |
+| **Expense** | **Cash Out**: money taken out of the till |
+| **Accrual Expense** | **Cash Out**: money taken out of the till |
+
+## Create a till account
+
+<Steps>
+  <Step title="Go to Setup → Till Accounts">
+    Click **Till Accounts** in the sidebar, under **Setup → Money**.
+  </Step>
+  <Step title="Click New till account">
+    Enter the **Account Name** and choose the **Account Type**.
+  </Step>
+  <Step title="Save">
+    Click **Create**. The account is available on the POS after its next sync.
+  </Step>
+</Steps>
+
+## Edit a till account
+
+Click the **Edit** (pencil) icon next to the account, change the fields and click **Save changes**. To stop cashiers using an account without deleting it, switch off **Active**.
+
+<Warning>
+  You cannot delete a till account that already has transactions. Switch off **Active** instead, so its history stays in your reports.
+</Warning>
+
+## How it works on the POS
+
+Cashiers record cash in and cash out from **Functions → Till Account**.
+
+<Steps>
+  <Step title="Open Till Account">
+    Tap **Functions**, then **Till Account**.
+  </Step>
+  <Step title="Choose the account">
+    Pick the till account. The POS shows whether it is **Cash In** or **Cash Out**.
+  </Step>
+  <Step title="Enter the amount and remarks">
+    Enter the **Amount** and, optionally, **Remarks**.
+  </Step>
+  <Step title="Save">
+    Save the transaction. It appears under **Today's Transactions**.
+  </Step>
+</Steps>
+
+- A business day and a shift must be open. Otherwise the POS shows **No active Business Day** or **No active Shift**.
+- The transaction is saved on the device first and synced to the cloud in the background. It works offline and shows **Pending Sync** until it is sent. Use **Retry Sync** if a sync fails.
+- The panel shows **Cash In**, **Cash Out** and the **Net Movement** for the business date. You can also **Open Drawer** and **Print Day Summary** from here.
+- On a [blind shift](/features/terminals#blind-shift), till movements are blurred on the shift summary.
+
+### Who can use it
+
+**Till Account** sits next to **Open Drawer** under **Functions**. Both are only shown when:
+
+- the staff member has the **Payment — Process** permission, and
+- the terminal has **Allow to collect payment** switched on. See [Terminals](/features/terminals#allow-to-collect-payment).
+
+### Edit or delete a till transaction
+
+Mistakes can be fixed on the POS, but only for transactions of the current shift.
+
+- **Edit** changes the amount and remarks only. The account, cash in or cash out, terminal, shift, employee and business date stay as recorded. It needs the **Till Accounts — Update** permission.
+- **Delete** removes the transaction from the till totals. It needs the **Till Accounts — Delete** permission.
+- Remarks can be up to 500 characters.
+
+## Reports
+
+Go to **Reports → Workday** and choose the **Till Accounts Report** to see till movements per account. See [Workday Reports](/reports/workday).
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't the cashier see Till Account under Functions?">
+    Either the staff member's role does not have **Payment — Process**, or the terminal has **Allow to collect payment** switched off. Check both.
+  </Accordion>
+  <Accordion title="Why doesn't my new till account show on the POS?">
+    Check that it is **Active**, then run **Resync** on the POS.
+  </Accordion>
+  <Accordion title="What is the difference between Income and Accrual Income?">
+    On the POS there is no difference: both record cash in, just as **Expense** and **Accrual Expense** both record cash out.
+  </Accordion>
+  <Accordion title="Can I change a till transaction from an earlier shift?">
+    No. Only transactions of the current shift can be changed on the POS.
+  </Accordion>
+  <Accordion title="Can I delete a till account I no longer use?">
+    Only if it has no transactions. Otherwise switch off **Active**: it disappears from the POS and its history stays in your reports.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Terminals" icon="monitor" href="/features/terminals">Blind shift and payment settings per register</Card>
+  <Card title="Payment Types" icon="credit-card" href="/features/payment-types">The tenders cashiers take at checkout</Card>
+  <Card title="Workday Reports" icon="chart-bar" href="/reports/workday">Review shifts and till movements</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can record and change till transactions</Card>
+</CardGroup>

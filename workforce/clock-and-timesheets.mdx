@@ -5,13 +5,54 @@ description: "How staff clock in, how hours are worked out, and how managers fix
 
 ## Ways to clock in
 
-Staff clock in and out on the **POS**: tap your name, type your POS PIN, press the button. The PIN is checked each time, and after 5 wrong PINs that person's PIN is locked for 15 minutes. Taps made while the POS is offline are uploaded when it reconnects.
+Staff clock in, take breaks and clock out on a device at the outlet:
+
+- **On the POS**: on the sign-in screen, tap **Time clock** (**Clock in · Break · Clock out**). Clocking doesn't sign you in to the POS, so every staff member can use it.
+- **On a time clock station**: a tablet at the staff entrance that only clocks people in and out. See [Time clock station](/pos-app/multi-device/time-clock-station).
+- **On a price checker**: tap **Time clock** on the price check screen.
+
+Staff identify themselves with their POS PIN, or with a linked card or badge where the device allows it. The PIN is checked each time, and after 5 wrong PINs it's locked for 15 minutes. Taps made while a device is offline are saved on it and uploaded when it reconnects.
+
+The user each device signs in to DuitPOS with needs the **Clock-in device** permission (`TenantApp:Attendance:Kiosk`).
+
+Only the buttons that make sense are shown: someone who is clocked out sees **Clock in**, someone working sees **Start break** and **Clock out**. Pressing twice by accident records one tap.
 
 <Note>
-  The POS clock screen is on its way. Until it arrives, staff who can sign in to the back office use the clock in the top bar or **Workforce → Today**. Staff who only have a POS PIN can't clock in yet; a manager adds their hours on the timesheet. The back-office clock will be removed once the POS clock is available.
+  Staff can no longer clock in from the back office. **Workforce → Today** shows your own clock and hours, and reminds you to clock in and out on the POS or the time clock at the staff entrance.
 </Note>
 
-Only the buttons that make sense are shown: someone who is clocked out sees **Clock in**, someone working sees **Break** and **Clock out**. Pressing twice by accident records one tap.
+## Set up the time clock
+
+Open **Workforce → Time clock**. It has two tabs.
+
+<Frame>
+  <img src="/images/workforce-time-clock.png" alt="The Cards & PINs tab of the Time clock page listing each person's PIN, card and badge." />
+</Frame>
+
+### Cards & PINs
+
+This tab lists everyone who clocks in, with their **PIN**, **Card** and **Badge**. You need the **Edit profiles** permission (`TenantApp:People:ProfileEdit`).
+
+- **PIN** shows **Set** or **No PIN**. Everyone uses the same PIN as at the POS.
+- **Card** is an NFC card or key fob. To link one, click **Link card**, click the box and tap the card on the USB reader, or type the number printed on the card. Click **Link card** to save. To remove a card, click the cross next to it and confirm **Unlink**. The person can still use their PIN.
+- A person's meal-wallet card also works at the time clock. It shows with **(wallet)**.
+- **Badge** is a printed QR code. Click **Make badge**, then **Print badge** straight away: the code is only shown once. **New badge** replaces it, and the old badge stops working at once.
+
+Only a scrambled copy of each card number and badge code is kept.
+
+If the list is empty, choose who clocks in under **Pay & overtime rules → Who clocks in**.
+
+### Clock-in devices
+
+This tab lists your time clock stations, with their outlet, **How they clock in** and **Status**. You need the **Pay & overtime rules** permission (`TenantApp:Attendance:Settings`).
+
+1. Click **Add clock-in device**.
+2. Name it and pick its outlet.
+3. Under **Ways to identify**, choose **PIN**, **Card** and **Scan**. At least one must stay on.
+4. Under **At the station**, set **Go back to the start after** (10, 20 or 30 seconds) and whether **Staff can take breaks here**.
+5. Save.
+
+Then, on the tablet, sign in to DuitPOS and choose the **Time Clock** role. Staff can clock on any POS without a clock-in device: you only need one for a tablet at the staff entrance.
 
 ## How hours are worked out
 
@@ -27,8 +68,8 @@ For each day Workforce adds up the time between clock-in and clock-out, takes of
 
 **Example.** Raj's schedule is 9:00–18:00 with a 1-hour unpaid lunch. He clocks in at 9:00, takes a break at 13:00, comes back at 14:00 and clocks out at 19:00. He worked 9 hours: **8 h regular + 1 h overtime**.
 
-- **Which day a shift counts on:** the business date of the outlet's POS workday that was open at clock-in, so a shift from 18:00 to 07:00 counts whole on the day the workday opened. Someone who clocks in up to 4 hours before the workday is opened (the opener) counts on that workday too. Without a POS workday, a new day starts at 05:00 (change it under **Attendance rules → Advanced**).
-- **Rounding** (optional, in **Attendance rules**) changes paid hours only. The real tap times are always kept.
+- **Which day a shift counts on:** the business date of the outlet's POS workday that was open at clock-in, so a shift from 18:00 to 07:00 counts whole on the day the workday opened. Someone who clocks in up to 4 hours before the workday is opened (the opener) counts on that workday too. Without a POS workday, a new day starts at 05:00 (change it under **Pay & overtime rules → Advanced**).
+- **Rounding** (optional, under **Round paid time** in **Pay & overtime rules**) changes paid hours only. The real tap times are always kept.
 
 ### Things that need a check
 
@@ -41,13 +82,17 @@ For each day Workforce adds up the time between clock-in and clock-out, takes of
 
 ## Automatic help
 
-Switch these on in **Attendance rules → Automatic help**:
+Switch these on in **Pay & overtime rules → Automatic help**:
 
 - **Automatic clock-out** at a time of day or after a number of hours. It only applies to shifts that start after you switch it on, so past hours never change.
 - **Reminders** to clock in after the shift start, to clock out after the shift end, and to end a long break. They appear as a message in the back office with a button that does what it asks.
 - **No-show alerts** tell the outlet's roster managers when someone hasn't clocked in for a published shift.
 
 ## Fix a timesheet
+
+<Frame>
+  <img src="/images/workforce-timesheets.png" alt="The Timesheets page showing a week of hours for the Front of house department." />
+</Frame>
 
 <Steps>
   <Step title="Open the person's timesheet">

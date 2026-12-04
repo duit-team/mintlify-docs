@@ -3,45 +3,68 @@ title: "Logging In"
 description: "How to sign in to DuitPOS and start your shift"
 ---
 
-## Signing in
+## Setting up the device
 
-1. Open the DuitPOS app on your device.
-2. Select your **role** (POS, Kiosk, or Kitchen Display) if prompted.
-3. Enter your **email/username** and **PIN or password**.
-4. Tap **Sign In**.
+You do this once, the first time DuitPOS opens on a device. A manager usually does it.
+
+1. Enter your business's **DOMAIN NAME**, **EMAIL** and **PASSWORD**.
+2. Tap **Sign In →**.
+3. Under **Choose this device's location**, pick the location.
+4. Under **Choose this device's role**, tap **POS**. Only roles set up for this location are listed.
+5. When asked, pick the terminal this device is. See [Terminals](/features/terminals#how-it-works-on-the-pos).
 
 <Tip>
-  If this is the first time the app is opening on this device, it may take a minute to sync menu items, tables, and settings from the cloud. Keep the device connected to Wi-Fi during this step.
+  The first sync downloads menu items, tables and settings from the cloud. Keep the device connected to Wi-Fi during this step.
 </Tip>
+
+## Signing in with your PIN
+
+Once the device is set up, staff sign in with their own PIN:
+
+1. Enter your 4-digit PIN.
+2. Tap **Sign In**.
+
+If you have the `POS:Report:View` permission, the POS then asks **What would you like to do?**. Tap **POS** to start selling, or **Reports** to view reports.
+
+<Note>
+  If your PIN was signed in on another terminal, the POS moves you to this one and tells you where you were signed in before.
+</Note>
 
 ## Starting your shift
 
-Once signed in, you'll usually need to **start your shift** before taking orders:
-
-1. Tap **Shift** in the side menu.
-2. Tap **Start Shift**.
-3. Enter your opening cash drawer amount if your location requires it.
-4. Tap **Confirm**.
-
-You'll see a green **Shift ON** badge once your shift is active.
+What happens next depends on whether a shift is already open and how your terminal is set up. You may need to start the business date, enter your opening cash or join a shift that is already running. See [Business date and shifts](/pos-app/getting-started/business-date-and-shifts).
 
 ## Switching users
 
-If multiple staff share the same device:
+If several staff share the same device:
 
-1. Tap **Switch** in the bottom-left menu.
-2. Select your name or enter your PIN.
+1. Tap your initials at the top of the side menu.
+2. **Switch Employee** shows a short **Shift Summary**. Tap **Switch Employee**.
+3. Enter the next person's PIN and tap **Sign In**.
 
-<Warning>
-  Always end your shift before handing the device to another staff member — this keeps cash reconciliation accurate for each person.
-</Warning>
+You need the `POS:Employee:Switch` permission. See [POS app permissions](/setup/permissions#pos-app-permissions).
+
+<Note>
+  If the terminal is offline and the PIN was last seen on another terminal, the POS can't move it. Ask a supervisor to tap **Supervisor override**.
+</Note>
 
 ## Ending your shift
 
-1. Tap **End Shift**.
-2. Confirm your closing cash amount.
-3. Review the shift summary and tap **Confirm**.
+Tap **End Shift** at the bottom of the side menu, count the drawer and confirm. Ending your shift also signs you out. See [Business date and shifts](/pos-app/getting-started/business-date-and-shifts#end-your-shift).
 
-<Note>
-  Once a shift is ended, you'll need to log in and start a new shift to take further orders.
-</Note>
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Business date and shifts" icon="calendar-clock" href="/pos-app/getting-started/business-date-and-shifts">
+    Start the day, open your shift and count the drawer
+  </Card>
+  <Card title="App layout" icon="layout-grid" href="/pos-app/getting-started/app-layout">
+    A quick tour of the POS screen
+  </Card>
+  <Card title="Terminals" icon="monitor" href="/features/terminals">
+    Set up the terminals devices sign in as
+  </Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions#pos-app-permissions">
+    What each POS permission allows
+  </Card>
+</CardGroup>

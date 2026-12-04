@@ -1,0 +1,91 @@
+---
+title: "Sold out and labels"
+description: "Mark items sold out, set stock limits and print product labels from the POS"
+---
+
+Use **Functions → Sold Out** when an item runs out during service, and **Functions → Print Labels** to print barcode labels for products.
+
+## Mark an item sold out
+
+You need the `POS:Product:ManageSoldOut` permission.
+
+1. Tap **Functions**, then **Sold Out**.
+2. Search for the product.
+3. Tap the switch next to it. It changes from **Available** to **Sold out**.
+
+Tap the switch again to make the item available. A sold-out item can't be added to an order.
+
+<Note>
+  If the item sold out because its stock limit ran out, tapping the switch opens **Restock** instead. Add stock to bring it back.
+</Note>
+
+### Variants
+
+On the **Variants** tab, tap **Mark all sold out** to sell out every variant of a product at once, or **Back in stock** to bring them back. Variants that ran out of counted stock, or that were set sold out in the cloud, are left as they are. The POS tells you how many it skipped.
+
+## Set a stock limit
+
+A stock limit counts down as you sell, and the item sells out when it reaches zero.
+
+1. In **Sold Out**, tap **Add limit** next to the product.
+2. Enter **Limit (quantity)**. It must be a whole number of 1 or more.
+3. Tap **Save**.
+
+The row then shows **Remaining** stock, for example `12 / 50`.
+
+## Restock, edit or delete a limit
+
+- **Restock**: enter **Quantity to add** and tap **Save**.
+- **Edit**: change the limit and tap **Save**.
+- **Delete**: confirm **Delete this limit?**. The product no longer has a stock limit.
+
+<Warning>
+  Limits set in the cloud for all locations or all channels show **Set in Admin — you can restock or mark sold out, but not edit or delete.**
+</Warning>
+
+<Tip>
+  Changes made offline show **Waiting to sync** and are sent automatically when the connection returns.
+</Tip>
+
+For stock limit schedules and how limits work across locations, see [Sold Out](/features/sold-out).
+
+## Print product labels
+
+You need the `POS:Product:PrintLabel` permission and a label template synced from the cloud.
+
+1. Tap **Functions**, then **Print Labels**.
+2. Add products. Search by name, code or barcode, or scan a barcode. Each scan adds one more label for that product.
+3. Set how many labels you need for each product.
+4. Choose the **Label template**.
+5. Under **Price for**, choose **Base price** or an order mode. The labels print the price shown in the list.
+6. Choose the **Label printer**. To add one, tap **Add label printer**.
+7. Tap **Print {count} labels**.
+
+The POS shows **Sent {count} labels to {printer}** when the job is sent.
+
+<Note>
+  For more than 50 labels, the POS asks you to tap again to confirm.
+</Note>
+
+<Tip>
+  **No templates synced**? Create a label template in the cloud, then resync data from **Settings** on the POS. See [Label Templates](/features/label-templates).
+</Tip>
+
+See [POS app permissions](/setup/permissions#pos-app-permissions) for the stock permissions.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sold Out" icon="ban" href="/features/sold-out">
+    Stock limits and schedules in the cloud
+  </Card>
+  <Card title="Label Templates" icon="tag" href="/features/label-templates">
+    Design the labels the POS prints
+  </Card>
+  <Card title="Taking an order" icon="clipboard-list" href="/pos-app/orders/taking-an-order">
+    Add items to an order
+  </Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions#pos-app-permissions">
+    Who can manage sold-out items and print labels
+  </Card>
+</CardGroup>

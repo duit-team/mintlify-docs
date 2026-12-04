@@ -5,13 +5,15 @@ description: "Finding and reviewing past orders"
 
 ## Viewing orders
 
-Tap **Orders** in the side menu to see a full list of orders, filterable by:
+Tap **Functions**, then **Orders**, to see a full list of orders. You need the `POS:Order:View` permission. Filter the list with the tabs at the top:
 
 - **All** — every order
 - **Active** — currently open, unsettled orders
 - **Completed** — fully paid orders
 - **Transferred** — orders moved between tables or devices
+- **Kiosk ↔ POS** — orders passed between a kiosk and the POS
 - **Sync Failed** — orders that haven't synced to the cloud yet (see [Common Issues](/pos-app/troubleshooting/common-issues))
+- **Expired** — expired and cancelled orders
 
 ## Reading an order card
 
@@ -26,3 +28,53 @@ Each order shows:
 ## Searching
 
 Use the employee filter at the top to narrow results to a specific staff member, or use **Refresh** to pull the latest orders if you're expecting one that isn't showing yet.
+
+## Recall a ticket to the kitchen
+
+Recall sends an order's ticket back to the kitchen display, for example when the kitchen cleared it too early.
+
+1. Find the completed or voided order.
+2. Tap **Recall**.
+
+The POS shows **Ticket recalled to kitchen**. You need the `POS:Order:Recall` permission.
+
+<Note>
+  Recall needs a live connection to the kitchen display. If the POS isn't connected, it shows **Recall failed — not connected**.
+</Note>
+
+## Retry a failed sync
+
+If an order didn't reach the cloud, it shows under **Sync Failed**.
+
+1. Tap **Retry** on the order card.
+2. Wait a moment. The list refreshes on its own.
+
+When several items are waiting, tap **Sync All** at the bottom of the page to send them all at once. You need the `POS:Order:RetrySync` permission for both.
+
+## View an order's QR code
+
+Tap the QR icon on the order card to show the order's QR code:
+
+- In Malaysia, with e-invoicing set up, it shows the **e-Invoice QR** the customer scans to claim an e-invoice.
+- Elsewhere, it shows the **Invoice QR**.
+
+The QR icon isn't shown on refunded orders. You need the `POS:Order:ViewQR` permission.
+
+See [POS app permissions](/setup/permissions#pos-app-permissions) for every order permission.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Refunds and payment changes" icon="rotate-ccw" href="/pos-app/payments/refunds-and-payment-changes">
+    Refund or change the payment of a completed order
+  </Card>
+  <Card title="Using the KDS" icon="chef-hat" href="/pos-app/kitchen-display/using-the-kds">
+    How tickets show on the kitchen display
+  </Card>
+  <Card title="Common issues" icon="life-buoy" href="/pos-app/troubleshooting/common-issues">
+    What to do when orders don't sync
+  </Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions#pos-app-permissions">
+    What each order permission allows
+  </Card>
+</CardGroup>

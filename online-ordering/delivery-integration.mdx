@@ -1,0 +1,141 @@
+---
+title: "Delivery Integration"
+description: "Connect a location to a delivery platform such as Grab, send it your menu and receive its orders in the POS."
+---
+
+**Delivery Integration** connects each of your locations to a delivery platform. The platform pulls your menu from DuitPOS, and its orders arrive in the POS as tickets, so you do not need a separate tablet for each app. You connect one location at a time, and each location can be paused or resumed on its own.
+
+## Before you start
+
+| Requirement | Detail |
+|-------------|--------|
+| **Plan feature** | `delivery_integrations`. Without it, **Delivery Integration** is hidden from the sidebar |
+| **Open the page** | `TenantApp:ChannelIntegration:View` |
+| **Add or change an integration, generate credentials** | `TenantApp:ChannelIntegration:Configure` |
+| **Sync menu** | `TenantApp:ChannelIntegration:PushMenu` |
+| **Pause or resume orders** | `TenantApp:ChannelIntegration:ToggleAvailability` |
+| **Test connection** | `TenantApp:ChannelIntegration:TestConnection` |
+
+### Which platforms you see
+
+The channels offered depend on your business's country:
+
+| Channel | Countries |
+|---------|-----------|
+| **Grab** | Singapore |
+| **Deliveroo** | Singapore, United Arab Emirates |
+
+A channel you already set up always stays visible. If your business has no country set, all channels are shown. The steps below describe **Grab**, which has the full setup on this page.
+
+## Delivery Integration Fields
+
+### Add delivery integration dialog
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Channel** | Yes | The delivery platform |
+| **Location** | Yes | One of your locations that is not yet connected to this channel |
+| **Order mode** | No | Orders from this store arrive in the POS as this mode. If empty, a delivery mode is used |
+| **Merchant ID (optional)** | No | The platform's own ID for this store. Leave empty until the platform gives you one |
+
+### Edit page
+
+| Section | Field | Description |
+|---------|-------|-------------|
+| **Store details** | **Location**, **Channel** | Read only |
+| | **Order mode** | The mode orders arrive as |
+| | **Integration status** | **Active**, **Syncing**, **Failed** or **Inactive** |
+| | **Orders** | **Accepting orders** or **Paused** |
+| **Channel configuration** | **Merchant ID** | The platform's ID for this store. Shows **Waiting for Grab** until Grab reports it |
+| | **Partner Merchant ID** | Our ID for this store: the location code. Copy it into the platform |
+| | **Partner client ID and secret** | Credentials the platform uses to sign in to DuitPOS (Grab only) |
+
+## Connect a location
+
+<Frame>
+  <img src="/images/delivery-integration.png" alt="The delivery integrations list with the Add delivery integration button." />
+</Frame>
+
+<Steps>
+  <Step title="Add the integration">
+    Click **Add delivery integration**. Choose the **Channel** and **Location**, optionally an **Order mode** and **Merchant ID**, and click **Add**. The edit page opens.
+  </Step>
+  <Step title="Generate credentials">
+    Under **Channel configuration**, click **Generate credentials**. Copy the **Client ID** and **Client secret**, then tick **I have copied the secret**.
+  </Step>
+  <Step title="Give them to the platform">
+    Paste the client ID, client secret and **Partner Merchant ID** into the platform's developer console.
+  </Step>
+  <Step title="Wait for activation">
+    Once the platform activates the store, its **Merchant ID** and status fill in automatically. You can also type the **Merchant ID** yourself.
+  </Step>
+</Steps>
+
+<Warning>
+  The client secret is shown only once. It cannot be retrieved again. If you lose it, rotate the credentials to get a new pair.
+</Warning>
+
+### Grab self-serve activation
+
+Instead of entering credentials by hand, click **Use Grab self-serve activation instead**. Grab's onboarding opens in a new tab. Complete it there, then refresh the page. The merchant ID and status fill in once Grab approves.
+
+### Rotate credentials
+
+Click **Rotate credentials** and confirm. The current client ID and secret stop working immediately, so Grab cannot sign in until you paste the new pair into its developer console.
+
+## Menu sync
+
+Menu, price and sold-out changes reach Grab only when you press **Sync menu**. Nothing is sent automatically. You find **Sync menu** on the list and on the edit page.
+
+**Last sync** shows two times:
+
+- **Sent to** the platform: your last **Sync menu**.
+- **Pulled by** the platform: the last time the platform fetched your menu.
+
+### What the platform receives
+
+The **Menu preview** panel shows exactly what Grab receives when it pulls your menu. Click **Load preview** (or **Refresh**). It shows counts of **Categories**, **Items**, **Sold out** and **Modifier groups**, the **Currency**, and each item with **Available** or **Sold out**. The menu is sent in your business's currency.
+
+## Pause and resume orders
+
+Under **Delivery controls**, click **Pause orders** to stop the platform sending orders for this location. Add a **Reason (optional)**, such as `Kitchen closed early`. Click **Resume orders** to start again.
+
+Click **Test connection** to check the platform connection.
+
+## How orders reach the POS
+
+- Each platform order becomes a ticket at the mapped location, with an order number made from the platform name and its own order ID.
+- The ticket gets the store's **Order mode**. Without one, it gets your first active order mode for the order's fulfilment type: delivery, pickup or dine in.
+- Payment is recorded with a payment type for the channel, for example `GRAB`. DuitPOS creates it the first time it needs it.
+- If the platform sends the same order twice, it is stored only once.
+- An item DuitPOS does not recognise is still kept on the ticket by its name, so a paid order is never lost.
+- Status updates from the platform, such as a cancellation, update the same ticket. A ticket that is already voided or refunded ignores later updates.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="I changed a price. Why does Grab still show the old one?">
+    Changes are not sent automatically. Click **Sync menu** for that location.
+  </Accordion>
+  <Accordion title="Why can't I find my location in the Add dialog?">
+    It is already connected to this channel. Each location connects to a channel once. Open it from the list instead.
+  </Accordion>
+  <Accordion title="I lost the client secret. Can I see it again?">
+    No. Click **Rotate credentials** to get a new pair, then update the platform's developer console.
+  </Accordion>
+  <Accordion title="Why don't I see Delivery Integration in the sidebar?">
+    Your plan does not include `delivery_integrations`, or your role lacks `TenantApp:ChannelIntegration:View`.
+  </Accordion>
+  <Accordion title="Which order mode do delivery orders use?">
+    The **Order mode** on the integration. If none is set, a delivery mode is used.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Order Modes" icon="route" href="/features/order-modes">The mode delivery orders arrive as</Card>
+  <Card title="Sold Out" icon="ban" href="/features/sold-out">Mark items sold out before you sync</Card>
+  <Card title="Locations" icon="map-pin" href="/features/locations">Location codes used as the Partner Merchant ID</Card>
+  <Card title="Payment Types" icon="credit-card" href="/features/payment-types">The payment type delivery orders settle into</Card>
+</CardGroup>

@@ -27,11 +27,37 @@ Once settled, the table automatically frees up and becomes **Available** again.
 
 ## Applying a discount
 
-If your location allows discounts:
+You need the `POS:Payment:ApplyDiscount` permission:
 
-1. On the payment screen, tap **Apply Discount**.
+1. On the payment screen, tap **Add Discount**.
 2. Choose a percentage or fixed amount.
-3. The total updates before you confirm payment.
+3. The total updates before you confirm payment. The button then shows the discount, e.g. **Discount −5.00**.
+
+## Applying a promotion
+
+You need the `POS:Payment:ApplyPromotion` permission. The **Promotions** button only shows when a promotion is available for the bill, and never for exchange or return orders.
+
+1. On the payment screen, tap **Promotions**.
+2. Tap **Apply** next to a promotion, or **Remove** to take one off.
+3. Tap **Done**. The button shows what the bill saves, e.g. **Promos −5.00**.
+
+<Note>
+  If your device setup has **Auto-apply eligible promotions** switched on, eligible promotions apply on their own. The list then says **Eligible promotions apply automatically. Tap Remove to take one off this bill.** See [Promotions](/features/promotions#how-it-works-on-the-pos).
+</Note>
+
+## Kiosk orders paid at the counter
+
+When a customer chooses to pay at the counter on a kiosk, the kiosk gives them a ticket with a QR code to show you.
+
+1. Scan the QR code on the customer's ticket, or claim the order from **Incoming**.
+2. For a walk-in order, the payment screen opens. Take payment as usual.
+3. For a dine-in order, the bill is placed on the **Open Table** table and the payment screen opens. If your setup hides **Settle** for dine-in, the bill waits on **Open Table** instead. A waiter can move the bill to the real table later.
+
+You need the `POS:Incoming:Claim` permission. Without it, the POS shows **You don't have permission to claim orders**.
+
+## Terminals that can't take payments
+
+On a terminal with **Allow to collect payment** switched off, such as a waiter's tablet, **Settle**, split bill, **Open Drawer** and **Till Account** are hidden for everyone, whatever their role allows. Take payment on a terminal that collects payments. See [Terminals](/features/terminals#allow-to-collect-payment).
 
 ## Split payment methods
 
@@ -44,3 +70,20 @@ Some setups allow paying part in cash and part by card:
 <Warning>
   Always double check the amount and payment method before confirming — settled orders may need a manager's approval to be reopened.
 </Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Promotions" icon="percent" href="/features/promotions">
+    Set up the promotions cashiers can apply
+  </Card>
+  <Card title="Terminals" icon="monitor" href="/features/terminals#allow-to-collect-payment">
+    Choose which terminals take payments
+  </Card>
+  <Card title="Held and open orders" icon="circle-pause" href="/pos-app/orders/held-and-open-orders">
+    Park an order and come back to it
+  </Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions#pos-app-permissions">
+    Who can settle, discount and apply promotions
+  </Card>
+</CardGroup>

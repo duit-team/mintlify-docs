@@ -31,6 +31,33 @@ Those nine rows are the nine tabs, grouped into three families, each with its ow
 - **[Tickets & Voids](/reports/tickets-and-voids)** — Ticket Summary and Item Reason Summary. These two are different in kind, not just in subject: Ticket Summary is the only report that isn't aggregated at all (one row per order, with a drill-down detail view), and Item Reason Summary is the only report that requires a Reason to exist on a line item before it shows up.
 - **[Workday Reports](/reports/workday)** — shift and till reconciliation. This lives on a separate backend service from the other eight reports (specifically so it can reflect offline-synced tickets live rather than from a cache), has its own filter set, and is documented on its own page.
 
+### Other report pages
+
+The cloud admin has more report pages under **Reports**, each with its own tabs:
+
+| I want to know... | Use this report |
+|---|---|
+| How much did we take today, this month or this year, per location? | [Sales Summary](/reports/sales-summary) — **Daily Sales**, **Monthly Sales**, **Yearly Sales**, **Location Sales** |
+| How much did we give away in discounts, and on which bills? | [Sales Summary](/reports/sales-summary) — **Discount Summary**, **Discount Detail** |
+| How much cash was paid into or taken out of the till? | [Sales Summary](/reports/sales-summary) — **Daily Collection** |
+| I need one end-of-day sheet to print or send | [Sales Summary](/reports/sales-summary) — **Day End Report** |
+| Which products, categories or vendors sell best, or worst? | [Sales Analysis](/reports/sales-analysis) — **Product**, **Top Sales**, **Slow Moving**, **Category**, **Vendor** |
+| Which salesperson sells the most? | [Sales Analysis](/reports/sales-analysis) — **Salesperson** |
+| How much did staff meals and other free orders cost us? | [Non Revenue](/reports/non-revenue) |
+| What did each staff card spend, and what's left on it? | [Wallet Cards](/features/wallet-cards#card-reports) — **Reports** › **Cards** |
+| What stock do we hold, and what's it worth? | [Inventory Reports](/reports/inventory-reports) — **Inventory Stock** (Retail) |
+| Which stock isn't moving, or is about to expire? | [Inventory Reports](/reports/inventory-reports) — **Aging**, **FIFO Expiry** (Retail) |
+| Did our purchase costs go up? | [Inventory Reports](/reports/inventory-reports) — **Cost Variation** (Retail) |
+| What's our profit and loss, or balance sheet? | [Financial Reports](/reports/financial-reports) (Retail) |
+| Who owes us money, and whom do we owe? | [Financial Reports](/reports/financial-reports) — **Customer Outstanding**, **Supplier Outstanding** (Retail) |
+| I'm at the till and need today's or this shift's figures | [POS reports](/pos-app/payments/pos-reports), on the POS itself |
+
+Pages marked (Retail) need the **Retail** feature on your plan.
+
+<Note>
+  The **Sales Summary** tab on the Reports screen and the [Sales Summary](/reports/sales-summary) page are different reports. The tab gives one row per day. The page has 15 tabs, including discounts, payments, till cash and the day end report.
+</Note>
+
 ## Shared Filters
 
 Sales Summary, By Item, By Category, By Payment, By Order Mode, By Terminal, Ticket Summary, and Item Reason Summary — all eight of them, everything except Workday Reports — share the same filter bar:
@@ -87,4 +114,10 @@ Every report in this family (Sales Reports and Tickets & Voids — not Workday's
   <Card title="Tickets & Voids" icon="receipt" href="/reports/tickets-and-voids">Look up a specific order or investigate voids, comps, and gifts</Card>
   <Card title="Workday Reports" icon="clock" href="/reports/workday">Shift-level reconciliation and live till tracking</Card>
   <Card title="Import History" icon="upload" href="/reports/import-history">Review past bulk import results</Card>
+  <Card title="Sales Summary" icon="chart-line" href="/reports/sales-summary">Daily, monthly and yearly takings, discounts, payments and day end</Card>
+  <Card title="Sales Analysis" icon="chart-column" href="/reports/sales-analysis">Sales by product, category, vendor and salesperson</Card>
+  <Card title="Financial Reports" icon="landmark" href="/reports/financial-reports">Registers, outstanding, profit and loss and balance sheet</Card>
+  <Card title="Inventory Reports" icon="boxes-stacked" href="/reports/inventory-reports">Stock value, movement, aging and expiry</Card>
+  <Card title="Non Revenue" icon="utensils" href="/reports/non-revenue">Staff meals and other free orders</Card>
+  <Card title="POS reports" icon="cash-register" href="/pos-app/payments/pos-reports">Business day and shift reports on the POS</Card>
 </CardGroup>

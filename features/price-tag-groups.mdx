@@ -1,0 +1,145 @@
+---
+title: "Price Tag Groups"
+description: "Create named price levels such as Wholesale or Staff, set a price per product, and let the cashier switch between them on the POS."
+---
+
+**Price Tag Groups** are named price levels, such as `Wholesale`, `Member` or `Staff`. Each group holds its own price for the products you choose. On the POS the cashier picks a group for the order, and those products ring up at the group's price instead of their normal price. Use price tag groups when the same item sells at different prices to different kinds of customers. Happy hour promotions also use a price tag group for their prices.
+
+<Frame>
+  <img src="/images/price_tag_groups.png" alt="Price Tag Groups list showing Staff, Member and Wholesale groups with the New price tag group button" />
+</Frame>
+
+## Price Tag Group Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Code** | Yes | A short unique identifier, e.g. `WHOLESALE` |
+| **Name** | Yes | The name the cashier sees on the POS, e.g. `Wholesale` |
+| **Description** | No | A note for your team about what the group is for |
+| **Active** | No | On by default |
+
+## Create a price tag group
+
+<Steps>
+  <Step title="Go to Menu → Price Tags">
+    Click **Price Tags** in the sidebar, under **Menu → Customise**.
+  </Step>
+  <Step title="Click New price tag group">
+    Enter a **Code** and a **Name**, and optionally a **Description**.
+  </Step>
+  <Step title="Save">
+    Click **Create**. The group opens in edit mode, with a **Prices** tab.
+  </Step>
+</Steps>
+
+## Set prices
+
+The **Prices** tab lists your products with their **Base Price** and a price column for this group.
+
+<Frame>
+  <img src="/images/price_tag_group_prices.png" alt="Prices tab of the Wholesale group with two edited prices, Save changes (2), a Member comparison column and Export CSV" />
+</Frame>
+
+<Steps>
+  <Step title="Open the Prices tab">
+    Open the group and select **Prices**.
+  </Step>
+  <Step title="Type the group prices">
+    Type a price in the group's column for each product you want to change. To remove a group price, clear the field: the product then sells at its base price.
+  </Step>
+  <Step title="Save changes">
+    Click **Save changes**. The button shows how many changes are waiting, e.g. **Save changes (3)**.
+  </Step>
+</Steps>
+
+- Products you leave blank sell at their normal price in this group.
+- Prices cannot be negative and can have up to 2 decimal places.
+- Next to each group price, the tab shows the difference from the base price as a percentage.
+- Use **Search products…** to find a product and the page buttons to move through the list. Unsaved changes are kept while you search or change page.
+- Use **Compare to another group** to show a second group's prices side by side.
+- Click **Export CSV** to download this group's prices as a CSV file.
+
+<Tip>
+  Group prices are set per product. Products with variants or modifiers always sell at their base price on the POS, even when a group is selected.
+</Tip>
+
+## Make groups available on a POS
+
+A group only appears on a POS after you add it to that device's setup.
+
+<Steps>
+  <Step title="Open the device setup">
+    Go to **Setup → Device setups** and open a setup of type **POS**.
+  </Step>
+  <Step title="Open the Price Tag Groups tab">
+    Tick the groups this setup can offer at checkout. With no groups ticked, the POS sells every product at its normal price.
+  </Step>
+  <Step title="Save">
+    Save the setup. The POS loads the groups each time a staff member signs in with their PIN while it is online, or when you run **Resync**.
+  </Step>
+</Steps>
+
+The **Price Tag Groups** tab only appears on POS setups. See [Setup](/features/setup).
+
+<Frame>
+  <img src="/images/setup_price_tag_groups_tab.png" alt="Price Tag Groups tab of a POS device setup with the Wholesale and Member groups ticked" />
+</Frame>
+
+## How it works on the POS
+
+<Steps>
+  <Step title="Open Price Tag">
+    On the ordering screen, tap **Price Tag**. The button only appears when the device has price tag groups.
+  </Step>
+  <Step title="Pick a group">
+    In **Select Price Tag**, choose a group, or **Base Price** to go back to normal prices. Tap **Apply**.
+  </Step>
+  <Step title="Take the order">
+    The button now shows the selected group's name, and products with a group price ring up at that price.
+  </Step>
+</Steps>
+
+The POS setup setting **Price Tag Pricing Mode** decides what happens to items already in the cart when the cashier changes the group:
+
+| Mode | What happens |
+|------|--------------|
+| **Ticket Level** (default) | Changing the tag re-prices the whole cart |
+| **Item Level** | The tag only applies to items added after the change |
+
+## Price tags and happy hour
+
+A **Happy hour** promotion sells items at a price tag group's prices during its time windows. Items without a price in that group keep their normal price. When the cashier has selected a price tag group, that group's price is used instead. See [Promotions](/features/promotions).
+
+## Delete a price tag group
+
+Click the delete icon next to the group on the list page. The group and all its prices are permanently removed.
+
+<Warning>
+  Deleting a group cannot be undone. If a happy hour promotion or a POS setup uses the group, check them before you delete it.
+</Warning>
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why don't I see the Price Tag button on the POS?">
+    The device has no price tag groups. Add groups on the **Price Tag Groups** tab of its POS setup, then sign in again on the POS or run **Resync**.
+  </Accordion>
+  <Accordion title="A product still sells at its normal price in my group. Why?">
+    Either the product has no price in that group, or it has variants or modifiers. Group prices only apply to products without variants or modifiers.
+  </Accordion>
+  <Accordion title="Can the cashier switch groups after adding items?">
+    Yes. With **Ticket Level** pricing the whole cart is re-priced. With **Item Level** pricing only items added afterwards use the new group.
+  </Accordion>
+  <Accordion title="How is this different from Bulk Pricing?">
+    [Bulk Pricing](/features/bulk-pricing) changes a product's price automatically for a location, order mode or channel. A price tag group changes nothing on its own: the cashier chooses it for an order.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Products" icon="box" href="/features/products">Set the base price of each product</Card>
+  <Card title="Bulk Pricing" icon="tag" href="/features/bulk-pricing">Automatic prices per location, order mode or channel</Card>
+  <Card title="Promotions" icon="badge-percent" href="/features/promotions">Use a price tag group for a happy hour</Card>
+  <Card title="Setup" icon="settings" href="/features/setup">Offer price tag groups on a POS device</Card>
+</CardGroup>

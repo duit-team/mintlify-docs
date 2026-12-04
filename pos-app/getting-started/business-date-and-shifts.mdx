@@ -1,0 +1,169 @@
+---
+title: "Business date and shifts"
+description: "Open the business day, start and end your shift, and count the cash drawer"
+---
+
+Every sale on the POS belongs to a shift, and every shift belongs to a business date. This page shows you how to open both, and how to close them at the end of the day.
+
+## Business date vs shift
+
+- The **business date** (also called the workday) is your location's trading day, for example "Tuesday at the Main Street branch".
+- A **shift** is one cashier session on one terminal inside that day. A business date can hold several shifts.
+- A business date can only be closed after every shift in it has ended.
+
+Managers see both in the cloud under [Workday Reports](/reports/workday).
+
+## What you see after signing in
+
+After you enter your PIN, the POS decides where you land:
+
+- If you have the `POS:Report:View` permission, you first choose between **POS** and **Reports**. Without it, the POS opens straight away.
+- If your shift is still open on this device, you go straight back to selling.
+- If no shift is open and you don't have the `POS:Shift:Open` permission, you see **Shift not started**. Ask a manager or cashier to start the shift, then tap **← Change user**.
+- On a terminal set to **Workday Start: Auto**, the **Start Shift** screen opens. The business date opens together with your shift.
+- On a terminal set to **Workday Start: Manual**, the **Business Date** page opens.
+
+<Note>
+  **Workday Start** and **Shift Mode** are set per terminal in the cloud. See [Terminals](/features/terminals#locations-and-roles).
+</Note>
+
+## Start a business date
+
+You only do this on a terminal with **Workday Start: Manual**. You need the `POS:Shift:Open` permission.
+
+1. On the **Business Date** page, tap **Start Business Date**.
+2. If today's date was already opened and closed at this location, the POS shows **Business Date already used today**. Tap **Continue {date}** to keep using today's date, or **Start New Business Date** to start a new one.
+3. Tap **Start Shift →** to open your shift.
+
+<Tip>
+  No internet? The business date still opens on the device and shows **Open (Offline)**. It reaches the cloud when your shift syncs.
+</Tip>
+
+### Master and Slave locations
+
+At a location that runs on the Master / Slave model, only the Master opens and closes the business day.
+
+- The Master sees **Start business day {date}?**. Tap **Start business day**. If the date is ahead of today or was already used, the POS tells you why.
+- A Slave shows **Only a Master can open or close the business day.** If the Master hasn't opened the day yet, it shows **Your Master's business day is not open yet. Ask the Master to open it.**
+
+## Start a shift
+
+1. Count the cash already in the drawer.
+2. On the **Start Shift** screen, enter it under **OPENING CASH AMOUNT**. Use the keypad or a quick-amount button. This becomes the expected balance when you close.
+3. Tap **Start Shift →**.
+4. On **Shift Started**, tap **Done**.
+
+On a terminal set to **Join Shift**, you don't enter an opening amount. The terminal joins the shift that is already open at the location. If that doesn't happen automatically, you see **Shift Already Started** with who started it and the **Opening Till**. Tap **OK, Join Shift**. If no shift is open yet, you see **Waiting for the Master Terminal**. Start the shift on the Master, then tap **Retry**.
+
+<Warning>
+  If this device still has an older shift open, the POS shows **Force End Shift**. Tap it, then tap again to confirm. You need the `POS:Shift:Close` permission.
+</Warning>
+
+## Check the business date
+
+Tap **Business Date** near the bottom of the side menu to see the current business date without leaving the POS.
+
+## End your shift
+
+You need the `POS:Shift:Close` permission. On a **Join Shift** terminal, only the terminal that started the shared shift shows **End Shift**.
+
+1. Tap **End Shift** at the bottom of the side menu. The **Shift Summary** opens.
+2. Count the drawer under **Cash Drawer Count**:
+   - If your business has set up denominations, type how many of each note or coin you have, then tap **Next**. The POS moves to the next one for you. Tap **Finish** after the last one.
+   - Otherwise, tap **Add Row** and enter each note or coin value and its count.
+3. Under **Other Payment Methods**, type what you collected for each method. A difference shows next to it but never stops you from ending the shift.
+4. Check the message at the bottom. It shows whether the drawer is balanced, short or over.
+5. Tap **End Shift**.
+
+After the shift ends, you are signed out and the POS returns to the PIN screen.
+
+<Note>
+  Denominations are set in the cloud under **Settings → Denomination**. See [Settings](/features/settings).
+</Note>
+
+### On the Master: end the shift or the day
+
+At a Master / Slave location, the Master chooses next to **End Shift**:
+
+- **End shift only**, or
+- **End shift and close business day**.
+
+If the day can't close yet, the POS says why. Depending on the Master's settings, you may see **The business day will close with this shift.** or **Your business day will close automatically once the slave shifts end.** instead.
+
+### What stops you from ending a shift
+
+These show in red at the bottom of the summary. Fix them first:
+
+- A reopened order is still open. Complete it or put it back as paid.
+- A split bill has guests who already paid, but the bill isn't finished.
+- **Cash sales were taken: count the cash drawer before ending the shift.** This only appears when your business sets a cash variance tolerance.
+
+### Pending orders
+
+If open orders, held orders, table bills, kitchen tickets or unpaid guest QR orders remain, the POS shows **Pending orders found** with a list. Choose:
+
+- **Continue Orders to Next Shift** keeps them for the next shift.
+- **Clear and End Shift** clears them and ends the shift.
+- **Cancel** takes you back to the summary.
+
+<Warning>
+  **Clear and End Shift** ends the shift as soon as you tap it. There is no second confirmation.
+</Warning>
+
+### Counted cash does not match
+
+Your business can set a **Cash variance tolerance** in the device setup (**Settings** tab, **Shift** group). See [Device Setup](/features/setup). When it is set:
+
+- You must count the drawer before ending a shift that took cash.
+- If the counted cash is further from the expected cash than the tolerance allows, the POS shows **Counted cash does not match**. It lists **Expected**, **Counted**, **Difference**, **Allowed difference** and **Over the limit by**.
+- Tap **Recount** and correct the counts. There is no way to end the shift until the count is within the tolerance.
+
+A tolerance of `0` means the count must match exactly. When the setting is empty, counting is optional and nothing is checked.
+
+### Blind count
+
+On a terminal with [Blind Shift](/features/terminals#blind-shift) switched on, you count without seeing the answer:
+
+- Sales, taxes, tickets and till movements are blurred on the summary. The labels stay readable.
+- The **System total** for other payment methods is hidden.
+- The bottom message reads **Counts will be verified upon shift close**.
+- If the count is outside the tolerance, **Counted cash does not match** shows no figures. Recount the drawer.
+
+## Close the business date
+
+On a terminal with **Workday Start: Manual**, close the day from the **Business Date** page after the last shift ends. You need the `POS:Shift:Close` permission.
+
+1. Sign in with your PIN. The **Business Date** page opens.
+2. Tap **Close Business Date**, then tap again to confirm.
+
+**Close Business Date** stays disabled while shifts are open. The page shows how many are still open.
+
+### Recover a stuck shift
+
+If another terminal crashed with its shift still open, you can end that shift from here:
+
+1. In the shift list, find the shift with **Open** status.
+2. Tap **Recover shift**, then tap again to confirm.
+
+The shift ends as **Auto Closed**, and that terminal can be used again. You need the `POS:Shift:Close` permission.
+
+<Note>
+  See [POS app permissions](/setup/permissions#pos-app-permissions) for the full list of shift permissions.
+</Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Logging in" icon="log-in" href="/pos-app/getting-started/logging-in">
+    Sign in to the POS with your PIN
+  </Card>
+  <Card title="Workday Reports" icon="chart-bar" href="/reports/workday">
+    Review business dates, shifts and cash counts in the cloud
+  </Card>
+  <Card title="Terminals" icon="monitor" href="/features/terminals">
+    Workday Start, Shift Mode and Blind Shift settings
+  </Card>
+  <Card title="Till pay in and pay out" icon="wallet" href="/pos-app/payments/till-pay-in-and-out">
+    Record cash taken in or out during a shift
+  </Card>
+</CardGroup>

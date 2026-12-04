@@ -1,0 +1,69 @@
+---
+title: "Timers"
+description: "Start, pause, stop, edit and void timers on time-billed products, and how the charge is worked out."
+---
+
+Some products are billed by time, such as a pool table or a karaoke room. When you add one, the cart line gets a **timer card** that shows the time, the rate and the charge so far. The rules come from the product's [Timer Profile](/features/timer-profiles) in the cloud.
+
+You need the **POS:Timer:Operate** permission to start, pause and stop timers.
+
+## Add a timed product
+
+1. Add the product to the order as usual.
+2. If the profile starts timers automatically, the timer starts now. Otherwise tap **Start** on the timer card.
+
+A timer line is always quantity 1. Add the product again for a second timer. Timer lines cannot be discounted, comped, gifted or repriced.
+
+If the POS refuses the product, the message says why. Common reasons: **Product Timers** is off at this outlet, the order type or your role is not allowed, or the business timezone is not confirmed yet.
+
+## Pause, resume and stop
+
+1. Tap **Pause** to stop the clock for a while. Paused time is not billed. **Pause** only shows if the profile allows it.
+2. Tap **Resume** to carry on.
+3. Tap **Stop** when the guest is done.
+
+While the timer runs, the card shows **If stopped now** with the charge so far. After **Stop** it shows **Final charge**. If the timer passes the profile's max time, the status shows **Over max time**. The timer keeps running.
+
+## How the charge is worked out
+
+The card shows each step:
+
+| Row | Meaning |
+|-----|---------|
+| **Active time** | The time the timer ran, without paused time. |
+| **Cancel window** | Shows **No charge** when the timer was stopped within the profile's cancel window. |
+| **Rounded up to** | Active time rounded up to the profile's rounding. |
+| **Billable (min)** | The rounded time, or the minimum charge if that is higher. |
+| **Blocks** | How many blocks are charged (per started block). |
+| **Billing days** | How many days are charged (day rentals). |
+
+- **Per started block:** every block that starts is charged at the product's price.
+- **Pro-rata:** the billable minutes are charged as a share of the block price.
+- **Day rentals:** days count from the billing day start time. The first day counts after two hours of active time. Each later day counts as soon as there is any active time. At least one day is charged.
+
+## Edit the time
+
+You need a manager's PIN and a reason. The original times are kept.
+
+1. Tap **Edit** on the timer card (it shows **Review time** when the time needs a manager's review).
+2. Choose what to change: **Start time**, or after **Stop**, **Billed minutes**, **Billing days** or **Amount**. When a time was flagged, you can also choose **Accept flagged time** or **Correct flagged time**.
+3. Enter the new value and a reason, then the manager's PIN.
+
+Changing the start time needs **POS:Timer:EditTime**. Changing **Billing days** or **Amount** needs **POS:Timer:Override**. A paid timer cannot be edited.
+
+## Void a timer
+
+Use this when the timer should not be billed at all.
+
+1. Stop the timer.
+2. Tap **Void timer**.
+3. Enter a reason and the manager's PIN. The manager needs **POS:Timer:Override**.
+
+A line with a started timer cannot be removed from the bill any other way.
+
+## Settle a bill with timers
+
+- Every timer on the bill must have been started. Otherwise you see "Timer never started on …". Start it, or remove the line.
+- If timers are still running, tap **Stop all timers & settle**.
+- A bill with timers needs a connection to the main till. If the main till cannot be reached, the bill cannot be paid on this till.
+- Moving a table bill that has a started timer needs **POS:Timer:Move**.

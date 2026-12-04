@@ -1,0 +1,72 @@
+---
+title: "Payments and returns"
+description: "Collect money from a customer and take goods back against an invoice"
+---
+
+This page shows you how to collect a payment, apply it to the customer's invoices, and take goods back from a customer.
+
+## Collect a payment
+
+You need the `TenantApp:Payment:Create` and `TenantApp:Payment:Submit` permissions.
+
+1. Tap **New**, then **Receive payment**. Or tap **Payments** in the menu, or **Receive payment** on a customer's statement.
+2. Tap the customer who is paying. You see their **Total outstanding**, open invoices and available credit.
+3. Enter the **Amount received**. Tap a quick amount to fill it in: **Overdue {amount}** or **Full {amount}**. **Clear** empties it.
+4. Choose the **Method**. For a cheque, enter the **Cheque bank** and **Cheque date**.
+5. Optionally, open **Date, reference and notes** to change the **Payment date**, or add a **Reference** (transaction or cheque number) and **Notes**.
+6. For a transfer or QR payment, tap **Add photo** under **Slip photo** to take a picture of the slip. The photo is sent with the payment.
+7. Check **Apply to invoices** (see below).
+8. Tap **Save**, or **Save & Share Receipt** to send the receipt straight away.
+
+The **Payment saved** screen shows what was applied to invoices, what was kept as credit, and the customer's new balance.
+
+<Note>
+  If you see **No payment method is set up for this outlet.**, ask the office to set up payment types for the van's location.
+</Note>
+
+### Apply the payment to invoices
+
+By default the payment is applied **Auto: oldest first**: it pays the oldest invoices first. The table shows each invoice's balance and what's left after the payment.
+
+To choose yourself, switch to **Custom amounts**, tick the invoices and type how much goes to each. The total applied can't be more than the amount received.
+
+Anything not applied is kept as **Unapplied (advance)**: credit on the customer's account. If the customer has no unpaid invoices, the whole payment stays as credit.
+
+### No signal
+
+With no signal, the payment is saved on the phone with a temporary number such as `OFF-PAY-0001`. It counts in the customer's balance straight away and is sent when you're back online. The slip photo is kept and sent too. See [The outbox](/pos-app/credit-sales/day-and-close-day#the-outbox).
+
+## Take goods back
+
+You need the `TenantApp:SalesInvoice:Create` permission and a signal. Returns always go against an invoice that has reached the office.
+
+1. Tap **Sales return** in the menu.
+2. Choose the customer who is returning goods.
+3. Choose the invoice to return from. You can search by invoice number.
+4. Under **What is coming back?**, enter the quantity for each line, up to what can still be returned. Tap **All** to return everything left on a line.
+5. Under **Why is it coming back?**, choose **Damaged**, **Expired**, **Wrong item** or **Other**. For **Other**, write what happened.
+6. Check **Credit to the account**: the amount the customer's balance goes down by.
+7. Tap **Save return**.
+
+The customer's balance and your van stock update. Discount and tax are worked out from the paid share of each line.
+
+<Tip>
+  Damaged goods go back to the warehouse when you end your shift. Mark them under **Back to warehouse** in the stock count. See [End your shift](/pos-app/credit-sales/day-and-close-day#end-your-shift).
+</Tip>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Customers, quotes and invoices" icon="file-text" href="/pos-app/credit-sales/quotes-and-invoices">
+    Make invoices and share documents
+  </Card>
+  <Card title="Your day and closing the day" icon="calendar-clock" href="/pos-app/credit-sales/day-and-close-day">
+    Cash count, stock count and the outbox
+  </Card>
+  <Card title="Sales Returns" icon="undo-2" href="/retail/sales-returns">
+    Returns in the back office
+  </Card>
+  <Card title="Credit Sales in the back office" icon="truck" href="/inventory/credit-sales">
+    Loads, returns and day close
+  </Card>
+</CardGroup>

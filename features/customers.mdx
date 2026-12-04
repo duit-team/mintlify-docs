@@ -1,0 +1,128 @@
+---
+title: "Customers"
+description: "Keep a record of your customers and the cards or wristbands they carry, find one by scanning their code, and see their plans and loyalty points."
+---
+
+**Customers** are the people your business knows by name, and the cards or wristbands they carry. Each customer has a **Card type** and a **Code**, the barcode or QR number on their card. Members who join your loyalty programme, students who buy a plan, and walk-in day-pass wristbands are all customers. Customers belong to the whole business, not to one location, so a customer can visit any of your outlets.
+
+Open it from **Customers** › **People** › **Customers**. You need the `TenantApp:Customer:List` permission (**Customers — List**), and your plan needs the `crm` feature.
+
+## Customer Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Card type** | Yes | The kind of customer or card, e.g. Student or Member. Only active card types can be chosen. See [Card types](/features/card-types) |
+| **Code** | No | The barcode or QR number on the card or wristband, up to 64 characters. Letters, digits, `.`, `-` and `_` only. It is saved in capitals. Leave it empty to generate the next number from the card type's prefix, e.g. `STU-0001` |
+| **Name** | Depends | Up to 160 characters. Required unless the card type is a **Temporary card** |
+| **Phone** | No | Up to 32 characters. Spaces and dashes are removed when it is saved, so `012-345 6789` is stored as `0123456789` |
+| **Email** | No | Must be a valid email address |
+| **Date of birth** | No | A date |
+| **Gender** | No | **Male**, **Female** or **Other** |
+| **Guardian name** / **Guardian phone** / **Guardian email** | No | A parent or guardian, for example for a student. Plan messages go to the guardian's phone first. See [Service plans](/features/service-plans#automatic-messages) |
+| **Notes** | No | Up to 2,000 characters |
+| **Marketing opt-in** | No | The customer agreed to receive offers and reminders. Off by default |
+| **Active** | No | On by default. An inactive customer or card is blocked, for example a lost wristband |
+
+<Note>
+  Every code is unique across all customers, including deleted ones. If the card type has a **Code prefix**, a code you type must start with it, e.g. `STU`.
+</Note>
+
+## Create a customer
+
+<Steps>
+  <Step title="Go to Customers">
+    Click **Customers** in the sidebar, under **Customers** › **People**.
+  </Step>
+  <Step title="Click New customer">
+    Choose the **Card type**. Scan or type the card's **Code**, or leave it empty to generate one.
+  </Step>
+  <Step title="Fill in the details">
+    Enter the **Name** and any contact, guardian and consent details.
+  </Step>
+  <Step title="Save">
+    Click **Create**. The message shows the customer's code, e.g. **Customer created (STU-0001)**.
+  </Step>
+</Steps>
+
+You need the **Customers — Create** permission to add customers.
+
+## Edit a customer
+
+Click the **Edit** (pencil) icon next to a customer, change the fields and click **Save changes**. You need the **Customers — Update** permission.
+
+<Frame>
+  <img src="/images/customer_edit.png" alt="The customer form for a demo student, with the card type, code, name, phone and guardian fields." />
+</Frame>
+
+- You can keep a customer on their current card type even if it is now inactive. To move them to another card type, choose an active one.
+- When you change the code, the new code must be free and must start with the card type's prefix.
+
+The customer page also shows:
+
+- **Plans**: the lessons, memberships and passes the customer owns, when your plan includes `service_plans`. See [Service plans](/features/service-plans#a-customers-plans).
+- **Loyalty**: their points balance and vouchers, when your plan includes `loyalty`. See [Loyalty](/features/loyalty#a-members-points-and-vouchers).
+
+## Find a customer
+
+The **Customers** list shows each customer's **Code**, **Name**, **Type**, **Phone**, **Guardian** and **Status**. A customer with no name shows **Card only**.
+
+<Frame>
+  <img src="/images/customers.png" alt="The Customers list with search, type and status filters, and demo customers showing their code, name, type, phone, guardian and status." />
+</Frame>
+
+- **Search** by name, phone or code.
+- Filter by **Type** (card type) or status.
+- **Include cards** also lists card types that are hidden from customer lists, such as day-pass wristbands. See [Hide from customer lists](/features/card-types#card-type-fields).
+- Switch on **Deleted** to see deleted customers and restore them.
+- Click **Export CSV** to download the list. You need the **Customers — Export** permission.
+
+## Delete a customer
+
+Click the delete icon next to a customer and confirm. The customer moves to **Deleted** and can be restored later. Their code stays taken, so you cannot give it to a new customer. You need the **Customers — Delete** permission.
+
+<Tip>
+  To stop a lost card from being used, switch off **Active** instead of deleting the customer. Their history and plans stay with them.
+</Tip>
+
+## How customers join
+
+You don't have to add every customer yourself:
+
+- **Loyalty members** join by sending a sign-up code on WhatsApp, or by creating an account on your online ordering page. They get the **Member** card type and a code such as `MEM-000142`. See [Loyalty](/features/loyalty#how-members-join).
+- **Day-pass wristbands** can be registered when a pass is sold. See [Service plans](/features/service-plans).
+
+## How it works on the POS
+
+The POS's **Customer** step records a guest's name, and phone number if you ask for it, on the order. It doesn't look up or link a customer from this list. See [Customers and e-invoices](/pos-app/orders/customers-and-e-invoice).
+
+To check a customer's card at the door, scan it on the [Entry Desk](/features/service-plans#entry-desk). A scanned code finds the customer even when their card type is hidden from customer lists.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Can I import customers from a spreadsheet?">
+    No. The **Customers** page has **Export CSV** but no import.
+  </Accordion>
+  <Accordion title="Why is the Name field optional for some customers?">
+    The card type is a **Temporary card**, such as a reusable day-pass wristband. Those cards need no name or phone. They are found by their scanned code.
+  </Accordion>
+  <Accordion title="I left Code empty. Which number does the customer get?">
+    The next free number for the card type's prefix, padded to four digits, e.g. `STU-0042`. A card type with no prefix uses its own code as the prefix.
+  </Accordion>
+  <Accordion title="Why can't I find a wristband in the list?">
+    Its card type has **Hide from customer lists** on. Click **Include cards** to show it, or scan its code on the Entry Desk.
+  </Accordion>
+  <Accordion title="Why does saving fail with 'is the code already used?'">
+    Another customer, or a deleted one, already has that code. Use a different code, or leave it empty to generate one.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Card Types" icon="credit-card" href="/features/card-types">The kinds of customer and their code prefixes</Card>
+  <Card title="Loyalty" icon="gift" href="/features/loyalty">Points, vouchers and sign-up codes for members</Card>
+  <Card title="Service Plans" icon="ticket" href="/features/service-plans">Lessons, memberships and day passes</Card>
+  <Card title="Customers and E-Invoices on the POS" icon="user" href="/pos-app/orders/customers-and-e-invoice">Add a guest's name to an order</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can view and change customers</Card>
+</CardGroup>

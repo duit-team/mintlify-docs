@@ -15,8 +15,14 @@ description: "Configure tenant-wide preferences for your account."
 |-----|-----------------|
 | **General** | Timezone, date/time format, currency, language, and business defaults |
 | **Denomination** | Cash drawer denominations for staff count-up during cash reconciliation |
+| **Product SKU** | The prefix and next number for SKUs generated automatically |
 | **Plan** | Your current subscription plan, billing status, seat usage, and upgrade options |
-| **Security** | Password management for your account |
+| **Security** | Your password, two-factor authentication, passkeys and the workspace passkey policy |
+| **My AI apps** | AI apps you connected, and changes they made for you |
+| **Theme** | Platform accent colour, style, default mode and animations (root administrators only) |
+| **Billing Configuration** | Stripe accounts used for subscription billing (root administrators only) |
+
+Root administrators see only **Security**, **Theme** and **Billing Configuration**. Workspace users see every tab except **Theme** and **Billing Configuration**.
 
 ---
 
@@ -102,6 +108,21 @@ Set up these 5 denominations on this tab, and staff can simply enter the count f
 
 ---
 
+## Product SKU Tab
+
+Set how DuitPOS numbers products that are saved without a **SKU / Code**. Each such product gets the next number, then the number moves up by one. This includes rows in a product import whose **Code** column is blank. Existing products are not changed.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Prefix** | No | Put in front of every generated SKU, for example `SKU-`. Letters, digits, `-` and `_` only, up to 10 characters. Leave empty for digits only |
+| **Next SKU number** | Yes | A whole number of 1 or more |
+
+The tab shows what the **Next product will get**. If numbers are already used by existing products, including imported or deleted ones, they are skipped. Click **Save changes**.
+
+For SKUs built from attributes, see [SKU Builder](/features/sku-builder).
+
+---
+
 ## Plan Tab
 
 Your plan determines which features are available on your account and how many users or locations you can have.
@@ -151,6 +172,10 @@ If your usage reaches the plan limit, new users or locations will be rejected un
 
 Manage your account password and authentication settings.
 
+<Frame>
+  <img src="/images/settings-security.png" alt="The Security tab in Settings with password and sign-in options." />
+</Frame>
+
 ### Change Password
 Update the password for your currently logged-in user account.
 
@@ -171,11 +196,111 @@ Your password will be updated immediately. You'll stay logged in; no need to re-
 ### Important Notes
 - This changes **only your password**, not global or team-wide passwords.
 - If you forget your password, use the login page's "Forgot Password" link to reset it via email.
-- For other team members' passwords, they can reset their own passwords independently, or a Root Admin can reset them (see [User Management & Permissions](/features/permissions)).
+- For other team members' passwords, they can reset their own passwords independently, or a Root Admin can reset them (see [User Management & Permissions](/setup/permissions)).
 
 <Warning>
   Never share your password with others, even support staff. DuitPOS support will never ask for your password.
 </Warning>
+
+### Two-factor authentication
+
+Two-factor authentication is optional. When it is on, signing in needs a 6-digit code from an authenticator app (Google Authenticator, Authy, 1Password…) as well as your password. It is available to workspace users whose role has `TenantApp:User:Handle2FA`.
+
+<Steps>
+  <Step title="Start">
+    Under **Two-factor authentication**, click **Set up**.
+  </Step>
+  <Step title="Add it to your app">
+    Scan the QR code with your authenticator app. If you can't scan, enter the key shown under **Can't scan? Enter this key instead:**.
+  </Step>
+  <Step title="Confirm">
+    Enter the 6-digit code from the app under **Code from the app** and click **Turn on**.
+  </Step>
+</Steps>
+
+Two-factor stays off until this code is accepted, so you cannot lock yourself out by leaving halfway. To turn it off, click **Turn off** and enter a current code from your app.
+
+If you lose your phone, ask a workspace admin to reset two-factor for you.
+
+### Passkeys
+
+A passkey lets you sign in with your fingerprint, face, screen lock or a security key instead of a password. A passkey never leaves your device and cannot be phished. Your password keeps working.
+
+<Steps>
+  <Step title="Add a passkey">
+    Under **Passkeys**, click **Add a passkey**.
+  </Step>
+  <Step title="Confirm with your password">
+    Enter your **Current password** and click **Continue**.
+  </Step>
+  <Step title="Use your device">
+    Follow your device's prompt. The passkey appears in the list.
+  </Step>
+</Steps>
+
+The list shows each passkey and when it was last used. **Synced** marks a passkey your device backs up. To remove one, click its remove button and confirm. Also delete it from your device's password manager.
+
+Passkeys are set up per workspace user. Platform admins sign in with a password. If your browser does not support passkeys, try a recent Chrome, Edge, Safari or Firefox.
+
+### Passkeys for this workspace
+
+People with `TenantApp:Settings:Update` see **Passkeys for this workspace**, with **Turn on** or **Turn off**:
+
+- **On:** each person can add a passkey and sign in with it. Nobody is forced to.
+- **Off:** passkeys cannot be used to sign in and the buttons are hidden. Passkeys people already added are kept.
+
+Passwords keep working either way.
+
+---
+
+## My AI apps Tab
+
+Lists the AI apps you connected to this workspace, which outlets each can see, and **Changes made for me** when AI actions are part of your plan. Click disconnect on an app and confirm **Disconnect**; it stops reading DuitPOS within a minute. See [AI Connections](/features/ai-connections).
+
+<Frame>
+  <img src="/images/settings-ai-apps.png" alt="The My AI apps tab in Settings listing connected AI apps." />
+</Frame>
+
+---
+
+## Theme Tab
+
+<Frame>
+  <img src="/images/settings-theme.png" alt="The Theme tab in Settings where a root administrator sets platform colours." />
+</Frame>
+
+<Warning>
+  The **Theme** tab is for **root administrators** only. The theme applies to everyone on the platform.
+</Warning>
+
+| Setting | What it changes |
+|---------|-----------------|
+| **Accent colour** | Buttons, highlights and card shadows on the login page, the dashboard and every tenant workspace |
+| **Look** | How cards, tabs and the dashboard headline are drawn, across every page |
+| **Default mode** | Light or dark, until each person picks their own |
+| **Motion** | Counting numbers, entrance effects, the live pulse and the drawn sparkline. People whose device asks for reduced motion never see them |
+
+Choosing an option saves it for everyone.
+
+---
+
+## Billing Configuration Tab
+
+<Warning>
+  The **Billing Configuration** tab is for **root administrators** only.
+</Warning>
+
+Lists the Stripe accounts used to bill tenants for their subscription: **Label**, **Status**, whether the keys are set, and **Plans configured**. Use **Edit** or **Delete** on a row.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Label** | Yes | A name, for example `default` |
+| **Stripe secret key** | Yes | From the Stripe Dashboard |
+| **Webhook signing secret** | Yes | From the Stripe Dashboard |
+| **Starter — Price ID**, **Growth — Price ID**, **Pro — Price ID**, **Enterprise — Price ID** | No | The Stripe price for each plan tier |
+| **Description** | No | For example `Primary Stripe account` |
+| **Active** | No | Inactive configs are never used for new checkouts |
+| **Default** | No | Used for every tenant without a pinned account |
 
 ---
 
@@ -217,7 +342,7 @@ Changes are saved automatically as you update each field. All settings take effe
 
 <CardGroup cols={2}>
   <Card title="Setup" icon="gear" href="/features/setup">Configure device-level printer, payment processor, and order mode settings</Card>
-  <Card title="User Permissions & Access" icon="shield" href="/features/permissions">Manage team member roles, permissions, and account access</Card>
+  <Card title="User Permissions & Access" icon="shield" href="/setup/permissions">Manage team member roles, permissions, and account access</Card>
   <Card title="Locations" icon="map-pin" href="/features/locations">Set up and manage store locations</Card>
   <Card title="E-Invoicing" icon="file-text" href="/features/e-invoicing">Set up LHDN MyInvois integration</Card>
 </CardGroup>

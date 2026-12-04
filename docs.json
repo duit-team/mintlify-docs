@@ -52,7 +52,8 @@
               "getting-started/create-account",
               "getting-started/first-login",
               "getting-started/setup-checklist",
-              "getting-started/dashboard-overview"
+              "getting-started/dashboard-overview",
+              "setup/downloads"
             ]
           },
           {
@@ -60,7 +61,8 @@
             "icon": "shield-check",
             "pages": [
               "setup/users-and-roles",
-              "setup/permissions"
+              "setup/permissions",
+              "setup/audit-log"
             ]
           },
           {
@@ -80,7 +82,10 @@
               "features/brands",
               "features/locations",
               "features/order-modes",
+              "features/terminals",
+              "setup/remote-diagnostics",
               "features/printers",
+              "features/kds-flows",
               "features/print-templates",
               "features/setup",
               "features/settings"
@@ -95,7 +100,13 @@
               "features/products",
               "features/label-templates",
               "features/modifiers",
-              "features/bulk-pricing"
+              "features/bulk-pricing",
+              "features/price-tag-groups",
+              "features/sold-out",
+              "features/item-tags",
+              "features/timer-profiles",
+              "features/bcrs-deposits",
+              "features/sku-builder"
             ]
           },
           {
@@ -126,7 +137,8 @@
               "retail/product-kits",
               "retail/build-kits",
               "inventory/par-levels",
-              "inventory/usage-and-exceptions"
+              "inventory/usage-and-exceptions",
+              "inventory/credit-sales"
             ]
           },
           {
@@ -164,9 +176,13 @@
             "group": "Retail — Sales & Payments",
             "icon": "file-output",
             "pages": [
+              "retail/sales-quotations",
+              "retail/sales-orders",
               "retail/sales-invoices",
+              "retail/sales-returns",
               "retail/payments",
-              "retail/customer-statements"
+              "retail/customer-statements",
+              "retail/invoice-templates"
             ]
           },
           {
@@ -175,6 +191,8 @@
             "pages": [
               "features/payment-types",
               "features/tax",
+              "features/promotions",
+              "features/till-accounts",
               "features/transaction-types",
               "features/reasons"
             ]
@@ -187,13 +205,29 @@
             ]
           },
           {
+            "group": "Customers & Loyalty",
+            "icon": "heart-handshake",
+            "pages": [
+              "features/customers",
+              "features/card-types",
+              "features/loyalty",
+              "features/service-plans",
+              "features/wallet-cards"
+            ]
+          },
+          {
             "group": "Reports",
             "icon": "chart-bar",
             "pages": [
               "reports/overview",
+              "reports/sales-summary",
+              "reports/sales-analysis",
               "reports/sales-reports",
               "reports/tickets-and-voids",
               "reports/workday",
+              "reports/financial-reports",
+              "reports/inventory-reports",
+              "reports/non-revenue",
               "reports/import-history"
             ]
           },
@@ -208,11 +242,23 @@
             ]
           },
           {
+            "group": "Messaging & Integrations",
+            "icon": "plug",
+            "pages": [
+              "features/messaging",
+              "features/alerts",
+              "online-ordering/delivery-integration",
+              "features/data-feeds",
+              "features/ai-connections"
+            ]
+          },
+          {
             "group": "E-Invoicing",
             "icon": "file-text",
             "pages": [
               "features/e-invoicing",
-              "features/submit-invoice"
+              "features/submit-invoice",
+              "features/vietnam-e-invoice"
             ]
           },
           {
@@ -221,6 +267,9 @@
             "pages": [
               "features/tenants",
               "features/tenant-operations",
+              "features/tenant-audit",
+              "features/franchise-fee",
+              "features/country-format-settings",
               "features/db-servers",
               "features/root-users",
               "features/lhdn-admin"
@@ -246,6 +295,7 @@
             "pages": [
               "pos-app/index",
               "pos-app/getting-started/logging-in",
+              "pos-app/getting-started/business-date-and-shifts",
               "pos-app/getting-started/app-layout",
               "pos-app/getting-started/order-modes",
               "pos-app/getting-started/barcode-scanning"
@@ -268,7 +318,11 @@
               "pos-app/orders/taking-an-order",
               "pos-app/orders/variants-and-modifiers",
               "pos-app/orders/force-price-and-quantity",
-              "pos-app/orders/void-comp-and-gift"
+              "pos-app/orders/void-comp-and-gift",
+              "pos-app/orders/held-and-open-orders",
+              "pos-app/orders/sold-out-and-labels",
+              "pos-app/orders/customers-and-e-invoice",
+              "pos-app/orders/timers"
             ]
           },
           {
@@ -278,7 +332,9 @@
               "pos-app/settings/settings-overview",
               "pos-app/settings/printers",
               "pos-app/settings/card-terminal",
-              "pos-app/settings/customer-display"
+              "pos-app/settings/customer-display",
+              "pos-app/settings/gkash-softpos",
+              "pos-app/settings/offline-sync-and-reconciliation"
             ]
           },
           {
@@ -287,14 +343,17 @@
             "pages": [
               "pos-app/payments/settling-a-bill",
               "pos-app/payments/order-history",
-              "pos-app/payments/refunds-and-payment-changes"
+              "pos-app/payments/refunds-and-payment-changes",
+              "pos-app/payments/till-pay-in-and-out",
+              "pos-app/payments/pos-reports"
             ]
           },
           {
             "group": "Kitchen Display",
             "icon": "chef-hat",
             "pages": [
-              "pos-app/kitchen-display/using-the-kds"
+              "pos-app/kitchen-display/using-the-kds",
+              "pos-app/kitchen-display/kds-settings"
             ]
           },
           {
@@ -302,7 +361,20 @@
             "icon": "tablet-smartphone",
             "pages": [
               "pos-app/multi-device/master-and-slave-setup",
-              "pos-app/multi-device/kiosk-and-kds-devices"
+              "pos-app/multi-device/kiosk-and-kds-devices",
+              "pos-app/multi-device/queue-display",
+              "pos-app/multi-device/price-checker",
+              "pos-app/multi-device/time-clock-station"
+            ]
+          },
+          {
+            "group": "Credit Sales App",
+            "icon": "truck",
+            "pages": [
+              "pos-app/credit-sales/getting-started",
+              "pos-app/credit-sales/quotes-and-invoices",
+              "pos-app/credit-sales/payments-and-returns",
+              "pos-app/credit-sales/day-and-close-day"
             ]
           },
           {

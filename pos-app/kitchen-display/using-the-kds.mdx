@@ -33,3 +33,24 @@ If a cashier voids, comps, or gifts an item after it's already on the kitchen sc
 ## Multiple rounds
 
 If more items are added to a table after the first send, they appear as a **new round** on the same ticket rather than a separate one — making it easy to see what was ordered first versus what came later.
+
+## Recall a ticket
+
+If a ticket was finished too early, a cashier can send it back to the kitchen from the POS.
+
+1. On the POS, open **Orders** and find the completed order.
+2. Tap **Recall**. The POS shows "Ticket recalled to kitchen".
+3. The ticket appears on the KDS again as a pending ticket.
+
+Recall needs the **POS:Order:Recall** permission and a connection to the kitchen display. Without one, the POS shows "Recall failed — not connected". You can also recall a voided order.
+
+When your outlet uses a [kitchen flow](/features/kds-flows), the flow screen has a **Recall last** button.
+
+## Expediter view
+
+An expediter checks each order at the pass before it goes out.
+
+- A kitchen screen marked **Expeditor** on [Printers](/features/printers) shows the complete order from every station.
+- In a [kitchen flow](/features/kds-flows), a screen with the **Expediter** view is the pass view and sees every station.
+
+See [KDS Settings](/pos-app/kitchen-display/kds-settings) to pick the stations and view for a screen.

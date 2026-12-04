@@ -1,0 +1,157 @@
+---
+title: "Vietnam E-Invoice"
+description: "Connect your ThaisonSoft Einvoice account, create invoices for Vietnam and submit them to the tax authority."
+---
+
+**Vietnam E-Invoice** lets a business in Vietnam issue e-invoices through **ThaisonSoft Einvoice**, which signs them and sends them to the tax authority. You connect your ThaisonSoft account once, create an invoice as a draft, and submit it from the **E-Invoices** list. DuitPOS then checks the tax authority's answer for you.
+
+<Note>
+  This page is for Vietnam only. Businesses in Malaysia use LHDN MyInvois. See [E-Invoices](/features/e-invoicing).
+</Note>
+
+## Before you start
+
+| Requirement | Detail |
+|-------------|--------|
+| **Country** | The Vietnam menu items (**E-Invoices** and **Create Invoice** under **Reports**) show only when your business country is Vietnam |
+| **Plan feature** | **Vietnam E-Invoice (ThaisonSoft)** (`einvoice_vn`) |
+| **Provider** | ThaisonSoft Einvoice is the only Vietnam provider |
+| **See the E-Invoices list** | `TenantApp:EInvoice:List` |
+| **Create an invoice** | `TenantApp:EInvoice:Create` |
+| **Submit an invoice** | `TenantApp:EInvoice:Submit` |
+| **Change settings and credentials, test the connection** | `TenantApp:EInvoice:Config` |
+| **At least one location** | The connection test runs through a location |
+
+## Vietnam settings
+
+The **Vietnam E-Invoice (ThaisonSoft)** card is at the top of the **E-Invoices** page. It shows when your business currency is VND, or once a Vietnam configuration exists.
+
+### Vietnam Settings Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Tax code (MST)** | Yes | Your business tax code, for example `0101300842-999` |
+| **Username** | Yes | Your ThaisonSoft username |
+| **Password** | Yes | Your ThaisonSoft password. After saving, leave it blank to keep it |
+| **Environment** | — | **Sandbox** for testing, **Production** for real invoices |
+| **Enabled (active e-invoice provider for this tenant)** | — | Turns the Vietnam provider on |
+
+### Connect ThaisonSoft
+
+<Steps>
+  <Step title="Save the settings">
+    Choose the **Environment**, tick **Enabled** and click **Save Settings**.
+  </Step>
+  <Step title="Save the credentials">
+    Enter the **Tax code (MST)**, **Username** and **Password** and click **Save Credentials**. All three are required.
+  </Step>
+  <Step title="Test the connection">
+    Click **Test Connection**. **Connection Status** shows the result.
+  </Step>
+</Steps>
+
+| Connection status | Meaning |
+|-------------------|---------|
+| **Not Checked** | You have not tested yet |
+| **Active** | ThaisonSoft accepted the login |
+| **Pending** | Waiting for a result |
+| **Not Configured** | Settings or credentials are missing |
+| **Invalid Credentials** | ThaisonSoft refused the login |
+| **Error** | The check failed |
+
+## Create an invoice
+
+Open **Reports → Create Invoice**. The page is titled **Create Vietnam E-Invoice**.
+
+### Invoice Fields
+
+**Invoice Details**
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Location** | Yes | The location issuing the invoice |
+| **Invoice Number** | Yes | Your number, for example `INV-2026-001` |
+| **Invoice Date** | Yes | The invoice date |
+
+**Buyer Information**: tick **Include buyer information (optional for Vietnam e-invoices)** to add a buyer.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Buyer Name** | Yes, when included | Company or individual name |
+| **ID Type** | — | **Tax Code (MST) — Company buyer** or **Citizen ID (CCCD) — Individual buyer** |
+| **Tax Code (MST)** / **Citizen ID (CCCD)** | Yes, when included | The buyer's number |
+| **Phone**, **Email**, **Address** | No | Optional contact details |
+
+**Invoice Items**: add at least one item with **Add Item**.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Description** | Yes | What you sold |
+| **Quantity** | — | Quantity |
+| **Unit Price (VND)** | — | Price per unit |
+| **Discount (VND)** | — | Discount on the line |
+| **VAT Rate** | — | **0% — Zero-rated**, **5%**, **8%**, **10% — Standard**, **Non-taxable** or **Non-declarable** |
+
+The **Summary** shows **Subtotal**, **Discount**, **Tax** and **Total** in VND.
+
+Click **Create Draft**. You see **Draft created — submit it to ThaisonSoft from the E-Invoices list**, and the **E-Invoices** list opens.
+
+## Submit an invoice
+
+<Steps>
+  <Step title="Open the draft">
+    On **E-Invoices**, find the invoice by its number and open it.
+  </Step>
+  <Step title="Submit">
+    Click the submit button. The invoice goes to ThaisonSoft, which signs it and sends it to the tax authority.
+  </Step>
+  <Step title="Wait for the result">
+    DuitPOS checks the tax authority's answer in the background and updates the status.
+  </Step>
+</Steps>
+
+## Invoice statuses
+
+| Status | Meaning |
+|--------|---------|
+| **Draft** | Created, not submitted yet |
+| **Submitted** | Sent to ThaisonSoft, waiting for the tax authority |
+| **Valid** | Approved and given a tax authority code |
+| **Invalid** | Refused. Check the error, fix the details and create a new invoice |
+
+## How Vietnam differs from Malaysia
+
+| | Vietnam (ThaisonSoft) | Malaysia (LHDN) |
+|---|---|---|
+| Customer claims the invoice from a receipt QR | No | Yes |
+| Consolidation of unclaimed sales | No | Yes |
+| Cancel after submission | Not supported by ThaisonSoft | Within LHDN's window |
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="I don't see Create Invoice in the menu. Why?">
+    The Vietnam pages show only when your business country is Vietnam. Check also that your role has `TenantApp:EInvoice:Create`.
+  </Accordion>
+  <Accordion title="Do I have to enter buyer details?">
+    No. Buyer information is optional for Vietnam e-invoices.
+  </Accordion>
+  <Accordion title="Can I cancel a Vietnam invoice?">
+    No. ThaisonSoft does not support cancellation.
+  </Accordion>
+  <Accordion title="Test Connection says to add a location first. Why?">
+    The connection check runs through a location. Add a location, then test again.
+  </Accordion>
+  <Accordion title="How do I try it without sending real invoices?">
+    Set **Environment** to **Sandbox** with your ThaisonSoft sandbox login.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="E-Invoices" icon="file-text" href="/features/e-invoicing">The E-Invoices list and Malaysia's LHDN flow</Card>
+  <Card title="Locations" icon="map-pin" href="/features/locations">Add the location that issues invoices</Card>
+  <Card title="Tax" icon="percent" href="/features/tax">Your tax rates</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can create and submit e-invoices</Card>
+</CardGroup>

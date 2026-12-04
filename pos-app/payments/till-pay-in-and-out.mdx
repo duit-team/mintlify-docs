@@ -1,0 +1,74 @@
+---
+title: "Till pay in and pay out"
+description: "Open the cash drawer and record cash put in or taken out of the till"
+---
+
+Record every cash movement that isn't a sale, like a float top-up or a petty cash purchase, so the drawer count still adds up at the end of the shift.
+
+## Who can use it
+
+**Open Drawer** and **Till Account** sit under **Functions**. They only show when:
+
+- you have the `POS:Payment:Process` permission, and
+- the terminal has **Allow to collect payment** switched on. See [Terminals](/features/terminals#allow-to-collect-payment).
+
+A business date and a shift must be open. Otherwise the POS shows **No active Business Day** or **No active Shift**.
+
+## Open the cash drawer
+
+Tap **Functions**, then **Open Drawer**.
+
+<Note>
+  The cash drawer opens through the receipt printer. If none is set up, the POS asks you to add one in **Settings → Printers**. See [Printers](/pos-app/settings/printers).
+</Note>
+
+## Record cash in or cash out
+
+1. Tap **Functions**, then **Till Account**.
+2. Choose the **Account**. The account decides whether the money goes in (**Cash In**) or comes out (**Cash Out**).
+3. Enter the **Amount**.
+4. Enter **Remarks** if you want to note why.
+5. Tap **Save**.
+
+The transaction appears under **Today's Transactions**. The panel totals **Cash In**, **Cash Out** and **Net Movement** for the business date.
+
+<Tip>
+  Till transactions save on the device first, so they work offline. They show **Pending Sync** until they reach the cloud. If a sync fails, tap **Retry Sync**.
+</Tip>
+
+## Print a slip or the day summary
+
+- Tap **Print** on a transaction to print its slip.
+- Tap **Print Day Summary** to print all till movements for the business date.
+
+You can also tap **Open Drawer** from the till panel.
+
+## Edit or delete a transaction
+
+You can only change transactions from the current shift. Older ones show **Only transactions of the current shift can be changed**.
+
+- **Edit**: change the **Amount** and **Remarks**, then tap **Save**. The account and everything else stay as recorded. You need the **Till Accounts — Update** permission.
+- **Delete**: confirm **Delete Till Transaction?**. The amount is removed from the till totals. You need the **Till Accounts — Delete** permission.
+
+Remarks can be up to 500 characters.
+
+## How it shows at the end of the shift
+
+Till movements appear on the **Shift Summary** when you end your shift, and they are part of the cash the drawer should hold. On a [blind shift](/features/terminals#blind-shift), they are blurred. See [Business date and shifts](/pos-app/getting-started/business-date-and-shifts#end-your-shift).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Till Accounts" icon="wallet" href="/features/till-accounts">
+    Set up the accounts cashiers can choose
+  </Card>
+  <Card title="Business date and shifts" icon="calendar-clock" href="/pos-app/getting-started/business-date-and-shifts">
+    Count the drawer and end your shift
+  </Card>
+  <Card title="POS reports" icon="chart-bar" href="/pos-app/payments/pos-reports">
+    See till movements per shift or business day
+  </Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions#pos-app-permissions">
+    Who can open the drawer and use the till
+  </Card>
+</CardGroup>

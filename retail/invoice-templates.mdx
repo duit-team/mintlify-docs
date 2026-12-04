@@ -1,0 +1,102 @@
+---
+title: "Invoice Templates"
+description: "Design the printed layout of sales and purchase invoices, customer statements and payment receipts: logo, tables, totals and the LHDN e-Invoice QR."
+---
+
+**Invoice templates** control how your sales invoices, purchase invoices, customer statements and payment receipts look when you print or download them as PDF. You place fields on an A4, A5 or Letter page, bind them to data such as the customer name or grand total, and add the item table, totals and the e-Invoice QR code.
+
+## Templates and invoice templates: one screen
+
+Invoice templates live on **Menu → Templates**, on the **Invoice** tab. The same screen has a **Label** tab for barcode and price labels (see [Label Templates](/features/label-templates)). Links to `invoice-templates` open the **Invoice** tab.
+
+<Frame>
+  <img src="/images/invoice-templates.png" alt="Templates screen on the Invoice tab showing an invoice template card with its preview, code, type and page size" />
+</Frame>
+
+| Tab | Shows when you have |
+|-----|---------------------|
+| **Invoice** | **TenantApp:InvoiceTemplate:List** and the **retail** plan feature |
+| **Label** | **TenantApp:LabelTemplate:List** |
+
+## Invoice Template Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Name** | Yes | For example "Standard Sales Invoice". |
+| **Code** | Yes | A unique code, for example `SALES_INVOICE_DEFAULT`. A code used by a deleted template cannot be reused. |
+| **Applies to** | Yes | **Sales Invoice**, **Purchase Invoice**, **Both**, **Customer statement** or **Payment receipt**. |
+| **Page size** | Yes | **A4**, **A5** or **Letter**. |
+| **Default for this type** | No | The template picked first when you print this type of document. |
+| **Status** | No | **Active** or **Inactive**. Inactive templates are not offered when printing. |
+| **Margins** | No | Top, right, bottom and left margin in mm. Default: 15. |
+| **Accent color**, **Text color**, **Muted color** | No | The theme. Fields that don't set their own colour follow it. |
+| **Font** | No | **Helvetica**, **Times-Roman** or **Courier**. |
+
+## Create a template
+
+<Steps>
+  <Step title="Open the Invoice tab">Go to **Menu → Templates** and open the **Invoice** tab.</Step>
+  <Step title="Start a template">Click **New Invoice Template** for an invoice or payment receipt, or **New Statement Template** for a customer statement.</Step>
+  <Step title="Pick a starting layout">Under **Start from a layout**, choose **Minimal — Sales Invoice**, **Minimal — Purchase Invoice**, **Statement – Minimal**, **Payment receipt – Minimal** or **Blank**.</Step>
+  <Step title="Fill in the details">Enter the **Name** and **Code**, and choose **Applies to** and **Page size**.</Step>
+  <Step title="Design the page">Drag fields onto the page, bind them to data and style them (see below).</Step>
+  <Step title="Save">Click **Create**. Later changes are saved with **Save**.</Step>
+</Steps>
+
+## What you can place on the page
+
+| Element | Use |
+|---------|-----|
+| **Static Text** | Fixed text such as "TAX INVOICE" or your bank details. |
+| **Company Logo** | The logo of the invoice's location. |
+| **Image** | Any other image. |
+| **Items Table** | The invoice lines, with the columns you choose. |
+| **Statement Table** | The lines of a customer statement. |
+| **e-Invoice QR** | The LHDN e-Invoice QR code of a validated invoice. |
+| **Page Number** | The page number on multi-page documents. |
+| **Rectangle**, **Line** | Boxes and dividers. |
+
+Text fields can be bound to data. The data groups are:
+
+| Group | Examples |
+|-------|----------|
+| **Company** | Company Name, Company Address, TIN, Registration No (BRN), MSIC Code, SST Reg No |
+| **Customer / Supplier** | Party Name, Billing Address, Tax ID, Registration No, LHDN ID Type |
+| **Document** | Invoice No, Posting Date, Due Date, Status, Currency, External Ref No |
+| **Totals** | Net Total, Tax Total, Other Charges, Grand Total |
+| **e-Invoice (LHDN)** | e-Invoice Status, MyInvois UUID, MyInvois Long ID, Submitted At |
+| **Customer**, **Statement**, **Ageing** | For statements: customer details, period, opening and closing balance, and ageing buckets (Current, 1–30, 31–60, 61–90, 90+ days) |
+| **Payment** | For payment receipts: Receipt No, Date and the amounts |
+
+Preview the page with sample data, or choose a real document under **Preview with:**.
+
+## Manage templates
+
+Each template card shows its name, code, what it applies to and its page size, with **Default** and **Inactive** badges. The **⋯** menu has **Edit**, **Duplicate** and **Delete**. Deleting a template does not change invoices printed with it before.
+
+## How templates are used when printing
+
+When you click **Print / Preview** on an invoice, statement or payment, the print dialog lists the active templates for that type, plus those set to **Both** for invoices. The default template is picked first. You can choose another one before printing or downloading the PDF. Sales invoices can also print as an 80-column roll receipt.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why don't I see the Invoice tab?">
+    It needs the **retail** plan feature and the **TenantApp:InvoiceTemplate:List** permission.
+  </Accordion>
+  <Accordion title="Why is the e-Invoice QR empty?">
+    The QR is filled in from the invoice's e-Invoice record. An invoice that has not been submitted to LHDN has no QR value. See [E-Invoicing](/features/e-invoicing).
+  </Accordion>
+  <Accordion title="Can one template serve sales and purchase invoices?">
+    Yes. Set **Applies to** to **Both**.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">Print an invoice</Card>
+  <Card title="Customer statements" icon="file-output" href="/retail/customer-statements">Print a statement</Card>
+  <Card title="Label Templates" icon="tag" href="/features/label-templates">The Label tab on the same screen</Card>
+  <Card title="E-Invoicing" icon="receipt" href="/features/e-invoicing">Where the QR code comes from</Card>
+</CardGroup>

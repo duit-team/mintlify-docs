@@ -1,0 +1,113 @@
+---
+title: "Sales Quotations"
+description: "Send a customer a price offer that stays valid until a date you choose, then turn it into a sales order when they accept."
+---
+
+A **Quotation** is a price offer you give a customer before they commit. It lists the goods, prices, discounts and tax, and stays valid until a date you choose. A quotation moves **no stock** and posts **nothing** to your accounts. When the customer accepts, you turn it into a [Sales Order](/retail/sales-orders) in one click.
+
+Go to **Retail → Quotations**. The page needs the **retail** plan feature.
+
+| Action | Permission |
+|--------|-----------|
+| See quotations | **TenantApp:SalesInvoice:List** |
+| Create a quotation, make a sales order from it | **TenantApp:SalesInvoice:Create** |
+| Edit or withdraw a quotation | **TenantApp:SalesInvoice:Update** |
+
+## How a quotation moves
+
+| Status | What it means | What you can do |
+|--------|---------------|-----------------|
+| **Open** | Saved and still valid. | Edit it, make a sales order, or withdraw it. |
+| **Converted to order** | A sales order was made from it. | View only. The page links to the order. |
+| **Expired** | Its **Valid until** date has passed. | View only. An expired quotation cannot become an order. |
+| **Cancelled** | You withdrew it. | View only. It stays on record. |
+
+The status is worked out by the system. You never type it.
+
+## Quotation Fields
+
+The header works like a [Sales Invoice](/retail/sales-invoices), plus a salesperson and a validity date.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Customer** | Yes | Who the offer is for. Only parties marked as customers are listed. |
+| **Location** | Yes | The branch or warehouse the goods would leave from. A new quotation starts with your location when you have only one. |
+| **Date** | Yes | The quotation date. |
+| **Valid until** | No | How long the offer stays valid. After this date the quotation is **Expired**. |
+| **Reference no.** | No | Any reference you want on the quotation. |
+| **Salesperson** | No | An active employee recorded as the one who made the quotation. Chosen when you create it. |
+| **Payment term** | Read-only | From the customer's record. |
+| **Currency** | No | Leave blank for your base currency. |
+| **Other charges** | No | An extra amount added to the total, such as delivery. |
+| **Delivery address (from the customer)** | Read-only | From the customer's record. |
+| **Remarks** | No | Any note you want to keep. |
+
+Lines have **Item**, **Qty**, **Price**, **Discount**, **Tax**, **Tax amt** and **Total**, as on an invoice. Picking a product fills its selling unit and selling price while the price is empty. Each product can be on a quotation once. Add the quantities together instead.
+
+The totals show **Net total**, **Tax total**, **Other charges** and **Grand total**.
+
+## Create a quotation
+
+<Steps>
+  <Step title="Open Quotations">Go to **Retail → Quotations** and click **New quotation**.</Step>
+  <Step title="Fill in the header">Choose the **Customer** and **Location**, set the **Date** and **Valid until**, and pick the **Salesperson**.</Step>
+  <Step title="Add the lines">Click **Add line**, pick each product, and enter the **Qty**, **Price**, **Discount** and **Tax**.</Step>
+  <Step title="Save">Click **Save quotation**. It gets a number such as **QTN-00001**.</Step>
+</Steps>
+
+## Turn a quotation into a sales order
+
+1. Open an **Open** quotation.
+2. Click **Make sales order**.
+3. The new order opens with the same customer, location, currency, other charges, notes and lines. It is dated today and keeps the quotation's salesperson.
+
+The quotation becomes **Converted to order** and links to the order. A quotation can become an order only once.
+
+<Warning>
+  An expired quotation cannot become an order: "This quotation has expired. Make a new one at today's prices."
+</Warning>
+
+## Withdraw a quotation
+
+1. Open the quotation and click **Withdraw**.
+2. Enter a reason and confirm.
+
+The customer can no longer accept it. It stays on record as **Cancelled**. Nothing was posted, so nothing is reversed.
+
+## The Quotations list
+
+<Frame>
+  <img src="/images/sales-quotations.png" alt="Quotations list showing open quotations with customer, date, valid-until date, salesperson, total and status" />
+</Frame>
+
+| Column | What it means |
+|--------|---------------|
+| **Doc No.** | The quotation number. Click to open. |
+| **Customer** | Who it is for. |
+| **Date** | The quotation date. |
+| **Valid until** | When the offer expires. |
+| **Salesperson** | Who made it. |
+| **Total** | The grand total. |
+| **Status** | Open, Converted to order, Expired or Cancelled. |
+
+Search by doc no. or filter by **Customer**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does a quotation reserve stock?">
+    No. A quotation moves no stock and posts nothing. Stock moves only when an order is delivered.
+  </Accordion>
+  <Accordion title="Can I edit a quotation after it became an order?">
+    No. Only an **Open** quotation can be changed. Edit the sales order instead.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sales Orders" icon="clipboard-list" href="/retail/sales-orders">Deliver what the customer accepted</Card>
+  <Card title="Sales Invoices" icon="file-output" href="/retail/sales-invoices">Bill the customer</Card>
+  <Card title="Customers & Suppliers" icon="contact" href="/retail/party">Customers, payment terms and addresses</Card>
+  <Card title="Overview" icon="layout-dashboard" href="/retail/overview">Back to the module overview</Card>
+</CardGroup>
