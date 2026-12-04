@@ -9,10 +9,6 @@ description: "Platform-level MyInvois intermediary credentials and signing certi
 
 The platform submits e-invoices to LHDN MyInvois as a registered **intermediary**, on behalf of every tenant. This means there is **one** set of OAuth credentials and **one** signing certificate for the entire platform — not one per tenant. Root admins configure this once; tenants only need to fill in their own business TIN and location details.
 
-<Frame>
-  <img src="/images/lhdn-admin.png" alt="Root admin LHDN credentials screen showing Client ID, Client Secret, environment selector, and signing certificate upload" />
-</Frame>
-
 ## How the Intermediary Model Works
 
 - The **platform** (not the tenant) holds a Client ID and Client Secret issued by LHDN's MyInvois developer portal for the intermediary account.

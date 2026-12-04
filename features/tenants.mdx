@@ -9,10 +9,6 @@ description: "Manage the businesses (tenants) registered on the platform."
 
 A **Tenant** is a separate business account with its own isolated database, users, menu, and settings. Each tenant is completely independent — one tenant cannot see or access another's data. When you create a tenant, a new PostgreSQL database is provisioned on your selected database server, and all of that tenant's sales, employees, menu configuration, and settings live in that isolated database. No tenant can ever see or access another tenant's data, even if they share the same database server.
 
-<Frame>
-  <img src="/images/tenants.png" alt="Tenants list in the root admin panel showing business names, domain names, and database server assignments" />
-</Frame>
-
 ## Tenant Fields
 
 | Field | Required | Description |

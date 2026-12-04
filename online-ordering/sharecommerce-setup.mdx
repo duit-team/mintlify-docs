@@ -135,7 +135,7 @@ DuitPOS uses two independent confirmation methods:
 
 | Path | What Happens | Speed |
 |------|--------------|-------|
-| **PATH A (Redirect)** | After payment, Share Commerce redirects customer's browser back to your QR page. DuitPOS verifies the payment and creates the ticket immediately. | <500ms — instant |
+| **PATH A (Redirect)** | After payment, Share Commerce redirects customer's browser back to your QR page. DuitPOS verifies the payment and creates the ticket immediately. | Under 500 ms — instant |
 | **PATH B (Webhook)** | Share Commerce sends a server-to-server webhook with the payment confirmation. DuitPOS processes it in the background. | A few seconds — safety net |
 
 Both paths include **idempotency checks** — if the customer's browser refresh hits PATH A twice, or PATH A + PATH B race, DuitPOS ensures only one ticket is created.
