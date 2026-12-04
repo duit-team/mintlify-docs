@@ -1,0 +1,154 @@
+---
+title: "Alerts"
+description: "Get notified on Telegram, WhatsApp or SMS about voids, zero-price items, price cuts and your daily sales."
+---
+
+**Alerts** tell owners and managers about important events as they happen, on their own phone. You get a message when a bill or item is voided, an item is sold at zero price or a price is cut, and a summary of sales and voids when each day closes. Each person connects their own Telegram, WhatsApp or SMS, and every alert goes to every channel they connected.
+
+## Who can use alerts
+
+| What | Needs |
+|------|-------|
+| Open the **Alerts** page, connect your own channels, send a test | `TenantApp:Alerts:View` |
+| Switch alerts on or off, change thresholds and stages | `TenantApp:Alerts:Manage` |
+| Receive alerts | `TenantApp:Alerts:Receive`, an active account, and access to the outlet the event happened at |
+| See the **WhatsApp alert templates** card | `TenantApp:Messaging:ManageWhatsApp` |
+
+**Plan feature:** **Owner Alerts (Telegram)** (`alerts`). Without it, **Alerts** shows as locked in the sidebar.
+
+<Note>
+  Connecting a channel is not enough to receive alerts. Your role must also hold `TenantApp:Alerts:Receive`, and you must have access to the outlet, either all locations or that location.
+</Note>
+
+## Available alerts
+
+Every business starts with these six alerts, all switched on.
+
+| Alert | When it is sent | Settings |
+|-------|-----------------|----------|
+| **Bill void** | A whole bill is voided | Amount threshold, stage |
+| **Item void** | A single item is voided from a bill | Amount threshold, stage |
+| **Zero-price item** | An item is sold at zero price | — |
+| **Price cut** | An item's price is cut | Minimum % off |
+| **Daily sales** | A day is closed | — |
+| **Daily void report** | A day is closed | — |
+
+### Thresholds
+
+An alert with a threshold shows a button such as **≥ RM 0** or **Min % off ≥ 0%**. Click it to change the value. The alert is sent only when the amount, or the percentage off, is at least this value. A percentage must be from 0 to 100.
+
+### Stage
+
+**Bill void** and **Item void** have a stage list:
+
+| Option | Alerts on voids made |
+|--------|----------------------|
+| **All stages** | At any time |
+| **After kitchen or payment** | After the order went to the kitchen, or after payment |
+| **After payment only** | After payment |
+
+Use a later stage to skip voids made while the order is still being taken.
+
+### Bursts
+
+When the same alert fires many times at one outlet within 2 minutes, the first 3 are sent one by one and the rest are summed up in one message.
+
+## Connect your channels
+
+The **My channels** card shows what you connected. Channels are personal: each person connects their own.
+
+### Telegram
+
+<Steps>
+  <Step title="Start">
+    Click **Connect Telegram**. The dialog shows a QR code and a link.
+  </Step>
+  <Step title="Open Telegram">
+    Scan the QR code or open the link, then press **Start** in Telegram.
+  </Step>
+  <Step title="Done">
+    The card shows the chat as connected. The code is valid for 10 minutes. If it expires, click **Generate new code**.
+  </Step>
+</Steps>
+
+You can link up to 5 Telegram chats. Click **Add another chat** to link more, or **Unlink** to stop one chat from receiving alerts.
+
+### WhatsApp and SMS
+
+WhatsApp and SMS use a verification code to confirm the number is yours.
+
+<Steps>
+  <Step title="Enter your number">
+    Pick the country code (**MY +60**, **SG +65**, **VN +84** or **SA +966**), type your mobile number and click **Send code**.
+  </Step>
+  <Step title="Enter the code">
+    Type the 6-digit code you received and click **Verify**. The code expires after 10 minutes; a timer shows **Expires in** mm:ss.
+  </Step>
+</Steps>
+
+Verification limits:
+
+- You can request 3 codes per hour. After that you see **Too many codes — try again in an hour**.
+- You have 5 tries per code. A wrong code shows how many tries are left.
+
+These channels need the business to be set up first:
+
+- **WhatsApp** needs [WhatsApp Settings](/features/messaging#whatsapp-settings) and approved WhatsApp alert templates.
+- **SMS** needs [SMS Settings](/features/messaging#sms-settings) switched on.
+
+### WhatsApp alert templates
+
+If you can manage WhatsApp, the **WhatsApp alert templates** card shows the templates alerts use and their status: **Approved**, **Pending**, **Rejected**, **Disabled**, **Paused**, **Draft** or **Not submitted**. Click **Set up templates** to submit them to Meta, or **Retry** if Meta rejected them. Use the refresh button to update their status.
+
+## Pausing and resuming
+
+- **Switch one alert off for everyone:** turn off its switch in the list. Needs `TenantApp:Alerts:Manage`.
+- **Stop alerts on one channel for yourself:** click **Unlink** for a Telegram chat, or disconnect WhatsApp or SMS.
+- **Change your WhatsApp or SMS number:** alerts on that channel pause as soon as a new code is sent, and resume once you enter it.
+
+## Test an alert
+
+Click **Send test** next to an alert. A sample alert goes to every channel you connected. The button is disabled until you connect Telegram, WhatsApp or SMS.
+
+## Delivery problems
+
+When WhatsApp or SMS alerts failed in the last 7 days, a yellow box at the top lists how many failed and why:
+
+| Reason shown | What to do |
+|--------------|------------|
+| **template not approved** | Wait for Meta, or click **Retry** on the templates card |
+| **WhatsApp is not set up** | Complete [WhatsApp Settings](/features/messaging#whatsapp-settings) |
+| **SMS is not set up** | Complete [SMS Settings](/features/messaging#sms-settings) |
+| **the number or message was refused** | Check the number |
+| **the provider was unavailable** | Usually temporary |
+| **it was still queued after 48 hours (not sent late)** | The alert was dropped instead of arriving late |
+| **the number was disconnected** | Connect the number again |
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="I connected Telegram but get no alerts. Why?">
+    Check that your role has `TenantApp:Alerts:Receive`, that your account is active, and that you can access the outlet. Then check the alert's switch is on and its threshold is not too high.
+  </Accordion>
+  <Accordion title="Can several people get the same alert?">
+    Yes. Everyone who meets the conditions gets it on every channel they connected.
+  </Accordion>
+  <Accordion title="Why is Send test greyed out?">
+    You have not connected any channel yet. Connect Telegram, WhatsApp or SMS first.
+  </Accordion>
+  <Accordion title="Why can't I add another Telegram chat?">
+    You already have 5 linked. Unlink one first.
+  </Accordion>
+  <Accordion title="When is the daily sales alert sent?">
+    When the day is closed at the till.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Messaging" icon="message-circle" href="/features/messaging">WhatsApp and SMS settings used by alerts</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Give a role the right to receive alerts</Card>
+  <Card title="Workday" icon="clock" href="/reports/workday">The day close that triggers daily alerts</Card>
+  <Card title="Tickets and Voids" icon="ban" href="/reports/tickets-and-voids">Review the voids behind an alert</Card>
+</CardGroup>

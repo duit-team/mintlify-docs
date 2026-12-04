@@ -169,6 +169,30 @@ Manage **per-tenant feature flag overrides**. These override the feature access 
 
 For example, if a tenant's Plan includes "Online Ordering" but you want to disable it for a specific tenant, toggle the feature off here. Conversely, if you want to grant "Advanced Reports" to a tenant whose Plan doesn't normally include it, toggle the feature on.
 
+### Format Settings
+
+Choose **Format Settings** in the tenant's row menu to override the country's currency, separator, symbol position, negative number and date and time formats for this tenant only. Fields that match the country default fall back to it automatically.
+
+See [Country Format Settings](/features/country-format-settings).
+
+### Franchise Fee and Franchise Reports
+
+Choose **Franchise Fee** to set this tenant's franchise fee or royalty rules: the percentage, which payments and items it is charged on, and how often a report is made. Choose **Franchise Reports** to generate, regenerate, approve and share the reports, and to set who receives them.
+
+See [Franchise Fee](/features/franchise-fee).
+
+### Sales Data Seeder
+
+Choose **Sales Data Seeder** to fill a demo tenant with generated sales tickets for a date range, and clear them again. The tickets go into the tenant's live reports until cleared.
+
+See [Tenant Audit](/features/tenant-audit#sales-data-seeder).
+
+### Impersonation History
+
+Choose **Impersonation History** to see every time a root admin signed in as this tenant with **Login as Tenant**: who, as which account, when it started and expired, and the reason.
+
+See [Tenant Audit](/features/tenant-audit#impersonation-history).
+
 ## Frequently Asked Questions
 
 <AccordionGroup>
@@ -205,4 +229,7 @@ For example, if a tenant's Plan includes "Online Ordering" but you want to disab
   <Card title="Locations" icon="map-pin" href="/features/locations">Manage branches within a tenant and configure e-invoicing</Card>
   <Card title="Database Servers" icon="server" href="/features/db-servers">Manage PostgreSQL servers for tenant hosting</Card>
   <Card title="LHDN Admin" icon="file-signature" href="/features/lhdn-admin">Configure shared platform e-invoicing credentials</Card>
+  <Card title="Country Format Settings" icon="globe" href="/features/country-format-settings">Number and date defaults per country</Card>
+  <Card title="Franchise Fee" icon="badge-percent" href="/features/franchise-fee">Fee rules and reports per tenant</Card>
+  <Card title="Tenant Audit" icon="history" href="/features/tenant-audit">Audit log, impersonation history and sales seeder</Card>
 </CardGroup>

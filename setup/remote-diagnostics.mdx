@@ -1,0 +1,99 @@
+---
+title: "Remote Diagnostics"
+description: "See which POS devices are online at each location, check their health and pull their logs without visiting the shop."
+---
+
+**Remote Diagnostics** shows which devices at a location are online right now and what shape they are in, and lets you pull their logs straight from the device. Use it when a shop calls with a problem: you see failed syncs or a wrong clock at a glance, and you get the logs support needs without anyone sending files.
+
+## Who can use it
+
+| Action | Permission |
+|--------|-----------|
+| See devices and their health | `TenantApp:Diagnostics:View` |
+| Pull logs from a device | `TenantApp:Diagnostics:Pull` |
+
+No plan feature is needed. Find it under **Settings → Remote Diagnostics**.
+
+## See your devices
+
+Choose the **Location**. The badge at the top shows whether the location's host terminal is connected: **Host terminal connected**, **Device connected** or **Host terminal offline**.
+
+### Device Fields
+
+| Column | Description |
+|--------|-------------|
+| **Device** | The terminal or device name, its role (**Host**, **Slave**, or the device type such as **Credit Sales**) and app version |
+| **Status** | **Online** or **Offline**. Hover to see whether it is reached on its own link to the cloud, or through the host terminal on the shop's network |
+| **Health** | Problems found, or **All good** |
+
+### Health
+
+| Shown | Meaning |
+|-------|---------|
+| **N sale(s) failed to sync** | Sales that could not reach the cloud |
+| **N waiting to sync** | Sales queued to upload |
+| **Clock off by N min** | The device clock differs from the server |
+| **Errors today: N KB** | Size of today's error log |
+
+## Pull diagnostics
+
+<Steps>
+  <Step title="Open the device">
+    Click **Diagnostics** on an online device. DuitPOS asks the terminal what it has.
+  </Step>
+  <Step title="Choose what to pull">
+    Pick the **Day** and tick the items you need. For the app log, you can tick **Errors only (app log)** and limit it to a time **Between** two times.
+  </Step>
+  <Step title="Pull">
+    Click **Pull**. A progress bar shows the transfer. When it finishes, the file downloads to your computer and you see **Diagnostics downloaded**.
+  </Step>
+</Steps>
+
+### What can be collected
+
+| Item | Contents |
+|------|----------|
+| **App log** | The app's activity for the day |
+| **Error log** | Errors for the day |
+| **Payment log** | Payment terminal activity for the day |
+| **Database copy (orders + settings)** | A copy of the device's local orders and settings |
+
+<Note>
+  Logs go straight from the device to you. Nothing is stored in the cloud. Passwords, PINs and login tokens are removed on the device before it sends anything.
+</Note>
+
+### Limits
+
+- Each device allows 10 pulls per hour.
+- One download is at most 100 MB.
+- The device must be online. For an offline device, ask the operator to use **Share / Export** on the device's **Support Logs** screen.
+
+### History
+
+Click **Show recent pulls** to see the last pulls: **When**, **Who**, **Device**, **Day**, **Items** and **Result**.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Why is the Diagnostics button greyed out?">
+    The device is offline, no device has claimed this terminal yet, or your role lacks `TenantApp:Diagnostics:Pull`.
+  </Accordion>
+  <Accordion title="Does DuitPOS keep a copy of the logs?">
+    No. The file goes from the device to your computer only.
+  </Accordion>
+  <Accordion title="What does Slave mean?">
+    A device that reaches the cloud through the location's host terminal.
+  </Accordion>
+  <Accordion title="The terminal did not answer. What now?">
+    Check the device is on and connected, then try again. If it stays offline, use **Share / Export** on the device.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Terminals" icon="monitor" href="/features/terminals">The terminals at each location</Card>
+  <Card title="Audit Log" icon="scroll-text" href="/setup/audit-log">Who changed what in the cloud</Card>
+  <Card title="Downloads" icon="download" href="/setup/downloads">Reinstall the POS app</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can view or pull diagnostics</Card>
+</CardGroup>

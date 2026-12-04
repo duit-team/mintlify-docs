@@ -1,0 +1,174 @@
+---
+title: "AI Connections"
+description: "Connect Claude, ChatGPT and other AI apps to DuitPOS, control what they can read or change, review every question and undo every change."
+---
+
+**AI Connections** let your team ask an AI app such as Claude or ChatGPT about your business in plain language: "How did all my outlets do yesterday?" Each person signs in with their own DuitPOS account and chooses what the app may read and which outlets it may see. The app can never see more than that person's role allows. On this page you watch every connection, every question asked and every change made, and you can switch AI off at any time.
+
+## Who can use it
+
+| What | Needs |
+|------|-------|
+| Plan feature to read | **AI Connections (read-only)** (`ai_assistant`) |
+| Plan feature to make changes | **AI Write Actions** (`ai_actions`), an add-on |
+| Open **AI Connections** | `TenantApp:AI:Manage` |
+| Connect an AI app for yourself, use **Ask DuitPOS** | `TenantApp:AI:Connect` |
+
+## Connect an AI app
+
+The **Setup guide** tab walks through it.
+
+<Steps>
+  <Step title="Copy the DuitPOS address">
+    Copy the **Connector address**. It is the same for everyone in your workspace; each person signs in with their own account.
+  </Step>
+  <Step title="Add it to your AI app">
+    **Claude** (needs Claude Pro, Max, Team or Enterprise): open **Settings → Connectors**, choose **Add custom connector**, name it DuitPOS, paste the address and click **Connect**.
+
+    **ChatGPT** (needs ChatGPT Plus, Pro, Business or Enterprise): open **Settings → Apps & Connectors → Advanced** and turn on **Developer mode**. Choose **Create**, name it DuitPOS, paste the address and pick OAuth sign-in.
+  </Step>
+  <Step title="Sign in and allow">
+    A DuitPOS sign-in page opens. Sign in, choose what the app may do and which outlets it may see, then click **Allow**.
+  </Step>
+  <Step title="Check it worked">
+    Back on **Setup guide**, **Check the connection** shows **Connected**. Try one of the **Questions to try**.
+  </Step>
+</Steps>
+
+### The sign-in and consent page
+
+| Part | Description |
+|------|-------------|
+| Sign-in | Your workspace, email and password. If you use two-factor authentication, you also enter the **Authenticator code** |
+| App badge | **Verified partner**, **Verified app** or **Unverified** |
+| What the app may do | Tick at least one |
+| **Outlets** | **All outlets you can access** or **Only the outlets I choose** |
+
+### What an app can read or do
+
+| Access | What it covers |
+|--------|----------------|
+| **Read sales** | Sales totals, payment mix, voids and refunds, staff performance, promotions and customers |
+| **Read stock** | Stock levels and items running low |
+| **Read menu** | Items, prices, modifiers and availability |
+| **Read e-invoice status** | Submitted, pending and failed e-invoices |
+| **Change menu** | Create items, change prices and mark items sold out |
+| **Change stock** | Adjust stock and draft purchase orders |
+| **Draft promotions** | Create promotion drafts that stay switched off until you activate them |
+
+The three change options need **AI actions** switched on in **Settings** and the `ai_actions` plan feature. If AI actions are off, the app is connected read only.
+
+<Note>
+  Every change is shown to the person first, old value to new, and happens only after they confirm. People can only change what their DuitPOS role allows. Promotions and purchase orders stay drafts.
+</Note>
+
+## The tabs
+
+| Tab | What it shows |
+|-----|---------------|
+| **Connections** | Every connected app: **Connected by**, **Access**, **Outlets**, **Connected**, **Last used**, **Questions (7 days)** and **Status**. Filter **Active**, **Revoked** or **All** |
+| **Activity** | Every question an app asked: **Time**, **User**, **Question area**, **Result** and **Rows · time** |
+| **Changes** | Every change an app or agent made, with **Applied**, **Undone** or **Failed** |
+| **Agents** | Scheduled agents and their recent runs |
+| **Settings** | Switch AI connections and AI actions on or off, and see usage |
+| **Setup guide** | How to connect Claude or ChatGPT, and questions to try |
+
+### Revoke a connection
+
+On **Connections**, click **Revoke** on a row and confirm. The app stops answering within a minute, and the person must connect again to keep using it. Click **Revoke all** in the page header to end every connection at once.
+
+### The access log
+
+**Activity** records each question. Click a row to see **Asked by**, **Area**, **Result**, **Outlets read**, **Rows**, **Time taken**, **Request id** and **What the AI asked for**. Filter by **Question area** and **Result**, and click **Export CSV** to download the list.
+
+A refused question shows why, for example:
+
+| Reason | Meaning |
+|--------|---------|
+| The user's role does not allow this information | The role lacks the permission |
+| This feature is not in the workspace plan | The plan does not include it |
+| The question named an outlet this user cannot see | Outlet outside the person's access |
+| The question was too large | Too long a period, too many outlets or rows |
+| Too many questions in a short time | Rate limit reached |
+| AI connections were turned off in Settings | Someone switched AI off |
+
+### Undo a change
+
+On **Changes**, click **Undo** and confirm **Undo change**. DuitPOS puts everything back as it was, unless someone has changed it again since.
+
+## Agents
+
+Agents run on a schedule and act as the person who switched them on, with that person's permissions and outlets. They do not use an AI model.
+
+| Agent | What it does |
+|-------|--------------|
+| **Daily brief** | A morning email with yesterday's sales, how it compares with last week, top items, payments, voids and low stock |
+| **Reorder agent** | Finds items below their reorder level and drafts purchase orders to their default suppliers. Drafts only: a person reviews and submits them. At most 5 orders per run, 30 lines per order |
+
+For each agent, set **Runs every day at (hour, …)** from 0 to 23 (default 7) and **Also email (optional)**, up to 10 addresses. Click **Save changes**. The result is always sent to the person it runs as. Click **Run now** to start one straight away; the result appears under **Recent runs** in a few seconds. Orders the reorder agent drafts also show under **Changes**, where you can undo them. An agent your plan does not include shows **Not in plan**.
+
+## Settings
+
+| Setting | When off |
+|---------|----------|
+| **Allow AI connections** | Connected apps stop answering straight away and nobody can connect a new one. Connections are kept and work again when you switch back on |
+| **AI actions** | Apps can read but not change anything |
+
+**Usage** shows **Requests today**, when they reset, **Connected apps**, **Limits per app** and **Questions in the last 7 days**.
+
+## My AI apps
+
+Each person sees their own connections under **Settings → My AI apps**, can disconnect one, and sees **Changes made for me**. See [Settings](/features/settings#my-ai-apps-tab).
+
+## Ask DuitPOS
+
+**Ask DuitPOS** is a button in the top bar of the dashboard for asking questions without leaving DuitPOS. It appears only when all of these are true:
+
+- You are a workspace user, not a platform admin.
+- The plan includes `ai_assistant` and your role has `TenantApp:AI:Connect`.
+- Ask DuitPOS is set up on the server, and AI is not switched off for your workspace.
+
+## For platform admins: AI Operations
+
+<Warning>
+  **AI Operations** is for **root administrators** only. Find it under **Platform → AI Operations**.
+</Warning>
+
+| Section | What it does |
+|---------|--------------|
+| **All AI traffic** | Pause every AI request on every workspace during an incident. Type `PAUSE AI` to confirm. Apps get "temporarily unavailable" until you resume |
+| Key figures | **Calls**, **Error rate**, **Refused (limits, gates)**, **Active workspaces** for 24 hours, 3 days or 7 days |
+| **Calls per hour** | A chart of traffic |
+| **Tools** | Calls, errors and timings per tool. Switch a single tool off; apps stop seeing it straight away |
+| **Workspaces** | Workspaces with AI connections. Pause one to stop its traffic; its connections are kept. **Turned off by owner** marks a workspace that switched AI off itself |
+| **Verified AI apps** | Hosts whose apps show as **Verified** on the consent page. Others show an "unverified app" warning |
+| **Partner apps** | Integrations DuitPOS registers (ERP, BI, resellers): fixed redirect addresses, an optional client secret shown only once, and **Most it can ever be given** |
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Can the AI see outlets I can't?">
+    No. It sees only the outlets you allowed, and never more than your role allows.
+  </Accordion>
+  <Accordion title="Can the AI change my prices without asking?">
+    No. Every change is shown to you first and happens only after you confirm. You can undo it under **Changes**.
+  </Accordion>
+  <Accordion title="How do I stop all AI access quickly?">
+    Turn off **Allow AI connections** on the **Settings** tab. Apps stop answering straight away.
+  </Accordion>
+  <Accordion title="A person left the business. Do I need to revoke their AI app?">
+    Revoke it on **Connections** to stop it within a minute.
+  </Accordion>
+  <Accordion title="Why don't I see Ask DuitPOS?">
+    Your plan or role does not include it, AI is switched off for the workspace, or it is not set up on the server.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Settings" icon="gear" href="/features/settings">My AI apps and two-factor authentication</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Roles limit what AI can read or change</Card>
+  <Card title="Promotions" icon="badge-percent" href="/features/promotions">Activate promotion drafts an AI made</Card>
+  <Card title="Sales Summary" icon="chart-bar" href="/reports/sales-summary">The same sales figures the AI reads</Card>
+</CardGroup>

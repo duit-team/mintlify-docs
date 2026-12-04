@@ -1,0 +1,135 @@
+---
+title: "Franchise Fee"
+description: "Set a tenant's franchise fee or royalty rules, choose who receives the report, and review, regenerate, approve and share each report."
+---
+
+<Warning>
+  This section is for **root administrators** only. The root admin manages the rules and the reports on behalf of the restaurant. Tenants have no franchise fee menu.
+</Warning>
+
+**Franchise Fee** works out the fee or royalty a franchise outlet owes on its sales. You set the rules per tenant: the percentage, which payments and items it is charged on, and how often a report is made. When an outlet's closing period completes, DuitPOS generates a report with the sales, the fee and the net amount, and can email it or send it to Telegram. You can regenerate a report, which creates a new version, and approve it to lock it.
+
+## Who can use it
+
+| Requirement | Detail |
+|-------------|--------|
+| Plan feature | **Franchise Fee / Royalty Deduction** (`franchise_fee`) on the tenant |
+| See settings and reports | `RootApp:TenantFeature:View` |
+| Change settings, generate, regenerate, approve | `RootApp:TenantFeature:Update` |
+| Where | **Platform → Tenants** → row menu → **Franchise Fee** or **Franchise Reports** |
+
+## Franchise Fee Fields
+
+The **Franchise Fee / Royalty Setting** page sets the calculation rules for one tenant.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Enable Franchise Fee** | — | Turns the automatic deduction and report generation on for this tenant |
+| **Default Franchise Fee Percentage** | Yes | 0 to 100 |
+| **Charge the fee on** | Yes | **Cash payment types only**, **All payment types** or **Selected payment types** |
+| **Payment types** | With **Selected payment types** | The fee is charged only on payments made with the ticked types |
+| **Apply By** | Yes | **All Items**, **Selected Category**, **Selected Item** or **Selected Outlet** |
+| **Category IDs** / **Product IDs** / **Location IDs** | With a selected option | Paste the IDs this rule applies to, one per tag |
+| **Calculation Based On** | Yes | **Gross Sales Before Discount** or **Net Sales After Discount** |
+| **Default Due / Closing Rule — report every N closed days** | Yes | 1 to 30. `1` makes a report after each daily closing |
+| **Show Franchise Fee in Customer Receipt** | — | No. The fee never appears on the customer's receipt |
+| **Show Franchise Fee in Backend Report** | — | Yes. That is what the report is for |
+
+Click **Save**.
+
+### Closing rule
+
+With **N** greater than 1, DuitPOS makes one report after every Nth closed workday of each outlet, covering those N days. A period never crosses a month: a shorter last period is reported when the month ends. E-invoice consolidation of those days waits until the report is generated.
+
+## Email and Telegram settings
+
+On **Franchise Reports**, click **Email settings**. The page **Franchise Fee Settings** shows the calculation rules read only, and who receives each report.
+
+| Field | Description |
+|-------|-------------|
+| **Auto-Email the Report** | Send the generated report to the recipients whenever it is created |
+| **Recipients**, **CC**, **BCC** | Email addresses |
+| **Email Subject** | For example `DUITPOS Sales Report - {{outletName}} - {{date}}` |
+| **Report Attachment Format** | **PDF**, **Excel** or **PDF + Excel** |
+| **Retry Sending on Failure** | Try again when sending fails |
+
+### Telegram
+
+Under **Telegram**, link a chat that should get the report:
+
+<Steps>
+  <Step title="Get a link">
+    Click **Add Telegram chat**.
+  </Step>
+  <Step title="Open it on the phone">
+    Click **Open Telegram** on the phone that should get the report, and press **Start** in Telegram. The code works for 10 minutes.
+  </Step>
+</Steps>
+
+Click **Send test** to check a linked chat, or remove it with its remove button.
+
+## Reports
+
+**Franchise Fee Reports** lists each report with **Business Date**, **Outlet**, **Fee-Base Sales**, **Fee (%)**, **Net After Fee** and **Status**. Orders printed as a customer e-invoice are excluded from the fee.
+
+### Generate a report by hand
+
+Click **Generate report**, pick the **Workday** (date, location and number of sales) and click **Generate**. An open workday can be generated too, to preview the fee so far.
+
+### Report statuses
+
+| Status | Meaning |
+|--------|---------|
+| **Pending Closing** | The closing period has not completed yet |
+| **Generated** | The report is ready |
+| **Sent by Email** | Emailed to the recipients |
+| **Email Failed** | The email could not be sent |
+| **Regenerated** | Replaced by a newer version |
+| **Approved / Locked** | Approved. It can no longer change |
+
+**Adjustment Required** appears when a void or refund landed after the report was generated. Regenerate the report to include it.
+
+### Report details
+
+Click **View** on a report. The header shows its **Version** and the fee percentage applied.
+
+| Section | Contents |
+|---------|----------|
+| **Daily Report Summary** | **Total Gross Sales**, **Total Fee-Base Sales**, **Total Other Sales**, **Franchise Fee**, **Total Tax**, **Net After Fee**, **Final Net Amount** |
+| **Tax Breakdown** | Each tax, its rate and amount |
+| **Payment Method Summary** | Per payment method: **Sales Amount**, **Fee Applied**, **Fee Amount**, **Net Amount** |
+
+Actions on the report:
+
+| Action | What it does |
+|--------|--------------|
+| **Export PDF**, **80mm PDF**, **Excel** | Builds the file on demand and downloads it |
+| **Share** | Send by **Email** or **Telegram**, optionally limited to categories, items or staff, with a **Note (optional)** shown at the top |
+| **Regenerate** | Rebuilds the report as a new version |
+| **Approve & Lock** | Approves and locks the report. Not shown once it is locked |
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Does the customer see the franchise fee?">
+    No. It never appears on the customer's receipt.
+  </Accordion>
+  <Accordion title="A refund happened after the report was made. What now?">
+    The report shows **Adjustment Required**. Open it and click **Regenerate** to make a new version.
+  </Accordion>
+  <Accordion title="Can the restaurant change its own fee percentage?">
+    No. Only a root administrator sets the rules.
+  </Accordion>
+  <Accordion title="Can I change an approved report?">
+    No. **Approved / Locked** reports cannot change.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tenants" icon="building-2" href="/features/tenants">Open a tenant's franchise pages</Card>
+  <Card title="Workday" icon="clock" href="/reports/workday">The closings that trigger a report</Card>
+  <Card title="Payment Types" icon="credit-card" href="/features/payment-types">The payment types the fee is charged on</Card>
+  <Card title="E-Invoices" icon="file-text" href="/features/e-invoicing">E-invoiced orders are excluded from the fee</Card>
+</CardGroup>

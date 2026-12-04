@@ -1,0 +1,96 @@
+---
+title: "Country Format Settings"
+description: "Set the default currency, number and date formats for each country, and override them for a single tenant."
+---
+
+<Warning>
+  This section is for **root administrators** only. Tenant users do not have access to these pages.
+</Warning>
+
+**Country Format Settings** are the platform's defaults for how money, numbers and dates look in each country: the currency, decimal places, separators, where the currency symbol goes and the date and time format. Every tenant in a country starts with that country's defaults. When one tenant needs something different, you override it on that tenant's **Format Settings** page.
+
+## Who can use it
+
+| Page | Where | Permission |
+|------|-------|-----------|
+| **Country Format Settings** | **Platform → Country Format Settings** | `RootApp:CountryFormatSetting:List` to see, `RootApp:CountryFormatSetting:Update` to edit |
+| Tenant **Format Settings** | **Tenants** → row menu → **Format Settings** | `RootApp:TenantFormatSettings:View` to see, `RootApp:TenantFormatSettings:Update` to save |
+
+No plan feature is involved.
+
+## Country Format Fields
+
+The list shows **Country**, **Currency**, **Decimals**, **Separators**, **Currency symbol**, **Negative format** and **Date / Time**. Click **Edit** on a country to change its defaults.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Currency Code** | Yes | Up to 3 characters, for example `VND` |
+| **Currency Symbol** | Yes | Up to 10 characters, for example `₫` |
+| **Decimal Places** | Yes | 0 to 4 |
+| **Thousands Separator** | Yes | 1 or 2 characters, for example `,` |
+| **Decimal Separator** | Yes | 1 or 2 characters, for example `.` |
+| **Currency Symbol Position** | Yes | **Before amount (e.g. $100)** or **After amount (e.g. 100$)** |
+| **Negative Number Format** | Yes | **Minus sign (e.g. -100)** or **Parentheses (e.g. (100))** |
+| **Date Format** | Yes | For example `DD/MM/YYYY` |
+| **Time Format** | Yes | **24-hour (e.g. 14:30)** or **12-hour (e.g. 2:30 PM)** |
+
+## Edit a country's defaults
+
+<Steps>
+  <Step title="Open the list">
+    Go to **Platform → Country Format Settings**. Use **Search countries…** to find the country.
+  </Step>
+  <Step title="Edit">
+    Click **Edit**. The dialog is titled **Edit format defaults** with the country name.
+  </Step>
+  <Step title="Save">
+    Change the fields and click **Save changes**. These become the default for every tenant in this country unless a tenant overrides a field.
+  </Step>
+</Steps>
+
+## Override for one tenant
+
+<Steps>
+  <Step title="Open the tenant">
+    Go to **Platform → Tenants**, open the tenant's row menu and choose **Format Settings**.
+  </Step>
+  <Step title="Change the fields you need">
+    The page **Format Settings**, followed by the tenant's name, has the same fields as the country, except **Decimal Places**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The change applies to this tenant only.
+  </Step>
+</Steps>
+
+Leave a field matching the country default and it falls back to the country default automatically.
+
+### Decimal places
+
+Decimal places are set automatically from the tenant's currency code and cannot be edited on the tenant pages. Zero-decimal currencies such as VND, IDR, JPY and KRW show no cents.
+
+### What tenants can change themselves
+
+In **Settings → General**, a tenant can change its own **Currency Symbol** and **Language**. See [Settings](/features/settings).
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="I changed a country's date format. Which tenants change?">
+    Every tenant in that country, except where a tenant has its own value for that field.
+  </Accordion>
+  <Accordion title="How do I undo a tenant override?">
+    Set the field back to the country's value and click **Save**. It then follows the country default again.
+  </Accordion>
+  <Accordion title="Why can't I change decimal places for a tenant?">
+    They follow the tenant's currency code automatically.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tenants" icon="building-2" href="/features/tenants">Open a tenant's Format Settings</Card>
+  <Card title="Settings" icon="gear" href="/features/settings">What tenants set themselves</Card>
+  <Card title="Franchise Fee" icon="badge-percent" href="/features/franchise-fee">Other per-tenant root settings</Card>
+  <Card title="Tenant Audit" icon="history" href="/features/tenant-audit">Audit, impersonation and seeded data</Card>
+</CardGroup>

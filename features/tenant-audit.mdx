@@ -1,0 +1,117 @@
+---
+title: "Tenant Audit"
+description: "Read any tenant's audit log and archive storage, see when root admins signed in as a tenant, and seed or clear test sales data."
+---
+
+<Warning>
+  This section is for **root administrators** only. Tenant users do not have access to these pages.
+</Warning>
+
+Root administrators have three tools to look after tenants: **Tenant Audit** to read a tenant's audit log, ticket activity exports and archive storage; **Impersonation History** to see which root admin signed in as the tenant and why; and the **Sales Data Seeder** to fill a demo tenant with realistic sales and clear them again.
+
+## Tenant Audit
+
+Find it under **Platform → Tenant Audit**. It shows the audit log, ticket activity exports and archive storage for any tenant.
+
+<Steps>
+  <Step title="Pick the tenant">
+    Type in **Search tenants by name or domain…** and click the tenant. Inactive tenants show **Inactive**.
+  </Step>
+  <Step title="Read the log">
+    You see the tenant's audit log with the same filters and exports as the tenant's own [Audit Log](/setup/audit-log).
+  </Step>
+</Steps>
+
+<Note>
+  Reading a tenant's log is itself recorded in their log as a support access.
+</Note>
+
+### Archive storage
+
+The storage panel shows how much of the tenant's audit data is live and how much is archived.
+
+| Figure | Meaning |
+|--------|---------|
+| **Live rows** | Records still in the live log |
+| **Archived rows** | Records moved to the archive, with the first and last day |
+| **Archive size** | Size on disk, and the number of compressed chunks |
+| **Months archived** | How many months are archived |
+
+The table lists each archived **Month**, its **Data** (**Record changes & sign-ins** or **Ticket events**), **Rows**, **Size** and **Status**.
+
+Click **Run archive now** to move any months that are due into the archive. The result says which months moved, or that nothing was due.
+
+## Impersonation History
+
+Open **Platform → Tenants**, open the tenant's row menu and choose **Impersonation History**. It is the record of root admin access to this tenant's account.
+
+| Column | Description |
+|--------|-------------|
+| **Root Admin** | Who signed in |
+| **Accessed As** | The tenant account used |
+| **Started** | When the access began |
+| **Expires** | When the access ends |
+| **Reason** | The reason given |
+
+A root admin signs in as a tenant with **Login as Tenant** in the same row menu.
+
+## Sales Data Seeder
+
+<Warning>
+  The seeder writes **fake tickets into the tenant's live database**. They show up in its reports like real sales until cleared. Use a demo tenant, start with a short range, and keep the batch ID so you can clear it.
+</Warning>
+
+Open **Platform → Sales Data Seeder** and choose a tenant, or use **Sales Data Seeder** in the tenant's row menu. Generated sales do not trigger stock, GL, e-invoices, alerts or receipts.
+
+### Seeder Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| **From date**, **To date** | Yes | The days to fill. Quick picks: **Last 7 days**, **Last 30 days**, **Last 1 year** |
+| **Min tickets per location per day** | Yes | 1 to 2000 |
+| **Max tickets per location per day** | Yes | 1 to 2000, not below the minimum |
+| **Locations** | — | Which locations get sales |
+| **Channels** | Yes | At least one of **POS**, **Kiosk**, **Online**, **App**, **Other**, **Grab** and **Deliveroo**. POS, Kiosk, Online and App are ticked by default |
+| **Prices include tax** | — | Treat prices as tax-inclusive |
+| **Skip days already seeded** | — | Do not add to days that already have seeded sales |
+| **Voided %**, **Refunded %** | — | Sales voided or refunded after payment. Together at most 100 |
+| **Returns %** | — | Share of a day's tickets that are returns |
+| **Discount %** | — | Sales that try a promotion, if the tenant has one |
+| **Comp / gift %** | — | Sales with a comp or gift line, if reasons exist |
+| **Split payment %** | — | Sales paid with 2 or 3 payment types |
+| **Modifier %** | — | Lines that get optional modifiers |
+| **Random seed** | — | Digits only. The same seed gives the same data |
+
+Percentages are whole numbers from 0 to 100.
+
+### Generate and clear
+
+Under **Generate sales data**, fill in the fields and click **Generate**. A job runs in the background. **Recent jobs** shows its **Status**, **Progress** and **Tickets**; click **View** to follow it.
+
+**Seeded batches** lists everything the seeder wrote, grouped by run, with **Dates**, **Locations**, **Tickets** and **Closed sales total**. Click **Clear** on a batch to remove its tickets, or **Clear all seeded data** to remove every seeded ticket. Real tickets are never listed or deleted.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Does the tenant know when I read their audit log?">
+    Yes. Each read is recorded in their log as a support access.
+  </Accordion>
+  <Accordion title="Can I use the seeder on a real customer's tenant?">
+    It writes fake sales into the tenant's live reports. Use a demo tenant.
+  </Accordion>
+  <Accordion title="Do seeded sales send e-invoices or alerts?">
+    No. They do not trigger stock, GL, e-invoices, alerts or receipts.
+  </Accordion>
+  <Accordion title="How do I remove seeded sales?">
+    Click **Clear** on the batch under **Seeded batches**, or **Clear all seeded data**. Real tickets are never deleted.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Audit Log" icon="scroll-text" href="/setup/audit-log">The tenant's own audit log</Card>
+  <Card title="Tenants" icon="building-2" href="/features/tenants">Tenant row menu and sub-pages</Card>
+  <Card title="Tenant Operations" icon="triangle-alert" href="/features/tenant-operations">Clone, wipe and clear sales</Card>
+  <Card title="Root Users" icon="user-cog" href="/features/root-users">Who has root access</Card>
+</CardGroup>

@@ -1,0 +1,193 @@
+---
+title: "Data Feeds"
+description: "Send your daily sales to mall systems, ERPs and accounting software automatically, by SFTP, with alerts and a full history of what was sent."
+---
+
+**Data Feeds** send your sales to a partner's system on a schedule, for example the hourly sales file a mall asks every tenant to upload. You pick the partner's template, add your outlets and their details, match your payment types to the partner's columns, enter the server login, and choose when it runs. Every file is kept, so you can see, download or re-send exactly what the partner got.
+
+## Who can use data feeds
+
+**Plan feature:** **Data Feeds (Mall / ERP Push)** (`data_feeds`). Without it, **Data Feeds** is hidden from the sidebar.
+
+| Action | Permission |
+|--------|-----------|
+| See feeds | `TenantApp:DataFeed:List` |
+| Create a feed | `TenantApp:DataFeed:Create` |
+| Change a feed, switch it on or off | `TenantApp:DataFeed:Update` |
+| Preview, hold or send by hand | `TenantApp:DataFeed:Run` |
+| Delete a feed | `TenantApp:DataFeed:Delete` |
+| Download a sent file | `TenantApp:DataFeed:ViewPayload` |
+
+## Partner templates
+
+A template describes one partner's file: its columns, file name and how it is delivered. DuitPOS ships with:
+
+| Template | Partner | File | Delivery |
+|----------|---------|------|----------|
+| **Toppen Hourly GTO** | Toppen mall | One pipe-delimited text file per outlet per business day, always 24 hourly lines | SFTP |
+
+## Create a feed
+
+<Steps>
+  <Step title="New feed">
+    Click **New feed**. In the **New data feed** dialog, choose the **Partner** template, give the feed a **Name** and click **Create feed**. The feed opens and is switched off.
+  </Step>
+  <Step title="Work through the setup checklist">
+    The **Overview** tab lists what is left: **Delivery details saved**, **Outlets added with their details**, **Payment types matched** and **Schedule set**. Each item links to its tab.
+  </Step>
+  <Step title="Switch it on">
+    Use the switch in the page header. You see **Feed switched on**.
+  </Step>
+</Steps>
+
+## Data Feed Fields
+
+The feed page has eight tabs.
+
+### Overview
+
+Shows the feed's **State**, **Last run**, **Last time everything was sent**, **Next scheduled run**, the **Setup checklist** and **Recent runs**.
+
+### Outlets
+
+**Rules for this feed** apply to every outlet. **Outlets** lists which outlets send data and the details the partner needs for each. Use **Add an outlet** to add one, the switch to stop one sending, and the remove button to take it out.
+
+For **Toppen Hourly GTO**:
+
+| Field | Applies to | Required | Description |
+|-------|------------|----------|-------------|
+| **Machine ID** | Each outlet | Yes | Assigned by mall management. Up to 8 digits |
+| **Starting Batch ID** | Each outlet | No | Used only for the first file of this outlet. Default `1` |
+| **SST Registered** | Each outlet | No | **Automatic**, `Y` or `N`. Automatic means `Y` when the location has an SST registration number |
+| **GTO includes service charge** | Whole feed | No | On by default. Confirm with the mall |
+
+### Payment matching
+
+Choose which column of the partner file each of your payment types goes into. Anything not matched goes to the default column. For Toppen the columns are `CASH`, `TNG`, `VISA`, `MASTER`, `AMEX`, `VOUCHER` and `OTHERS` (the default).
+
+Toppen also asks for **Transaction types counted as service charge**. Tick the transaction type each service-charge tax uses, so the service charge is reported on its own and taken out of SST.
+
+### Delivery
+
+**Where the files go**: the partner gives you these details.
+
+| Field | Description |
+|-------|-------------|
+| **Server address** | The SFTP host, such as `sftp.example.com` |
+| **Port** | The SFTP port |
+| **Username** | Your login |
+| **Password** | Stored encrypted and never shown again. When saved, type a new one to replace it |
+| **Folder to upload into** | The partner's folder |
+| **Server fingerprint (optional)** | Checks you are talking to the right server |
+| **Private key (optional)** | For key-based login |
+
+Click **Save**, or **Save and test connection** to check DuitPOS can log in to the server.
+
+SFTP is the only delivery method the built-in template allows.
+
+### Schedule
+
+**When it runs**: add as many schedules as you need. Times use your business time zone.
+
+| Runs | Settings |
+|------|----------|
+| **When the day is closed at the till** | Sends for the outlet that just closed |
+| **Every day at a set time** | **At** |
+| **Every hour** | **Minutes past the hour** |
+| **Every few minutes** | **Every (minutes)**, at least 5 |
+| **Custom schedule (advanced)** | A 5-part schedule: minute hour day month weekday, for example `0 4 * * *` |
+
+Each schedule also has **Days to cover** (1 to 60; `7` also re-sends the last week) and **Counting back from**: **Yesterday (complete days)** or **Today (day in progress)**.
+
+**What gets sent** applies to every run, including ones you start by hand:
+
+| Setting | Options |
+|---------|---------|
+| **Days with no sales** | **Send a file with zero sales** or **Send nothing** |
+| **Day not closed yet** | **Send what we have so far** or **Wait until the day is closed** |
+| **If nothing changed since last time** | **Send again anyway**, **Skip it** or **Never send a day twice** |
+| **Keep a copy of each file for (days)** | After this, the file is deleted and can no longer be downloaded or re-sent |
+| **Keep the history for (days)** | Runs and the file list older than this are deleted automatically |
+
+New Toppen feeds start with two schedules: one at day close covering today, and one at 04:00 covering the last 7 days.
+
+### Alerts
+
+**Who to tell when something goes wrong.** Enter **Email addresses**, one per line or separated by commas.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| **Email me when a send fails** | On | Emails when a run fails or only partly sends |
+| **Only after this many failed runs in a row** | 1 | The email goes out when failures in a row reach this number, then again at each multiple of it |
+| **Email me when it works again** | On | One email when a run succeeds after failures |
+
+### Activity
+
+Shows the history as **Runs** or **Files**. Filter by **Outlet**, **Result**, **From day** and **To day**. Click **Export list (CSV)** to download the list.
+
+Run results: **Queued**, **Running**, **Sent**, **Partly sent**, **Failed**, **Nothing to send**. A run is started by **Scheduled**, **Day close**, **Run by hand**, **Retry** or **Catch-up**.
+
+File results:
+
+| Result | Meaning |
+|--------|---------|
+| **Pending** / **Sending** | On its way |
+| **Sent** | The partner server accepted it |
+| **Failed** | Not accepted. Send it again from the row |
+| **Unchanged, skipped** | Same as the last file, so not sent |
+| **Waiting for day close** | Held until the day closes |
+| **Held, not sent** | Built and held. Nothing was sent |
+| **Replaced by a sent copy** | A newer copy of the same day was sent |
+
+Download any file, or send a single file again from its row.
+
+### Day check
+
+**Is every day sent?** shows one cell per outlet per day, for up to 31 days: **Sent**, **Failed**, **Built, held (not sent)** or a grey dash for nothing sent.
+
+## Preview, hold or send by hand
+
+Click **Preview or send now** on the feed to open **Preview, hold or send**.
+
+| What to do | Result |
+|------------|--------|
+| **Preview only** | Builds the files and shows them. Nothing is kept or sent |
+| **Build and hold (do not send)** | Builds the files and holds them. Nothing is sent |
+| **Send to the partner** | Builds and uploads now |
+
+Choose **Which days**: **The days this feed normally covers**, **One day**, **A range of days** (up to 62 days) or **Specific bills** (1 to 50 bill numbers). For specific bills, DuitPOS rebuilds the whole day each bill belongs to, and the refund day if it was refunded, because the partner file is a daily total. Then choose **Which outlets**.
+
+The preview shows each file as **Ready to send** or **Has problems**, with **Bills**, **Sales (GTO)**, **Tax**, **Discount** and **Service charge**. Click **Show the file** to see its contents.
+
+### Held uploads
+
+Held files wait under **Activity**. Click **Release held files** and confirm **Send the held files?** to upload them all, oldest day first. The partner's system will see them. To send one held file, use **Send this file now** on its row.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Can I check a file before the mall sees it?">
+    Yes. Use **Preview only**, or **Build and hold (do not send)** and send the held files later.
+  </Accordion>
+  <Accordion title="A bill was refunded after the file was sent. What do I do?">
+    Run **Specific bills** with that bill number and **Send to the partner**. DuitPOS rebuilds the affected days.
+  </Accordion>
+  <Accordion title="Why did nothing upload for a day with no sales?">
+    **Days with no sales** is set to **Send nothing**. Change it to **Send a file with zero sales** if the partner expects a file every day.
+  </Accordion>
+  <Accordion title="What happens when I delete a feed?">
+    Click **Delete** on the feed and confirm. It stops sending straight away. The history of what was sent is kept.
+  </Accordion>
+  <Accordion title="Can I see the password I saved?">
+    No. It is stored encrypted. Type a new one to replace it.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Payment Types" icon="credit-card" href="/features/payment-types">The payment types you match to partner columns</Card>
+  <Card title="Transaction Types" icon="arrow-left-right" href="/features/transaction-types">Mark service-charge transaction types</Card>
+  <Card title="Workday" icon="clock" href="/reports/workday">Day close that triggers a send</Card>
+  <Card title="Sales Summary" icon="chart-bar" href="/reports/sales-summary">Compare totals with what was sent</Card>
+</CardGroup>
