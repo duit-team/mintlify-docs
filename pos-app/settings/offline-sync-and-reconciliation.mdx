@@ -11,6 +11,10 @@ You need the `POS:Settings:Access` permission to open **Setting**.
 
 When the POS can't reach the cloud, you can still start and end shifts. The device keeps a record of each one and sends it when the connection is back. It retries by itself every time the device reconnects, whether or not anyone opens this page.
 
+<Frame>
+  <img src="/images/pos/offline-sync.png" alt="Offline Sync Issues screen with nothing pending" />
+</Frame>
+
 ### Check for stuck shifts
 
 1. Tap **Setting** in the side menu, then **Offline Sync Issues**.
@@ -42,6 +46,10 @@ Tap **Retry Now** on the shift. If you're online and it still fails, read the re
 ## Payment Reconciliation
 
 Sometimes a card terminal approves a charge, but the POS crashes or loses its connection before the order is saved. The customer has paid, but there is no order. **Payment Reconciliation** finds these charges so you can deal with them.
+
+<Frame>
+  <img src="/images/pos/payment-reconciliation.png" alt="Payment Reconciliation screen with no orphaned payments" />
+</Frame>
 
 The POS checks for them every time the app starts. It reads the terminal log for today only.
 
