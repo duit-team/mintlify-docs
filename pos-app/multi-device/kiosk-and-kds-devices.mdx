@@ -5,7 +5,7 @@ description: "Connecting self-order kiosks and kitchen display screens"
 
 ## All device roles
 
-After you sign in to DuitPOS on a device and choose its location, you pick what the device does. A role only appears when the location has exactly one active setup of its type in the cloud ([Device Setup](/features/setup)). **Kiosk** uses the **Go** setup type and **Customer Display** the **Cliq** type. **Time Clock** appears at every location once Workforce is on, with or without a setup.
+After you sign in to DuitPOS on a device and choose its location, you pick what the device does. A role only appears when the location has exactly one active setup of its type in the cloud ([Device Setup](/features/setup)). **Kiosk** uses the **Go** setup type and **Customer Display** the **Cliq** type. **Workforce** (the time clock) appears at every location once Workforce is on, with or without a setup.
 
 | Role | What it does | Connects to the Master | Guide |
 |------|--------------|------------------------|-------|
@@ -15,10 +15,16 @@ After you sign in to DuitPOS on a device and choose its location, you pick what 
 | **Queue Display** | Order status screen for customers | Yes | [Queue display](/pos-app/multi-device/queue-display) |
 | **Customer Display** | Second screen showing the order to the customer | Yes | [Customer Display](/pos-app/settings/customer-display) |
 | **Price Checker** | Shoppers check prices; staff check stock | No | [Price checker](/pos-app/multi-device/price-checker) |
-| **Time Clock** | Staff clock in, take breaks and clock out | No | [Time clock station](/pos-app/multi-device/time-clock-station) |
+| **Workforce** | Staff clock in, take breaks and clock out | No | [Time clock station](/pos-app/multi-device/time-clock-station) |
 | **Sales** | A salesman's phone for credit sales | No | [Credit Sales app](/pos-app/credit-sales/getting-started) |
 
 A device that connects to the Master looks for it on your network. Tap the Master under **Masters found on this network**, or type its address under **POS IP Address**, then tap **Connect**.
+
+To change a device's role later, tap **Switch** and pick another role.
+
+<Frame caption="Switching a device to another role">
+  <img src="/images/pos/switch-device.png" alt="Switch Device dialog with Point of Sale, Kitchen Display, Queue Display and Kiosk" />
+</Frame>
 
 <Note>
   The **Kitchen Display** role needs the `KDS:Ticket:View` permission for the signed-in user.
@@ -27,6 +33,14 @@ A device that connects to the Master looks for it on your network. Tap the Maste
 ## Kiosk devices
 
 A Kiosk lets guests place their own orders from a tablet or self-service station.
+
+<Frame caption="Guests pick items from the menu">
+  <img src="/images/pos/kiosk-menu.png" alt="Kiosk menu with categories down the side, product cards and a Checkout button showing 1 item" />
+</Frame>
+
+<Frame caption="Guests review the order and pay">
+  <img src="/images/pos/kiosk-cart.png" alt="Kiosk Your Order screen with a customized Espresso, voucher code, total and Proceed to Payment" />
+</Frame>
 
 1. On the Kiosk device, select **Kiosk** during setup.
 2. Enter the Master POS device's connection address.
@@ -37,6 +51,10 @@ Orders placed on a Kiosk appear in the **Incoming** section on the POS for staff
 ## Kitchen Display (KDS) devices
 
 A dedicated screen in the kitchen showing live tickets.
+
+<Frame caption="A kitchen display with a live ticket">
+  <img src="/images/pos/kds-board.png" alt="Kitchen Display board with a live ticket for table FL-T1" />
+</Frame>
 
 1. On the KDS device, select **KDS** during setup.
 2. Enter the Master POS device's connection address.

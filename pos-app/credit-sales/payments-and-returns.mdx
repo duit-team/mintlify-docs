@@ -7,6 +7,10 @@ This page shows you how to collect a payment, apply it to the customer's invoice
 
 ## Collect a payment
 
+<Frame caption="Receiving a payment">
+  <img src="/images/pos/sales-payment.png" alt="Receive Payment for Customer One with total outstanding, overdue and available credit, Amount received, quick amounts, payment methods and Apply to invoices" />
+</Frame>
+
 You need the `TenantApp:Payment:Create` and `TenantApp:Payment:Submit` permissions.
 
 1. Tap **New**, then **Receive payment**. Or tap **Payments** in the menu, or **Receive payment** on a customer's statement.
@@ -37,6 +41,10 @@ Anything not applied is kept as **Unapplied (advance)**: credit on the customer'
 With no signal, the payment is saved on the phone with a temporary number such as `OFF-PAY-0001`. It counts in the customer's balance straight away and is sent when you're back online. The slip photo is kept and sent too. See [The outbox](/pos-app/credit-sales/day-and-close-day#the-outbox).
 
 ## Take goods back
+
+<Frame caption="Returning goods against an invoice">
+  <img src="/images/pos/sales-return.png" alt="Return items for invoice SINV-00011 with one Classic Burger coming back, Damaged chosen as the reason, and RM10.00 credit to the account" />
+</Frame>
 
 You need the `TenantApp:SalesInvoice:Create` permission and a signal. Returns always go against an invoice that has reached the office.
 
