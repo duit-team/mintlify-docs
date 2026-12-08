@@ -7,14 +7,28 @@ description: "How to sign in to DuitPOS and start your shift"
 
 You do this once, the first time DuitPOS opens on a device. A manager usually does it.
 
-1. Enter your business's **DOMAIN NAME**, **EMAIL** and **PASSWORD**.
-2. Tap **Sign In →**.
-3. Under **Choose this device's location**, pick the location.
-4. Under **Choose this device's role**, tap **POS**. Only roles set up for this location are listed.
-5. When asked, pick the terminal this device is. See [Terminals](/features/terminals#how-it-works-on-the-pos).
+1. Enter your business's **DOMAIN NAME**, **EMAIL** and **PASSWORD**, then tap **Sign In →**.
+
+<Frame caption="Signing in to your business">
+  <img src="/images/pos/domain-login.png" alt="DuitPOS sign-in screen with Domain name, Email and Password fields and a Sign In button" />
+</Frame>
+
+2. Under **Choose this device's location**, pick the location. Only device roles set up for this location will be available.
+
+<Frame caption="Choosing the device location">
+  <img src="/images/pos/device-location.png" alt="Choose this device's location screen with a tile for each location" />
+</Frame>
+
+3. Under **Choose this device's role**, tap **Point of Sale**.
 
 <Frame caption="Choosing the device role">
   <img src="/images/pos/role-selection.png" alt="Choose this device's role screen with Point of Sale, Kiosk, Kitchen Display, Queue Display, Customer Display and Workforce" />
+</Frame>
+
+4. Under **Select a Terminal**, tap the terminal this device will use. Each terminal shows whether it's **Free**. See [Terminals](/features/terminals#how-it-works-on-the-pos).
+
+<Frame caption="Selecting the terminal">
+  <img src="/images/pos/select-terminal.png" alt="Select a Terminal screen listing terminals TER-2, TER-1 and Register 1, each marked Free" />
 </Frame>
 
 <Tip>
@@ -26,11 +40,13 @@ You do this once, the first time DuitPOS opens on a device. A manager usually do
 Once the device is set up, staff sign in with their own PIN:
 
 <Frame caption="The PIN sign-in screen">
-  <img src="/images/pos/pin-login.png" alt="POS sign-in screen with a 4-digit PIN pad, Sign In button and a Time clock button" />
+  <img src="/images/pos/pin-login.png" alt="POS sign-in screen showing the location and terminal at the top, a 4-digit PIN pad with a Sign In button, and a Time clock button" />
 </Frame>
 
 1. Enter your 4-digit PIN.
 2. Tap **Sign In**.
+
+The top of the screen shows the location and terminal this device is set up as. To change the role, tap **← Back to role selection**.
 
 If you have the `POS:Report:View` permission, the POS then asks **What would you like to do?**. Tap **POS** to start selling, or **Reports** to view reports.
 
