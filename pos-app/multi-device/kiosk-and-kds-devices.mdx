@@ -20,10 +20,10 @@ After you sign in to DuitPOS on a device and choose its location, you pick what 
 
 A device that connects to the Master looks for it on your network. Tap the Master under **Masters found on this network**, or type its address under **POS IP Address**, then tap **Connect**.
 
-To change a device's role later, tap **Switch** and pick another role.
+To change a device's role later, under **Choose this device's role**, tap the new role. Each role shows how many devices are active in it. To pick a different location first, tap **Change location**.
 
 <Frame caption="Switching a device to another role">
-  <img src="/images/pos/switch-device.png" alt="Switch Device dialog with Point of Sale, Kitchen Display, Queue Display and Kiosk" />
+  <img src="/images/pos/switch-role.png" alt="Choose this device's role screen for Kuching with Point of Sale, Kiosk, Kitchen Display, Queue Display, Customer Display and Workforce, each showing its active count" />
 </Frame>
 
 <Note>
@@ -34,17 +34,44 @@ To change a device's role later, tap **Switch** and pick another role.
 
 A Kiosk lets guests place their own orders from a tablet or self-service station.
 
-<Frame caption="Guests pick items from the menu">
-  <img src="/images/pos/kiosk-menu.png" alt="Kiosk menu with categories down the side, product cards and a Checkout button showing 1 item" />
-</Frame>
-
-<Frame caption="Guests review the order and pay">
-  <img src="/images/pos/kiosk-cart.png" alt="Kiosk Your Order screen with a customized Espresso, voucher code, total and Proceed to Payment" />
-</Frame>
+### Setting up a Kiosk
 
 1. On the Kiosk device, select **Kiosk** during setup.
 2. Enter the Master POS device's connection address.
 3. Confirm the connection.
+
+### How guests order
+
+1. On the welcome screen, the guest taps **Touch to Order**.
+
+<Frame caption="The Kiosk welcome screen">
+  <img src="/images/pos/kiosk-welcome.webp" width="360" alt="Kiosk welcome screen with a Welcome message and Touch to Order at the bottom" />
+</Frame>
+
+2. Under **How would you like your order?**, the guest taps **Dine in** or **Take away**.
+
+<Frame caption="Choosing the order type">
+  <img src="/images/pos/kiosk-order-type.webp" width="360" alt="Select order type screen with Dine In and Take Away cards and a Back button" />
+</Frame>
+
+3. The guest picks a category down the side and taps a product. **Search** finds a product by name.
+
+<Frame caption="Picking items from the menu">
+  <img src="/images/pos/kiosk-menu.webp" width="360" alt="Kiosk menu with categories down the side, product cards with prices, and Start Over and Checkout buttons" />
+</Frame>
+
+4. If the product has modifiers, the guest works through each step, like **Size**, then taps **Next**. The bottom bar shows the step and the running price.
+
+<Frame caption="Choosing modifiers for an item">
+  <img src="/images/pos/kiosk-modifiers.png" width="360" alt="Classic Burger modifier screen on the Size step with Small, Medium and Large options, and Back and Next buttons" />
+</Frame>
+
+5. The guest taps **Checkout** to see **Your Order**. From here they can change quantities, tap **Edit** on an item, or swipe an item left to delete it. They can also enter a **Voucher code** and tap **Apply**.
+6. The guest taps **Proceed to payment**. **Order more** goes back to the menu, **Start over** clears the order, and **Move to POS counter** sends the order to the counter to pay there.
+
+<Frame caption="Reviewing the order and paying">
+  <img src="/images/pos/kiosk-cart.png" width="360" alt="Kiosk Your Order screen with two items, voucher code, taxes, service charge, total, and Move to POS Counter, Start Over, Order More and Proceed to Payment buttons" />
+</Frame>
 
 Orders placed on a Kiosk appear in the **Incoming** section on the POS for staff to review and claim, or route automatically to the kitchen depending on your configuration.
 
