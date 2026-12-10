@@ -1,9 +1,9 @@
 ---
 title: "Loyalty"
-description: "Reward members with points on every paid order, a welcome voucher when they join, and members-only offers. Set the points rate, consent wording and sign-up codes."
+description: "Reward members with points on every paid order and members-only offers. Set the points rate, let members pay part of a bill with points, and set the consent wording and sign-up codes."
 ---
 
-**Loyalty** turns your customers into members. Members earn points on every paid order, get a welcome voucher when they join on WhatsApp, and can use members-only offers. Members sign in on your online ordering page to see their points, vouchers and orders. You set the points rate and the welcome voucher once in **Loyalty Settings**, and print **Sign-up Codes** so people can join from a table or counter.
+**Loyalty** turns your customers into members. Members earn points on every paid order, can pay part of a bill with those points, and can use members-only offers. Members sign in on your online ordering page to see their points, vouchers and orders. You set the points rate and the pay-with-points rules once in **Loyalty Settings**, and print **Sign-up Codes** so people can join from a table or counter.
 
 Both pages are under **Customers** › **Loyalty**. Your plan needs the `loyalty` feature.
 
@@ -12,22 +12,59 @@ Both pages are under **Customers** › **Loyalty**. Your plan needs the `loyalty
 Open **Customers** › **Loyalty** › **Loyalty Settings**. You need the `TenantApp:Loyalty:ManageSettings` permission (**Loyalty — ManageSettings**).
 
 <Frame>
-  <img src="/images/loyalty-settings.png" alt="The Loyalty Settings page with the points rate, welcome voucher and consent wording." />
+  <img src="/images/loyalty-settings.png" alt="The Loyalty Settings page with the points rate, pay-with-points rules and consent wording." />
 </Frame>
 
-| Field | Description |
-|-------|-------------|
-| **Points per currency unit** | Points a member earns for each 1 they spend, e.g. `1` gives 1 point per 1 spent. Between `0` and `1000`. `0` turns points off. New accounts start at `0` |
-| **Type** (Welcome voucher) | **No welcome voucher**, **Percentage off**, **Fixed amount off** or **Free item** |
-| **Percentage off** / **Amount off** | The voucher's value. Shown for **Percentage off** and **Fixed amount off** |
-| **Minimum spend** | Optional. The order must reach this amount to use the voucher |
-| **Valid for (days)** | Optional. Days the voucher lasts from the day it is issued. Leave empty for no expiry. At least `1` |
-| **Shown to the customer at sign-up** | The consent wording members agree to when they join, up to 2,000 characters |
+Click **Save changes** when you are done. The page has three parts.
 
-Click **Save changes**.
+### Earning points
+
+| Field | What it means |
+|-------|---------------|
+| **Points per currency unit** | How many points a member earns for each RM1 they spend. `1` means RM1 = 1 point. `0.3` means RM1 = 0.3 points, so RM100 earns 30 points. `0` turns points off. Between `0` and `1000`. New accounts start at `0` |
+
+### Pay with points
+
+Tick **Members can pay part of a bill with points** to let members spend their points as money at the POS, kiosk and online orders. Three more fields appear:
+
+| Field | What it means |
+|-------|---------------|
+| **Points for RM 1.00** | What a point is worth. `100` means 100 points take RM1.00 off the bill, so one point is worth RM0.01 |
+| **Most of a bill (%)** | The cap. Points can pay at most this share of a bill. `50` means half. From `1` to `100` |
+| **Fewest points at once** | The smallest number of points a member may spend on one bill. `0` is treated as `1`, so there is no real minimum |
+
+Under the fields the page shows a sentence that turns your numbers into an example, such as "A member who spends RM 100.00 earns 30 points, worth RM 0.30, a 0.3% reward". Read it before you save. It tells you how generous your rules are.
+
+**Worked example.** You set:
+
+| Field | You enter |
+|-------|-----------|
+| Points per currency unit | `1` |
+| Points for RM 1.00 | `100` |
+| Most of a bill (%) | `50` |
+| Fewest points at once | `100` |
+
+- A member spends RM40. They earn **40 points**, which are worth RM0.40. That is a 1% reward.
+- Later they hold 650 points and pay a RM40 bill. The most points can cover is 50% of RM40 = RM20, which is 2,000 points. They only have 650, so they can spend up to **650 points = RM6.50 off**. The rest is paid the normal way.
+- Another member holds 60 points. That is below **Fewest points at once** (100), so they cannot pay with points yet. Pay-with-points only appears once they have at least 100.
+- A third member holds 5,000 points and pays a RM10 bill. The cap is 50% = RM5, so they can spend at most **500 points**, even though they have more.
+
+<Tip>
+  Making points worth more means a bigger reward and a bigger cost to you. Check the percentage in the sentence under the fields. A rate of `1` point per RM1 with `100` points = RM1 is a 1% reward, which is a common starting point.
+</Tip>
+
+### Consent wording
+
+| Field | What it means |
+|-------|---------------|
+| **Shown to the customer at sign-up** | The sentence members agree to when they join, for example "Send me offers and rewards by email". Up to 2,000 characters |
 
 <Note>
   Have your consent wording reviewed for each country you launch in before you go live.
+</Note>
+
+<Note>
+  There is no welcome voucher setting. To welcome new members, create a [Members-only promotion](/features/promotions#members-only-offers) and tick **First order only**, for example "10% off first order". Members choose it at checkout.
 </Note>
 
 ## How points are earned
@@ -42,10 +79,12 @@ Today an order is linked to a member when a signed-in member places it on your [
 
 ## How points are spent
 
-Points are spent on **Members only** promotions that have a points cost:
+Points can be spent in two ways:
 
-- The points are taken when the order is paid.
-- If the order is voided or refunded, the points are returned.
+- **As money off a bill**, when **Members can pay part of a bill with points** is ticked (see [Pay with points](#pay-with-points)). The cashier picks how many points to use.
+- **On a Members only promotion that has a points cost**, for example "30 points: RM3 off".
+
+In both cases the points are taken when the order is paid, and returned if the order is voided or refunded.
 
 Set the cost and who qualifies on the promotion's **Customers** tab. See [Members-only offers](/features/promotions#members-only-offers).
 
@@ -57,17 +96,13 @@ There are two ways to join. Both give the new member the **Member** [card type](
 
 1. The customer sends a WhatsApp message to your WhatsApp Business number that contains the word `CODE` and a sign-up code, e.g. `CODE K7PM`. Put this ready message on your printed material.
 2. If their phone number isn't a member yet, a member is created with their WhatsApp name and phone number, and **Marketing opt-in** on.
-3. They receive your welcome voucher, if you set one, and a WhatsApp welcome message with a link to their member page.
+3. They receive a WhatsApp welcome message with a link to their member page.
 
 Messages from unknown numbers without a valid sign-up code get no reply.
 
 ### By creating an account online
 
 On your online ordering page, a customer can tap **Create account** and enter their name, email, a password of at least 8 characters, and a mobile number if they want. Their email must not already have an account. **Marketing opt-in** stays off.
-
-<Note>
-  The welcome voucher is only issued to members who join with a sign-up code on WhatsApp.
-</Note>
 
 ## Sign-up Codes
 
@@ -159,8 +194,14 @@ See [QR setup](/online-ordering/qr-setup#member-sign-in) for how members sign in
   <Accordion title="Can a member earn and spend points on the same order?">
     Yes. When the order is paid, the points cost of the offer is taken and the points for the order are added.
   </Accordion>
-  <Accordion title="Why didn't a new member get a welcome voucher?">
-    Check that **Type** under **Welcome voucher** is set and has a value, and that they joined with a sign-up code on WhatsApp. Members who create an account online don't get one.
+  <Accordion title="What does Fewest points at once mean?">
+    The smallest number of points a member can spend on one bill. If it is `100`, a member with 80 points cannot pay with points yet, and every payment uses at least 100 points. It stops tiny payments such as 3 points for 3 cents.
+  </Accordion>
+  <Accordion title="Why can't a member pay with points on this bill?">
+    Check these in order: **Members can pay part of a bill with points** is ticked; the member has at least **Fewest points at once**; the bill is not already fully covered by other discounts. Points can pay at most **Most of a bill (%)** of the total.
+  </Accordion>
+  <Accordion title="How do I give new members a welcome gift?">
+    Create a [Members-only promotion](/features/promotions#members-only-offers) with **First order only** ticked, for example "10% off first order". Or use a **Stamp card** whose reward is a voucher.
   </Accordion>
   <Accordion title="What happens to points when an order is refunded?">
     The points it earned are taken back, and any points it spent on an offer are returned.
