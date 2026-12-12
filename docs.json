@@ -262,7 +262,8 @@
             "pages": [
               "features/e-invoicing",
               "features/submit-invoice",
-              "features/vietnam-e-invoice"
+              "features/vietnam-e-invoice",
+              "features/mra-e-invoicing"
             ]
           },
           {

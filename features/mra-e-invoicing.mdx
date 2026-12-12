@@ -1,0 +1,150 @@
+---
+title: "Mauritius E-Invoicing (MRA)"
+description: "What a restaurant owner in Mauritius does on the MRA e-Invoicing Portal and in DuitPOS so every sale is fiscalised with MRA."
+---
+
+In Mauritius every sale must be sent to the **Mauritius Revenue Authority (MRA)** at the moment it is made. MRA checks the invoice, gives it an **IRN** (Invoice Reference Number) and a QR code, and the POS prints that QR on the receipt. This is called **fiscalising** the sale.
+
+DuitPOS does the sending for you. Before it can, you set up your business once on MRA's portal and copy a few details into DuitPOS. This page walks you through both, in order.
+
+<Info>
+  **Who does what.** DuitPOS is the billing system, called an **EBS** (Electronic Billing System) by MRA. Our side, building and testing DuitPOS with MRA, is done. **Your** side is to register your business on the MRA portal and link it to DuitPOS. MRA calls you the **Economic Operator**.
+</Info>
+
+## Before You Start
+
+You need:
+
+- Your **TAN** (Tax Account Number) and the **password you use to file returns with MRA**.
+- Your **BRN** (Business Registration Number).
+- Your **VAT registration number**, if you are VAT registered.
+- The list of your **places of business** (each restaurant or outlet) and the region each one is in.
+- For each person who will use the MRA portal: their **NID/NCID** and a **mobile number** (MRA sends a one-time password there).
+- A DuitPOS admin login with access to **E-Invoices** and **Locations**.
+
+Choose one person as your **super user**. MRA asks that one person to do the whole registration for the business.
+
+## Part 1: On the MRA E-Invoicing Portal
+
+These steps follow MRA's *Step-by-Step Guide for Economic Operator Registration* (v1.0). Do them in this order.
+
+<Steps>
+  <Step title="Register your user profile">
+    On the MRA e-Invoicing Portal home page, click **Register as Economic Operator**. Sign in with your **TAN** and the **password you use to file returns**.
+
+    Fill in every field marked **\*** and click **Save and Proceed**. Use your business's own contact details: MRA uses them to contact you about e-invoicing.
+  </Step>
+  <Step title="Register every place of business">
+    Click **Add New Row** once for each outlet. For example, 4 restaurants means 4 rows.
+
+    For each row, pick the **Region** (it starts as *910 – Albion*, so change it) and type the **Trade Name / Branch Description**. Each region and name pair must be different from the others. Click **Save and Proceed**.
+
+    <Warning>
+      A place of business cannot be removed once it is saved, only set to **Inactive**. Setting a branch inactive also makes **every EBS under that branch invalid**, so its sales can no longer be fiscalised. Check the list before you save.
+    </Warning>
+  </Step>
+  <Step title="Create the transmission user">
+    On the **Register E-Invoicing Users** screen, MRA creates the **transmission user**'s username for you. This is the login DuitPOS uses to send your sales. Type a password that meets MRA's password rules and click **Save**.
+
+    **Write down this username and password.** You will type them into DuitPOS in Part 2.
+
+    To change the password later, click **Edit Password**, type the new one and click **Save**. Then update it in DuitPOS too, or sending stops.
+  </Step>
+  <Step title="Add portal users">
+    These are the people who log in to the portal to look at invoices. Click **Add New Row** and add a **test user** or a **live user**. Then click the assign icon on the row to tick the places of business that person can see, and click **OK**.
+
+    MRA's rules:
+    - Each place of business can have only **one test user** and **one live user**.
+    - A user can cover several places of business.
+    - Every username must be different, the NID/NCID must be valid, and the same NID/NCID cannot be used twice for the same user type.
+
+    Click **Save**. Each person gets a **one-time password (OTP)** by SMS. They sign in with their username and the OTP, then set their own password. No SMS, or the OTP expired? Click **Re-send One-Time Password** on their row.
+
+    You cannot delete a saved user. Set them to **Inactive** instead.
+  </Step>
+  <Step title="Link DuitPOS as your EBS">
+    Your business must be linked to DuitPOS as its billing system, and MRA must approve the link before sales count as **LIVE**. Each EBS gets an **EBS MRA ID**, which appears in your **EBS list** on the portal.
+
+    <Note>
+      MRA's guide lists this step ("Onboard fully compliant EBS to live") but does not yet explain it. **Contact DuitPOS support before you start this step.** We will confirm the current procedure with MRA and do it with you.
+    </Note>
+  </Step>
+</Steps>
+
+## Part 2: In DuitPOS
+
+<Steps>
+  <Step title="Fill in each location's MRA details">
+    Go to **Locations**, open the outlet and go to its **MRA** tab. Enter:
+
+    | Field | What to type |
+    |-------|---------------|
+    | **TAN** | Your 8-digit Tax Account Number. It must match the TAN registered on the MRA portal, or MRA refuses every invoice (error ERR0500). |
+    | **BRN** | Your Business Registration Number, for example `C07012345`. |
+    | **VAT registration no.** | Leave it **empty** if you are not VAT registered. |
+
+    The location's **name** is sent to MRA as your trade name. With a VAT number filled in, invoices go as VAT registered. With it empty, they go as not VAT registered.
+  </Step>
+  <Step title="Enter your MRA login">
+    Go to **E-Invoices**. In the **Mauritius E-Invoice (MRA)** card, enter:
+
+    | Field | Where to find it |
+    |-------|------------------|
+    | **MRA username** | The transmission user's username from Part 1, step 3. |
+    | **MRA password** | The transmission user's password. |
+    | **EBS MRA ID** | Your EBS list on the MRA portal. |
+    | **Area code** | Your user profile on the MRA portal, for example `721`. |
+
+    Click **Save**.
+  </Step>
+  <Step title="Press Test Connection">
+    Click **Test Connection**. When MRA accepts the login, the status becomes **Sending every sale**. From then on, every sale is sent to MRA by itself. There is nothing to switch on.
+
+    <Info>
+      There is no on/off switch. By law, every sale in Mauritius must be fiscalised, so DuitPOS does not let you stop sending. If something is wrong, contact DuitPOS support.
+    </Info>
+  </Step>
+  <Step title="Check TEST or LIVE">
+    Next to **MRA says**, the card shows **TEST** or **LIVE**. You don't set this: MRA decides it from your EBS. It stays **TEST** until MRA approves your EBS, then turns **LIVE** by itself. Only LIVE invoices count with MRA.
+  </Step>
+</Steps>
+
+## Every Day
+
+You don't need to do anything extra at the till.
+
+- **Each sale is sent to MRA when it is paid.** The receipt prints MRA's **QR code** and the **IRN**.
+- **Refunds and returns** are sent as **credit notes**, linked to the original sale.
+- **Wrong tablet clock?** If a till's clock is more than 5 minutes off, DuitPOS sends the invoice with the correct time.
+- **No internet?** The sale still goes through and the receipt prints. That sale is sent to MRA once the connection is back. Until then it shows as **Not fiscalised**.
+- **Not fiscalised list.** On **E-Invoices**, check this list now and then. A sale that stays there has an MRA error. Open it to read the error code and message.
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Which password goes into DuitPOS?">
+    The **transmission user's** password from Part 1, step 3. Not your returns password, and not a portal user's password.
+  </Accordion>
+  <Accordion title="I changed the transmission password on the MRA portal and sales stopped going through">
+    Type the new password into the MRA card on **E-Invoices**, click **Save**, then click **Test Connection**. If sales from that time still show under **Not fiscalised**, contact DuitPOS support to have them sent again.
+  </Accordion>
+  <Accordion title="MRA refuses every invoice with ERR0500">
+    The TAN on the location's **MRA** tab does not match the TAN registered on the MRA portal. Correct it on the location.
+  </Accordion>
+  <Accordion title="The card says TEST. Are my sales counted?">
+    No. TEST means MRA has not yet approved your EBS. It changes to LIVE by itself once MRA approves it. If it stays on TEST, contact DuitPOS support.
+  </Accordion>
+  <Accordion title="The card says Stopped by DuitPOS support">
+    Our support team has paused sending for your account, usually while fixing a setup problem with you. The sales you make meanwhile are kept and sent to MRA as soon as support resumes it.
+  </Accordion>
+  <Accordion title="I opened a new outlet">
+    Add it as a place of business on the MRA portal (Part 1, step 2), give it to a portal user (step 4), then fill in its **MRA** tab in DuitPOS (Part 2, step 1).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="E-Invoices" icon="file-text" href="/features/e-invoicing">The E-Invoices screen and document list</Card>
+  <Card title="Locations" icon="map-pin" href="/features/locations">Outlet details, including the MRA tab</Card>
+</CardGroup>
