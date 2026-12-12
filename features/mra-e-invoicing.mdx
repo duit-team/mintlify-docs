@@ -26,50 +26,134 @@ Choose one person as your **super user**. MRA asks that one person to do the who
 
 ## Part 1: On the MRA E-Invoicing Portal
 
-These steps follow MRA's *Step-by-Step Guide for Economic Operator Registration* (v1.0). Do them in this order.
+These steps follow MRA's **Step-by-Step Guide for Economic Operator Registration** (v1.0, 30 January 2024), section by section, with the same numbers. MRA's order:
+
+1. Register the user profile of the economic operator
+2. Register all places of business
+3. Register a transmission user, which authenticates the EBS when it sends invoices
+4. Register every user who accesses the MRA e-Invoicing Portal
+5. Onboard the fully compliant EBS (DuitPOS) to live
+
+<Note>
+  **Prerequisite (MRA section 2).** The business must choose a **super user**. This person does the registration, and the onboarding of the EBS, on the business's behalf.
+</Note>
+
+### 2.1 Register the user profile
 
 <Steps>
-  <Step title="Register your user profile">
-    On the MRA e-Invoicing Portal home page, click **Register as Economic Operator**. Sign in with your **TAN** and the **password you use to file returns**.
-
-    Fill in every field marked **\*** and click **Save and Proceed**. Use your business's own contact details: MRA uses them to contact you about e-invoicing.
+  <Step title="Open the registration">
+    On the home page of the MRA e-Invoicing Portal, click **Register as Economic Operator**. The sign-in screen opens.
   </Step>
-  <Step title="Register every place of business">
-    Click **Add New Row** once for each outlet. For example, 4 restaurants means 4 rows.
-
-    For each row, pick the **Region** (it starts as *910 – Albion*, so change it) and type the **Trade Name / Branch Description**. Each region and name pair must be different from the others. Click **Save and Proceed**.
-
-    <Warning>
-      A place of business cannot be removed once it is saved, only set to **Inactive**. Setting a branch inactive also makes **every EBS under that branch invalid**, so its sales can no longer be fiscalised. Check the list before you save.
-    </Warning>
+  <Step title="Sign in with your TAN">
+    Enter your **Tax Account Number (TAN)** and the **password MRA gave you for filing returns**. If either one is wrong, the portal shows an error message: check both and try again.
   </Step>
-  <Step title="Create the transmission user">
-    On the **Register E-Invoicing Users** screen, MRA creates the **transmission user**'s username for you. This is the login DuitPOS uses to send your sales. Type a password that meets MRA's password rules and click **Save**.
+  <Step title="Fill in the profile">
+    The user profile screen opens. Fill in every field marked **\*** and click **Save and Proceed**.
 
-    **Write down this username and password.** You will type them into DuitPOS in Part 2.
-
-    To change the password later, click **Edit Password**, type the new one and click **Save**. Then update it in DuitPOS too, or sending stops.
-  </Step>
-  <Step title="Add portal users">
-    These are the people who log in to the portal to look at invoices. Click **Add New Row** and add a **test user** or a **live user**. Then click the assign icon on the row to tick the places of business that person can see, and click **OK**.
-
-    MRA's rules:
-    - Each place of business can have only **one test user** and **one live user**.
-    - A user can cover several places of business.
-    - Every username must be different, the NID/NCID must be valid, and the same NID/NCID cannot be used twice for the same user type.
-
-    Click **Save**. Each person gets a **one-time password (OTP)** by SMS. They sign in with their username and the OTP, then set their own password. No SMS, or the OTP expired? Click **Re-send One-Time Password** on their row.
-
-    You cannot delete a saved user. Set them to **Inactive** instead.
-  </Step>
-  <Step title="Link DuitPOS as your EBS">
-    Your business must be linked to DuitPOS as its billing system, and MRA must approve the link before sales count as **LIVE**. Each EBS gets an **EBS MRA ID**, which appears in your **EBS list** on the portal.
-
-    <Note>
-      MRA's guide lists this step ("Onboard fully compliant EBS to live") but does not yet explain it. **Contact DuitPOS support before you start this step.** We will confirm the current procedure with MRA and do it with you.
-    </Note>
+    Use the **business's own** contact details, not a staff member's. MRA uses them for all e-invoicing communication.
   </Step>
 </Steps>
+
+### 2.2 Register places of business
+
+The places-of-business screen opens after the profile is saved. Add **every** outlet, shop or restaurant the business runs.
+
+<Steps>
+  <Step title="Add one row per outlet">
+    Click **Add New Row** once for each place of business. For example, a business with 4 outlets clicks it 4 times.
+  </Step>
+  <Step title="Fill in each row">
+    For each row:
+    - **Region**: choose the outlet's region from the list. Every new row starts as **910 – Albion**, so change it where that is wrong.
+    - **Trade Name / Branch Description**: type the outlet's trade name and a branch description.
+
+    Each **Region + Trade Name/Branch Description** pair must be unique. A duplicate is highlighted in red and an error message about the duplicate place of business is shown.
+  </Step>
+  <Step title="Remove a wrong row before saving">
+    Click the delete icon on a row to remove it. This only works **before** the row is saved.
+  </Step>
+  <Step title="Save">
+    Click **Save and Proceed**. The screen to register e-invoicing users opens.
+  </Step>
+</Steps>
+
+<Warning>
+  **A saved place of business cannot be removed.** Its delete icon is disabled. To stop using one, set **Status** to **Inactive** and click **Save and Proceed**.
+
+  **All registered EBS under an inactive branch are no longer valid.** That branch's sales can then no longer be fiscalised.
+</Warning>
+
+### 2.3 Register e-invoicing users
+
+On this screen you create one **transmission user** for the business and the **portal users**. Each portal user is assigned one or more places of business.
+
+#### 2.3.1 Transmission user
+
+<Steps>
+  <Step title="Note the username">
+    MRA generates the transmission user's **username** for you. **Write it down**: DuitPOS needs it in Part 2.
+  </Step>
+  <Step title="Set the password">
+    Type a password that meets the password conditions shown on the screen, then click **Save** at the bottom of the page. **Write this password down** too.
+  </Step>
+</Steps>
+
+<Info>
+  The transmission user is the login **DuitPOS** uses to send your invoices to MRA. Nobody logs in to the portal with it.
+</Info>
+
+#### 2.3.2 Portal users
+
+These are the people who sign in to the MRA e-Invoicing Portal.
+
+<Steps>
+  <Step title="Add a user">
+    Click **Add New Row** to add a **test user** or a **live user**. Click the delete icon at the end of a row to take an unsaved user off the list.
+  </Step>
+  <Step title="Assign places of business">
+    Click the assign icon on the row. A pop-up lists every registered place of business. Tick the ones this user may access and click **OK**.
+  </Step>
+  <Step title="Check MRA's rules">
+    - A test user and a live user can each be assigned to **one or more** places of business.
+    - Each place of business can have **only one test user and only one live user**.
+    - Every username must be **unique**.
+    - The **NID/NCID** must be valid.
+    - The same NID/NCID **cannot be used twice for the same user type**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. MRA shows an acknowledgment message and sends a **one-time password (OTP)** to each user's registered mobile number.
+  </Step>
+  <Step title="First sign-in">
+    Each user signs in on the portal with their **username and OTP**. The portal then asks them to set their own password.
+  </Step>
+</Steps>
+
+#### 2.3.3 Re-send the OTP
+
+If a user never got the OTP, or it expired, click the **Re-send One-Time Password** icon on their row. A new OTP goes to their registered mobile number.
+
+This option is disabled once the user has set a password on the portal.
+
+#### 2.3.4 Make a portal user inactive
+
+A saved portal user **cannot be deleted**: the delete icon is disabled. If someone no longer needs access, set their **Status** to **Inactive** and click **Save**.
+
+#### 2.3.5 Change the transmission user's password
+
+Click **Edit Password**, type the new password and click **Save** at the bottom of the page.
+
+<Warning>
+  **Update DuitPOS straight away** (Part 2, step 2) after changing this password. Until you do, MRA refuses DuitPOS's login and your sales are not fiscalised.
+</Warning>
+
+### Onboard DuitPOS (your EBS) to live
+
+This is the last step in MRA's order. After it, your business is linked to DuitPOS as its billing system and MRA approves the link. The EBS then gets an **EBS MRA ID**, which appears in your **EBS list** on the portal.
+
+<Note>
+  MRA's guide (v1.0) names this step but does not describe it. **Contact DuitPOS support before you start it.** We will confirm the current procedure with MRA and go through it with you.
+</Note>
+
 
 ## Part 2: In DuitPOS
 
@@ -90,7 +174,7 @@ These steps follow MRA's *Step-by-Step Guide for Economic Operator Registration*
 
     | Field | Where to find it |
     |-------|------------------|
-    | **MRA username** | The transmission user's username from Part 1, step 3. |
+    | **MRA username** | The transmission user's username from Part 1, section 2.3.1. |
     | **MRA password** | The transmission user's password. |
     | **EBS MRA ID** | Your EBS list on the MRA portal. |
     | **Area code** | Your user profile on the MRA portal, for example `721`. |
@@ -123,7 +207,7 @@ You don't need to do anything extra at the till.
 
 <AccordionGroup>
   <Accordion title="Which password goes into DuitPOS?">
-    The **transmission user's** password from Part 1, step 3. Not your returns password, and not a portal user's password.
+    The **transmission user's** password from Part 1, section 2.3.1. Not your returns password, and not a portal user's password.
   </Accordion>
   <Accordion title="I changed the transmission password on the MRA portal and sales stopped going through">
     Type the new password into the MRA card on **E-Invoices**, click **Save**, then click **Test Connection**. If sales from that time still show under **Not fiscalised**, contact DuitPOS support to have them sent again.
@@ -138,7 +222,7 @@ You don't need to do anything extra at the till.
     Our support team has paused sending for your account, usually while fixing a setup problem with you. The sales you make meanwhile are kept and sent to MRA as soon as support resumes it.
   </Accordion>
   <Accordion title="I opened a new outlet">
-    Add it as a place of business on the MRA portal (Part 1, step 2), give it to a portal user (step 4), then fill in its **MRA** tab in DuitPOS (Part 2, step 1).
+    Add it as a place of business on the MRA portal (Part 1, section 2.2), assign it to a portal user (section 2.3.2), then fill in its **MRA** tab in DuitPOS (Part 2, step 1).
   </Accordion>
 </AccordionGroup>
 
