@@ -337,90 +337,89 @@ Between 3 pm and 6 pm the Iced Latte rings up at RM9.90. Items with no price in 
 
 The **Customers** tab decides **who** can get the promotion and **where** they get it: anyone at the till, members in their own app, or only people you send it to.
 
-The left side has three steps. The right side has a **Summary** panel that stays in view while you scroll.
+The left side has three steps. The right side has an **In plain words** card that stays in view while you scroll.
 
 ```mermaid
 flowchart TD
-    A[1. Who is this for?] --> B[Everyone, at the till]
-    A --> C[Members, in their app]
-    A --> D[Chosen people, by voucher]
+    A[1. Who is this for?] --> B[Everyone]
+    A --> C[Members]
+    A --> D[By voucher]
     B --> B1[Done. The till offers it to any customer]
-    C --> C1[2. Which members can use it?]
-    C1 --> C2[3. Limits and cost]
+    C --> C1[2. Which members?]
+    C1 --> C2[3. Limits]
     D --> D1[Save, then send it with a campaign or give it to one customer]
 ```
 
 ### Step 1: Who is this for?
 
-| Choice | What it means | When to use it |
-|--------|---------------|----------------|
-| **Everyone, at the till** | The till applies it to any customer, signed in or not. Members have nothing to pick | Normal deals: happy hour, lunch drinks, buy 2 get 1 |
-| **Members, in their app** | Signed-in members see it in their cart and their rewards while they qualify, and choose to use it. This is a "member offer" | Welcome offers, birthday treats, offers that cost points |
-| **Chosen people, by voucher** | Nobody sees it on their own. You send it to a group with a campaign, or give it to one person. Whoever holds the voucher can use it | "We miss you" rewards, an apology to an unhappy customer |
+Tap one of the three cards.
+
+| Card | What it means | When to use it |
+|------|---------------|----------------|
+| **Everyone** | The till applies it to any customer, signed in or not. Nobody has to pick anything | Normal deals: happy hour, lunch drinks, buy 2 get 1 |
+| **Members** | Signed-in members see it in their cart and their rewards while they qualify, and tap to use it. This is a "member offer" | Welcome offers, birthday treats, offers that cost points |
+| **By voucher** | Nobody sees it on their own. You send it to a group with a campaign, or give it to one person. Whoever holds the voucher can use it | "We miss you" rewards, an apology to an unhappy customer |
 
 <Note>
-  Only these types can be a **Members, in their app** offer: **Item discount**, **Bill discount**, **Fixed % per item**, **Fixed amount per item**, **Buy X get Y free** and **Buy X get Y value off**. A **Happy hour** cannot be a member offer or a voucher reward, because its prices are set by the till.
+  Only these types can be a **Members** offer: **Item discount**, **Bill discount**, **Fixed % per item**, **Fixed amount per item**, **Buy X get Y free** and **Buy X get Y value off**. A **Happy hour** cannot be a member offer or a voucher reward, because its prices are set by the till.
 </Note>
 
 When the cashier adds a member to an order at the till, the member's offers and vouchers can be used there too.
 
-### Step 2: Which members can use it?
+### Step 2: Which members?
 
-This step only appears for **Members, in their app**.
+This step only appears for **Members**. Pick one of the two buttons on the right of the step:
 
-| Choice | What it means |
+| Button | What it means |
 |--------|---------------|
-| **Any signed-in member** | Every member who is signed in can use it |
-| **Only some members** | A checklist appears. Tick each line that must be true, and type the number in the line. A member must match **every** ticked line |
+| **All members** | Every member who signs in can use it |
+| **Only some** | A set of tiles appears. Tap each tile that must be true. A tile with a number shows a box for it. A member must match **every** tile you turn on |
 
-The checklist has three groups:
+| Tile | What it checks | Number to type | Example |
+|------|----------------|----------------|---------|
+| **New members** | The member joined within this many days | Days, starts at `30` | `30` for a welcome offer |
+| **First order** | The member has not ordered yet | — | Welcome offer |
+| **Birthday month** | Today is in the month of the member's birthday. They need a birthday on their profile | — | Birthday treat |
+| **Long-time members** | The member joined at least this many days ago | Days, starts at `90` | `365` for a one-year thank-you |
+| **Regulars** | The member has placed this many orders or more | Orders, starts at `5` | `10` |
+| **Big spenders** | The member has spent this much in total | Amount, starts at `100` | `500` |
+| **Points holders** | The member's points balance is at least this much. Nothing is spent unless you also set a points cost in step 3 | Points, starts at `100` | `1000` |
+| **Card holders** | The member holds one of the [card types](/features/card-types) you tick. Only shows when you have card types | — | **Student** |
 
-| Group | Line | What it checks | Example |
-|-------|------|----------------|---------|
-| **Who they are** | **Joined in the last [30] days** | The member signed up within this many days | `30` for a welcome offer |
-| | **Has been a member for at least [90] days** | The member signed up at least this many days ago | `90` for a loyalty thank-you |
-| | **It is their birthday month** | Today is in the month of the member's birthday. They need a birthday on their profile | Birthday treat |
-| | **Holds one of these cards [card types]** | The member holds one of the [card types](/features/card-types) you tick | **Student** |
-| **How they order** | **Has not placed an order yet** | The member's first order | Welcome offer |
-| | **Has placed at least [5] orders** | The member has placed this many orders or more | `5` for regulars |
-| | **Has spent at least [RM 100] in total** | The member has spent this much in total | `500` for big spenders |
-| **What they hold** | **Holds at least [100] points** | The member's points balance is at least this much. Nothing is spent unless you also set a cost in step 3 | `1000` |
+Days, orders and points are whole numbers. If you turn on both **New members** and **Long-time members**, the long-time number must be smaller than the new-member number, or nobody could ever qualify.
 
-Days, orders and points are whole numbers. If you tick both **Joined in the last** and **Has been a member for at least**, the second number must be smaller than the first, or nobody could ever qualify.
+### Step 3: Limits
 
-### Step 3: Limits and cost
+Three boxes and a switch. A box with a value turns yellow.
 
-| Field | What it means | Example |
-|-------|---------------|---------|
-| **Each member can use it [ ] times** | How many times each member can use it. Empty means no limit. A voided or refunded order gives the use back | `1` |
-| **Works on orders of [ ] or more** | The order being placed must be at least this much. Empty means any size | `30` |
-| **Costs [ ] points each time** | Points taken from the member each time they use it. Empty means free. The points are taken when the order is paid, and given back if the order is voided or refunded | `500` |
-| **Hide it from members who don't qualify yet** | Off: members who don't qualify yet still see it, locked, with what is missing, e.g. **640 of 1000 points**. On: they only see it once they qualify | Off |
+| Box | What it means | Example |
+|-----|---------------|---------|
+| **Uses per member** | How many times each member can use it. Empty means no limit. A voided or refunded order gives the use back | `1` |
+| **Smallest order** | The order being placed must be at least this much. Empty means any size | `30` |
+| **Points cost** | Points taken from the member each time they use it. Empty means free. The points are taken when the order is paid, and given back if the order is voided or refunded | `500` |
+| **Hide it from members who don't qualify yet** | Off: members who don't qualify yet still see it, locked, with what is missing, e.g. **640 / 1000 points**. On: they only see it once they qualify | Off |
 
-The member also needs enough points to pay the cost, even if you did not tick **Holds at least [ ] points**.
+The member also needs enough points to pay the cost, even if you did not turn on **Points holders**.
 
 <Tip>
-  Leave **Hide it from members who don't qualify yet** off when the offer is something to work towards, such as a points swap. Seeing "640 of 1000 points" makes members want to come back. Switch it on for offers that only make sense to a few people.
+  Leave **Hide it from members who don't qualify yet** off when the offer is something to work towards, such as a points swap. Seeing "640 / 1000 points" makes members want to come back. Switch it on for offers that only make sense to a few people.
 </Tip>
 
-### The Summary panel
+### The In plain words card
 
-The **Summary** panel on the right always shows:
+The card on the right turns your choices into one sentence, with every value you chose marked in yellow. For example:
 
-- **The rules in plain words**, as a short list:
-  - **Who**: Everyone, Members, or Chosen people.
-  - **Must**: every line you ticked in step 2, e.g. "Joined in the last 30 days" and "Has not placed an order yet".
-  - **Limit**: how many uses and the smallest order, e.g. "Once per member".
-  - **Cost**: free, or the points it costs.
-- **A preview of the offer card** as the member sees it in their app: either ready to use, or locked with what is still missing.
+> Members who joined in the last **30 days** and have **not ordered yet** can use it **once**, on any order. It is **free**.
 
-Read the summary before you save. If it doesn't say what you meant, change the steps on the left.
+For **Members**, it also shows **What they see in their app**: the offer card ready to use, and, unless you hide it, the locked card with what is still missing.
+
+Read the sentence before you save. If it doesn't say what you meant, change the steps on the left.
 
 ### For a voucher reward
 
-When you choose **Chosen people, by voucher**, steps 2 and 3 are not used: whoever holds the voucher can use it, and it costs no points. The panel has two buttons:
+When you choose **By voucher**, steps 2 and 3 are not used: whoever holds the voucher can use it, and it costs no points. The card has two buttons:
 
-- **Send with a campaign**: opens **Customers > Campaigns**, where you pick this promotion as the campaign's reward and choose who gets it, e.g. lapsed customers, regulars or birthdays.
+- **Send with a campaign**: opens **Customers > Campaigns** with this promotion already picked as the reward. You then choose who gets it, e.g. lapsed customers, regulars or birthdays.
 - **Give to a customer**: give the voucher to one person from their customer page.
 
 Save the promotion first, so a campaign can pick it.
@@ -433,10 +432,10 @@ Save the promotion first, so a campaign can pick it.
 
     1. **General**: Code `WELCOME10`, Name `Welcome: 10% off your first order`, type **Bill discount**.
     2. **Bill discount** tab: **Percentage %**, `10`.
-    3. **Customers** tab, step 1: **Members, in their app**.
-    4. Step 2: **Only some members**. Tick **Joined in the last [30] days** and **Has not placed an order yet**.
-    5. Step 3: **Each member can use it [1] times**. Leave the cost empty.
-    6. The **Summary** reads: Who: Members. Must: joined in the last 30 days, has not placed an order yet. Limit: once per member. Cost: free.
+    3. **Customers** tab, step 1: **Members**.
+    4. Step 2: **Only some**. Tap **New members** (it starts at `30` days) and **First order**.
+    5. Step 3: **Uses per member** `1`. Leave **Points cost** empty.
+    6. **In plain words** reads: Members who joined in the last 30 days and have not ordered yet can use it once, on any order. It is free.
 
     Aisyah signs up on Monday and orders RM42 on Wednesday. She sees the offer in her cart and saves RM4.20. After that order, the offer disappears from her rewards, because she can never use it again.
   </Accordion>
@@ -444,18 +443,18 @@ Save the promotion first, so a campaign can pick it.
     1. **General**: Code `BDAYCAKE`, Name `Birthday cake on us`, type **Fixed % per item**.
     2. **Items** tab: **Cakes**, **Discount %** `100`.
     3. **Fixed % per item** tab: **Maximum discount** `14`, so only one slice is free even if they buy two.
-    4. **Customers** tab, step 1: **Members, in their app**.
-    5. Step 2: **Only some members**. Tick **It is their birthday month**.
-    6. Step 3: **Each member can use it [1] times**.
+    4. **Customers** tab, step 1: **Members**.
+    5. Step 2: **Only some**. Tap **Birthday month**.
+    6. Step 3: **Uses per member** `1`.
 
     Members with a birthday in March see the offer all through March. A member with no birthday on their profile never qualifies, so remind members to add it.
   </Accordion>
   <Accordion title="Points swap: RM10 off for 500 points">
     1. **General**: Code `PTS500`, Name `RM10 off for 500 points`, type **Bill discount**.
     2. **Bill discount** tab: **Fixed amount**, `10`.
-    3. **Customers** tab, step 1: **Members, in their app**.
-    4. Step 2: **Any signed-in member**.
-    5. Step 3: **Costs [500] points each time**. Leave **Each member can use it** empty, and leave **Hide it from members who don't qualify yet** off.
+    3. **Customers** tab, step 1: **Members**.
+    4. Step 2: **All members**.
+    5. Step 3: **Points cost** `500`. Leave **Uses per member** empty, and leave **Hide it from members who don't qualify yet** off.
 
     Ben has 640 points, which is enough, so the offer is ready to use. He uses it on a RM35 order and pays RM25. The 500 points come off his balance when the order is paid, leaving 140.
 
@@ -467,7 +466,7 @@ Save the promotion first, so a campaign can pick it.
     1. **General**: Code `MISSYOU`, Name `We miss you: RM8 off`, type **Bill discount**.
     2. **Bill discount** tab: **Fixed amount**, `8`.
     3. **Conditions** tab: **Minimum ticket total** `25`.
-    4. **Customers** tab, step 1: **Chosen people, by voucher**.
+    4. **Customers** tab, step 1: **By voucher**.
     5. Click **Create**, then **Send with a campaign**.
     6. In the campaign, pick **We miss you: RM8 off** as the reward and choose your lapsed customers, the ones who have not ordered for a while.
 
@@ -533,7 +532,7 @@ This example builds a complete promotion from start to finish: **"Lunch drinks: 
     Choose **Percentage %**, type `15` in **Discount (%)** and `10` in **Maximum discount**.
   </Step>
   <Step title="Customers tab">
-    Keep **Everyone, at the till**.
+    Keep **Everyone**.
   </Step>
   <Step title="Save">
     Click **Create**. You go back to the list, where it shows as `Mon–Fri · 11:30–14:30`.
@@ -549,7 +548,7 @@ To change a promotion later, click the pencil next to it on the **Promotions** l
 
 ## Members-only offers
 
-A members-only offer is a promotion whose **Customers** tab is set to **Members, in their app**. Signed-in members see it on your online ordering page and in their rewards, and use it themselves. It is never offered to walk-in customers at the till. You choose which members qualify, how often they can use it, and whether it costs points. See [Customers tab](#customers-tab) for every setting and worked examples.
+A members-only offer is a promotion whose **Customers** tab is set to **Members**. Signed-in members see it on your online ordering page and in their rewards, and use it themselves. It is never offered to walk-in customers at the till. You choose which members qualify, how often they can use it, and whether it costs points. See [Customers tab](#customers-tab) for every setting and worked examples.
 
 How points and uses work:
 
@@ -560,7 +559,7 @@ How points and uses work:
 
 ## How it works on the POS
 
-The till loads the promotions for its outlet, order modes and channel. Only promotions for **Everyone, at the till** are loaded this way. Promotions that start later are loaded too, and the till checks each one against its own business date and schedule.
+The till loads the promotions for its outlet, order modes and channel. Only promotions for **Everyone** are loaded this way. Promotions that start later are loaded too, and the till checks each one against its own business date and schedule.
 
 <Steps>
   <Step title="Open Promotions">
@@ -582,7 +581,7 @@ The till loads the promotions for its outlet, order modes and channel. Only prom
 
 <AccordionGroup>
   <Accordion title="Why doesn't my promotion show on the till?">
-    Check that it is **Active**, that the **Customers** tab says **Everyone, at the till**, that today is inside its dates and schedule, and that no rule switches it off for this outlet, order mode or channel. If **Availability** is **Only where a rule enables it**, it needs an enabled rule that matches. Then run **Resync** on the till.
+    Check that it is **Active**, that the **Customers** tab says **Everyone**, that today is inside its dates and schedule, and that no rule switches it off for this outlet, order mode or channel. If **Availability** is **Only where a rule enables it**, it needs an enabled rule that matches. Then run **Resync** on the till.
   </Accordion>
   <Accordion title="Can the cashier remove an auto-applied promotion?">
     Yes. Open **Promotions** on the payment screen and tap **Remove**.
@@ -591,7 +590,7 @@ The till loads the promotions for its outlet, order modes and channel. Only prom
     Yes. Item promotions are worked out first, in **Priority** order, then bill discounts on what is left. An item is never discounted below zero.
   </Accordion>
   <Accordion title="Why can't I make my happy hour a member offer?">
-    Happy hour changes the item prices on the till, so it cannot be a member offer or a voucher reward. Use an **Item discount** with a schedule instead, e.g. 20% off drinks from 3 pm to 6 pm, and set the **Customers** tab to **Members, in their app**.
+    Happy hour changes the item prices on the till, so it cannot be a member offer or a voucher reward. Use an **Item discount** with a schedule instead, e.g. 20% off drinks from 3 pm to 6 pm, and set the **Customers** tab to **Members**.
   </Accordion>
   <Accordion title="What is the difference between a member offer and a voucher reward?">
     A member offer is found by the member: everyone who matches your rules sees it in their app. A voucher reward is sent by you: only the people you send it to, with a campaign or from their customer page, can use it.
