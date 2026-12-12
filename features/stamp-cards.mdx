@@ -1,0 +1,237 @@
+---
+title: "Stamp cards"
+description: "Members collect a stamp per visit or per item and get a reward voucher when the card is full. Add treats along the way, print counter QR posters, and approve stamp requests."
+---
+
+A **stamp card** is the digital version of a paper loyalty card: "buy 9 coffees, the 10th is on us". Members collect a stamp per visit or per item they buy. When the card is full, they get a **reward voucher** and a fresh card. You can add smaller **treats along the way**, for example a free kuih at 5 stamps.
+
+Stamps are given automatically when a paid bill has the member on it. Members can also ask for a stamp themselves by scanning a **counter QR**, and staff approve it.
+
+Open **Customers** › **Loyalty** › **Stamp cards**. Your plan needs the `loyalty` feature.
+
+| You want to | Permission |
+|-------------|------------|
+| See stamp cards and stamp requests | **Loyalty — List** |
+| Create, change or stop stamp cards, give stamps by hand, and decide requests in the back office | **Loyalty — ManageStampPrograms** |
+| Approve stamp requests at the till | The POS permission **Loyalty — ApproveStamp**, under **Payment** |
+
+## How a card fills
+
+```mermaid
+flowchart LR
+    A[Member pays a bill] --> B{Bill qualifies?}
+    B -- Yes --> C[Stamp added]
+    B -- No --> D[No stamp]
+    C --> E{Treat at this stamp?}
+    E -- Yes --> F[Treat voucher]
+    E -- No --> G{Card full?}
+    F --> G
+    G -- Yes --> H[Reward voucher, new card starts]
+    G -- No --> I[Wait for the next visit]
+```
+
+- **Per visit** card: 1 stamp for each paid bill that reaches the **Minimum spend** (after discounts).
+- **Per item** card: 1 stamp for each paid unit of the items you pick. Free, complimentary and exchanged items never earn. At most 100 stamps from one bill.
+- **Full card**: the member gets a voucher for the reward and starts a new card. Extra stamps from the same bill carry over to the new card.
+- **Treat along the way**: given once per card, when the card reaches that stamp.
+- **Card expiry**: if you set it, a card with no new stamp for that many days starts again from zero on the member's next stamp.
+- **Void or refund**: the bill's stamps are taken back. If that undoes a full card and its reward voucher is still unused, the voucher is cancelled. If the voucher was already used, the issue shows on [Redemption issues](/features/loyalty#redemption-issues). Treat vouchers are kept.
+- **Return**: a per-item card takes back the returned units. A per-visit card only takes the stamp back on a full return.
+
+A member has one card per stamp card programme. They see their cards in their member page on your online ordering site.
+
+## The stamp cards list
+
+| Column | What it shows |
+|--------|---------------|
+| **Card** | The card's name and description. Click it to open the card |
+| **Earns** | **1 per visit**, **1 per visit of RM 10.00+** (with a minimum spend), or **1 per item (3 picks)** for a per-item card |
+| **Stamps** | Stamps needed to fill the card |
+| **Reward** | The promotion a full card gives |
+| **Outlets** | **All outlets**, one outlet's name, or how many outlets |
+| **Counter QR** | **On** when members can ask for a stamp from a counter QR, otherwise **Off** |
+| **Status** | Active or inactive |
+| Actions | **Edit** and **Delete**. Delete stops the card. Needs **Loyalty — ManageStampPrograms** |
+
+Use the search box to find a card by name, and the status filter to show active or inactive cards. **New stamp card** creates one.
+
+## Create or edit a stamp card
+
+The page has four sections on the left and a **Preview** on the right. The preview draws the card as members see it, part-filled so you can see the stamps, the treats and the reward, and spells out the rules in a sentence, for example **A guest gets Free Kopi after 10 visits of RM 10.00 or more.**
+
+### The card
+
+| Field | Description |
+|-------|-------------|
+| **Name** | Required. What members see, e.g. `Kopi card`. Up to 120 characters |
+| **Description** | Optional, e.g. `Buy 9 coffees, the 10th is on us`. Up to 300 characters |
+| **Earn a stamp** | **Per visit**: one stamp per paid bill. **Per item**: one stamp per paid item from your list |
+| **Stamps needed** | Use **−** and **+** to set how many stamps fill the card. From 2 to 50. Default `10` |
+| **Minimum spend** | The bill total after discounts a bill must reach to earn. Leave empty for any paid sale |
+| **Card expiry (days)** | Optional. No new stamp for this many days and the card starts again. Leave empty to keep stamps forever |
+
+### Items that earn
+
+Shown for **Per item** cards. Add the products or categories that earn a stamp. One stamp per paid item.
+
+- You must pick at least one product or category.
+- A per-item card cannot earn on all items. For that, use a **Per visit** card.
+- A product can earn on only one active per-item card.
+
+### Reward
+
+The reward and treats are [promotions](/features/promotions) whose **Customers** tab is set to **Chosen people, by voucher** or **Members, in their app**. Create the promotion first. Member offers show **(member offer)** after their name.
+
+| Field | Description |
+|-------|-------------|
+| **Full card gets** | Required. The promotion the member gets a voucher for when the card is full |
+| **Voucher valid (days)** | How long the reward voucher lasts. `0` means it never expires. Default `30` |
+| **Treats along the way** | Optional. Click **Add a treat** for each one (up to 10). Set **At stamp** (from 1 to one less than **Stamps needed**) and the **Treat** promotion. Click the bin icon to remove one. Two treats cannot share the same stamp |
+
+### Where and how
+
+| Field | Description |
+|-------|-------------|
+| **Outlets** | The outlets where the card earns. Leave empty for every outlet |
+| **Members can ask for a stamp from a counter QR** | Members scan a QR at the counter and staff approve the stamp at the till. Members need a verified phone number |
+| **Requests per member per day** | Shown when counter requests are on. 1 to 20. Default `1` |
+| **Active** | Off: the card stops earning. Members keep what they have |
+
+### Buttons
+
+| Button | What it does |
+|--------|--------------|
+| **Back** | Returns to the list without saving |
+| **Stop card** | Asks you to confirm, then stops the card. It stops earning. Members keep the stamps and rewards they already have |
+| **Create card** / **Save changes** | Saves. If something is missing, a message tells you what, e.g. **Pick the reward for a full card.** |
+
+<Steps>
+  <Step title="Create the reward">
+    Under **Promotions**, create the reward, e.g. "Free kopi". On its **Customers** tab choose **Chosen people, by voucher**. Create any treats the same way.
+  </Step>
+  <Step title="Click New stamp card">
+    Open **Customers** › **Loyalty** › **Stamp cards** and click **New stamp card**.
+  </Step>
+  <Step title="Describe the card">
+    Enter the **Name**, choose **Earn a stamp**, and set **Stamps needed** and any **Minimum spend**.
+  </Step>
+  <Step title="Pick the reward">
+    Choose **Full card gets**, set **Voucher valid (days)**, and add any treats.
+  </Step>
+  <Step title="Choose outlets and counter requests">
+    Pick **Outlets** if it is not for every outlet. Turn on counter requests if you want them.
+  </Step>
+  <Step title="Check the preview and create">
+    Read the sentence under the preview, then click **Create card**.
+  </Step>
+</Steps>
+
+## Counter QR posters
+
+After the card is saved, a **Counter QR** section appears at the bottom of the card's page with an A5 poster for each outlet the card earns at. Each poster shows the outlet name, the card name, the QR code, **Scan, sign in, show your phone to the staff.** and a line such as **Collect 10 stamps for Free Kopi**.
+
+| Button | What it does |
+|--------|--------------|
+| **Download PNG** | Saves the poster as a picture |
+| **Print A5** | Prints the poster alone on an A5 page |
+
+Each outlet has its own QR, so print one per outlet. If counter requests are off for the card, a note reminds you to turn them on and save before you put the posters up.
+
+## Stamp requests
+
+When a member scans the counter QR, signs in and asks for a stamp, a **stamp request** is created. Every till at that outlet sees it straight away. Staff look at the member's phone and approve the request at the till:
+
+- **With the order**: the member is added to the open bill and the stamp comes with the sale. The request shows **On an order** until the bill is paid, then **Done**.
+- **Stamp now**: one stamp straight away, with no sale.
+
+Or staff reject it. A request that nobody answers expires after **15 minutes**. A member can have one waiting request per outlet. Scanning again shows the same request.
+
+```mermaid
+flowchart LR
+    A[Member scans the counter QR] --> B[Request is Waiting]
+    B --> C{Staff at the till}
+    C -- Add to the order --> D[On an order]
+    D --> E[Bill paid, so Done]
+    C -- Stamp now --> E
+    C -- Reject --> F[Rejected]
+    B -- 15 minutes, no answer --> G[Expired]
+```
+
+Open **Customers** › **Loyalty** › **Stamp requests** to see requests and decide them from the back office.
+
+| Filter | What it does |
+|--------|--------------|
+| Status | **Waiting** (default), **Approved**, **Done**, **Rejected** or **Expired** |
+| Outlet | **All outlets** or one outlet |
+
+The line under the title says how many are waiting.
+
+| Column | What it shows |
+|--------|---------------|
+| **Member** | The member's name (or member code) and the last four digits of their phone, or **No phone** |
+| **Card** | The stamp card they asked for. **First card at the outlet** when they didn't pick one |
+| **Outlet** | Where they scanned |
+| **When** | When they asked |
+| **Status** | **Waiting**, **On an order**, **Done**, **Rejected** or **Expired** |
+| Actions | For waiting requests: **Give stamp** gives one stamp now, without a sale. **Reject** turns it down. Needs **Loyalty — ManageStampPrograms** |
+
+If the stamp fills the card, the message tells you the reward voucher's code.
+
+## Give stamps by hand
+
+For a stamp the till missed, open the member from **Customers**. In the **Loyalty** section, under **Stamp cards**, click **Give stamps**. Choose the **Card**, set the number of **Stamps**, add a **Note** if you want (e.g. `Missed stamp on 3 Dec`), and click **Give 1 stamp** (or **Give 3 stamps**). A full card issues its reward voucher as usual.
+
+## Worked example
+
+Kopi Kita in Bangsar, Kuala Lumpur, wants regulars to come back more often.
+
+| Field | They enter |
+|-------|------------|
+| **Name** | `Kopi card` |
+| **Earn a stamp** | **Per visit** |
+| **Stamps needed** | `10` |
+| **Minimum spend** | `8` |
+| **Card expiry (days)** | `60` |
+| **Full card gets** | Free Kopi (any size) |
+| **Voucher valid (days)** | `30` |
+| **Treats along the way** | At stamp `5`: Free kuih |
+| **Members can ask for a stamp from a counter QR** | On, `1` request per day |
+
+The preview reads: **A guest gets Free Kopi (any size) after 10 visits of RM 8.00 or more. Along the way: Free kuih at 5. A card with no new stamp for 60 days starts again.**
+
+- Aisyah pays RM 12.50 for a latte and toast. She earns 1 stamp.
+- She buys a RM 6.00 kopi on another day. That bill is below RM 8.00, so no stamp.
+- On her 5th stamp she gets a "Free kuih" voucher. On her 10th, a "Free Kopi" voucher valid for 30 days, and a new card.
+- If she has 7 stamps and then stays away for 60 days, the 7 stamps are lost. Her next stamp starts a new card.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why didn't a member get a stamp?">
+    Check that the member was on the bill, the bill was paid at an outlet the card earns at, and it reached the **Minimum spend** after discounts. For a per-item card, check the item is on the card's list and was not free.
+  </Accordion>
+  <Accordion title="Why can't I add a product to a per-item card?">
+    A product can earn on only one active per-item card. Remove it from the other card first, or stop that card.
+  </Accordion>
+  <Accordion title="Why isn't my promotion in the reward list?">
+    Only promotions for members are listed. On the promotion's **Customers** tab, choose **Chosen people, by voucher** or **Members, in their app**.
+  </Accordion>
+  <Accordion title="What happens to members' stamps when I stop a card?">
+    They keep the stamps and any rewards they already have. The card just stops earning.
+  </Accordion>
+  <Accordion title="Why can't a member ask for a stamp from the counter QR?">
+    Counter requests must be on for the card, the member must have a verified phone number, and they may have reached the **Requests per member per day** limit.
+  </Accordion>
+  <Accordion title="Can members check their stamps on WhatsApp?">
+    Yes, if you switch on the automatic message for it. Members send **STAMPS** or **CHOP** to your WhatsApp Business number. See [Automatic messages](/features/service-plans#automatic-messages).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Promotions" icon="percent" href="/features/promotions#customers-tab">Make the reward and treats</Card>
+  <Card title="Campaigns" icon="megaphone" href="/features/campaigns">Nudge members who are almost there</Card>
+  <Card title="Your guests" icon="users" href="/features/guests">See where members are on each card</Card>
+  <Card title="Loyalty" icon="heart-handshake" href="/features/loyalty">Points, vouchers and redemption issues</Card>
+</CardGroup>

@@ -1,0 +1,363 @@
+---
+title: "Campaigns"
+description: "Send a voucher, bonus points or a message to the right members, hold a few back, and see how many more came in because of it."
+---
+
+A **campaign** sends a gift to a group of members, for example "regulars who are running late" or "members with a birthday next week". It can give a voucher, bonus points or just a message, and it can email them. A few people who qualify are **held back** and get nothing. Comparing the two groups shows how many visits the campaign really brought, not visits that would have happened anyway.
+
+Open **Customers** › **Loyalty** › **Campaigns**. Your plan needs the `loyalty` feature.
+
+| You want to | Permission |
+|-------------|------------|
+| See campaigns and their results | **Loyalty — List** |
+| Build, start, pause, end or delete campaigns | **Loyalty — ManageCampaigns** |
+
+## When to use it
+
+- **Bring people back**: regulars who are later than usual, members who haven't been in for a while, first-timers who haven't made a second visit.
+- **Nudge them to finish**: members one stamp from a reward, or with a voucher about to end.
+- **Special days**: birthdays, payday, your quiet hours, a two-day flash deal.
+
+The [Your guests](/features/guests#who-to-contact) page suggests which campaign to run each week and links straight to it.
+
+## How a campaign works
+
+```mermaid
+flowchart TD
+    A[A member qualifies] --> B{Held back?}
+    B -- "Yes, about 1 in 10" --> C[Gets nothing]
+    B -- No --> D[Gets the gift and the email]
+    C --> E[Did they come back within the window?]
+    D --> E
+    E --> F[Compare the two groups. The difference is what the campaign did]
+```
+
+- **Nothing goes out until you press Start.** You can save a draft and come back.
+- **Gifts given cannot be taken back.** Pausing or ending a campaign stops new people being reached. Vouchers and points already given stay.
+- **No member hears from you too often.** Anyone another campaign reached in the last 7 days is skipped for now and picked up later.
+- **Emails only go to members who agreed to offers** and have an email address. Every email has a **Stop these emails** link.
+- A running campaign checks for newly qualified people about every 15 minutes.
+
+## The campaigns list
+
+| Part | What it shows |
+|------|---------------|
+| **Build your own** | Starts an empty campaign. Needs **Loyalty — ManageCampaigns** |
+| **Your campaigns** | Every campaign you made. Each row shows the name, its status, the ready-made campaign it came from (or **Custom**), the start date, the **Reached** and **Held back** bars, the verdict, and **+RM … sales** when it is working. Click a row to open it. A draft opens the editor and says **Not started. Open it to finish and start.** |
+| Ready-made campaigns | Grouped into **Bring people back**, **Nudge them to finish** and **Special days**. Each shows how many people it would reach today (a **+** means more), what it does, the gift (**Sends a voucher**, **Gives bonus points** or **Message only**) and whether it **Keeps running** or is **Sent once**. Click one to open it in the editor, already filled in |
+
+People another campaign reached in the last few days wait their turn, so the number on a ready-made campaign can be lower than you expect.
+
+A campaign's status is one of:
+
+| Status | Meaning |
+|--------|---------|
+| **Draft** | Saved, not started. Nobody reached |
+| **Running** | Reaching people |
+| **Paused** | Not reaching anyone new. You can resume it |
+| **Ended** | Finished. Cannot change. Results keep counting until every window closes |
+
+## Ready-made campaigns
+
+All of them start with **Only members who agreed to offers** on, **Hold back** at 10%, and the email on. Change anything before you start.
+
+### Bring people back
+
+| Campaign | Who gets it | Gift | How it runs | Visits counted within |
+|----------|-------------|------|-------------|-----------------------|
+| **Regulars running late** | Regulars who are away more than twice their usual gap between visits | A voucher | Keeps running | 21 days |
+| **We miss you** | Members with no visit for 45 days | A voucher | Keeps running | 21 days |
+| **Second visit** | First-timers who haven't come back 10 days after their first visit | A voucher | Keeps running | 21 days |
+
+### Nudge them to finish
+
+| Campaign | Who gets it | Gift | How it runs | Visits counted within |
+|----------|-------------|------|-------------|-----------------------|
+| **Almost there** | Members one stamp from a full stamp card | Just a message | Keeps running | 14 days |
+| **Voucher ending soon** | Members whose voucher ends within a week | Just a message | Keeps running | 7 days |
+
+### Special days
+
+| Campaign | Who gets it | Gift | How it runs | Visits counted within |
+|----------|-------------|------|-------------|-----------------------|
+| **Birthday treat** | Members with a birthday 7 days from now. The voucher lasts two weeks | A voucher | Keeps running | 21 days |
+| **Payday treat** | **Active** and **Regulars** members | Bonus points (100) | Sent once | 10 days |
+| **Quiet hours** | **Active**, **Regulars** and **Slipping** members | A voucher. Pick a reward that only works in your slow hours, say 2 pm to 5 pm | Sent once | 14 days |
+| **Flash deal** | Every member | A voucher. Pick a reward that lasts two days | Sent once | 7 days |
+
+<Tip>
+  A ready-made voucher starts **Valid for 14 days**. For **Flash deal**, set **Valid for (days)** to `2` so the voucher matches the email ("48 hours only").
+</Tip>
+
+## The reward behind a voucher
+
+A campaign voucher always gives a [promotion](/features/promotions). Make the promotion first, then pick it in the campaign. On the promotion's **Customers** tab, choose who it is for:
+
+- **Chosen people, by voucher**: nobody sees it on their own. Only people you send it to with a campaign, or give it to by hand, can use it. Best for campaign gifts.
+- **Members, in their app**: signed-in members also see it in their cart while they qualify.
+
+Promotions set to **Everyone, at the till** cannot be a campaign reward. See [the Customers tab](/features/promotions#customers-tab).
+
+On the promotion you also set what it gives (for example a free kuih, or 20% off), its times and its limits. The campaign only decides who gets a voucher for it and how many days the voucher lasts.
+
+## Build a campaign
+
+Click a ready-made campaign, or **Build your own**. The editor has four steps on the left and a live panel on the right.
+
+### Campaign name
+
+| Field | Description |
+|-------|-------------|
+| **Campaign name** | Required. Up to 120 characters, e.g. `We miss you, Bangsar` |
+
+### 1. Who gets it
+
+Pick one group:
+
+| Choice | Who it reaches | Extra field |
+|--------|----------------|-------------|
+| **Regulars running late** | Members with 3 or more visit days, at least 14 days from first to last, now away longer than their usual gap times the number you set (and less than 120 days) | **Late when away longer than**: times their usual gap. `2` means twice as long as normal. From 1.2 to 5. Default `2` |
+| **Haven't been in for a while** | No visit for at least the days you set | **No visit for at least (days)**: 7 to 365. Default `45`. A running campaign catches people in the 30 days after they pass the mark. A one-off send reaches everyone away that long, up to a year |
+| **Came once, not back yet** | Members with exactly one visit, made at least the days you set ago (and no more than 30 days after that) | **First visit at least (days) ago**: 1 to 90. Default `10` |
+| **Close to a full stamp card** | Members at most the stamps you set from a reward, on a card that has not timed out | **Stamps away from the reward**: 1 to 5. Default `1` |
+| **Birthday coming up** | Members whose birthday is within the days you set. Needs a birthday on file. Once a year per member | **Days before the birthday**: 0 to 30. Default `7` |
+| **Voucher ending soon** | Members holding an unused voucher that ends within a week. Once per voucher | — |
+| **Members at a stage** | Members in the groups you tick: **New**, **Active**, **Regulars**, **Slipping**, **Lapsed**, **Never visited**. At least one stays ticked. Default **Active** and **Regulars** | — |
+| **Every member** | Everyone who joined | — |
+
+The groups are explained on [Your guests](/features/guests#what-counts-as-a-visit).
+
+**Narrow it down** (click to open) adds three optional limits:
+
+| Field | Description |
+|-------|-------------|
+| **At least this many visits** | Only members with this many visit days or more, all time. `0` means no limit |
+| **Spent at least (all time)** | Only members who have spent this much or more, e.g. `200` for RM200. `0` means no limit |
+| **Visited these outlets** | Click outlets to pick them. Only members who visited one of them. None picked means every outlet. Shown when you have more than one outlet |
+
+| Setting | Description |
+|---------|-------------|
+| **Only members who agreed to offers** | On by default. Turn it off only for a gift with no message. Emails still only go to people who agreed, whatever this says |
+| **Keep it running** | New people get it the day they qualify, each person once per occasion (for example once per birthday). Use it for birthdays, late regulars and so on |
+| **Send once** | Everyone who qualifies today gets it once. Nobody new is added later |
+
+You cannot switch between **Keep it running** and **Send once** after the campaign has started.
+
+### 2. What they get
+
+| Choice | What happens |
+|--------|--------------|
+| **A voucher** | Each person reached gets a voucher in their member page. Pick the **Reward** and set **Valid for (days)** |
+| **Bonus points** | Each person reached gets the points right away, added to their balance |
+| **Just a message** | No gift. Only the email |
+
+| Field | Shown for | Description |
+|-------|-----------|-------------|
+| **Reward** | A voucher | Required. The promotion the voucher gives. Only promotions for members are listed. **Make a new reward** opens a new promotion already set to **Chosen people, by voucher**. Save it, come back and pick it |
+| **Valid for (days)** | A voucher | How long each voucher lasts from the day it is given. 0 to 365. `0` means until the promotion itself ends. Default `14` |
+| **Bonus points** | Bonus points | Required, more than 0. Default `100` |
+
+### 3. What they read
+
+| Field | Description |
+|-------|-------------|
+| **Send an email** | On by default. Emails go to members with an email who agreed to offers. The gift also shows in their member page either way |
+| **Subject** | Required when the email is on. Up to 150 characters |
+| **Message** | Required when the email is on. Up to 3,000 characters. A blank line starts a new paragraph |
+| **Insert** | Click **First name**, **The gift** or **Your business name** to put it into the message where your cursor is |
+
+**The gift** becomes a sentence such as "Free kuih, valid for 14 days. It's waiting in your rewards; show your member QR when you order." or "100 bonus points, already in your account." A member with no name on file is greeted as "there". The email has a **See my rewards** button that opens their member page.
+
+### 4. Measure the result
+
+| Field | Description |
+|-------|-------------|
+| **Hold back (%)** | The share of people who qualify but get nothing, so you can compare. 0 to 50. `10` is a good start. `0` turns the comparison off |
+| **Count visits within (days)** | How many days after someone is reached a visit still counts as a result. 1 to 90 |
+| **Stop on** | Optional, for **Keep it running** only. The campaign ends itself at the end of this day |
+
+A **Send once** campaign ends itself after everyone was reached and every window has closed.
+
+### The panel on the right
+
+| Part | What it shows |
+|------|---------------|
+| **Summary** | Your choices in one plain sentence: who gets it, what they get and how it runs |
+| **Qualify today** | How many people the campaign would pick right now. **+** means more than shown |
+| Reached and held back | About how many will be reached and how many held back, and about how many get the email |
+| Names | A few of the people who qualify |
+| The email | A preview of the email with a sample name |
+
+When nobody qualifies today, the panel says so. A running campaign picks people up as they qualify.
+
+### Save and start
+
+| Button | When you see it | What it does |
+|--------|-----------------|--------------|
+| **Start campaign** | Draft | Saves and asks you to confirm. The confirmation says how many qualify and about how many get the gift. Click **Start** |
+| **Save as draft** | Draft | Saves without reaching anyone |
+| **Save and resume** | Paused | Saves your changes and starts it again |
+| **Save changes** | Running or paused | Saves your changes. People already reached are not reached again |
+| **Cancel** | Always | Leaves without saving |
+
+If something is missing, the reason shows next to the buttons:
+
+| Message | What to do |
+|---------|------------|
+| **Give the campaign a name.** | Fill in **Campaign name** |
+| **Pick the reward the voucher gives.** | Choose a **Reward**, or pick another gift |
+| **Bonus points must be more than 0.** | Enter a number above 0 |
+| **Write a subject and a message, or turn the email off.** | Fill in both, or switch **Send an email** off |
+| **Send an email, a gift, or both.** | A campaign with **Just a message** needs the email on |
+| **Pick the outlets this campaign is for.** | You can only see some outlets. Pick them under **Narrow it down** › **Visited these outlets** |
+
+<Steps>
+  <Step title="Pick a campaign">
+    Open **Customers** › **Loyalty** › **Campaigns** and click a ready-made campaign, or **Build your own**.
+  </Step>
+  <Step title="Choose who gets it">
+    Check the group and its number, then open **Narrow it down** if you only want some outlets or bigger spenders. Watch **Qualify today** change.
+  </Step>
+  <Step title="Choose the gift">
+    Pick **A voucher** and a **Reward**, **Bonus points**, or **Just a message**. No reward yet? Click **Make a new reward**.
+  </Step>
+  <Step title="Write the email">
+    Edit the **Subject** and **Message**. Check the preview on the right.
+  </Step>
+  <Step title="Check the measuring">
+    Keep **Hold back (%)** at `10` unless you have a reason to change it.
+  </Step>
+  <Step title="Start">
+    Click **Start campaign**, read the confirmation, and click **Start**. The first people are reached at once.
+  </Step>
+</Steps>
+
+## Start, pause and end
+
+Open a campaign from the list. The buttons at the top depend on its status. You need **Loyalty — ManageCampaigns**.
+
+| Button | Shown when | What it does |
+|--------|------------|--------------|
+| **Edit** | Not ended | Opens the editor |
+| **Start** | Draft | Starts it straight away |
+| **Pause** | Running | Stops reaching new people. Gifts already given stay |
+| **Resume** | Paused | Starts reaching new people again |
+| **End** | Running or paused | Asks you to confirm. Nobody new is reached. Gifts already given stay valid, and results keep counting until every window closes. An ended campaign cannot be changed or restarted |
+| **Delete** | Draft | Asks you to confirm, then removes the draft. Started campaigns cannot be deleted |
+
+## Read the results
+
+The campaign page answers one question: **did it bring people back?**
+
+### The verdict
+
+| Verdict | Meaning |
+|---------|---------|
+| **Working** | The people reached came back more often than the people held back, and we are at least 90% sure it is the campaign, not chance |
+| **Not working** | Every window has closed and the people reached came back no more than the people held back. Try a different gift or message |
+| **Too early to tell** | People still have time to come back, or the groups are still too small. At least 20 people must be held back before there is a verdict |
+| **No comparison group** | **Hold back (%)** was `0`, so there is nothing to compare against. You only see visits |
+
+Under the verdict, a sentence explains it, for example "32% of the people you reached came back, against 18% of those held back. That is about RM 1,240.00 in extra sales. We are 94% sure this is the campaign, not chance."
+
+**Came back within N days of being reached** shows two bars: **Reached** and **Held back**, with how many people are in each and the share who came back.
+
+### The numbers
+
+| Number | What it means |
+|--------|---------------|
+| **Reached** | People who got the gift and message. The note shows how many were held back |
+| **Came back** | Reached people who visited within the window, and what they spent |
+| **Extra visits** | Visits beyond what the held-back group did, scaled to the people reached. **–** with no comparison group |
+| **Extra sales** | Sales beyond what the held-back group spent, scaled the same way. The note shows how much came back for every 1 spent on rewards, e.g. **4.2 back for every 1 in rewards** |
+| **Rewards used** | What the gifts cost: vouchers used plus bonus points at their money value |
+
+### Day by day
+
+One column per day: how many were **Reached** that day, how many of them **Came back** since, and how many were **Held back**.
+
+### What went out
+
+| Line | What it shows |
+|------|---------------|
+| **Gift** | The voucher's reward, the points each person got, or **Message only** |
+| **Vouchers used** | For vouchers, e.g. **12 of 40** |
+| **Points given** | For bonus points, the total given |
+| **Email subject** | The subject sent |
+| **Emails** | How many emails are **Waiting to send**, **Sent**, **Delivered**, **Opened** or **Failed**, and how many people got no email because of **No email on file**, **Did not agree to offers** or **Email off** |
+
+### People
+
+Three tabs list the people (the latest 200):
+
+| Tab | Who |
+|-----|-----|
+| **Came back** | Reached people who visited within the window |
+| **Reached** | Everyone who got the gift |
+| **Held back** | Everyone held back |
+
+| Column | What it shows |
+|--------|---------------|
+| **Name** | Click to open the customer |
+| **Reached** / **Picked** | The day they were reached (or picked to be held back) |
+| **Came back** | The day of their first visit after that, or **–** |
+| **Spent since** | What they spent within the window |
+
+## Worked example
+
+Kopi Kita, a cafe in Bangsar, Kuala Lumpur, has 1,800 members. The owner wants lapsed members back.
+
+1. Under **Promotions**, they create "Free kuih with any drink", and on the **Customers** tab choose **Chosen people, by voucher**.
+2. In **Campaigns**, they click **We miss you**. **Qualify today** shows **240**: about **216 reached, 24 held back**.
+3. They pick the reward "Free kuih with any drink", keep **Valid for (days)** at `14`, and click **Start campaign**.
+4. Three weeks later the campaign page says **Working**: 31% of the 216 reached came back (67 people), against 13% of the 24 held back (3 people).
+
+| | Reached | Held back |
+|---|---|---|
+| People | 216 | 24 |
+| Came back | 67 (31%) | 3 (13%) |
+| Spent in the window | RM 2,412 | RM 108 |
+
+- **Extra sales**: each reached person spent RM 11.17 on average (RM 2,412 ÷ 216), each held-back person RM 4.50 (RM 108 ÷ 24). The difference, RM 6.67, times 216 people is about **RM 1,440**.
+- **Rewards used**: 52 vouchers were used, each costing about RM 3.50, so **RM 182**.
+- **Extra sales** shows **7.9 back for every 1 in rewards**.
+
+Without the held-back group, the owner might have credited all RM 2,412 to the campaign. Some of those people would have come back anyway.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why does it say Too early to tell for so long?">
+    A verdict needs at least 20 people held back, and a clear difference between the groups. With 10% held back, that means about 200 people must qualify. For small groups, raise **Hold back (%)** a little or let a running campaign collect more people over time.
+  </Accordion>
+  <Accordion title="Why didn't a member get the email?">
+    Emails only go to members who have an email address and agreed to offers. The **Emails** list on the campaign page shows how many were skipped and why. The gift still shows in their member page.
+  </Accordion>
+  <Accordion title="Can I send by WhatsApp or SMS?">
+    Not yet. Campaigns send email, and the gift shows in the member page.
+  </Accordion>
+  <Accordion title="Why is the number lower than on Your guests?">
+    Anyone another campaign reached in the last 7 days is skipped for now. With **Only members who agreed to offers** on, members who didn't agree are left out too.
+  </Accordion>
+  <Accordion title="Can I take a voucher back after I end a campaign?">
+    Ending stops new people being reached. Vouchers already given stay valid. To stop one person's voucher, cancel it on their customer page. See [A member's points and vouchers](/features/loyalty#a-members-points-and-vouchers).
+  </Accordion>
+  <Accordion title="Why isn't my promotion in the Reward list?">
+    Only promotions for members are listed. Open the promotion and, on the **Customers** tab, choose **Chosen people, by voucher** or **Members, in their app**.
+  </Accordion>
+  <Accordion title="Will a running campaign reach the same person twice?">
+    Once per occasion: once per birthday each year, once per absence for **We miss you**, once per voucher for **Voucher ending soon**. A **Send once** campaign reaches each person once.
+  </Accordion>
+  <Accordion title="Can I schedule a start date?">
+    Not yet. A campaign starts when you click **Start**.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Your guests" icon="users" href="/features/guests">Who to contact this week</Card>
+  <Card title="Promotions" icon="percent" href="/features/promotions#customers-tab">Make the reward a voucher gives</Card>
+  <Card title="Stamp cards" icon="stamp" href="/features/stamp-cards">Rewards members collect</Card>
+  <Card title="Loyalty" icon="heart-handshake" href="/features/loyalty">Points, vouchers and sign-up</Card>
+</CardGroup>

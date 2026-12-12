@@ -1,13 +1,23 @@
 ---
 title: "Loyalty"
-description: "Reward members with points on every paid order and members-only offers. Set the points rate, let members pay part of a bill with points, and set the consent wording and sign-up codes."
+description: "Reward members with points on every paid order and members-only offers. Set the points rate, let members pay part of a bill with points, set the consent wording, print sign-up codes and sort out redemption issues."
 ---
 
-**Loyalty** turns your customers into members. Members earn points on every paid order, can pay part of a bill with those points, and can use members-only offers. Members sign in on your online ordering page to see their points, vouchers and orders. You set the points rate and the pay-with-points rules once in **Loyalty Settings**, and print **Sign-up Codes** so people can join from a table or counter.
+**Loyalty** turns your customers into members. Members earn points on every paid order, can pay part of a bill with those points, and can use members-only offers and vouchers. Members sign in on your online ordering page to see their points, vouchers, stamp cards and orders. You set the points rate and the pay-with-points rules once in **Loyalty Settings**, and print **Sign-up Codes** so people can join from a table or counter.
 
-Both pages are under **Customers** › **Loyalty**. Your plan needs the `loyalty` feature.
+All loyalty pages are under **Customers** › **Loyalty**. Your plan needs the `loyalty` feature.
 
-## Loyalty Settings
+| Page | What it is for | Guide |
+|------|----------------|-------|
+| **Your guests** | What members spend, who is slipping away, and who to contact | [Your guests](/features/guests) |
+| **Campaigns** | Send a gift to the right members and measure the result | [Campaigns](/features/campaigns) |
+| **Loyalty Settings** | Points rate, pay with points, consent wording | [Below](#loyalty-settings) |
+| **Sign-up Codes** | Codes and QR posters for joining | [Below](#sign-up-codes) |
+| **Redemption issues** | Rewards used offline that were no longer valid | [Below](#redemption-issues) |
+| **Stamp cards** | Collect stamps, get a reward | [Stamp cards](/features/stamp-cards) |
+| **Stamp requests** | Stamps members asked for at the counter | [Stamp requests](/features/stamp-cards#stamp-requests) |
+
+## Loyalty settings
 
 Open **Customers** › **Loyalty** › **Loyalty Settings**. You need the `TenantApp:Loyalty:ManageSettings` permission (**Loyalty — ManageSettings**).
 
@@ -64,7 +74,7 @@ Under the fields the page shows a sentence that turns your numbers into an examp
 </Note>
 
 <Note>
-  There is no welcome voucher setting. To welcome new members, create a [Members-only promotion](/features/promotions#members-only-offers) and tick **First order only**, for example "10% off first order". Members choose it at checkout.
+  There is no welcome voucher setting. To welcome new members, create a promotion, set its [Customers tab](/features/promotions#customers-tab) to **Members, in their app**, choose **Only some members** and tick **Has not placed an order yet**, for example "10% off first order". Members choose it at checkout.
 </Note>
 
 ## How points are earned
@@ -75,14 +85,14 @@ A member earns points when an order linked to them is paid:
 - If the order is voided or refunded, the points it earned are taken back.
 - With a rate of `0`, no points are earned.
 
-Today an order is linked to a member when a signed-in member places it on your [online ordering page](/online-ordering/qr-setup#member-sign-in). Members see **Points are added once your order is paid** in their cart.
+An order is linked to a member when a signed-in member places it on your [online ordering page](/online-ordering/qr-setup#member-sign-in), or when staff add the member to the bill at the till or kiosk, for example by scanning the member QR on their phone. Members see **Points are added once your order is paid** in their cart.
 
 ## How points are spent
 
 Points can be spent in two ways:
 
 - **As money off a bill**, when **Members can pay part of a bill with points** is ticked (see [Pay with points](#pay-with-points)). The cashier picks how many points to use.
-- **On a Members only promotion that has a points cost**, for example "30 points: RM3 off".
+- **On a member offer that has a points cost** (a promotion set to **Members, in their app**), for example "30 points: RM3 off".
 
 In both cases the points are taken when the order is paid, and returned if the order is voided or refunded.
 
@@ -104,9 +114,22 @@ Messages from unknown numbers without a valid sign-up code get no reply.
 
 On your online ordering page, a customer can tap **Create account** and enter their name, email, a password of at least 8 characters, and a mobile number if they want. Their email must not already have an account. **Marketing opt-in** stays off.
 
-## Sign-up Codes
+## Sign-up codes
 
-Sign-up codes are short codes for table tents, counter posters and delivery-bag inserts. Each code belongs to one location and has a type that says where it is placed. Open **Customers** › **Loyalty** › **Sign-up Codes**. Viewing needs the **Loyalty — List** permission. Creating and deleting codes needs **Loyalty — ManageSignupCodes**.
+Sign-up codes are short codes for table tents, counter posters and delivery-bag inserts. Each code belongs to one location and has a type that says where it is placed, so you can see which outlet a new member joined from. Open **Customers** › **Loyalty** › **Sign-up Codes**. Viewing needs the **Loyalty — List** permission. Creating and deleting codes needs **Loyalty — ManageSignupCodes**.
+
+The line under the title shows how many codes you have.
+
+| Column | What it shows |
+|--------|---------------|
+| **Code** | The four-character code. Click the copy icon to copy it |
+| **Type** | Where it is placed |
+| **Location** | The outlet it belongs to |
+| **Label** | Your name for it, or **—** |
+| **QR poster** | Opens the poster designer for this code (see below) |
+| **Delete** | Asks you to confirm, then deletes the code |
+
+### Create a code
 
 <Frame>
   <img src="/images/loyalty-signup-codes.png" alt="The New code dialog for a sign-up code, with the location, type and label filled in." />
@@ -127,8 +150,8 @@ The **Code** is generated for you: four letters and digits, e.g. `K7PM`. Letters
   <Step title="Create">
     Click **Create**. The new code appears in the list.
   </Step>
-  <Step title="Copy the code">
-    Click the copy icon next to the code to use it on your printed material.
+  <Step title="Make the poster">
+    Click **QR poster** next to the code, design it, and click **Download PNG** or **Print**. Or click the copy icon to use the code on your own printed material.
   </Step>
 </Steps>
 
@@ -136,9 +159,40 @@ The **Code** is generated for you: four letters and digits, e.g. `K7PM`. Letters
   Deleting a sign-up code stops it working. Printed material that uses it can no longer sign people up.
 </Warning>
 
+### Design a QR poster
+
+**QR poster** opens a designer with a live preview on the left. Your look (layout, colours, text, logo and picture) is saved on this computer and used for every code, so you only design it once.
+
+| Setting | What it does |
+|---------|--------------|
+| **When scanned, the QR opens** | **WhatsApp**: WhatsApp opens with a ready message to your number, and the diner joins when they send it. **Web sign-up page**: your sign-up page opens in the browser, where diners join with their name, email and a password. The web page cannot tell which code was scanned, so **Your guests** won't show where they joined from |
+| **Menu page** | Web only, when you have more than one ordering page. The ordering page diners open after they sign up |
+| **After signing up, open the menu for …** | Web only. Takes diners straight to this outlet's menu after they sign up |
+| **Restaurant WhatsApp number** | WhatsApp only. The number diners message, with country code, e.g. `+60 12 345 6789`. Needs 8 to 15 digits |
+| **Layout** | **Table tent** (4 × 6 in), **Counter poster** (A4), **Square sticker** (10 × 10 cm), **Bag insert** (6 × 4 in, wide) or **QR only** (any size, square) |
+| **Colours** | Pick a ready colour set (**Ink**, **Cream**, **Forest**, **Ocean**, **Berry**, **Paper**), or set **Background**, **Accent**, **Text**, **QR squares** and **QR panel** yourself |
+| **Headline** | The big line, e.g. `Join us and earn rewards`. Up to 80 characters |
+| **Line under the QR** | Up to 90 characters |
+| **Footer** | Restaurant name, website or offer. Up to 60 characters |
+| **Message the diner sends** | WhatsApp only. The ready message, e.g. `Hi, I'd like to join`. WhatsApp adds `CODE K7PM` after it. Up to 60 characters |
+| **QR style** | **Rounded squares**, **Dots** or **Classic squares** |
+| **Show "label" under the QR** | Prints the code's label, e.g. `Table 4` |
+| **Logo in the middle of the QR** | Needs a logo |
+| **Logo** | Upload a PNG, JPEG or WebP. A PNG with a clear background works best |
+| **Background picture** | A photo of the restaurant or your food. A slider covers it with the background colour so the text stays readable |
+| **Start again from the default look** | Clears your saved look |
+
+| Button | What it does |
+|--------|--------------|
+| **Download PNG** | Saves the poster as a picture |
+| **Print** | Prints the poster |
+| **Copy link** | Copies the link the QR opens |
+
+If the QR squares are too close to the panel colour, phones may not scan it, so **Download PNG** and **Print** stay off until you make the squares darker. The designer also warns you when the text is hard to read on the background.
+
 ## A member's points and vouchers
 
-Open a member from **Customers**. The **Loyalty** section needs the **Loyalty — List** permission. It shows their points balance and their vouchers, with each voucher's **Code**, **Offer**, **Status** and **Expires** date.
+Open a member from **Customers**. The **Loyalty** section needs the **Loyalty — List** permission. It shows their points balance, their [stamp cards](/features/stamp-cards), and their vouchers, with each voucher's **Code**, **Offer**, **Status** and **Expires** date.
 
 <Frame>
   <img src="/images/customer_loyalty.png" alt="The Loyalty section on a member's page, showing their points balance and an active voucher." />
@@ -151,11 +205,16 @@ A voucher's status is **active**, **used**, **expired** or **cancelled**.
 You need the **Loyalty — ManageVouchers** permission.
 
 1. Click **Issue voucher**.
-2. Choose the **Type**: **Percentage off** or **Fixed amount off**, and enter the value.
-3. Add a **Minimum spend** or an **Expires** date if you want.
-4. Click **Issue voucher**.
+2. Choose the **Reward**: a promotion made for members, or **Plain discount (set below)**.
+3. For a plain discount, choose the **Type**: **Percentage off**, **Fixed amount off** or **Free item**, and enter the value (a free item has none).
+4. Add a **Minimum spend** or an **Expires** date if you want.
+5. Click **Issue voucher**.
 
-The voucher gets an eight-character code and can be used once.
+The voucher gets an eight-character code and can be used once. To send vouchers to a whole group, such as members with a birthday next week, use a [campaign](/features/campaigns).
+
+### Give stamps
+
+For a stamp the till missed, click **Give stamps** under **Stamp cards**. You need **Loyalty — ManageStampPrograms** or **Loyalty — AdjustPoints**. See [Give stamps by hand](/features/stamp-cards#give-stamps-by-hand).
 
 ### Cancel a voucher
 
@@ -185,11 +244,67 @@ Signed-in members have their own pages on your online ordering site:
 
 See [QR setup](/online-ordering/qr-setup#member-sign-in) for how members sign in.
 
-## Frequently Asked Questions
+## Redemption issues
+
+The till and the kiosk keep selling when the internet is down. If a member uses a reward while the till is offline, the till cannot check it with the cloud. When the sale reaches the cloud later, the reward may no longer be valid, for example:
+
+- **Voucher**: the voucher was already used on another bill, had expired, or the bill was below its minimum spend.
+- **Points**: the member spent more points than they had left, for example because they also spent points online at the same time.
+- **Stamps**: a bill that filled a stamp card was voided or refunded, but the card's reward voucher had already been used.
+
+The sale is always kept, so your sales and payments stay correct. Instead, a **redemption issue** is recorded for a manager to look at. Online (QR) orders check rewards before payment, so they never create an issue.
+
+```mermaid
+flowchart LR
+    A[Till is offline] --> B[Member uses a reward]
+    B --> C[Sale reaches the cloud]
+    C --> D{Reward still valid?}
+    D -- Yes --> E[Done]
+    D -- No --> F[Sale is kept, issue recorded]
+    F --> G[Manager decides and closes the issue]
+```
+
+Open **Customers** › **Loyalty** › **Redemption issues**. Viewing needs **Loyalty — List**. Closing an issue needs **Loyalty — ResolveConflicts**.
+
+| Filter | What it does |
+|--------|--------------|
+| Status | **Open** (default) or **Closed**. The line under the title says how many there are |
+
+| Column | What it shows |
+|--------|---------------|
+| **Bill** | The bill number |
+| **Reward** | **Voucher**, **Points** or **Stamps** |
+| **What happened** | The reason, e.g. "Bill 1042 spent 300 points; the member is now 200 points short". A closed issue also shows what was done |
+| **Location** | The outlet of the bill |
+| **When** | When the issue was recorded |
+| Status | **Close issue** on open issues (with permission), otherwise **Open** or **Closed** |
+
+### Close an issue
+
+<Steps>
+  <Step title="Decide what to do">
+    Look at the bill and talk to the customer if needed. You might ask them to pay the difference, take it off their next visit, or write it off as goodwill.
+  </Step>
+  <Step title="Click Close issue">
+    Next to the issue.
+  </Step>
+  <Step title="Write what was done">
+    Fill in **What was done**, e.g. `Customer paid the difference` or `Written off as goodwill`. Up to 500 characters. It is required.
+  </Step>
+  <Step title="Close">
+    Click **Close issue**. It moves to **Closed** with your note.
+  </Step>
+</Steps>
+
+Closing an issue only records your decision. It does not change the bill, the member's points or their vouchers.
+
+**Worked example.** Aisyah has 300 points. The Bangsar till is offline when she pays RM 25.00 and uses 300 points (RM 3.00 off). The same afternoon she uses 200 of those points on an online order. When the till comes back online, the sale arrives and her balance is 200 points short. The manager sees "Bill 1042 spent 300 points; the member is now 200 points short", decides to let it go as goodwill, and closes the issue with `Written off as goodwill, RM 2.00`.
+
+## Frequently asked questions
 
 <AccordionGroup>
   <Accordion title="Do members earn points on POS orders?">
-    Only on orders linked to a member. The POS **Customer** step records a guest's name and phone, not a member, so POS orders don't earn points today.
+    Yes, when staff add the member to the bill at the till, for example by scanning the member QR on their phone. A bill with only a guest's name and phone, and no member, does not earn points.
   </Accordion>
   <Accordion title="Can a member earn and spend points on the same order?">
     Yes. When the order is paid, the points cost of the offer is taken and the points for the order are added.
@@ -201,19 +316,25 @@ See [QR setup](/online-ordering/qr-setup#member-sign-in) for how members sign in
     Check these in order: **Members can pay part of a bill with points** is ticked; the member has at least **Fewest points at once**; the bill is not already fully covered by other discounts. Points can pay at most **Most of a bill (%)** of the total.
   </Accordion>
   <Accordion title="How do I give new members a welcome gift?">
-    Create a [Members-only promotion](/features/promotions#members-only-offers) with **First order only** ticked, for example "10% off first order". Or use a **Stamp card** whose reward is a voucher.
+    Create a promotion set to **Members, in their app** on its [Customers tab](/features/promotions#customers-tab), with **Has not placed an order yet** ticked, for example "10% off first order". Or use a [stamp card](/features/stamp-cards) whose reward is a voucher.
+  </Accordion>
+  <Accordion title="Why is there a redemption issue when the sale looked fine?">
+    The till was offline when the reward was used, so it could not check it. See [Redemption issues](#redemption-issues).
   </Accordion>
   <Accordion title="What happens to points when an order is refunded?">
     The points it earned are taken back, and any points it spent on an offer are returned.
   </Accordion>
   <Accordion title="How do I run a members-only offer?">
-    Create a promotion and set its audience to **Members only** on the **Customers** tab. See [Members-only offers](/features/promotions#members-only-offers).
+    Create a promotion and choose **Members, in their app** on the **Customers** tab. See [Members-only offers](/features/promotions#members-only-offers).
   </Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Your guests" icon="users" href="/features/guests">What members spend and who to contact</Card>
+  <Card title="Campaigns" icon="megaphone" href="/features/campaigns">Send a gift and measure the result</Card>
+  <Card title="Stamp cards" icon="stamp" href="/features/stamp-cards">Collect stamps, get a reward</Card>
   <Card title="Promotions" icon="percent" href="/features/promotions">Members-only offers that cost points</Card>
   <Card title="Customers" icon="contact" href="/features/customers">Member records and their loyalty panel</Card>
   <Card title="Card Types" icon="credit-card" href="/features/card-types">The Member card type</Card>

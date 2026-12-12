@@ -1,0 +1,188 @@
+---
+title: "Ratings & Feedback"
+description: "See the star ratings and comments guests leave on their bill page, follow up on unhappy guests, and invite happy guests to post a review on Google."
+---
+
+**Ratings & Feedback** collects what guests think after they pay. On their bill page, a guest taps 1 to 5 stars, ticks what it was about (Food, Service and so on), and can leave a comment. Every rating comes to you first, privately. Happy guests are then invited to post a public review on Google. Unhappy guests are never sent to Google first: they tell you, so you can put it right.
+
+Use this page to:
+
+- see your average rating and how many guests were unhappy,
+- read each comment and call back guests who asked to be contacted,
+- note what you did and mark the rating resolved,
+- choose the quick tags guests can tick, and who is invited to Google.
+
+Open it from **Customers** › **Feedback** › **Ratings & Feedback**. You need the **Ratings & Feedback — List** permission. Staff limited to some outlets only see ratings from those outlets.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Guest pays"] --> B["Opens the bill page<br/>from the receipt QR"]
+    B --> C["Taps stars, ticks tags,<br/>writes a comment"]
+    C --> D["Saved here, privately"]
+    D --> E{"Stars at or above<br/>Happy from?"}
+    E -->|Yes| F["Big Post on Google button"]
+    E -->|No| G["Thanks, the restaurant will see it<br/>+ small Google link (Recommended)"]
+    D --> H{"3 stars or fewer?"}
+    H -->|Yes| I["Low rating alert<br/>to your phone"]
+```
+
+Guests reach the bill page by scanning the QR code on their printed receipt, or from their order screen after ordering online. The rules for guests:
+
+- A bill can be rated for 7 days after it is paid. Only paid bills can be rated.
+- One rating per bill. The guest can change it within 30 minutes. After that, the bill page says it was already rated.
+- A comment can be up to 1,000 characters. Guests can only tick tags from your list.
+- A guest can tick **contact me** and leave a phone number, so you can call them back.
+- When a guest opens Google from the bill page, it is counted. You never see the Google review itself here.
+
+## Worked example: a cafe
+
+Kopi Corner has two outlets and wants more Google reviews without inviting angry ones.
+
+1. The owner sets the Google review link on each outlet and switches on **Invite guests to review on Google** (see [Set up Google reviews](#set-up-google-reviews)).
+2. In **Settings** they keep **Recommended**, **Happy from** `4 stars`, and **Alert me at or below** `3 stars`.
+3. At lunch, Farah pays RM28.50 at the Bangsar outlet and scans the receipt QR. She gives 5 stars and ticks **Food**. Her bill page shows a big **Post on Google** button. She taps it. The **Opened Google** tile goes up by one.
+4. Jason pays RM42.00 at the same outlet and gives 2 stars, ticks **Speed**, writes "Waited 35 minutes for two noodles", and ticks contact me with `012-888 1234`. His bill page thanks him privately, with only a small link to post publicly.
+5. The manager gets a **Low rating** alert on Telegram. They open **Ratings & Feedback**, see Jason's rating marked **New** with **Asked to be contacted**, and call him.
+6. They write in **What we did**: `Called Jason, apologised, RM10 voucher for next visit`, and click **Mark resolved**. To give the voucher, they use **Issue voucher** on his customer page if he is a member. See [Give a voucher to one person](/features/customers#give-a-voucher-to-one-person).
+
+## The summary tiles
+
+The four tiles at the top count every rating so far. Pick an outlet in the **Outlet** filter to see one outlet only.
+
+| Tile | What it shows |
+|------|---------------|
+| **Average** | The average stars, for example **4.3 ★**, and the number of ratings underneath |
+| **Low ratings** | How many ratings are at or below your **Alert me at or below** level |
+| **Not looked at** | How many ratings are still **New** |
+| **Opened Google** | How many guests opened Google from their bill page to post a review |
+
+## The ratings list
+
+Newest ratings come first, 20 per page.
+
+### Columns
+
+| Column | What it shows |
+|--------|---------------|
+| **Rating** | The stars, with the tags the guest ticked underneath, for example **Food, Speed** |
+| **Comment** | The first two lines of the comment, or **—** if there is none. **Asked to be contacted** shows when the guest wants a call back |
+| **Bill** | The bill's order number and the outlet |
+| **Google** | **Opened Google**: the guest went to post a review. **Offered**: the guest was shown the Google button or link but didn't open it. **Not offered**: no Google invite, for example because the outlet has no review link |
+| **Status** | **New** (not opened yet), **Seen** or **Resolved** |
+| **When** | The date and time of the rating |
+
+Click the stars or the comment to open the rating.
+
+### Search and filters
+
+| Control | What it does |
+|---------|--------------|
+| **Search comments…** | Finds ratings whose comment contains what you type, for example `cold` |
+| **Stars** | **Low (1-3)** shows your low ratings, at or below your **Alert me at or below** level. Or pick **5 stars**, **4 stars**, **3 stars**, **2 stars** or **1 stars** |
+| **Status** | **New**, **Seen** or **Resolved** |
+| **Outlet** | One outlet only. The tiles follow this filter too |
+
+<Tip>
+  Each morning, filter **Status** to **New** and **Stars** to **Low (1-3)**. That is your call-back list for the day.
+</Tip>
+
+## Follow up on a rating
+
+<Steps>
+  <Step title="Open the rating">
+    Click the stars or the comment. A panel opens with the stars, the date, **About:** and the tags, the full comment (or **No comment**), and the bill number and outlet. A **New** rating becomes **Seen** as soon as you open it.
+  </Step>
+  <Step title="Contact the guest">
+    If the guest ticked contact me, the panel shows **The guest asked to be contacted** with their phone number, or **No number given**.
+  </Step>
+  <Step title="Note what you did">
+    Write it in **What we did**, for example `Called the guest, offered a free meal next visit`.
+  </Step>
+  <Step title="Save">
+    Click **Mark resolved** to close it, or **Save note** to keep it open. The message **Saved** confirms it.
+  </Step>
+</Steps>
+
+| Field or button | What it does |
+|-----------------|--------------|
+| **What we did** | Your private note about the follow-up, up to 2,000 characters. Guests never see it |
+| **Mark resolved** | Saves the note and sets the status to **Resolved** |
+| **Save note** | Saves the note and keeps the status as it is |
+
+You need the **Ratings & Feedback — Reply** permission to write a note or change the status. Without it you can read ratings but the panel has no note box, and opening a rating doesn't mark it **Seen**.
+
+## Settings
+
+Click **Settings** at the top of the page to open **Feedback settings**: what guests can tick, and who is invited to Google. You need the **Ratings & Feedback — ManageSettings** permission.
+
+| Field | What it means |
+|-------|---------------|
+| **Quick tags** | The tags guests can tick when they rate, separated by commas, for example `Food, Service, Speed`. At least 1 and at most 10 tags, each up to 40 characters. New accounts start with `Food, Service, Speed, Cleanliness, Value` |
+| **Who is invited to Google** | **Recommended**: happy guests get a big **Post on Google** button; others first tell you privately, with a small link to post publicly if they want. **Strict**: only happy guests are offered Google at all |
+| **Happy from** | The lowest star rating that counts as happy and gets the big Google button. **1 stars** to **5 stars**. Starts at **4 stars** |
+| **Alert me at or below** | The highest star rating that counts as low on this page: the **Low ratings** tile and the **Low** filter. **1 stars** to **5 stars**. Starts at **3 stars** |
+| **Save** | Saves the settings. The message **Feedback settings saved** confirms it |
+
+<Warning>
+  Google does not allow asking only happy customers for reviews. When you choose **Strict** and click **Save**, a window asks **Use the strict Google filter?** and explains that Google may remove your reviews or flag your profile. Click **I understand, turn it on** only if you accept that risk. **Recommended** keeps you within Google's rules.
+</Warning>
+
+**Example.** A fine-dining restaurant wants only 5-star guests to get the big button. They set **Happy from** to **5 stars**. A guest who gives 4 stars now sees the small link instead of the big button. With **Recommended**, they can still post publicly if they choose.
+
+## Set up Google reviews
+
+The Google link is set per outlet, because each outlet has its own Google Business Profile.
+
+<Steps>
+  <Step title="Copy your review link">
+    In Google Business Profile, choose **Ask for reviews** and copy the link, for example `https://g.page/r/CbX123/review`.
+  </Step>
+  <Step title="Open the outlet">
+    Go to [Locations](/features/locations), click **Edit** on the outlet, and find **Google reviews**.
+  </Step>
+  <Step title="Paste and switch on">
+    Paste the link into **Google review link** and switch on **Invite guests to review on Google**. Click **Save changes**.
+  </Step>
+</Steps>
+
+| Field | What it means |
+|-------|---------------|
+| **Google review link** | The outlet's Google review page. It must be an `https` Google link, such as `g.page`, `google.com` or a Google Maps link. Any other link is ignored and guests are not invited |
+| **Invite guests to review on Google** | Shows the **Post on Google** step on this outlet's bill page. While it is off, or the link is empty, the **Google** column says **Not offered** |
+
+Guests always press **Post** on Google themselves. Nothing is posted for them.
+
+## Low rating alerts
+
+To hear about unhappy guests straight away, use the **Low rating** alert on the [Alerts](/features/alerts) page. It sends a Telegram message for every rating of 3 stars or fewer, to the people set up to receive alerts for that outlet. The alert goes out again if the guest changes their stars within the 30 minutes.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can guests see each other's ratings?">
+    No. Ratings and comments are private to you. Only what the guest chooses to post on Google is public.
+  </Accordion>
+  <Accordion title="Why does a rating say Not offered in the Google column?">
+    The outlet has no Google review link, the link is not a valid `https` Google link, or **Invite guests to review on Google** is off. With **Strict**, unhappy guests are also not offered Google.
+  </Accordion>
+  <Accordion title="Can I reply to the guest from here?">
+    No. **What we did** is a private note for your team. Call or message the guest yourself, using the number they gave.
+  </Accordion>
+  <Accordion title="Can I delete a bad rating?">
+    No. Mark it **Resolved** with a note of what you did. It stays in your average so the number stays honest.
+  </Accordion>
+  <Accordion title="A guest rated the wrong bill. Can they fix it?">
+    Yes, within 30 minutes of rating, from the same bill page. After that the rating is final.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Locations" icon="map-pin" href="/features/locations">The Google review link for each outlet</Card>
+  <Card title="Alerts" icon="bell" href="/features/alerts">Get a Telegram message for low ratings</Card>
+  <Card title="Customers" icon="contact" href="/features/customers">Give an unhappy member a voucher</Card>
+  <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can read and answer ratings</Card>
+</CardGroup>

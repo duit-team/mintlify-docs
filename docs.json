@@ -211,7 +211,11 @@
               "features/customers",
               "features/card-types",
               "features/loyalty",
+              "features/guests",
+              "features/campaigns",
+              "features/stamp-cards",
               "features/service-plans",
+              "features/ratings-and-feedback",
               "features/wallet-cards"
             ]
           },

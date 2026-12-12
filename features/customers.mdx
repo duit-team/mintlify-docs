@@ -1,119 +1,276 @@
 ---
 title: "Customers"
-description: "Keep a record of your customers and the cards or wristbands they carry, find one by scanning their code, and see their plans and loyalty points."
+description: "Keep a record of the people you serve and the cards or wristbands they carry, find anyone by name, phone or card code, and see their plans, points and vouchers in one place."
 ---
 
-**Customers** are the people your business knows by name, and the cards or wristbands they carry. Each customer has a **Card type** and a **Code**, the barcode or QR number on their card. Members who join your loyalty programme, students who buy a plan, and walk-in day-pass wristbands are all customers. Customers belong to the whole business, not to one location, so a customer can visit any of your outlets.
+**Customers** is your list of the people your business knows by name, and the cards or wristbands they carry. A swimming academy keeps its students here, a gym its members, and a cafe its loyalty members. Each customer has a **Card type** (for example Student or Member) and a **Code**, the number printed on their card as a barcode or QR code. Scan the code and you find the person.
 
-Open it from **Customers** › **People** › **Customers**. You need the `TenantApp:Customer:List` permission (**Customers — List**), and your plan needs the `crm` feature.
+Use this page when you want to:
 
-## Customer Fields
+- register a new student, member or card,
+- look someone up by name, phone or card number,
+- fix their phone number or guardian details,
+- see the plans, points, stamp cards and vouchers they hold,
+- give one person a voucher by hand.
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Card type** | Yes | The kind of customer or card, e.g. Student or Member. Only active card types can be chosen. See [Card types](/features/card-types) |
-| **Code** | No | The barcode or QR number on the card or wristband, up to 64 characters. Letters, digits, `.`, `-` and `_` only. It is saved in capitals. Leave it empty to generate the next number from the card type's prefix, e.g. `STU-0001` |
-| **Name** | Depends | Up to 160 characters. Required unless the card type is a **Temporary card** |
-| **Phone** | No | Up to 32 characters. Spaces and dashes are removed when it is saved, so `012-345 6789` is stored as `0123456789` |
-| **Email** | No | Must be a valid email address |
-| **Date of birth** | No | A date |
-| **Gender** | No | **Male**, **Female** or **Other** |
-| **Guardian name** / **Guardian phone** / **Guardian email** | No | A parent or guardian, for example for a student. Plan messages go to the guardian's phone first. See [Service plans](/features/service-plans#automatic-messages) |
-| **Notes** | No | Up to 2,000 characters |
-| **Marketing opt-in** | No | The customer agreed to receive offers and reminders. Off by default |
-| **Active** | No | On by default. An inactive customer or card is blocked, for example a lost wristband |
+Customers belong to the whole business, not to one outlet. A member who joins at your Bangsar outlet can also visit your Subang outlet.
 
-<Note>
-  Every code is unique across all customers, including deleted ones. If the card type has a **Code prefix**, a code you type must start with it, e.g. `STU`.
-</Note>
+Open it from **Customers** › **People** › **Customers**. You need the **Customers — List** permission, and your subscription must include the Customers feature. If you don't see the menu item, ask your account owner.
 
-## Create a customer
+## How it fits together
+
+```mermaid
+flowchart LR
+    A["Card type<br/>e.g. Student, prefix STU"] --> B["Customer<br/>Ali, code STU-0001"]
+    B --> C["Plans<br/>10-lesson package"]
+    B --> D["Loyalty<br/>points, stamps, vouchers"]
+    B --> E["Entry Desk<br/>scan STU-0001 to admit"]
+```
+
+You set up your [card types](/features/card-types) first. Every customer you add gets one. Their plans and loyalty then show on the customer's own page.
+
+## Worked example: registering a new student
+
+Aqua Kids Swim Academy has a card type **Student** with the code prefix `STU`. A parent walks in with their 7-year-old son.
 
 <Steps>
-  <Step title="Go to Customers">
-    Click **Customers** in the sidebar, under **Customers** › **People**.
+  <Step title="Open Customers and click New customer">
+    Go to **Customers** › **People** › **Customers** and click **New customer**.
   </Step>
-  <Step title="Click New customer">
-    Choose the **Card type**. Scan or type the card's **Code**, or leave it empty to generate one.
+  <Step title="Choose the card type">
+    Set **Card type** to **Student**. The **Code** box now shows `STU-0001 (auto)` as a hint.
   </Step>
-  <Step title="Fill in the details">
-    Enter the **Name** and any contact, guardian and consent details.
+  <Step title="Scan or skip the code">
+    If the student already has a printed card, scan it into **Code**. If not, leave **Code** empty and the system picks the next free number, for example `STU-0042`.
   </Step>
-  <Step title="Save">
-    Click **Create**. The message shows the customer's code, e.g. **Customer created (STU-0001)**.
+  <Step title="Fill in the student and guardian">
+    **Name**: `Ali Bin Ahmad`. **Date of birth**: `2019-04-12`. **Gender**: **Male**. Under **Guardian**, enter **Guardian name** `Ahmad Bin Yusof` and **Guardian phone** `012-345 6789`.
+  </Step>
+  <Step title="Record consent and save">
+    Switch on **Marketing opt-in** if the parent agreed to get offers and reminders. Click **Create**. The message **Customer created (STU-0042)** shows the code that was given.
   </Step>
 </Steps>
 
-You need the **Customers — Create** permission to add customers.
-
-## Edit a customer
-
-Click the **Edit** (pencil) icon next to a customer, change the fields and click **Save changes**. You need the **Customers — Update** permission.
-
-<Frame>
-  <img src="/images/customer_edit.png" alt="The customer form for a demo student, with the card type, code, name, phone and guardian fields." />
-</Frame>
-
-- You can keep a customer on their current card type even if it is now inactive. To move them to another card type, choose an active one.
-- When you change the code, the new code must be free and must start with the card type's prefix.
-
-The customer page also shows:
-
-- **Plans**: the lessons, memberships and passes the customer owns, when your plan includes `service_plans`. See [Service plans](/features/service-plans#a-customers-plans).
-- **Loyalty**: their points balance and vouchers, when your plan includes `loyalty`. See [Loyalty](/features/loyalty#a-members-points-and-vouchers).
+Now you can sell Ali a **10-lesson package** at the counter, and scan `STU-0042` at the [Entry Desk](/features/service-plans#entry-desk) every time he comes for a lesson.
 
 ## Find a customer
 
-The **Customers** list shows each customer's **Code**, **Name**, **Type**, **Phone**, **Guardian** and **Status**. A customer with no name shows **Card only**.
+The **Customers** list shows 20 customers per page. The number under the title is the total, for example **148 customers**.
 
 <Frame>
   <img src="/images/customers.png" alt="The Customers list with search, type and status filters, and demo customers showing their code, name, type, phone, guardian and status." />
 </Frame>
 
-- **Search** by name, phone or code.
-- Filter by **Type** (card type) or status.
-- **Include cards** also lists card types that are hidden from customer lists, such as day-pass wristbands. See [Hide from customer lists](/features/card-types#card-type-fields).
-- Switch on **Deleted** to see deleted customers and restore them.
-- Click **Export CSV** to download the list. You need the **Customers — Export** permission.
+### Columns
 
-## Delete a customer
+| Column | What it shows |
+|--------|---------------|
+| **Code** | The number on the customer's card or wristband, for example `STU-0042` |
+| **Name** | The customer's name. A card with no name, such as a day-pass wristband, shows **Card only** |
+| **Type** | The card type, with a small dot in the card type's colour |
+| **Phone** | The customer's own phone number, or **—** if there is none |
+| **Guardian** | The guardian's name, with their phone number underneath |
+| **Status** | **Active**, or **Inactive** for a blocked customer or card |
+| Actions | **Edit** (pencil) opens the customer. The bin icon deletes them. In the deleted view, a restore button brings them back |
 
-Click the delete icon next to a customer and confirm. The customer moves to **Deleted** and can be restored later. Their code stays taken, so you cannot give it to a new customer. You need the **Customers — Delete** permission.
+### Search, filters and buttons
+
+| Control | What it does |
+|---------|--------------|
+| **Search name, phone, code…** | Finds customers whose name, code, phone, email or guardian phone contains what you type, for example `0123` or `STU-00` |
+| **Type** | Shows only the card types you tick. You can tick more than one, for example **Student** and **Competition** |
+| **Status** | **Active** shows customers who can use their card. **Inactive** shows blocked customers and lost cards. Clear it to see both |
+| **Deleted** | Switch on to see deleted customers instead, so you can restore one |
+| **Include cards** | Also lists cards whose card type has **Hide from customer lists** switched on, such as walk-in day-pass wristbands. Click again to hide them |
+| **Export CSV** | Downloads the list as a spreadsheet file. You need the **Customers — Export** permission |
+| **New customer** | Opens a blank customer form. You need the **Customers — Create** permission |
 
 <Tip>
-  To stop a lost card from being used, switch off **Active** instead of deleting the customer. Their history and plans stay with them.
+  A wristband can't be found in the list? Its card type is probably hidden from lists. Click **Include cards**, or scan the code on the [Entry Desk](/features/service-plans#entry-desk), which always finds it.
+</Tip>
+
+## Customer fields
+
+The customer form has the same fields when you create and when you edit.
+
+<Frame>
+  <img src="/images/customer_edit.png" alt="The customer form for a demo student, with the card type, code, name, phone and guardian fields." />
+</Frame>
+
+| Field | Required | What to enter |
+|-------|----------|---------------|
+| **Card type** | Yes | The kind of customer or card, for example **Student** or **Member**. Only active card types are listed. See [Card types](/features/card-types) |
+| **Code** | No | The number on the card or wristband, up to 64 characters. Use letters, digits, dots, dashes and underscores only. It is saved in capitals, so `stu-0042` becomes `STU-0042`. If the card type has a code prefix, the code must start with it. Leave it empty to get the next free number |
+| **Name** | Usually | Up to 160 characters, for example `Ali Bin Ahmad`. Required for every card type except a **Temporary card** such as a day-pass wristband, where the hint says **Optional for temporary cards** |
+| **Phone** | No | The customer's own number, for example `012-345 6789`. Spaces and dashes are removed when it is saved, so it is stored as `0123456789` |
+| **Email** | No | A valid email address. Saved in small letters |
+| **Date of birth** | No | Pick a date |
+| **Gender** | No | **Male**, **Female** or **Other** |
+| **Guardian name** | No | A parent or guardian, for a child student |
+| **Guardian phone** | No | The guardian's number, stored without spaces or dashes. Plan reminders go to this number first, then to the customer's own phone if there is no guardian |
+| **Guardian email** | No | A valid email address |
+| **Notes** | No | Anything staff should know, up to 2,000 characters, for example `Afraid of deep water, keep in shallow lane` |
+| **Marketing opt-in** | No | Switch on when the customer (or guardian) agreed to receive offers and reminders. Off by default |
+| **Active** | No | On by default. Switch off to block the customer or card everywhere, for example a lost wristband. A blocked card is refused at the Entry Desk |
+
+<Note>
+  Every code can only be used once, and that includes deleted customers. If saving fails with **Failed to create customer (is the code already used?)**, another customer, or a deleted one, already has that code.
+</Note>
+
+### How codes are numbered
+
+When you leave **Code** empty, the code is made from the card type's **Code prefix** and the next free number, padded to four digits: `STU-0001`, `STU-0002` and so on. A card type with no prefix uses its own code in capitals instead. See [How codes are numbered](/features/card-types#how-codes-are-numbered).
+
+## Edit a customer
+
+<Steps>
+  <Step title="Open the customer">
+    Click the **Edit** (pencil) icon next to them in the list, or click their name on the Plans page or Entry Desk.
+  </Step>
+  <Step title="Change the fields">
+    For example, update the **Guardian phone** when a parent changes number.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**. The message **Customer updated** confirms it.
+  </Step>
+</Steps>
+
+Things to know:
+
+- You need the **Customers — Update** permission. Without it the page opens with **View only. Your role can see this but not change it.**
+- A customer can stay on a card type that has since been made inactive. It shows as, for example, **Day Pass (inactive)**. To move them, pick an active card type.
+- If you change the code, the new code must be free and must start with the card type's prefix.
+- Clearing a field and saving removes the old value.
+- Click **Back to Customers** to return to the list without saving.
+
+## Plans on the customer page
+
+If your subscription includes service plans, the customer page has a **Plans** section under the form. It shows each lesson package, membership or pass the customer owns, how many lessons are left, and a full **History**. From here you can mark an entry, add or remove lessons, extend a plan or grant a free one. See [A customer's plans](/features/service-plans#a-customers-plans).
+
+## Loyalty on the customer page
+
+If your subscription includes loyalty, the customer page also has a **Loyalty** section: **Points, stamp cards and vouchers this member holds.**
+
+<Frame>
+  <img src="/images/customer_loyalty.png" alt="The Loyalty section on a member's page, showing their points balance and an active voucher." />
+</Frame>
+
+| Part | What it shows |
+|------|---------------|
+| **points** | The member's points balance, for example **640 points**. How points are earned and spent is on the [Loyalty](/features/loyalty) page |
+| **Stamp cards** | The member's stamp cards and how many stamps each has. Shown only when the member has at least one. Managers can click **Give stamps** to add a stamp the till missed. See [Give stamps by hand](/features/stamp-cards#give-stamps-by-hand) |
+| **Vouchers** | Every voucher the member holds, newest first. **No vouchers yet.** when there are none |
+
+The **Vouchers** table:
+
+| Column | What it shows |
+|--------|---------------|
+| **Code** | The voucher's own code, which the cashier uses at the till |
+| **Offer** | What the voucher gives: the reward's name (for a voucher linked to a promotion), or for example **10% off** or **5 off** |
+| **Status** | **active** (can be used), **used**, **expired** or **cancelled** |
+| **Expires** | The date it stops working, or **No expiry** |
+| Action | **Cancel**, on active vouchers only, for people with the **Loyalty — ManageVouchers** permission |
+
+### Give a voucher to one person
+
+Use **Issue voucher** to say sorry or thank you to one person, for example a regular whose order came out wrong. The voucher can be used once, by that member only. You need the **Loyalty — ManageVouchers** permission.
+
+```mermaid
+flowchart TD
+    A["Click Issue voucher"] --> B{"Is there a reward<br/>promotion for this?"}
+    B -->|Yes| C["Pick it in Reward<br/>e.g. Free Kopi Latte"]
+    B -->|No| D["Keep Plain discount<br/>and set Type and value"]
+    C --> E["Optional: Minimum spend, Expires"]
+    D --> E
+    E --> F["Click Issue voucher"]
+    F --> G["Voucher shows as active<br/>in the member's list"]
+```
+
+**Worked example.** Mei Ling, a regular at Kopi Corner, waited 40 minutes for her lunch. The manager gives her RM10 off her next visit, if she spends at least RM30, valid until 31 January.
+
+<Steps>
+  <Step title="Open the member">
+    Find Mei Ling in **Customers** and click **Edit**. Scroll to **Loyalty**.
+  </Step>
+  <Step title="Click Issue voucher">
+    The **Issue a voucher** window opens: **A manual, single-use offer for this customer.**
+  </Step>
+  <Step title="Choose a plain discount">
+    Leave **Reward** on **Plain discount (set below)**. Set **Type** to **Fixed amount off** and **Amount off** to `10`.
+  </Step>
+  <Step title="Add the conditions">
+    **Minimum spend**: `30`. **Expires**: `31/01/2027`.
+  </Step>
+  <Step title="Issue it">
+    Click **Issue voucher**. The message **Voucher issued** shows, and the new voucher appears in her **Vouchers** list as **active**, offer **10 off**.
+  </Step>
+</Steps>
+
+Next time Mei Ling orders RM42 of food, the cashier applies her voucher and the bill drops to RM32. A RM25 order would not qualify, because it is under the RM30 minimum spend.
+
+The **Issue a voucher** fields:
+
+| Field | What it means |
+|-------|---------------|
+| **Reward** | **Plain discount (set below)** gives a simple discount you set in the next fields. Or pick a promotion whose audience is **Reward only** or **Members only** (member offers show as, for example, **Weekday Treat (member offer)**). The promotion then decides what the voucher gives, so you can hand out anything a promotion can do, such as a free drink. To create one, set the promotion's audience on its [Customers tab](/features/promotions#customers-tab) |
+| **Type** | Plain discount only. **Percentage off**, **Fixed amount off** or **Free item**. A plain **Free item** voucher is refused when you save because it has no item to give: for a free item, create a reward promotion and pick it in **Reward** |
+| **Percentage off** / **Amount off** | Plain discount only. The size of the discount, for example `10` for 10% off, or `10` for RM10 off. Starts at `10` |
+| **Minimum spend** | Optional. The bill must be at least this much for the voucher to work, for example `30` |
+| **Expires** | Optional. The date the voucher stops working. Leave it empty for no expiry |
+
+<Tip>
+  Giving the same reward to many people? Don't issue vouchers one by one. Use a members-only offer or a campaign instead. See [Promotions](/features/promotions#members-only-offers) and [Loyalty](/features/loyalty).
+</Tip>
+
+### Cancel a voucher
+
+Click **Cancel** next to an active voucher. The message **Voucher cancelled** shows and its status becomes **cancelled**. It can no longer be used. A used, expired or cancelled voucher has no **Cancel** button.
+
+## Delete and restore a customer
+
+<Steps>
+  <Step title="Delete">
+    Click the bin icon next to the customer. The window asks **Delete "Ali Bin Ahmad"?** and explains **The customer is moved to Deleted and can be restored later.** Click **Delete**.
+  </Step>
+  <Step title="Restore">
+    Switch on **Deleted** in the list, find the customer and click restore. The message **Customer restored** confirms it.
+  </Step>
+</Steps>
+
+You need the **Customers — Delete** permission for both. A deleted customer's code stays taken, so you can't give it to someone new.
+
+<Tip>
+  Lost card? Don't delete the customer. Switch off **Active** instead. The card is blocked at the door, and the customer's history, plans and points stay with them. When they get a new card, change their **Code** to the new number and switch **Active** back on.
 </Tip>
 
 ## How customers join
 
-You don't have to add every customer yourself:
+You don't have to type in every customer yourself:
 
-- **Loyalty members** join by sending a sign-up code on WhatsApp, or by creating an account on your online ordering page. They get the **Member** card type and a code such as `MEM-000142`. See [Loyalty](/features/loyalty#how-members-join).
-- **Day-pass wristbands** can be registered when a pass is sold. See [Service plans](/features/service-plans).
+- **Loyalty members** join from a sign-up QR code or WhatsApp message, or by creating an account on your online ordering page. They get the **Member** card type and a code such as `MEM-000142`. See [Loyalty](/features/loyalty).
+- **Day-pass wristbands** can be registered when a pass is sold and the wristband is scanned. See [Service plans](/features/service-plans#selling-a-plan).
+- At the [Entry Desk](/features/service-plans#entry-desk), scanning an unknown card offers **Register a customer**, which opens this form.
 
-## How it works on the POS
-
-The POS's **Customer** step records a guest's name, and phone number if you ask for it, on the order. It doesn't look up or link a customer from this list. See [Customers and e-invoices](/pos-app/orders/customers-and-e-invoice).
-
-To check a customer's card at the door, scan it on the [Entry Desk](/features/service-plans#entry-desk). A scanned code finds the customer even when their card type is hidden from customer lists.
-
-## Frequently Asked Questions
+## Frequently asked questions
 
 <AccordionGroup>
   <Accordion title="Can I import customers from a spreadsheet?">
-    No. The **Customers** page has **Export CSV** but no import.
+    No. The **Customers** page can export to CSV but has no import. Add customers one by one, or let members join by themselves with loyalty sign-up.
   </Accordion>
-  <Accordion title="Why is the Name field optional for some customers?">
-    The card type is a **Temporary card**, such as a reusable day-pass wristband. Those cards need no name or phone. They are found by their scanned code.
+  <Accordion title="Why is Name optional for some customers?">
+    Their card type is a **Temporary card**, such as a reusable day-pass wristband. Those cards need no name or phone. They are found by their scanned code.
   </Accordion>
   <Accordion title="I left Code empty. Which number does the customer get?">
-    The next free number for the card type's prefix, padded to four digits, e.g. `STU-0042`. A card type with no prefix uses its own code as the prefix.
+    The next free number for the card type's prefix, padded to four digits, for example `STU-0042`. The message after saving shows it.
   </Accordion>
-  <Accordion title="Why can't I find a wristband in the list?">
-    Its card type has **Hide from customer lists** on. Click **Include cards** to show it, or scan its code on the Entry Desk.
+  <Accordion title="Saving fails with 'Code must start with STU for this card type'. Why?">
+    The card type has the prefix `STU`, and the code you typed or scanned doesn't start with it. Use a card printed for that card type, or leave **Code** empty to get a number.
   </Accordion>
-  <Accordion title="Why does saving fail with 'is the code already used?'">
-    Another customer, or a deleted one, already has that code. Use a different code, or leave it empty to generate one.
+  <Accordion title="Can one family share a phone number?">
+    Yes. Put the parent's number in **Guardian phone** on each child. Reminders for each child go to that number.
+  </Accordion>
+  <Accordion title="I issued a voucher by mistake. Can I take it back?">
+    Yes, as long as it hasn't been used. Click **Cancel** next to it.
   </Accordion>
 </AccordionGroup>
 
@@ -121,8 +278,9 @@ To check a customer's card at the door, scan it on the [Entry Desk](/features/se
 
 <CardGroup cols={2}>
   <Card title="Card Types" icon="credit-card" href="/features/card-types">The kinds of customer and their code prefixes</Card>
-  <Card title="Loyalty" icon="gift" href="/features/loyalty">Points, vouchers and sign-up codes for members</Card>
-  <Card title="Service Plans" icon="ticket" href="/features/service-plans">Lessons, memberships and day passes</Card>
-  <Card title="Customers and E-Invoices on the POS" icon="user" href="/pos-app/orders/customers-and-e-invoice">Add a guest's name to an order</Card>
+  <Card title="Service Plans" icon="ticket" href="/features/service-plans">Lesson packages, memberships and day passes</Card>
+  <Card title="Loyalty" icon="gift" href="/features/loyalty">Points and member sign-up</Card>
+  <Card title="Stamp Cards" icon="stamp" href="/features/stamp-cards">Collect stamps, earn a reward</Card>
+  <Card title="Promotions" icon="tag" href="/features/promotions#customers-tab">Reward and members-only offers behind vouchers</Card>
   <Card title="Permissions" icon="shield-check" href="/setup/permissions">Who can view and change customers</Card>
 </CardGroup>

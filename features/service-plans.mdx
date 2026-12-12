@@ -1,224 +1,424 @@
 ---
 title: "Service Plans"
-description: "Sell lessons, memberships and day passes, admit customers at the Entry Desk, review what offline counters flagged, and send automatic WhatsApp reminders."
+description: "Sell lesson packages, memberships and day passes, admit customers at the Entry Desk, review what offline counters flagged, run plan reports and send automatic WhatsApp reminders."
 ---
 
-**Service plans** let you sell something the customer uses later: a pack of 4 lessons, a monthly membership, or a day-pass wristband. When the sale is paid, the customer gets a **plan** with a balance. Each visit is marked at the **Entry Desk** and takes one lesson or entry off the plan. Plans end on their last valid day, and anything left is written off.
+**Service plans** let you sell something the customer uses later: a 10-lesson swimming package, a 3-month gym membership, or a day-pass wristband. When the sale is paid, the customer gets a **plan** with a balance. Each visit is marked at the **Entry Desk**, which takes one lesson off the plan. When the plan's last valid day passes, anything left is written off.
 
-Everything is under **Customers** › **Plans and entry**: **Plans**, **Entry Desk**, **Sync Review** and **Plan Reports**. **Automatic Messages** is under **Messaging** › **Automatic**. Your plan needs the `service_plans` feature.
+Use service plans when customers pay first and come back many times. A swimming academy, gym, tuition centre, car wash with a wash package, or a theme park with day passes are all good fits.
 
-## The day-to-day flow
+Everything is in the **Customers** menu under **Plans and entry**:
 
-<Steps>
-  <Step title="Set up a plan product">
-    Turn a product into a plan on its **Plan** tab: how many lessons, how long it lasts, and who can buy it.
-  </Step>
-  <Step title="Sell the plan">
-    Sell the product to a customer. When the sale is paid, the plan is created for that customer.
-  </Step>
-  <Step title="Admit at the Entry Desk">
-    Scan the customer's card. The desk shows what they have left and marks the entry.
-  </Step>
-  <Step title="Review sync issues">
-    Entries made while a counter was offline are always accepted. Any that broke a rule show up on **Sync Review** for a manager.
-  </Step>
-  <Step title="Report">
-    Use **Plan Reports** for who has which plan, daily entries, coach attendance and plans ending soon.
-  </Step>
-</Steps>
+| Page | What you do there |
+|------|-------------------|
+| **Plans** | See every plan in the business, who is running out and who is about to expire |
+| **Entry Desk** | Scan a card and admit the customer |
+| **Sync Review** | Check entries that broke a rule while a counter was offline |
+| **Plan Reports** | Six ready-made reports, with CSV download |
+
+**Automatic Messages**, the WhatsApp reminders about plans, is in the **Messaging** menu under **Automatic**.
+
+Your subscription must include service plans. If you don't see these pages, ask your account owner.
+
+## How plans work
+
+```mermaid
+flowchart LR
+    A["Set up a plan<br/>on the product"] --> B["Sell it to<br/>a customer"]
+    B --> C["Plan created<br/>10 lessons"]
+    C --> D["Entry Desk<br/>scan card, -1 lesson"]
+    D --> D
+    D --> E{"Used up<br/>or expired?"}
+    E -->|"Used up"| F["Status: Used up<br/>offer a renewal"]
+    E -->|"Last day passed"| G["Status: Expired<br/>leftover written off"]
+```
+
+## Worked example: a 10-lesson package
+
+Aqua Kids Swim Academy sells a **10-lesson package** for RM350, valid for 3 months.
+
+1. **Set up.** The owner opens the product **10-lesson package**, goes to its **Plan** tab and sets: **Lessons (a number of sessions)**, **Lessons per unit sold** `10`, **Has an expiry** on, **Valid for** `3` **months**, **Who can buy it**: Student.
+2. **Sell.** On 1 September, Ali's father pays RM350 at the counter, with Ali (`STU-0042`) chosen as the customer. Ali now has a plan: 10 of 10 left, ends 30 November.
+3. **Admit.** Every Saturday the desk scans `STU-0042` and clicks **Mark entry**. After 9 lessons the plan shows **1 of 10 left**, and his father gets the **Last lesson reminder** on WhatsApp.
+4. **Renew or expire.** If Ali renews, a new plan starts. If he stops coming with 1 lesson left, the plan expires on 1 December, the last lesson is written off, and his father gets **Plan expired** with "Lessons unused: 1".
 
 ## Set up a plan
 
-A plan is a product with plan settings. Open the product from [Products](/features/products) and select the **Plan** tab. The tab shows for saved products only. Viewing needs the **Plans & Entry — List** permission. Saving needs **Plans & Entry — ManageRules**.
+A plan is a normal product with plan settings. Open the product from [Products](/features/products) and select the **Plan** tab. The tab shows only on saved products. Viewing needs the **Plans & Entry — List** permission. Saving needs **Plans & Entry — ManageRules**.
 
 <Frame>
   <img src="/images/product_plan-tab.png" alt="The Plan tab on a product, setting the number of sessions, how long the plan lasts and which card types can buy it." />
 </Frame>
 
-Switch on **Selling this product creates a plan**, then fill in:
+<Steps>
+  <Step title="Switch it on">
+    Switch on **Selling this product creates a plan**.
+  </Step>
+  <Step title="Choose what the customer gets">
+    Pick **What the customer receives** and how many lessons or entries.
+  </Step>
+  <Step title="Set how long it lasts">
+    Switch on **Has an expiry** and set **Valid for**, then choose when it **Starts**.
+  </Step>
+  <Step title="Choose who can buy it">
+    Tick the card types under **Who can buy it**, and any other rule you need.
+  </Step>
+  <Step title="Save">
+    Click **Save plan settings**. The message **Plan settings saved** confirms it.
+  </Step>
+</Steps>
 
-| Field | Description |
-|-------|-------------|
-| **What the customer receives** | **Lessons (a number of sessions)**, **Time (active for a period)**, **Entry pass (one or more entries)** or **Record only (e.g. registration fee)** |
-| **Lessons per unit sold** | Lessons only. A whole number from 1 to 10,000. Selling 2 units gives double |
+| Field | What it means |
+|-------|---------------|
+| **Selling this product creates a plan** | Turns the product into a plan. A plan gives the customer a balance to use later |
+| **What the customer receives** | **Lessons (a number of sessions)**: a pack of lessons, such as 10 swimming lessons. **Time (active for a period)**: a membership, such as 3 months of gym access. **Entry pass (one or more entries)**: a day pass or wristband. **Record only (e.g. registration fee)**: nothing to use up, it only records that the customer bought it |
+| **Lessons per unit sold** | Lessons only. A whole number from 1 to 10,000, for example `10`. Selling 2 units gives double |
 | **Entries per card** | Entry pass only. A whole number of at least 1. Defaults to 1 |
 | **Has an expiry** | Unused balance ends on the last day. Always on for **Time** |
-| **Valid for** / **Unit** | A whole number from 1 to 1,000 of **days**, **months** or **years**, or **the same day only**. An entry pass with no expiry is valid the same day only |
-| **Starts** | **On the day of purchase**, or **On a date chosen at the sale** |
+| **Valid for** / **Unit** | How long the plan lasts: a whole number from 1 to 1,000 of **days**, **months** or **years**, or **the same day only**. An entry pass with no expiry is valid the same day only |
+| **Starts** | **On the day of purchase**, or **On a date chosen at the sale**, which lets the cashier pick a future start date, for example the first lesson of next term |
 | **Coming back the same day** | Entry pass only. **Blocked after the first entry**, or **Allowed (re-entry)** |
-| **Who can buy it** | The [card types](/features/card-types) that can buy it. Leave all unselected to allow any card type that can hold plans |
-| **Only once per customer** | For fees and memberships, such as a registration fee |
-| **Adds lessons to the current plan** | Lessons only. An extra-lesson add-on tops up the customer's plan that ends first instead of creating a new one |
-| **The scanned card becomes the customer's code** | For membership card and replacement card sales |
-| **Customer must first have** | Another plan product the customer must hold first, e.g. the registration fee |
-| **Cards issued per unit sold** | Entry pass and Time only. A whole number from 1 to 20, e.g. `4` for a family pass. Leave empty for plans held by a customer |
-| **Card type for new cards** | Shown when you set **Cards issued per unit sold**. Used when a scanned wristband is not registered yet |
-| **Set a customer field on sale** / **Value** | Saves a value on the customer when they buy, e.g. field `level` with value `Level 1` |
+| **Who can buy it** | The [card types](/features/card-types) that can buy it. Leave all unticked to allow any card type that can hold plans |
+| **Only once per customer** | For fees and memberships, such as a registration fee. A second sale to the same customer is refused |
+| **Adds lessons to the current plan** | Lessons only. For an extra-lesson add-on: it tops up the customer's plan that ends first instead of creating a new plan |
+| **The scanned card becomes the customer's code** | For membership card and replacement card sales. The card scanned at the sale becomes the customer's **Code** |
+| **Customer must first have** | Another plan the customer must already hold, for example the registration fee. **None** for no rule |
+| **Cards issued per unit sold** | Entry pass and Time only. A whole number from 1 to 20, for example `4` for a family pass of four wristbands. Leave empty for plans held by a named customer |
+| **Card type for new cards** | Shown when **Cards issued per unit sold** is set. The card type given to a scanned wristband that is not registered yet |
+| **Set a customer field on sale** / **Value** | Saves a value on the customer when they buy, for example field `level` with value `Level 1` |
 
-Click **Save plan settings**.
-
-To stop a product creating plans, switch off **Selling this product creates a plan** and confirm **Stop**. Plans customers already bought are not affected.
+To stop a product creating plans, switch off **Selling this product creates a plan** and click **Stop** in the window **Stop treating this product as a plan?**. Plans customers already bought are not affected.
 
 ## Selling a plan
 
-The plan is created when the sale is paid, for the customer chosen on that sale line. The sale is refused if:
+Sell the plan product at the counter like any other product, with the customer chosen on that line. The plan is created when the sale is paid. The sale is refused if:
 
 - no customer was chosen for the plan line, or the customer is inactive,
-- the customer's card type cannot hold plans, or is not in **Who can buy it**,
+- the customer's card type can't hold plans, or isn't in **Who can buy it**,
 - the plan is **Only once per customer** and they already have it,
 - the customer doesn't hold the plan in **Customer must first have**,
-- the number of cards scanned doesn't match **Cards issued per unit sold**, or the same card was scanned twice.
+- the number of wristbands scanned doesn't match **Cards issued per unit sold**, or the same wristband was scanned twice.
 
-If the customer's card type has **Plans end the same day** switched on, the plan ends on the day it starts.
+If the customer's card type has **Plans end the same day** on, the plan ends on the day it starts.
 
 ### Voids and refunds
 
-Voiding or refunding the sale takes the plan back. Returning the whole plan line does the same. If lessons were already used, only someone with the **Plans & Entry — RefundUsed** permission can void or refund it. A suggested pro-rata refund amount is kept on the plan's history.
+Voiding or refunding the sale, or returning the whole plan line, takes the plan back. If some lessons were already used, only someone with the **Plans & Entry — RefundUsed** permission can void or refund it. A suggested pro-rata refund amount is kept on the plan's history.
 
 ## Plans
 
-**Customers** › **Plans and entry** › **Plans** lists every plan in the business. You need the **Plans & Entry — List** permission.
+**Customers** › **Plans and entry** › **Plans** lists every plan in the business. Use it as your front-desk follow-up list: who is about to run out, who expires this week. You need the **Plans & Entry — List** permission.
 
 <Frame>
   <img src="/images/plans.png" alt="The Plans list with search, status and expiry filters, showing two demo students with their plan, lessons left, end date, contact and status." />
 </Frame>
 
-| Column | Description |
-|--------|-------------|
-| **Student** | The customer's name and code. Click to open the customer |
-| **Plan** | The plan product |
-| **Lessons left** | Left out of total, for lessons and entry passes. A negative number shows in red |
-| **Ends** | The last valid day. Shows **in N day(s)** when an active plan ends within 7 days |
-| **Contact** | The guardian's phone, or the customer's |
-| **Coach** | The coach on the plan |
-| **Status** | **Active**, **Used up**, **Expired**, **Cancelled** or **Refunded**. **Review** means Sync Review flagged it |
+### Columns
 
-Search by name, phone or code. Filter by status (**Active** by default) and by **Ends within 3 days**, **7 days** or **30 days**.
+| Column | What it shows |
+|--------|---------------|
+| **Student** | The customer's name and code. Click it to open the customer |
+| **Plan** | The plan product, for example **10-lesson package** |
+| **Lessons left** | Left out of total, for lesson and entry plans, for example **7 / 10**. A negative number shows in red: more lessons were used than bought |
+| **Ends** | The last valid day. An active plan ending within 7 days also shows **in N day(s)** |
+| **Contact** | The guardian's phone, or the customer's own if there is no guardian |
+| **Coach** | The coach on the plan, or **—** |
+| **Status** | **Active**, **Used up**, **Expired**, **Cancelled** or **Refunded**. A red **Review** tag means [Sync review](#sync-review) flagged the plan |
 
-**Run expiry check** closes every plan whose last valid day has passed and writes off what was left. The check also runs every hour by itself. You need the **Plans & Entry — Reconcile** permission.
+### Search, filters and buttons
+
+| Control | What it does |
+|---------|--------------|
+| **Search name, phone, code…** | Finds plans by the customer's name, phone or code |
+| Status | **Active** (the default), **Active or used up**, **Expired**, **Cancelled or refunded**, or **All** |
+| Expiry | **Any expiry**, **Ends within 3 days**, **Ends within 7 days** or **Ends within 30 days** |
+| **Today is …** | Shows today's date, so you can read the **Ends** column |
+| **Run expiry check** | Closes every plan whose last valid day has passed and writes off what was left. The message says how many, for example **Expired 3 plan(s), 5 lesson(s) written off**. The check also runs by itself every hour, so you rarely need it. Needs the **Plans & Entry — Reconcile** permission |
+
+The page remembers your search and filters while you open a customer and come back.
+
+**Example.** On Monday morning, set the status to **Active** and expiry to **Ends within 7 days**. The list shows the five students whose packages end this week. Call each guardian on the **Contact** number to offer a renewal.
 
 ## A customer's plans
 
-Open a customer from [Customers](/features/customers). The **Plans** section shows each plan with its dates, coach, lessons left and status, and the full **History** below.
+Open a customer from [Customers](/features/customers). The **Plans** section shows each plan they own, with what they can still use, and the full **History** below. **No plans yet.** means they have none. New plans come from a sale at the counter.
+
+Each plan card shows:
+
+| Part | What it shows |
+|------|---------------|
+| Name and dates | The plan, its start and last day, for example **1 Sep 2026 → 30 Nov 2026**, the coach, and **Complimentary** for a free plan |
+| **Ends in N days** | An active plan ending within 7 days |
+| Status | **Active**, **No lessons left**, **Expired**, **Cancelled** or **Refunded** |
+| Progress bar | How much is used, with **7 of 10 left** and **Paid 350.00** underneath |
+| Red tags | Sync review flags: **Negative balance**, **Duplicate pass**, **Entry on expired plan**, **Manager override** |
+
+A **Record only** plan, such as a registration fee, shows only while it is active.
+
+### Actions
 
 | Action | What it does | Permission |
 |--------|--------------|------------|
-| **Mark entry** | Records a visit on this plan | Plans & Entry — Entry |
-| **Adjust lessons** | Adds lessons, or removes them with a minus. A **Reason** is required | Plans & Entry — AdjustBalance |
-| **Extend** | Sets a **New last valid day**, today or later. An expired plan is reopened. A **Reason** is required | Plans & Entry — ExtendPackage |
-| **Grant free plan** | Gives a complimentary plan with no payment. Choose the **Plan**, **Branch** and **Start date**, an optional **Coach**, and a **Reason** | Plans & Entry — Grant |
+| Branch list | Shown when you have more than one branch. The branch an entry is recorded at. Remembered on this browser | Plans & Entry — Entry |
+| **Mark entry** | Records a visit on this plan and takes one lesson off. The message says how many are left | Plans & Entry — Entry |
+| **Adjust lessons** | Adds or removes lessons, with a reason | Plans & Entry — AdjustBalance |
+| **Extend** | Moves the last valid day later, with a reason. An expired plan is reopened | Plans & Entry — ExtendPackage |
+| **Grant free plan** | Gives a plan with no payment, with a reason | Plans & Entry — Grant |
+| **Undo** | In **History**, undoes an entry | Plans & Entry — Entry, and AdjustBalance after 10 minutes |
 
-You cannot extend a cancelled or refunded plan. Entry passes are issued by selling them, so you cannot grant one.
+**Adjust lessons** window (**Add or remove lessons**):
 
-## Entry Desk
+| Field | What to enter |
+|-------|---------------|
+| **Lessons to add (use a minus to remove)** | A whole number, not zero. `2` adds two lessons, `-1` removes one |
+| **Reason** | Required. Kept on the history, for example `make-up lesson` |
 
-**Customers** › **Plans and entry** › **Entry Desk** is where you admit customers. You need the **Plans & Entry — Entry** permission.
+**Extend** window (**Extend the plan**):
+
+| Field | What to enter |
+|-------|---------------|
+| **New last valid day** | Today or later |
+| **Reason** | Required, for example `medical leave` |
+
+You can't extend a cancelled or refunded plan.
+
+**Grant free plan** window (**Grant a complimentary plan**). No payment is taken. Use it for goodwill or staff family.
+
+| Field | What to enter |
+|-------|---------------|
+| **Plan** | The plan product. Plans that issue wristbands (**Cards issued per unit sold**) are not listed: those are only issued by selling them |
+| **Branch** | Where the plan is granted |
+| **Start date** | Today by default |
+| **Coach (optional)** | A staff member marked as a coach, or **No coach** |
+| **Reason** | Required, for example `staff family benefit` |
+
+**Example.** Ali was sick for three weeks. The manager clicks **Extend**, sets **New last valid day** to 21 December instead of 30 November, enters `medical leave, MC seen`, and clicks **Extend**.
+
+### History
+
+| Column | What it shows |
+|--------|---------------|
+| **When** | Date and time |
+| **What** | **Purchase**, **Entry**, **No-show**, **Adjustment**, **Expired**, **Refund** or **Reversal**. An undone entry shows **(undone)** |
+| **Lessons** | The change, for example **+10** or **-1** |
+| **Details** | The plan, branch, staff member, coach and note |
+| **Undo** | On entries that are not undone yet |
+
+## Entry desk
+
+**Customers** › **Plans and entry** › **Entry Desk** is where you admit customers in the browser: scan a card, see what they have left, and mark the entry. It works like the entry screen on the POS. Use it on a front-desk computer with a USB barcode scanner. You need the **Plans & Entry — Entry** permission.
 
 <Frame>
   <img src="/images/entry-desk.png" alt="The Entry Desk after scanning a demo student's code, showing their plan, sessions left and today's entries." />
 </Frame>
 
+```mermaid
+flowchart TD
+    A["Scan the card"] --> B{"Card found?"}
+    B -->|No| C["Unknown card<br/>Register a customer"]
+    B -->|Yes| D{"Banner"}
+    D -->|"Ready / Ends in N days"| E["Mark entry<br/>-1 lesson"]
+    D -->|"No valid lesson"| F["Sell a renewal,<br/>or Manager override"]
+    D -->|"Card blocked"| G["Don't admit.<br/>Check the customer"]
+```
+
 <Steps>
   <Step title="Scan the card">
-    Scan the card or wristband into **Card or wristband code**, or type it and press Enter. If you have more than one branch, choose the **Branch**.
+    The cursor waits in **Card or wristband code**. Scan the card, or type the code and press Enter or click **Look up**. If you have more than one branch, check the **Branch** first.
   </Step>
-  <Step title="Check the banner">
-    **Ready** means they have a valid lesson. **Ends in N day(s)** means it is time to offer a renewal. **No valid lesson** means the plan is expired, used up or not started yet. **Card blocked** means the customer or card is inactive.
+  <Step title="Read the banner">
+    The customer's name, code, card type and guardian show, with a coloured banner telling you whether they can enter.
   </Step>
   <Step title="Click Mark entry">
-    One lesson or entry is taken from the plan that ends first. To use a specific plan, click **Mark entry** on its card instead.
+    One lesson is taken from the plan that ends first. The line at the top confirms it, for example **Ali Bin Ahmad: entry recorded. 6 lesson(s) left on 10-lesson package.** The box clears for the next scan.
   </Step>
 </Steps>
 
-An unknown code shows **Unknown card**. Click **Register a customer** to add it.
+To use a specific plan, for example the membership instead of the lesson package, click **Mark entry** on that plan's card below.
 
-**Today's entries** lists the latest entries. To undo one, click **Undo** next to it. You can undo an entry within 10 minutes. After that you also need the **Plans & Entry — AdjustBalance** permission.
+### The banner
+
+| Banner | Meaning | What to do |
+|--------|---------|------------|
+| **Ready** (green) | They have a valid lesson, for example **7 lesson(s) left on 10-lesson package** | Click **Mark entry** |
+| **Ends in N day(s)** (amber) | Valid, but the plan ends within 7 days | Mark the entry, and **Offer a renewal** |
+| **No valid lesson** (red) | The plan is expired, used up or hasn't started | Sell a renewal, or a manager can override |
+| **Card blocked** (red) | The customer or card is inactive, for example a lost wristband | Don't admit. Open the customer to check |
+| **Cannot enter** (red) | The entry was just refused. The reason is shown | See the table below |
+
+### Buttons
+
+| Button | What it does |
+|--------|--------------|
+| **Look up** | Finds the card you typed |
+| **Mark entry** | Records the entry on the plan that ends first |
+| **Manager override** | Admits them even though the plan is not valid. Shown only to people with **Plans & Entry — Override**. The entry is flagged **Manager override** and the balance can go below zero |
+| **Open customer** | Opens the customer's page |
+| **Clear** | Clears the screen for the next scan |
+| **Register a customer** | Shown for an unknown card. Opens a new customer form |
+| **Scan another** | Shown for an unknown card. Clears it |
 
 ### When an entry is refused
 
 | Message | Why |
 |---------|-----|
 | **… is blocked (lost or inactive card)** | The customer or card is inactive |
-| **… has no plan to enter with** | The customer has no plan that takes entries |
+| **… has no plan to enter with** | The customer has no lesson or entry plan |
 | **"Plan" expired on …** | The plan's last valid day has passed |
 | **"Plan" starts on …** | The plan starts on a later date |
 | **"Plan" has no lessons left** | The plan is used up |
-| **… already entered today** | An entry pass with **Blocked after the first entry** was already used today |
+| **… already entered today** | A day pass with **Blocked after the first entry** was already used today |
 
-A manager with the **Plans & Entry — Override** permission can click **Manager override** to admit them anyway. The entry is flagged **Manager override** and the balance can go below zero.
+### Today's entries
 
-## Sync Review
+The panel on the right lists the latest 10 entries of the day, with **When**, **Student**, **What**, **Lessons** and **Details**. It refreshes every 30 seconds. To undo a wrong entry, click **Undo** next to it. Anyone with the entry permission can undo within 10 minutes. After that, you also need **Plans & Entry — AdjustBalance**. The lesson goes back on the plan.
 
-When a counter is offline, entries are always accepted so a real visit is never lost. When they sync, any that broke a rule are flagged. **Customers** › **Plans and entry** › **Sync Review** lists the flagged plans. You need the **Plans & Entry — Reconcile** permission.
+**Example.** On Saturday at 9:02, the desk scans Ali's wristband. The banner says **Ends in 4 day(s). 2 lesson(s) left on 10-lesson package. Offer a renewal.** The desk clicks **Mark entry**, which leaves 1 lesson, and mentions the renewal to his father. Because only one lesson is left now, his father also gets the **Last lesson reminder** on WhatsApp, if it is switched on.
+
+## Sync review
+
+When a POS counter loses internet, entries are still accepted so a real visit is never lost. When the counter comes back online, any entry that broke a rule is flagged. **Customers** › **Plans and entry** › **Sync Review** lists the flagged plans so a manager can decide. You need the **Plans & Entry — Reconcile** permission.
+
+The title shows **Nothing needs your attention** or, for example, **3 plans need a look**. When empty it says **All clear. Offline entries and sales landed without any conflicts.**
 
 <Frame>
   <img src="/images/sync-review.png" alt="Sync Review flagging a demo student's plan for a negative balance and an entry on an expired plan." />
 </Frame>
 
+Each flagged plan shows the customer (click to open them), the plan, lessons left, end date, red flag tags and any notes.
+
 | Flag | Meaning |
 |------|---------|
 | **Negative balance** | More entries were taken than the plan had |
-| **Duplicate pass** | An entry pass was used twice on the same day |
+| **Duplicate pass** | A day pass was used twice on the same day |
 | **Entry on expired plan** | The entry was on a plan that was expired, used up or not started |
-| **Manager override** | A manager overrode a refused entry |
+| **Manager override** | A manager admitted someone the rules would have refused |
 
-For each plan:
+| Button | What it does |
+|--------|--------------|
+| **Adjust lessons** | Opens **Add or remove lessons** to correct the balance. Needs **Plans & Entry — AdjustBalance** |
+| **Accept** | Opens **Accept and clear the flags**. Write your **Decision** and click **Mark as reviewed**. The plan leaves Sync Review. Accepting never changes the balance |
+| **Previous** / **Next** | Move between pages when there are more than 20 plans |
 
-1. Click **Adjust lessons** to correct the balance, if needed.
-2. Click **Accept**, write your **Decision**, e.g. `goodwill, both students attended`, and click **Mark as reviewed**.
+<Steps>
+  <Step title="Read the flags">
+    Open the customer if you need the full history.
+  </Step>
+  <Step title="Correct the balance if needed">
+    Click **Adjust lessons**, for example `-1` with the reason `charged one extra lesson after offline double entry`.
+  </Step>
+  <Step title="Accept">
+    Click **Accept**, write your **Decision**, for example `goodwill, both students attended`, and click **Mark as reviewed**.
+  </Step>
+</Steps>
 
-The plan leaves Sync Review. Accepting doesn't change the balance.
+**Example.** The internet was down on Saturday. Two counters both admitted Ali, whose package had only 1 lesson left. The plan now shows **-1 lesson(s) left** with **Negative balance**. Both entries were real classes, so the manager clicks **Accept** with the decision `goodwill, ask father to renew`. The balance stays at -1 until he renews.
 
-## Plan Reports
+## Plan reports
 
-**Customers** › **Plans and entry** › **Plan Reports** has six reports. You need the `TenantApp:Reports:View` permission.
+**Customers** › **Plans and entry** › **Plan Reports** has six reports, one per tab. You need the **Reports — View** permission.
 
 <Frame>
   <img src="/images/plan-reports.png" alt="The Daily entry tab in Plan and entry reports, listing each demo entry with its date, student, card, plan, lessons left, branch and notes." />
 </Frame>
 
-| Report | What it shows |
-|--------|---------------|
-| **Student plans** | Who has which plan, lessons left, expiry, coach and guardian contact |
-| **Daily entry** | Who came, when, where, and who marked it. Undone entries show as undone |
-| **Coach attendance** | Entries and students per coach, per day and level |
-| **Day-pass wristbands** | Wristbands sold, their pass, amount, and whether they were used |
-| **Expiring soon** | Plans ending soon with lessons left: your follow-up call list |
-| **Sync review** | Offline anomalies waiting for a manager |
+| Report | What it shows | Use it to |
+|--------|---------------|-----------|
+| **Student plans** | Who has which plan, lessons left, expiry, coach and guardian contact | See all plans sold in a period |
+| **Daily entry** | Who came, when, where, and who marked it | Check attendance and resolve disputes |
+| **Coach attendance** | Entries and students per coach, per day and level | Pay coaches or plan classes |
+| **Day-pass wristbands** | Wristbands sold, their pass, amount, and whether they were used | Count walk-in day passes |
+| **Expiring soon** | Active plans ending soon with something left | Your follow-up call list |
+| **Sync review** | Offline problems waiting for a manager | See them in a printable list |
 
-Filter by **From** and **To**, **Ending within (days)**, **Status** and **Branch**, depending on the report. Click **Export CSV** to download it.
+### Filters and buttons
+
+| Control | Reports | What it does |
+|---------|---------|--------------|
+| **From** / **To** | Student plans, Daily entry, Coach attendance, Day-pass wristbands | The date range. Starts at the 1st of this month to today. Student plans and Day-pass wristbands use the plan's start date. Daily entry and Coach attendance use the business date of the entry |
+| **Ending within (days)** | Expiring soon | How far ahead to look, from 1 to 365. Starts at `7` |
+| **Status** | Student plans | **All statuses**, **Active**, **Used up**, **Expired**, or **Cancelled or refunded** |
+| **Branch** | All | **All branches** or one branch. Shown when you have more than one branch |
+| **Export CSV** | All | Downloads the report with the same filters |
+| **Previous** / **Next** | All | Move between pages of 20 rows. The row count shows on the left |
+
+### Columns
+
+| Report | Columns |
+|--------|---------|
+| **Student plans** | **Student**, **Card**, **Guardian**, **Guardian phone**, **Plan**, **Starts**, **Ends**, **Total**, **Used**, **Left**, **Coach**, **Status**, **Paid**, **Branch** |
+| **Daily entry** | **Date**, **Time**, **Student**, **Card**, **Plan**, **Left** (after this entry), **Branch**, **Terminal**, **Staff**, **Coach**, **Status** (`recorded` or `undone`), **Notes** (such as `manager override`, `offline`, `negative balance`, or the note typed) |
+| **Coach attendance** | **Date**, **Coach** (**Unassigned** when none), **Level**, **Entries**, **Students**. Undone entries are not counted |
+| **Day-pass wristbands** | **Date**, **Card**, **Card type**, **Colour**, **Pass**, **Amount**, **Status** (`active`, `used`, `expired` or `void`), **Entry time**, **Staff**, **Branch** |
+| **Expiring soon** | **Student**, **Card**, **Guardian**, **Guardian phone**, **Phone**, **Plan**, **Ends**, **Days left**, **Left**, **Branch** |
+| **Sync review** | **Student**, **Card**, **Plan**, **Left**, **Issues**, **Notes**, **Last activity**, **Branch** |
+
+**Example.** At the end of September, open **Coach attendance**, set **From** to 1 September and **To** to 30 September, and click **Export CSV**. Coach Siti shows 48 entries across 22 students, which the academy uses for her monthly payout.
 
 ## Automatic messages
 
-**Messaging** › **Automatic** › **Automatic Messages** sends WhatsApp messages when something happens to a plan. You need the `TenantApp:Messaging:ManageWhatsApp` permission and a connected WhatsApp Business number. If none is connected, the page links to **WhatsApp settings**.
+**Messaging** › **Automatic** › **Automatic Messages** sends WhatsApp messages to the guardian (or the customer, if there is no guardian) when something happens to a plan. Use it so parents know when a package is bought, when their child attended, and when it is time to renew. You need the **Messaging (WhatsApp) — ManageWhatsApp** permission.
+
+You need a connected WhatsApp Business number and approved WhatsApp templates first. If no number is connected, the page shows **Connect a WhatsApp Business number first.** with a link to **Open WhatsApp settings**. Setting up the number and templates is explained on [Messaging](/features/messaging#whatsapp-settings).
 
 <Frame>
   <img src="/images/automatic-messages.png" alt="The Automatic messages page, where you choose a WhatsApp template and the wording for each plan event." />
 </Frame>
 
-| Message | When it is sent |
-|---------|-----------------|
-| **Plan purchased** | A plan is sold or granted |
-| **Entry recorded** | Each time the student is marked as attended |
-| **Last lesson reminder** | A lessons plan is down to its last lesson |
-| **Plan expiring soon** | 3 days before a plan with lessons left ends |
-| **Plan expired** | The day after a plan ends with lessons unused |
+| Message | When it is sent | Placeholders, in order |
+|---------|-----------------|------------------------|
+| **Plan purchased** | A plan is sold or granted | Student name, Plan name, Lessons included, Valid until |
+| **Entry recorded** | Each time the student is marked as attended | Student name, Date, Plan name, Lessons left |
+| **Last lesson reminder** | A lesson plan is down to its last lesson | Student name, Plan name, Lessons left, Valid until |
+| **Plan expiring soon** | 3 days before a plan with lessons left ends | Student name, Plan name, Days left, Valid until, Lessons left |
+| **Plan expired** | The day after a plan ends with lessons unused | Student name, Plan name, Ended on, Lessons unused |
 
-The same page also lists the loyalty messages. See [WhatsApp keywords](/features/loyalty#whatsapp-keywords).
+The same page also lists the loyalty messages, such as **Welcome to the programme** and **Stamp card full**. They are set up the same way. See [Loyalty](/features/loyalty).
 
-Every message is off until you pick a template:
+### Fields and buttons
 
-1. Under **WhatsApp template**, choose a template approved by Meta. Only templates with no more placeholders than the message has are listed.
-2. Click **Switch on**.
+| Control | What it does |
+|---------|--------------|
+| **Country calling code** | Added to local numbers that start with 0. `60` for Malaysia (the default), `65` for Singapore, `84` for Vietnam. Digits only. Click **Save** next to it |
+| **WhatsApp template** | The approved template this message uses. Only templates approved by Meta, with no more placeholders than the message provides, are listed, for example **plan_bought (4 placeholders)** |
+| **Placeholders, in order** | What `{{1}}`, `{{2}}` and so on will contain, with an example of each. Write your Meta template to match this order |
+| **On** / **Off** | Whether the message is being sent |
+| **Switch on** | Turns the message on with the chosen template. Greyed out until you pick a template |
+| **Switch off** | Stops the message |
+| **Save template** | Shown when a message is on and you pick a different template |
 
-**Placeholders, in order** shows what `{{1}}`, `{{2}}` and so on will contain, so you can write the Meta template to match. Create templates under **Connect** › **WhatsApp Templates**.
+A template with fewer placeholders than the message is fine: the page notes **This template uses the first 2 placeholder(s); the rest are not sent.**
 
-Set the **Country calling code**, e.g. `60` for Malaysia, and click **Save**. It is added to local numbers that start with `0`.
+### Switch on a message
 
-- Messages go to the guardian's phone, or the customer's if there is no guardian.
-- Walk-in day-pass cards never receive messages.
+<Steps>
+  <Step title="Write the template">
+    Under **Connect** › **WhatsApp Templates**, create a template whose placeholders follow the order on this page, and wait for Meta to approve it.
+  </Step>
+  <Step title="Set the calling code">
+    Check **Country calling code**, for example `60`, and click **Save**.
+  </Step>
+  <Step title="Pick the template">
+    On the message's card, choose the template under **WhatsApp template**.
+  </Step>
+  <Step title="Switch on">
+    Click **Switch on**. The tag changes to **On** and the message **Automatic message is on** confirms it.
+  </Step>
+</Steps>
 
-## Frequently Asked Questions
+**Example.** For **Plan purchased**, the academy writes this Meta template:
+
+> Hi! {`{{1}}`} is now enrolled in {`{{2}}`} with {`{{3}}`} lessons, valid until {`{{4}}`}. See you at the pool!
+
+When Ali's father pays for the package, he receives: "Hi! Ali Bin Ahmad is now enrolled in 10-lesson package with 10 lessons, valid until 30 Nov 2026. See you at the pool!" His number `012-345 6789` is sent to as `60123456789`.
+
+Who gets these messages:
+
+- The guardian's phone, or the customer's own if there is no guardian. A customer with neither gets nothing.
+- Customers on a **Temporary card** type, such as walk-in wristbands, never get them.
+- **Entry recorded** is not sent for day passes.
+
+## Frequently asked questions
 
 <AccordionGroup>
   <Accordion title="What happens to unused lessons when a plan ends?">
@@ -228,13 +428,16 @@ Set the **Country calling code**, e.g. `60` for Malaysia, and click **Save**. It
     No. Offline entries are always accepted. If one broke a rule, it shows on **Sync Review** for a manager to accept.
   </Accordion>
   <Accordion title="I marked an entry by mistake. How do I undo it?">
-    Undo it from **Today's entries** on the Entry Desk, or from the customer's plan **History**, within 10 minutes. After that you need the **Plans & Entry — AdjustBalance** permission.
+    Click **Undo** next to it in **Today's entries** on the Entry Desk, or in the customer's plan **History**. Within 10 minutes anyone with the entry permission can undo. After that you also need **Plans & Entry — AdjustBalance**.
   </Accordion>
-  <Accordion title="How do I sell an extra lesson that adds to the current plan?">
-    Create a lessons product with **Adds lessons to the current plan** switched on. When sold, it tops up the customer's plan that ends first. The customer needs an active lessons plan.
+  <Accordion title="How do I sell an extra lesson that adds to the current package?">
+    Make a lesson product with **Adds lessons to the current plan** switched on. When it is sold, it tops up the customer's plan that ends first. The customer needs an active lesson plan.
   </Accordion>
-  <Accordion title="Why doesn't the plan expiring message go out?">
-    Check that a WhatsApp number is connected, the message is switched on with an approved template, and the customer or their guardian has a phone number. Walk-in day-pass cards never receive messages.
+  <Accordion title="Why doesn't the expiring message go out?">
+    Check that a WhatsApp number is connected, that **Plan expiring soon** is **On** with an approved template, and that the customer or guardian has a phone number. Walk-in wristbands never receive messages.
+  </Accordion>
+  <Accordion title="Can a customer hold two plans at once?">
+    Yes, for example a lesson package and a membership. **Mark entry** on the Entry Desk takes from the plan that ends first. Click **Mark entry** on a specific plan's card to choose.
   </Accordion>
 </AccordionGroup>
 
@@ -244,6 +447,6 @@ Set the **Country calling code**, e.g. `60` for Malaysia, and click **Save**. It
   <Card title="Customers" icon="contact" href="/features/customers">The customers who hold plans</Card>
   <Card title="Card Types" icon="credit-card" href="/features/card-types">Which kinds of customer can hold plans</Card>
   <Card title="Products" icon="box" href="/features/products">The Plan tab on a product</Card>
-  <Card title="Loyalty" icon="gift" href="/features/loyalty">Points, vouchers and loyalty messages</Card>
+  <Card title="Messaging" icon="message-circle" href="/features/messaging">WhatsApp number and templates</Card>
   <Card title="Permissions" icon="shield-check" href="/setup/permissions">The Plans & Entry permissions</Card>
 </CardGroup>

@@ -1,103 +1,176 @@
 ---
 title: "Card Types"
-description: "Set up the kinds of customer and wristband you serve, such as Student, Member or Day Pass, with their code prefix and the rules that go with them."
+description: "Set up the kinds of customer and card you serve, such as Student, Member or Day Pass wristband, with their number prefix, colour and the rules that go with them."
 ---
 
-**Card types** are the kinds of customer or wristband you serve: Student, Member, Day Pass, Staff and so on. Every [customer](/features/customers) has one. A card type sets the code prefix for its cards, e.g. `STU-0001`, and rules such as whether its customers can hold plans or need a name. Open it from **Customers** › **People** › **Card Types**.
+**Card types** are the kinds of customer, or kinds of card, your business deals with: Student, Member, Day Pass wristband, Staff and so on. Every [customer](/features/customers) has exactly one card type. The card type decides:
+
+- how their card numbers start, for example `STU-0001`,
+- the colour of the card or wristband,
+- whether the customer needs a name and phone, or is just a reusable wristband,
+- whether they can buy plans, and whether those plans end the same day,
+- whether they show up in your normal customer list.
+
+Set up your card types once, before you add customers. Come back when you start a new kind of membership or a new colour of wristband.
+
+Open it from **Customers** › **People** › **Card Types**. You need the **Card Types — List** permission, and your subscription must include the Customers feature.
 
 <Note>
-  This page covers **Customers** › **Card Types**: kinds of customer. The **Card types** under **Settings** › **Team** are staff wallet cards with a balance. They are a different thing. See [Wallet cards](/features/wallet-cards).
+  This page is about **Customers** › **Card Types**: kinds of customer. The **Card types** under **Settings** › **Team** are staff wallet cards with a meal allowance. They are a different thing. See [Wallet cards](/features/wallet-cards).
 </Note>
 
-You need the `TenantApp:CustomerType:List` permission (**Card Types — List**), and your plan needs the `crm` feature.
+## Worked example: a swimming academy
 
-## Card Type Fields
+Aqua Kids Swim Academy sells lesson packages to children, day passes to walk-in adults, and gives staff a card of their own. Their card types look like this:
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Code** | Yes | A unique identifier, up to 40 characters, e.g. `student`. Letters, digits, `-` and `_` only. It is saved in lowercase |
-| **Name** | Yes | The name staff see, up to 120 characters, e.g. `Student` |
-| **Code prefix** | No | Up to 20 characters, e.g. `STU`. Letters, digits, `-` and `_` only. It is saved in capitals. Codes of this type must start with the prefix, and new customers are numbered from it: `STU-0001`, `STU-0002` |
-| **Colour** | No | The card or wristband colour. It shows next to the type on the customer list |
-| **Temporary card** | No | A reusable walk-in card, such as a day-pass wristband. Its customers need no name or phone and are matched by their scanned code. Off by default |
-| **Can hold plans** | No | Prepaid plans and passes can be sold to this type. On by default |
-| **Plans end the same day** | No | Plans sold to this type end at the close of the business date, e.g. day passes. Off by default |
-| **Hide from customer lists** | No | Keeps these cards out of the default customer list and search. They are still found when scanned. Off by default |
-| **Active** | No | On by default. New customers can only be given an active card type |
+| Name | Code | Code prefix | Colour | Temporary card | Can hold plans | Plans end the same day | Hide from customer lists |
+|------|------|-------------|--------|----------------|----------------|------------------------|--------------------------|
+| Student | `student` | `STU` | Blue | Off | On | Off | Off |
+| Competition | `competition` | `CMP` | Red | Off | On | Off | Off |
+| Day Pass | `day_pass` | `DAY` | Green | On | On | On | On |
+| Staff | `staff` | `STF` | Black | Off | Off | Off | Off |
+
+What this gives them:
+
+- A new student is numbered `STU-0001`, `STU-0002` and so on, and must have a name.
+- A green day-pass wristband needs no name. The pass sold on it ends at the close of the day, and the hundreds of wristbands don't clutter the customer list.
+- A staff card can't be sold a lesson package by mistake.
+
+```mermaid
+flowchart TD
+    A["Someone walks in"] --> B{"Will we know them<br/>by name?"}
+    B -->|"Yes, a regular"| C["Permanent card type<br/>e.g. Student"]
+    B -->|"No, a walk-in"| D["Temporary card<br/>e.g. Day Pass wristband"]
+    C --> E{"Do they buy<br/>lessons or passes?"}
+    E -->|Yes| F["Can hold plans: on"]
+    E -->|No| G["Can hold plans: off<br/>e.g. Staff"]
+    D --> H["Plans end the same day: on<br/>Hide from customer lists: on"]
+```
+
+## The Card Types list
 
 <Frame>
   <img src="/images/card-types.png" alt="The Card Types list showing each card type with its code, name, kind, prefix, rules and status." />
 </Frame>
 
-## How codes are numbered
+### Columns
 
-When you create a customer and leave **Code** empty, the next number is generated from the card type:
+| Column | What it shows |
+|--------|---------------|
+| **Code** | The card type's short code, for example `student` |
+| **Name** | The name staff see, with a dot in the card type's colour |
+| **Kind** | **Temporary card** for a reusable walk-in card, or **Permanent** |
+| **Prefix** | The code prefix, for example `STU`, or **—** if none |
+| **Rules** | A tag for each rule that is on: **Holds plans**, **Same-day** and **Hidden in lists** |
+| **Status** | **Active** or **Inactive** |
+| Actions | **Edit** (pencil) opens the card type. The bin icon deletes it. In the deleted view, a restore button brings it back |
 
-- The prefix is the card type's **Code prefix**. With no prefix, the card type's own **Code** is used, in capitals.
-- The number is one more than the highest number already used with that prefix, padded to four digits: `STU-0001`, `STU-0002`, … `STU-0010`.
+### Search, filters and buttons
 
-When you type or scan a code yourself, it must start with the card type's prefix. A code that doesn't is refused with **Code must start with STU for this card type**.
+| Control | What it does |
+|---------|--------------|
+| **Search card types…** | Finds card types by name or code |
+| **Status** | **Active** or **Inactive**. Clear it to see both |
+| **Deleted** | Switch on to see deleted card types, so you can restore one |
+| **New card type** | Opens a blank card type form. You need the **Card Types — Create** permission |
 
-## Create a card type
-
-<Steps>
-  <Step title="Go to Card Types">
-    Click **Card Types** in the sidebar, under **Customers** › **People**.
-  </Step>
-  <Step title="Click New card type">
-    Enter a **Code** and a **Name**. Add a **Code prefix** if you want numbered cards, e.g. `STU`.
-  </Step>
-  <Step title="Set the rules">
-    Switch on the rules that apply, such as **Temporary card** for a day-pass wristband.
-  </Step>
-  <Step title="Save">
-    Click **Create**.
-  </Step>
-</Steps>
+## Card type fields
 
 <Frame>
   <img src="/images/card-type_edit.png" alt="The card type form for a demo Student card type, with its name, code prefix, colour and options." />
 </Frame>
 
-You need the **Card Types — Create** permission.
+| Field | Required | What to enter |
+|-------|----------|---------------|
+| **Code** | Yes | A short unique code, up to 40 characters, for example `student`. Letters, digits, `-` and `_` only, no spaces. It is saved in small letters |
+| **Name** | Yes | The name staff see, up to 120 characters, for example `Student` |
+| **Code prefix** | No | Up to 20 characters, for example `STU`. Letters, digits, `-` and `_` only. Saved in capitals. Every customer code of this type must start with it, and new customers are numbered from it: `STU-0001`, `STU-0002` |
+| **Colour** | No | The colour of the card or wristband. It shows next to the card type in lists and on the POS, so staff can check the wristband at a glance |
+| **Temporary card** | No | Switch on for a reusable walk-in card, such as a day-pass wristband. Its customers need no name or phone and are found by their scanned code. Off by default |
+| **Can hold plans** | No | Lesson packages, memberships and passes can be sold to this type. On by default. Switch off for cards that should never buy a plan, such as Staff |
+| **Plans end the same day** | No | Every plan sold to this type ends when the business day closes. Use it for day passes. Off by default |
+| **Hide from customer lists** | No | Keeps these cards out of the normal customer list and search. They are still found when scanned. Off by default |
+| **Active** | No | On by default. An inactive card type is hidden from the POS and can't be given to new customers |
+
+## Create a card type
+
+<Steps>
+  <Step title="Go to Card Types">
+    Open **Customers** › **People** › **Card Types** and click **New card type**.
+  </Step>
+  <Step title="Name it">
+    Enter a **Code**, for example `day_pass`, and a **Name**, for example `Day Pass`.
+  </Step>
+  <Step title="Add a prefix and colour">
+    Enter a **Code prefix**, for example `DAY`, and pick the wristband **Colour**.
+  </Step>
+  <Step title="Set the rules">
+    For a day pass, switch on **Temporary card**, **Plans end the same day** and **Hide from customer lists**. Leave **Can hold plans** on.
+  </Step>
+  <Step title="Save">
+    Click **Create**. The message **Customer type created** confirms it, and you go back to the list.
+  </Step>
+</Steps>
 
 ## Edit a card type
 
-Click the **Edit** (pencil) icon next to a card type, change the fields and click **Save changes**. You need the **Card Types — Update** permission.
+Click the **Edit** (pencil) icon next to a card type, change the fields and click **Save changes**. The message **Customer type updated** confirms it. You need the **Card Types — Update** permission. Without it the page opens with **View only. Your role can see this but not change it.**
 
-The list shows each card type's **Kind** (**Temporary card** or **Permanent**), **Prefix**, its **Rules** (**Holds plans**, **Same-day**, **Hidden in lists**) and **Status**.
+Click **Back to Card Types** to return to the list without saving.
+
+## How codes are numbered
+
+When you create a customer and leave **Code** empty, the code is made for you:
+
+1. The start is the card type's **Code prefix**. With no prefix, the card type's own **Code** is used, in capitals. For example `student` becomes `STUDENT`.
+2. A dash and the next free number follow, padded to four digits.
+
+| Card type | Customers already there | Next code |
+|-----------|-------------------------|-----------|
+| Student, prefix `STU` | `STU-0001` to `STU-0041` | `STU-0042` |
+| Day Pass, prefix `DAY` | none | `DAY-0001` |
+| Staff, no prefix, code `staff` | none | `STAFF-0001` |
+
+When you type or scan a code yourself, it must start with the card type's prefix. A code that doesn't is refused with **Code must start with STU for this card type**.
+
+## Delete a card type
+
+Click the bin icon. The window warns **Card types used by customers cannot be deleted.** Click **Delete**. You need the **Card Types — Delete** permission.
+
+If customers still use it, the delete is refused, for example **This card type is used by 12 customer(s) and cannot be deleted.** Move those customers to another card type first, or switch off **Active** instead.
+
+To bring back a deleted card type, switch on **Deleted**, find it and click restore. The message **Card type restored** confirms it.
 
 ## Business rules
 
-- A card type code must be unique, including deleted card types. You cannot reuse the code of a deleted card type.
-- You cannot change a card type's code while customers use it.
-- You cannot delete a card type that customers use. Move them to another card type first, or switch off **Active**.
-- Making a card type inactive doesn't change its existing customers. They keep it, but new customers cannot be given it.
-- A customer of a type with **Can hold plans** switched off cannot buy a plan. The sale is refused with a message such as **Day Pass cards cannot hold "Level 1"**.
-- Plans sold to a type with **Plans end the same day** switched on end on the day they start.
+- A card type code must be unique, including deleted card types.
+- You can't change a card type's code while customers use it.
+- Making a card type inactive doesn't change its existing customers. They keep it, but new customers can't be given it.
+- A customer whose card type has **Can hold plans** off can't buy a plan. The sale is refused, for example **Staff cards cannot hold "10-lesson package"**.
+- A plan product can also be limited to certain card types, on the product's **Plan** tab under **Who can buy it**. See [Set up a plan](/features/service-plans#set-up-a-plan).
 
 ## The Member card type
 
-Your account comes with a **Member** card type, code `MEMBER`, prefix `MEM`. Members who join your loyalty programme get it automatically. See [Loyalty](/features/loyalty#how-members-join).
+Your account comes with a **Member** card type, code `MEMBER`, prefix `MEM`. People who join your loyalty programme get it automatically, with a code such as `MEM-000142`. See [Loyalty](/features/loyalty).
 
 <Warning>
-  Don't rename the code of the **Member** card type or delete it. Sign-up looks for the code `MEMBER`. Without it, new members cannot join.
+  Don't change the code of the **Member** card type, and don't delete it. Loyalty sign-up looks for the code `MEMBER`. Without it, new members can't join.
 </Warning>
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 <AccordionGroup>
   <Accordion title="What's the difference between Temporary card and Hide from customer lists?">
-    **Temporary card** means the card needs no name or phone. **Hide from customer lists** keeps the cards out of the default customer list and search. A day-pass wristband usually has both on.
+    **Temporary card** means the card needs no name or phone. **Hide from customer lists** keeps the cards out of the normal list and search. A day-pass wristband usually has both on. A Staff card type might be hidden but not temporary, because staff have names.
   </Accordion>
   <Accordion title="Can I change the prefix after customers have codes?">
-    Yes. Existing codes don't change. But the prefix is checked whenever you save a customer with a code, so an existing customer whose code doesn't start with the new prefix cannot be saved until you change their code.
+    Yes. Existing codes don't change. But the prefix is checked whenever a customer is saved, so an existing customer whose code doesn't start with the new prefix can't be saved until you change their code too.
   </Accordion>
   <Accordion title="Why can't I delete a card type?">
-    Customers still use it. The message says how many, e.g. **This card type is used by 12 customer(s) and cannot be deleted.** Move them to another card type, or switch off **Active** instead.
+    Customers still use it. Move them to another card type, or switch off **Active** instead.
   </Accordion>
-  <Accordion title="Where do I limit which card types can buy a plan?">
-    On the product's **Plan** tab, under **Who can buy it**. See [Service plans](/features/service-plans#set-up-a-plan).
+  <Accordion title="Can a customer have two card types?">
+    No. Each customer has one. If one person really holds two physical cards, for example a student card and a gym card, register each card as its own customer.
   </Accordion>
 </AccordionGroup>
 
