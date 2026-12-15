@@ -1,11 +1,13 @@
 ---
 title: "Promotions"
-description: "Create discounts, buy-and-get deals, happy hours, member offers and voucher rewards. Every tab of the promotion screen explained with worked examples."
+description: "Create discounts, buy-and-get deals and happy hours in five easy steps, then fine-tune them, make member offers and voucher rewards. Every step and tab explained with worked examples."
 ---
 
 **Promotions** are the discounts and deals you run: 10% off drinks, RM5 off a bill above RM50, buy two croissants and get one free, or happy-hour prices between 3 pm and 6 pm. You can also make a promotion that only members can use in their app, or a reward you send to chosen customers as a voucher.
 
 Use promotions instead of manual discounts. Every deal then follows the same rules at every outlet, and shows up by name in your sales reports.
+
+You make a new promotion by answering five short questions. See [Create a promotion step by step](#create-a-promotion-step-by-step). To change a promotion later, you use its [tabs](#edit-a-promotion).
 
 All the examples on this page use **Kopi Corner**, a small cafe with two outlets, **Bangsar** and **PJ**. Some of its prices:
 
@@ -39,9 +41,104 @@ The list shows each promotion's:
 
 Use the search box to find a promotion. Click **Deleted** to see deleted promotions and restore one.
 
+## Create a promotion step by step
+
+Click **New promotion**. A short guide asks one question at a time. **Next** stays greyed out until the step is filled in, and a line next to it says what is missing. On the right, a card called **Your promotion so far** writes the deal in plain words and shows a small sample bill, so you can see what it does before you save.
+
+```mermaid
+flowchart LR
+    A[1. Deal type] --> B[2. The deal]
+    B --> C[3. Applies to]
+    C --> D[4. Schedule]
+    D --> E[5. Review and create]
+```
+
+The steps along the top turn into ticks as you finish them. Click a finished step to go back to it. Your answers are kept.
+
+<Note>
+  The steps change with the deal type you pick in step 1. A **Bill discount** has no items to choose, and a **Happy hour** takes its items from its price tag.
+</Note>
+
+### Step 1: What kind of promotion do you want?
+
+Each card shows what the type does and an example. Pick the closest one. See [Promotion types](#promotion-types) for all seven and a chart to help you choose.
+
+If you go back and pick a different type, the answers that no longer fit are cleared. Your name, dates and schedule are kept.
+
+### Step 2: The deal
+
+What you see depends on the type.
+
+| Type | The question | What to do |
+|------|--------------|------------|
+| **Item discount**, **Bill discount** | **How big is the discount?** | Choose **Percentage off** or **Amount off**, then type how much. Tap a quick button such as `10%` to fill it in. Optionally type a **Maximum discount** so a big order cannot get a huge discount |
+| **Buy X, get Y free** | **What does the customer buy and get?** | Use **+** and **−** to say how many items the customer buys and how many they get free |
+| **Buy X, get Y at a discount** | **What does the customer buy and get?** | The same two counts, then **Percentage off** or **Amount off** for the items they get |
+| **Fixed % per item**, **Fixed amount per item** | **Who decides the number?** | **The cashier types it at the till**, or **I set it for each item** (you type it in step 3) |
+| **Happy hour** | **Which price list should be used?** | Tap the [price tag group](/features/price-tag-groups) whose prices apply during the schedule |
+
+**Example.** Kopi Corner wants 10% off drinks. Choose **Item discount** in step 1. In step 2, keep **Percentage off** and tap `10%`.
+
+<Note>
+  A fixed **Amount off** comes off the chosen items once, not off each item. RM5 off drinks on a bill with two Iced Lattes saves RM5 in total.
+</Note>
+
+### Step 3: What does it apply to?
+
+| Type | The question | What to do |
+|------|--------------|------------|
+| **Item discount**, **Fixed % per item**, **Fixed amount per item** | **What does it apply to?** | Choose **Everything on the menu**, **Some categories** or **Some products**, then tap the ones you want. With **Some products** you can search by name. For **I set it for each item**, type the value next to each one |
+| **Bill discount** | **When does the bill discount start?** | Optionally type a **Minimum ticket total** and a **Minimum item quantity**, so small bills do not get it. Leave both empty to give it on every bill |
+| **Buy X, get Y free**, **Buy X, get Y at a discount** | **Which items count?** | Pick the items the customer has to buy. Then choose **The same items they bought** or **Different items** for what they get. Pick at least one buy item |
+| **Happy hour** | **Which items?** | Nothing to choose. The price list you picked decides it |
+
+**Next** is greyed out until you pick at least one category or product. If you chose **I set it for each item**, every item also needs a value above 0.
+
+### Step 4: When does it run?
+
+Tap a ready-made time, or build your own:
+
+| Choice | What it means |
+|--------|---------------|
+| **Always** | Every day, all day |
+| **Weekday lunch** | Mon to Fri, 11:00 am to 2:00 pm |
+| **Happy hour** | Mon to Fri, 3:00 pm to 6:00 pm |
+| **Weekend** | Sat and Sun, all day |
+| **Pick my own** | You choose the days and times yourself |
+
+After you tap one, you can still change the **Days** and set **All day** or **Only between certain times** with a **From** and **To** time. You can also set a **Starts on** and **Ends on** date. Both are optional, and leaving them empty means no end.
+
+A **Runs:** line at the bottom says the schedule in words. Pick at least one day. A **Happy hour** cannot be **Always**, because it needs times.
+
+<Tip>
+  The wizard sets one schedule. To add a second one, for example a late-night deal on Saturdays, open the promotion afterwards and use the [Schedules tab](#schedules-tab).
+</Tip>
+
+### Step 5: Name it and check it
+
+| Field | What it means |
+|-------|---------------|
+| **Promotion name** | Suggested from your answers, for example `10% off Drinks`. Change it if you like |
+| **Text the cashier sees** | Optional. A short line shown on the till and the receipt |
+| **How is it used at the till?** | **Apply automatically**: the till adds it whenever the order qualifies, and the cashier can still remove it. **Cashier taps it**: it shows in the till's promotion list and is only used when the cashier picks it |
+| **Check your answers** | The deal, what it applies to and when it runs. Click **Edit** on a row to jump back to that step |
+| **Advanced options** | **Code** (made from the name, change it if you want), **Priority** (a higher number goes first) and **Where it is available**: **All outlets** or **Only outlets I switch on** |
+
+Click **Create promotion**. It reaches your tills as soon as you create it, and you go back to the **Promotions** list.
+
+<Note>
+  If you choose **Only outlets I switch on**, the promotion runs nowhere until you add a rule for an outlet on the [Rules tab](#rules-tab).
+</Note>
+
+### Make a member offer or a voucher reward
+
+The steps above make a promotion for **Everyone**. For a members-only offer or a voucher, create the promotion with the steps, then open it from the list and set the [Customers tab](#customers-tab). Do this straight away, because until you do, the till treats it as an everyday promotion.
+
+When you create a reward from a campaign, the link opens the full form with the **Customers** tab, not the steps.
+
 ## Promotion types
 
-The type decides how the discount is worked out. Pick it on the [General tab](#general-tab).
+The type decides how the discount is worked out. You pick it in step 1 of the steps above, or on the [General tab](#general-tab) when you edit.
 
 | Type | What it does | Kopi Corner example |
 |------|--------------|---------------------|
@@ -71,9 +168,13 @@ flowchart TD
     J -- Amount --> L[Fixed amount per item]
 ```
 
+## Edit a promotion
+
+To change a promotion, click the pencil next to it on the **Promotions** list. The edit screen is split into tabs, and the rest of this page explains each one. A new promotion made with the steps above is saved into these same tabs, so everything it asked for is here.
+
 ### Which tabs each type has
 
-The edit screen is split into tabs. Which ones you see depends on the type.
+Which tabs you see depends on the type.
 
 | Type | General | Schedules | Conditions | Items | Discount settings tab is called | Customers | Rules |
 |------|:-:|:-:|:-:|:-:|------|:-:|:-:|
@@ -101,7 +202,7 @@ The **General** tab holds the basics: what the promotion is called, which type i
 
 **Example.** Kopi Corner wants 10% off all drinks for the whole of January, applied by the till without the cashier having to remember it.
 
-1. Click **New promotion**.
+1. Open the promotion and stay on the **General** tab. (To start from scratch, make it with the [steps](#create-a-promotion-step-by-step) first.)
 2. Type `DRINKS10` in **Code** and `10% off drinks` in **Name**.
 3. Choose **Item discount** in **Promotion type**.
 4. Type `10% off drinks` in **Caption** so the cashier sees it on the till.
@@ -508,7 +609,7 @@ You must pick at least one of **Location**, **Order Mode** or **Channel**. You c
 
 The table on the tab lists each rule with its **Location**, **Order Mode**, **Channel** and **Status** (**Enabled** or **Disabled**). Click the pencil to change a rule, or the bin to delete it.
 
-## Create a promotion
+## Worked example: a complete promotion
 
 This example builds a complete promotion from start to finish: **"Lunch drinks: 15% off drinks with lunch on weekdays, up to RM10 off, not at Bangsar"**.
 
@@ -516,35 +617,29 @@ This example builds a complete promotion from start to finish: **"Lunch drinks: 
   <Step title="Open Promotions">
     Click **Promotions** in the sidebar, under **Setup → Money**, then click **New promotion**.
   </Step>
-  <Step title="General tab">
-    Type `LUNCH15` in **Code** and `Lunch drinks 15% off` in **Name**. Choose **Item discount**. Type `15% off drinks at lunch` in **Caption**. Set **Start date** to 1 February and leave **End date** blank. Switch on **Auto apply**.
+  <Step title="Step 1: Deal type">
+    Pick **Item discount** and click **Next**.
   </Step>
-  <Step title="Schedules tab">
-    Click **Add schedule**. Tick **Mon** to **Fri**, click **Add time window** and set `11:30` to `14:30`.
+  <Step title="Step 2: The deal">
+    Keep **Percentage off**, tap `15%`, then type `10` in **Maximum discount**. Click **Next**.
   </Step>
-  <Step title="Conditions tab">
-    Leave both fields blank, so every drink qualifies.
+  <Step title="Step 3: Applies to">
+    Choose **Some categories**, tap **Drinks**, and click **Next**.
   </Step>
-  <Step title="Items tab">
-    Click **Add item** and choose **Drinks**, leaving **Product** as **Whole category**.
+  <Step title="Step 4: Schedule">
+    Tap **Weekday lunch**. Change **From** to `11:30` and **To** to `14:30`. Under **Starts on**, pick 1 February and leave **Ends on** empty. Click **Next**.
   </Step>
-  <Step title="Item discount tab">
-    Choose **Percentage %**, type `15` in **Discount (%)** and `10` in **Maximum discount**.
+  <Step title="Step 5: Review">
+    Type `Lunch drinks 15% off` as the name and `15% off drinks at lunch` as the text the cashier sees. Choose **Apply automatically**. Open **Advanced options** and set **Code** to `LUNCH15`. Click **Create promotion**. You go back to the list, where it shows as `Mon–Fri · 11:30–14:30`.
   </Step>
-  <Step title="Customers tab">
-    Keep **Everyone**.
-  </Step>
-  <Step title="Save">
-    Click **Create**. You go back to the list, where it shows as `Mon–Fri · 11:30–14:30`.
-  </Step>
-  <Step title="Rules tab">
-    Open the promotion again, go to **Rules** and click **Add rule**. Choose **Bangsar**, switch **Enable promotion for this context** off and click **Add rule**.
+  <Step title="Switch it off at Bangsar">
+    Open the promotion again, go to the **Rules** tab and click **Add rule**. Choose **Bangsar**, switch **Enable promotion for this context** off and click **Add rule**.
   </Step>
 </Steps>
 
 **What happens on a Tuesday at 12:15 at PJ:** a customer orders a Nasi Lemak (RM9.90) and two Iced Lattes (RM25.80). The till applies `LUNCH15` by itself. 15% of RM25.80 is RM3.87, so the bill is **RM31.83**. At 3 pm, or at Bangsar, the same order gets no discount.
 
-To change a promotion later, click the pencil next to it on the **Promotions** list, change the fields and click **Save changes**.
+To change a promotion later, see [Edit a promotion](#edit-a-promotion).
 
 ## Members-only offers
 
@@ -580,6 +675,15 @@ The till loads the promotions for its outlet, order modes and channel. Only prom
 ## Frequently asked questions
 
 <AccordionGroup>
+  <Accordion title="I don't know which promotion type to pick">
+    Each card in step 1 has an example. If none fits, follow the chart under [Promotion types](#promotion-types). If you pick the wrong one, go back to step 1 and pick another. Your name, dates and schedule are kept.
+  </Accordion>
+  <Accordion title="Why is Next greyed out?">
+    The step is not finished yet. The line beside the button says what is missing, for example **Add at least one product or category**.
+  </Accordion>
+  <Accordion title="Can I make a member offer with the steps?">
+    The steps make a promotion for everyone. Create it, then open it and set the **Customers** tab to **Members** or **By voucher**. See [Make a member offer or a voucher reward](#make-a-member-offer-or-a-voucher-reward).
+  </Accordion>
   <Accordion title="Why doesn't my promotion show on the till?">
     Check that it is **Active**, that the **Customers** tab says **Everyone**, that today is inside its dates and schedule, and that no rule switches it off for this outlet, order mode or channel. If **Availability** is **Only where a rule enables it**, it needs an enabled rule that matches. Then run **Resync** on the till.
   </Accordion>
