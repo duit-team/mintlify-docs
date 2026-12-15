@@ -1,231 +1,318 @@
 ---
 title: "Your guests"
-description: "See what your members spend, who is coming back, who is slipping away, which rewards get used, and who is worth a message this week."
+description: "See who came in, who came back, whether your rewards work, who is slipping away, and who to message this week. Every number explained, with the calculation."
 ---
 
-**Your guests** is the loyalty dashboard. It answers the questions an owner asks every week: how much do members spend, are they coming back, who has not been in for a while, are my rewards working, and who should I contact. Every section asks one plain question, answers it in a sentence, and shows a simple chart.
+**Your guests** is the loyalty dashboard. It answers four questions, one on each tab:
 
-Open **Customers** › **Loyalty** › **Your guests**. Your plan needs the `loyalty` feature, and you need the **Loyalty — List** permission. The links that start a campaign only show if you also have **Loyalty — ManageCampaigns**.
+| Tab | Question it answers |
+|-----|---------------------|
+| **Pulse** | How are guests doing? |
+| **Loyalty** | Are the rewards worth it? |
+| **Members** | Who are my members, and who is slipping away? |
+| **Actions** | What should I do this week? |
+
+Open **Customers** › **Loyalty** › **Your guests**. Your plan needs the `loyalty` feature, and you need the **Loyalty — List** permission. The buttons on the **Actions** tab that set up or pause campaigns also need **Loyalty — ManageCampaigns**.
 
 <Note>
-  The page only counts **members**: customers who joined your loyalty programme. A bill counts for a member when the member is on the bill: they ordered online while signed in, or staff added them at the till or kiosk. Bills with no member on them are counted as **guests not signed in**.
+  Most cards count only **members**: customers saved in your system. A bill counts for a member when the member is on the bill. They ordered online while signed in, or staff added them at the till or kiosk. A bill with no member on it is a **walk-in**.
 </Note>
 
 ## When to use it
 
-- **Once a week**, open **Who to contact** and start the campaign it suggests.
-- **After a change**, such as a new reward or a sign-up poster at the counter, use **Compare** to see if member sales went up.
-- **Before you change your rewards**, open **Rewards** to see which ones get used and which run out unused.
-
-## What counts as a visit
-
-A visit is a paid bill with a member on it. Voids, returns and non-revenue bills (such as staff meals) do not count. Several bills on the same day are **one visit**.
-
-Members are grouped by how often they visit:
-
-| Group | Who is in it |
-|-------|--------------|
-| **New** | Joined in the last 30 days without buying yet, or made their first visit in the last 30 days |
-| **Active** | Visited in the last 30 days |
-| **Regulars** | Visited on 4 or more days in the last 90 days, and once in the last 30 days |
-| **Slipping** | Last visit was 30 to 90 days ago |
-| **Lapsed** | No visit for 90 days or more |
-| **Never visited** | Joined more than 30 days ago and never bought anything |
-
-Each visit is also marked as a **first visit**, **came again** (visits 2 to 4), **regular** (the 5th visit onwards) or **back after a long break** (60 days or more since the last visit).
-
-## The filters at the top
-
-The filters apply to every tab.
-
-| Filter | What it does |
-|--------|--------------|
-| **Today** / **7 days** / **30 days** / **90 days** | The period to show. **30 days** is the default. Periods end today |
-| **Pick dates** | Shows two date boxes so you can choose any period up to a year. Until both dates are filled in, the page keeps showing the last 30 days |
-| **Compare with** | What the period is compared against: **Period before** (the same number of days just before), **Same time last year**, or **Pick dates…** for any other period |
-| Outlet | **All outlets**, or one outlet. Only shown when you have more than one outlet |
-
-If the dates are the wrong way round or more than a year apart, the page says **Pick two dates in order, at most a year apart.** **Updating…** shows while new numbers load. The page refreshes itself every minute.
-
-Under most sections there is a **How we count this** link. Click it to read the exact rule behind the numbers.
-
-## Overview
-
-The first tab gives the big picture.
-
-### Member sales
-
-The dark panel at the top shows **Member sales** for the period and how much they changed against the compare period, for example **up 12% on the 30 days before**. The bar under it splits your sales between members and **Guests not signed in**.
-
-### The four numbers
-
-| Card | What it counts |
-|------|----------------|
-| **New guests** | People who joined for the first time in the period |
-| **Came back** | Members who had visited before and came again |
-| **Regulars** | Members in the **Regulars** group |
-| **Slipping away** | Members in the **Slipping** and **Lapsed** groups. Here fewer is better, so a fall shows in green |
-
-Each card shows **Now** and **Before** as two bars and the change in words. On **Slipping away**, the **Send them an offer** link opens the **Regulars running late** campaign, ready to adjust. See [Campaigns](/features/campaigns).
-
-### The charts
-
-| Chart | What it shows |
-|-------|---------------|
-| **Member sales each day** | One bar per day. A dashed line shows the same days of the compare period. Needs a period of more than one day |
-| **Who came in each day** | Member visits per day, split into **First visit**, **Came again**, **Regulars** and **Back after a long break** |
-| **Where your members stand** | Every member in one of the six groups above, with a count for each |
-| **Where new members joined from** | How the people who joined in the period signed up (see the table below) |
-
-| Join source | Meaning |
-|-------------|---------|
-| **Signed up online** | Created an account on your online ordering page |
-| **Scanned the bill** | Joined from the QR code on their bill |
-| **WhatsApp at the table** | Sent a sign-up code on WhatsApp. See [Sign-up codes](/features/loyalty#sign-up-codes) |
-| **WhatsApp sign-in** / **Email sign-in** | Joined while signing in on your ordering page |
-| **Added at the till** | Staff added them at the POS |
-| **Joined with DuitPass** | Joined with their DuitPass account |
-| **Added by staff** | Created in the back office |
-| **Imported** | Came in from a customer import |
-
-## Compare
-
-**How does this period compare with…?** puts ten measures side by side:
-
-| Measure | What it is |
-|---------|------------|
-| **Member sales** | Sales on bills with a member |
-| **All sales** | Every paid bill |
-| **Share of sales from members** | Member sales as a share of all sales. The change is shown in points, e.g. **+4 pts** |
-| **Members who came in** | Members with at least one visit |
-| **Member orders** | Paid bills with a member |
-| **Guest orders (not signed in)** | Paid bills with no member |
-| **New members** | People who joined |
-| **Average member bill** | Member sales ÷ member orders |
-| **Average guest bill** | Guest sales ÷ guest orders |
-| **Back after a long break** | Visits after 60 days or more away |
-
-The columns are **Measure**, **Now**, a small chart (the filled dot is now, the hollow dot is before), **Before** and **Change**. Green moved the right way for your business, red the wrong way. Guest orders and the guest bill stay grey because more or fewer is neither good nor bad: a guest who signs up simply moves from guest to member.
-
-**How do your outlets compare?** shows one row per outlet that had orders:
-
-| Column | What it shows |
-|--------|---------------|
-| **Outlet** | The outlet |
-| **Sales** | All paid sales there |
-| **Orders with a member** | The share of bills with a member on them, e.g. **38% (114 of 300)** |
-| **Average bill: member / guest** | The average member bill and the average guest bill |
-| **New members** | Members whose first-ever order was at this outlet in the period |
-| **Back in 30 days** | Of first-timers who have had 30 days to return, the share that did. **Too soon** if nobody has had 30 days yet |
-
-The sentence above the table names the outlet with the highest and lowest share of member orders. Outlets with 30 orders or more are ranked first, so one quiet day doesn't decide the result.
-
-## Rewards
-
-### How do your rewards work?
-
-Your points and stamp card rules in plain words, one card each. Staff can read this to explain the programme at the till. **Change the rules** opens [Loyalty settings](/features/loyalty#loyalty-settings).
-
-### Which rewards get used, and how fast?
-
-Vouchers given in the last 90 days, grouped by reward (up to 12 rows).
-
-| Column | What it shows |
-|--------|---------------|
-| **Reward** | The reward name, where it came from (for example a campaign, a stamp card or a birthday) and its kind: **% off**, **money off** or **free item** |
-| **Given → 30+** | How many days after being given the vouchers were used. The dot is the middle value: half were used faster. The band covers the middle half. **None used yet** if no voucher was used |
-| **Used** | Used vouchers out of those that are decided (used, or past their end date) |
-| **Given** | Vouchers given |
-| **Ran out** | Vouchers that ended unused. Shown in red when more ran out than were used |
-| **Still open** | Vouchers that can still be used |
-
-### Each stamp card
-
-For every [stamp card](/features/stamp-cards), **…where are members on the card?** shows a bar for each number of stamps, so you see how many cards hold 1, 2, 3 stamps and so on. Bars 1 or 2 stamps from the reward are highlighted.
-
-| Number | What it means |
-|--------|---------------|
-| **Cards filled, 90 days** | Cards completed in the last 90 days |
-| **Stamps given, 90 days** | Stamps given in the last 90 days |
-| **Days between stamps** | The usual gap between stamps at the start of the card and near the end, e.g. **9 d → 5 d**. Members often speed up near a reward |
-| **Started again unfinished** | Cards that timed out and started again in 90 days |
-
-**Nudge the … close to a reward** opens the **Almost there** campaign.
-
-### Are members using their points?
-
-Shown when points are on. Five bars show the points **Held at the start**, **Earned**, **Spent**, **Ran out** and **Held now**, plus what the points held now are worth in money.
-
-### What do rewards cost?
-
-| Number | What it means |
-|--------|---------------|
-| **Rewards given at the till** | Money taken off member bills by member offers, vouchers and points in the period |
-| **Points still held** | What every member's points are worth if all were spent. A promise you still owe |
-| **Vouchers open today** | Vouchers members can still use, their money-off value, and how many end this week |
-
-## Who to contact
-
-### Who should you contact this week?
-
-Up to five ready lists. A list only appears when someone is on it. Each list shows up to four names (click a name to open the customer), **and N more**, and a button that opens the matching campaign.
-
-| List | Who is on it | Button |
-|------|--------------|--------|
-| **Regulars running late** | Members with 3 or more visit days, at least 14 days from first to last, who are now away more than twice their usual gap (and less than 120 days). Shows what they used to spend a month | **Win them back** |
-| **First-timers who haven't come back** | One visit, 7 to 30 days ago | **Invite a second visit** |
-| **Close to a full stamp card** | 1 or 2 stamps from the reward, on a card that has not timed out | **Nudge them** |
-| **Birthdays** | Birthday in the next 14 days | **Send a birthday treat** |
-| **Vouchers ending this week** | An unused voucher that ends in the next 7 days | **Remind them** |
-
-### Are your campaigns working?
-
-Your running and recent campaigns, each with its result and a short sentence. **All campaigns** opens the [Campaigns](/features/campaigns) page. With no campaigns yet, **Pick a campaign** takes you there.
-
-## Members
-
-| Section | What it shows |
-|---------|---------------|
-| **Who are your best members?** | Your top 10 members by spend in the period: **Member**, **Spent**, **Visits** (days, not bills), **Average bill**, **Usually every** (their usual days between visits) and **Last visit**. A last visit in red means they are more than twice their usual gap away: worth a personal hello. **All members** opens [Customers](/features/customers) |
-| **What do members order more than guests?** | Up to 8 items members buy most. **2.4× guests** means the item is 2.4 times as big a part of member orders as of guest orders. **members only** means guests didn't buy it. Good ideas for your next reward |
-| **Where did new members first order?** | For each outlet: **New members** (first-ever order there), **How they joined** (a coloured bar by join source) and **Back in 30 days** |
-| **How did new members join?** | Join sources for the period, then **Can be messaged** (members who agreed to offers), **On DuitPass**, and **Rating** (average rating, number of ratings and how many were low) |
-
-## Worked example
-
-Kopi Kita runs two cafes in Kuala Lumpur, Bangsar and Damansara. On Monday the owner opens **Your guests** with **30 days** and **Compare with: Period before**.
-
-- **Overview** shows member sales of **RM 18,420**, **up 9% on the 30 days before**. Members are **41%** of sales. **Slipping away** is **63**, up from 48.
-- **Compare** shows the Bangsar outlet has a member on **46%** of orders, Damansara only **22%**. The owner asks the Damansara team to offer sign-up at the till.
-- **Rewards** shows the "Free kuih" voucher is used within **4 days** on average, but **58%** of the "RM5 off" vouchers ran out unused.
-- **Who to contact** lists **17 regulars running late**, who used to spend **RM 2,140 a month**. The owner clicks **Win them back**, picks the "Free kuih" reward and starts the campaign.
+- **Every day**: look at **Pulse** to see who came in today.
+- **Once a week**: open **Actions** and send one campaign to the top list.
+- **Once a month**: open **Loyalty** with **30D** to see which rewards people use, and **Members** with **90D** to see who is slipping away.
 
 ```mermaid
 flowchart LR
-    A[Open Your guests] --> B[Who to contact]
-    B --> C[Pick a list]
-    C --> D[Campaign opens, ready to adjust]
-    D --> E[Start]
-    E --> F[Check the result on Campaigns]
+    A[Pulse: what happened] --> B[Loyalty: do rewards work]
+    B --> C[Members: who is slipping]
+    C --> D[Actions: message them]
 ```
+
+## Words to know
+
+| Word | Meaning |
+|------|---------|
+| **Visit** | One paid bill with a member on it. Two bills on the same day are two visits, unless a card says it counts days |
+| **New** | A member's first bill ever |
+| **Came back** | Their 2nd, 3rd or 4th bill |
+| **Regulars** | Their 5th bill or later |
+| **After a break** | They came back after 60 days or more away |
+| **Walk-in** | A paid bill with no member on it |
+
+On some small cards, **Came back** also includes regulars. The tables below say where.
+
+## How the numbers are calculated
+
+These rules apply to every card.
+
+| Rule | What it means |
+|------|---------------|
+| **Which bills count** | Closed, paid bills. Refunds, voids and bills marked non-revenue are left out |
+| **Which amount is used** | The final bill total, after discounts and with tax |
+| **Which day** | Your business date, so a bill after midnight can belong to the day before |
+| **Change** | (Now − before) ÷ before. From 7 guests to 10 is (10 − 7) ÷ 7 = **43% up** |
+| **pts** | When the number is already a percentage, the change is in points. From 20% to 24% is **4 pts** |
+
+The small chip next to a number shows the change. **Green is good and red is bad, whichever way the arrow points.** For example, a rise in **Not seen 30+ days** is red. If the period before was 0, no percentage is shown.
+
+<Tip>
+  With few members, percentages jump a lot. From 1 new guest to 5 is "up 400%". Look at the count first, or pick a longer period.
+</Tip>
+
+## The filters at the top
+
+| Filter | What it does |
+|--------|--------------|
+| **Today** / **7D** / **30D** / **90D** | The period to show, ending today. **30D** is the default |
+| Date button | Opens a calendar with more choices, such as **This month** and **Last month**, or pick your own dates (up to a year) |
+| **Compare to** (inside the calendar) | **Previous period** (the same number of days just before, the default), **Same time last year**, or **Custom** dates |
+| Outlet | **All outlets** or one outlet. Only shown when you have more than one |
+
+The page refreshes itself every minute. Some cards ignore these filters on purpose, because they show today or a fixed period. Each table below says so under **Follows**.
+
+## Pulse
+
+### Today
+
+The dark card shows how many different members ordered today, next to the same weekday last week. The bars show the hour they came, and the dashed bars are last week. **Came back** here includes regulars.
+
+> Example: 12 members today and 10 last Wednesday is (12 − 10) ÷ 10 = **20% up**.
+
+It always shows today, even when you pick other dates. Early in the day the number is low, so a red chip in the morning is normal.
+
+### The four numbers
+
+| Card | What it shows | Calculation |
+|------|---------------|-------------|
+| **Guests** | Different members who ordered. Someone who came five times counts once | Count each member once |
+| **New** | Members who bought for the first time | Count first bills |
+| **Return visits** | Visits by someone who had been before. Counts bills, not people | All visits − first visits. 18 − 5 = **13** |
+| **Not seen 30+ days** | Members who used to come and have been away 30 days or more. Lower is better | Away 30 to 89 days + away 90 days or more |
+
+The thin line in a card shows each day. The dashed line is the period before.
+
+### The charts
+
+| Card | What it shows | Calculation | Follows |
+|------|---------------|-------------|---------|
+| **What changed** | The biggest changes, up to four, in plain words. Order mode lines count **all** orders, not only members | (Now − before) ÷ before. Changes under 5% and very small counts are left out | Dates, outlet |
+| **Who came in each day** | One bar per day, coloured by type of visit. Dashed line: the period before. Over 45 days, bars are weeks | New + came back + regulars + after a break | Dates, outlet |
+| **How they order** | Orders by order mode, split into new, came back and walk-in, with the average bill | Sales ÷ orders in that mode | Dates, outlet |
+| **When they come** | Your week as a map. Darker means busier. Switch between **All**, **Members** and **New** | Orders in that hour ÷ your busiest hour | Last 90 days, outlet |
+| **Around the clock** | Member orders by hour of the day. The yellow line is the busiest hour | All seven weekdays added up for each hour | Last 90 days, outlet |
+| **Guest mix** | Visits split by type | Type ÷ all visits. 5 ÷ 18 = **28%** | Dates, outlet |
+| **Visits per guest** | How many **days** each member came. Two bills on one day count once | Came on 2+ days ÷ all who came. 80 ÷ 200 = **40%** | Dates, outlet |
+| **Spend per bill** | Average bill for new, came back, after a break and walk-in. **Came back** includes regulars | Sales ÷ bills. RM 3,100 ÷ 100 = **RM 31** | Dates, outlet |
+| **Come-back rate** | Of people who came for the first time, how many returned within 30 days. **Usually back in** is the middle gap between visits | Returned ÷ first-timers who have had 30 days. 54 ÷ 150 = **36%** | Last 6 months, outlet. **Usually back in** follows your dates |
+| **Where … new guests came from** | How new guests joined, and how many from each source came back | Returned ÷ those who have had 30 days. **soon** means nobody has had 30 days yet | Dates, outlet |
+| **Contact this week** | A short preview of the **Actions** tab | The lists added up | Today |
+| **Outlets side by side** | Sales, orders, members' share, new guests and how many came back, for each outlet. Only with more than one outlet and **All outlets** picked | Members' share = member sales ÷ all sales | Dates |
+
+New guests can have joined in these ways:
+
+| Source | Meaning |
+|--------|---------|
+| **QR sign-up** | Signed up from your QR code |
+| **Scanned the bill** | Joined from the QR code on their bill |
+| **WhatsApp at table** | Sent a sign-up code on WhatsApp. See [Sign-up codes](/features/loyalty#sign-up-codes) |
+| **WhatsApp sign-in** / **Email sign-in** | Joined while signing in on your ordering page |
+| **Added at the till** | Staff added them at the POS |
+| **DuitPass** | Joined with their DuitPass account |
+| **Added by staff** | Created in the back office |
+| **Imported** | Came in from a customer import |
+
+## Loyalty
+
+### Is loyalty paying back?
+
+The big number compares the bills that used a reward with what those rewards cost.
+
+> Example: rewards worth RM 5.40 were used on bills that came to RM 61.22. RM 61.22 ÷ RM 5.40 = **11.3×**.
+
+<Warning>
+  This does not mean rewards **caused** those sales. Some of those guests would have come anyway. To see what a gift really brought in, use a campaign and look at the **Actions** tab.
+</Warning>
+
+| Box | What it shows | Calculation |
+|-----|---------------|-------------|
+| **Members** | Everyone on your member list | Not changed by dates or outlet |
+| **Share of sales** | How much of your sales come from members | Member sales ÷ all sales |
+| **Active** | Members who are new or came in the last 30 days | 11 of 12 members = **92%** |
+
+### The four numbers
+
+| Card | What it shows | Calculation | Follows |
+|------|---------------|-------------|---------|
+| **Vouchers used** | Are people using the vouchers you give? | Used ÷ given. 3 ÷ 4 = **75%**. It can pass 100%, because a voucher used now may have been given earlier | Dates |
+| **Points unspent** | Points members still hold, and what they are worth. A rise is red, because you owe more | Points × value of one point. 1,104 × RM 0.01 = **RM 11.04** | Dates |
+| **Stamp cards filled** | Cards completed, and stamps given | Rewards created by full cards | Dates |
+| **Near a reward** | Members 1 or 2 stamps from a full card. The note says how many have enough points to spend now | Stamps needed − stamps held | Today |
+
+### The charts
+
+| Card | What it shows | Calculation | Follows |
+|------|---------------|-------------|---------|
+| **Points this period** | Read it like a bank statement, from left to right | Start + earned − spent − expired = now. 877 + 427 − 200 − 0 = **1,104** | Dates |
+| **What happened to … vouchers** | How many were used, expired or are still open | Open = given − used − expired | Dates |
+| The three boxes below it | Days from **given → used**, **value still open** (money-off vouchers only), and how many **end in 7 days** | Covers every voucher, not only those in the bar | Last 90 days, and today |
+| **Which vouchers people use most** | Up to eight vouchers, most used first. Green means 40% or more are used. Amber means it needs a change | Used ÷ given. 24 ÷ 40 = **60%** | Last 90 days |
+| **Where rewards are used** | Till, kiosk, QR order or app | Reward bills there ÷ all reward bills | Dates, outlet |
+| **Where members drop off** | Four steps: **Joined**, **Ordered after joining**, **Used a reward**, **Used rewards 2+ times**. The amber bar is where you lose the most people | (Step before − this step) ÷ step before. (300 − 120) ÷ 300 = **60% stopped** | All time, up to your end date |
+| Each [stamp card](/features/stamp-cards) | How many cards hold 1 stamp, 2 stamps and so on. Amber bars are 1 or 2 stamps from the reward. Top right: cards filled in 90 days | Cards counted by stamps held | Today and last 90 days |
+
+**Remind them** and **Nudge them** open a ready-made campaign. Nothing is sent until you start it.
+
+## Members
+
+### Members against everyone else
+
+Are members worth more than walk-ins?
+
+> Example: the average member bill is RM 31 and the average walk-in bill is RM 24. (31 − 24) ÷ 24 = **29% more**.
+
+**Members' share** puts their share of sales next to their share of bills. When sales is the higher one, members spend more each time.
+
+### Where members stand
+
+Every member is in exactly one group.
+
+| Group | Who is in it |
+|-------|--------------|
+| **New** | Joined in the last 30 days without buying yet, or made their only visit in the last 30 days |
+| **Active** | Visited in the last 30 days |
+| **Regulars** | Visited on 4 or more days in the last 90 days, and at least once in the last 30 |
+| **Slipping** | Last visit was 30 to 89 days ago |
+| **Lapsed** | No visit for 90 days or more |
+| **Never visited** | Joined 30 days ago or more and never bought |
+
+The chip compares the last day of your dates with the day before they start.
+
+### How much they spend × when they last came
+
+Nine boxes. Rows are how much members spent in the last 6 months. Columns are how long ago they last came.
+
+| | Last 14 days | 15–45 days ago | Over 45 days |
+|---|---|---|---|
+| **Top 20%** of spenders | **Champions**: thank them | **Loyal**: early access, new items | **Slipping VIPs**: a personal win-back |
+| **Next 30%** | **Rising**: push a stamp card | **Steady**: keep them on routine | **Fading**: remind them of points |
+| **The rest** | **New & light**: a second-visit offer | **Occasional**: a lunch offer | **Gone quiet**: a cheap test message |
+
+Look at **Slipping VIPs** first. They are your best spenders who stopped coming.
+
+### The other cards
+
+| Card | What it shows | Calculation | Follows |
+|------|---------------|-------------|---------|
+| **Who moved** | Members who changed group. Green moved up, red moved down | Up − down. 15 − 12 = **+3** | Dates, outlet |
+| **Best members** | Up to ten top spenders. Visits are days. A last visit over 30 days ago is red | **Usually every** = days from first to last visit ÷ (visit days − 1). 40 ÷ 5 = **8 days** | Dates, outlet |
+| **Birthdays coming up** | Birthdays in the next 14 days. Only members who gave a birthday | Days until the birthday | Today |
+| **What members pick more** | Items members like more than walk-ins do. **1×** means the same | Share of member items ÷ share of walk-in items. 18% ÷ 10% = **1.8×** | Dates, outlet |
+| **Do new guests keep coming?** | Each row is the people who first came in one month. Read across to see how many ordered again 1, 2, 3 months later. Striped boxes are too early to tell | Ordered in that month ÷ guests old enough to judge. 18 ÷ 40 = **45%** | Last 6 months, outlet |
+| **Can you reach them?** | Members with a phone, an email, a birthday, and who are **OK with offers** | Members with it ÷ all members | All members |
+
+**OK with offers** matters most, because campaigns only message members who agreed. The last line shows members on DuitPass and your average guest rating.
+
+<Tip>
+  With **7D** or **30D** you will not see red dates in **Best members**, because everyone listed came recently. Pick **90D** to find big spenders who have gone quiet.
+</Tip>
+
+## Actions
+
+### What campaigns brought in
+
+Every campaign holds a few people back, usually 10%, and sends them nothing. Comparing the two groups shows what the message really did.
+
+> Example: each person who got a message spent RM 10.00 and each person held back spent RM 7.50. (10.00 − 7.50) × 520 people = **RM 1,300 extra sales**.
+
+| Number | What it means |
+|--------|---------------|
+| **Got a message** / **Held back** | The share of each group that came back |
+| **Reward cost** | What the gifts cost: vouchers used and points given |
+| **Sales per 1 spent** | Extra sales ÷ reward cost. 1,300 ÷ 325 = **4.0×** |
+| **To contact** | People on all the lists below. Someone on two lists counts twice |
+| **Per extra visit** | Reward cost ÷ extra visits. 325 ÷ 65 = **RM 5.00** |
+| **OK with offers** | Members who agreed to offers ÷ all members |
+| **Working** | Campaigns that clearly beat the held-back group |
+
+These cover campaigns that are running, paused, or ended in the last 30 days (up to 20). They do not follow your dates.
+
+### Who to contact this week
+
+Up to five ready lists. A list only shows when someone is on it. Click one to see names, a preview of the message, and a button that opens the matching campaign.
+
+| List | Who is on it | Button |
+|------|--------------|--------|
+| **Late regulars** | Came on 3 days or more over at least 14 days, and have now been away more than twice their usual gap (over 14 days, up to 120) | **Win them back** |
+| **Second visit due** | Came once, 7 to 30 days ago | **Invite a second visit** |
+| **Close to a reward** | 1 or 2 stamps from a full card that has not timed out | **Nudge them** |
+| **Birthdays** | Birthday in the next 14 days | **Send a birthday treat** |
+| **Vouchers ending** | An unused voucher that ends within 7 days | **Remind them** |
+
+**A month at stake** is what late regulars used to spend each month.
+
+> Example: a regular spends RM 20 a visit and usually comes every 7 days. RM 20 × (30 ÷ 7) is about **RM 86 a month**.
+
+### Are your campaigns working?
+
+One box for each campaign, with its result. See [The verdict](/features/campaigns#the-verdict).
+
+| Result | Meaning |
+|--------|---------|
+| **Working** | People who got it came back more, and it is unlikely to be chance |
+| **Not working** | No better than the held-back group. Try another gift |
+| **Too early to tell** | People still have time to come back, or fewer than 20 people were held back |
+| **No comparison group** | Nobody was held back |
+
+### Best time to send
+
+Two hours before your members' busiest hour, so they read it while deciding where to eat. If Saturday 12pm is busiest, it suggests **Saturday, 10am**. It uses the last 90 days.
+
+### Running on their own
+
+Campaigns that send by themselves when someone qualifies, such as before a birthday.
+
+| Part | What it does |
+|------|--------------|
+| Switch | Turn it off to pause the campaign. It stays in the list as **Paused**. Turn it on to start it again |
+| **… reached so far** | How many people it has messaged |
+| **Suggested** (dashed box) | A ready-made campaign you have not set up, and how many it would reach now. Click **Set up** |
+
+## Worked example
+
+Kopi Kita runs two cafes, Bangsar and Damansara. On Monday the owner opens **Your guests** with **30D**.
+
+1. **Pulse** shows 200 guests, up 8%. **Outlets side by side** shows members make 31% of sales in Bangsar but only 14% in Damansara. The owner asks the Damansara team to offer sign-up at the till.
+2. **Loyalty** shows the "Free kopi" voucher is used 60% of the time, but "RM5 off" only 18%. The owner stops giving "RM5 off".
+3. **Members** shows **7 Slipping VIPs**.
+4. **Actions** lists **8 late regulars**, worth **RM 640 a month**. The owner clicks **Win them back**, picks "Free kopi" and starts the campaign.
+5. Three weeks later, the owner checks the result under **Are your campaigns working?**
 
 ## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Why are member sales zero?">
-    Member sales only count bills with a member on them. Check that members order while signed in online, or that staff add the member to the bill at the till or kiosk.
+  <Accordion title="Why does today show 0 members when the shop is busy?">
+    Only bills with a member on them count. Ask staff to add the member at the till, and guests to sign in when they order online.
+  </Accordion>
+  <Accordion title="Why are there more new guests than people who joined?">
+    **Joined** is the day someone became a member. **New** is the day of their first bill. Someone can join in November and first order in December.
+  </Accordion>
+  <Accordion title="Why is Return visits higher than Guests?">
+    **Guests** counts people and **Return visits** counts bills. One member who comes back four times adds four return visits.
+  </Accordion>
+  <Accordion title="Why do staff meals show in How they order?">
+    Because those bills are not marked as non-revenue. They also count in your sales and walk-ins. Bills marked non-revenue are left out of this page.
+  </Accordion>
+  <Accordion title="Why did a campaign reach fewer people than its list?">
+    Campaigns skip members who did not agree to offers, and anyone another campaign messaged in the last 7 days. Some campaigns also start later than the list: **Second visit** waits 10 days, and **Almost there** waits until one stamp is left.
+  </Accordion>
+  <Accordion title="Why does every campaign say Too early to tell?">
+    At least 20 people must be held back. With 10% held back, that is about 200 people messaged.
   </Accordion>
   <Accordion title="Why is the outlet filter missing?">
     It only shows when you have more than one outlet.
-  </Accordion>
-  <Accordion title="Why don't I see Send them an offer or the campaign buttons?">
-    They need the **Loyalty — ManageCampaigns** permission.
-  </Accordion>
-  <Accordion title="Where a member signed up is not the outlet I expected">
-    The outlet a member joined at is not stored yet, so the outlet of their first order is used instead. For members who join at the till or from the bill QR this is the same outlet.
-  </Accordion>
-  <Accordion title="Why does the reward cost not compare with the period before?">
-    A reward given in one period is often used in the next, so the comparison would mislead. The cost is shown for the chosen period only.
   </Accordion>
 </AccordionGroup>
 
