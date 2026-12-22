@@ -9,7 +9,7 @@ A **Location** represents a physical outlet or branch — a restaurant, a kiosk,
   <img src="/images/locations.png" alt="Locations list screen showing branch names, addresses, and active status" />
 </Frame>
 
-The location edit screen has two tabs. **General** covers the basics every tenant sees — Code, Name, Brand, address, and pricing settings. **E-Invoice** only appears for Malaysia-registered tenants, and is where you configure this location's tax identity and connect it to LHDN's MyInvois system. Because the E-Invoice tab is the part most owners get stuck on, it gets its own deep section below — read it before you go looking for TIN or address fields and can't find them on General.
+The location edit screen has two tabs, plus a **Delivery** tab if you deliver with your own riders. **General** covers the basics every tenant sees — Code, Name, Brand, address, and pricing settings. **E-Invoice** only appears for Malaysia-registered tenants, and is where you configure this location's tax identity and connect it to LHDN's MyInvois system. Because the E-Invoice tab is the part most owners get stuck on, it gets its own deep section below — read it before you go looking for TIN or address fields and can't find them on General.
 
 ## General Tab
 
@@ -20,6 +20,7 @@ The location edit screen has two tabs. **General** covers the basics every tenan
 | **Code** | Yes | A short internal identifier for this location, e.g. `KL01` or `MAIN`. Used in reports and exports |
 | **Name** | Yes | The branch name displayed on receipts and in the dashboard, e.g. `KL Central` |
 | **Brand** | No | Only shown if your account has Brands configured. Groups this location under a brand for reporting and menu purposes |
+| **Phone** | No | The outlet's phone number, in any country's format, for example `+60 3 2161 1234`. Guests see it as a **Call** button on their own-delivery order. Leave it empty to show no button |
 
 ### E-Invoice Identity (Singapore only)
 
@@ -45,6 +46,10 @@ Every non-Malaysia tenant fills in the address here on General: Address Line 1/2
 |-------|--------------|
 | **Tax Inclusive Pricing** | Switch on if the prices shown on your menu at this location already include tax, so the POS doesn't add tax on top again |
 | **Active** | Switch off to hide this location from reports and the POS location selector, without deleting its history |
+
+### Delivery tab
+
+If you deliver with your own riders, the location edit screen also has a **Delivery** tab for delivery zones, fees, riders and shifts. See [Own delivery](/online-ordering/own-delivery).
 
 ## Create a Location
 

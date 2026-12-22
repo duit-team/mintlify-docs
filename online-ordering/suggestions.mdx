@@ -1,6 +1,6 @@
 ---
 title: "Suggestions"
-description: "Offer guests one more item in the QR cart, show best sellers on the menu, and see if it raises your bills."
+description: "Offer guests one more item in the QR cart, say why it fits, nudge towards free delivery, ask about another round at the table, and measure whether it raises your bills."
 ---
 
 A guest who orders by QR has no waiter to ask "any drinks with that?". **Suggestions** ask for you, once, politely. A small block in the cart shows up to three items that go with the order. The guest adds one with a single tap, or says "No thanks".
@@ -21,9 +21,17 @@ You decide what is offered. You can add suggestions yourself, let us find pairs 
 - **No thanks** hides the block on that phone for the rest of the visit.
 - Nothing is shown on the checkout and payment steps.
 
+Each suggestion says why it is there, for example **Goes well with**, **Popular**, **Another round?** or **Room for dessert?**.
+
+**Free delivery top-up.** A guest ordering delivery from an outlet with [own delivery](/online-ordering/own-delivery) who is a little short of free delivery sees "Add 4.00 more for free delivery", with items that close the gap.
+
+**Another round?** At a table that pays later, a guest with an empty cart sees a card offering drinks and the table's own favourites again. After the last round had a main dish and some time has passed, desserts come first ("Room for dessert?"). **No thanks** hides the card for that table for 20 minutes. It does not show at tables that pay first, because each order closes the bill.
+
 **Bigger size.** If a guest has a regular latte in the cart, a line under it says "Make it Large +2.00". One tap swaps the size and keeps the rest of their choices. **Undo size** brings the old size back.
 
 **On the menu.** Up to two rows at the top of the menu, for example "Popular here" or "Weekend specials", each with up to eight items.
+
+**Goes well with your order.** Once the cart has two or more items, the first row on the menu is "Goes well with your order".
 
 **For members.** A signed-in member sees their own habits: the meal they usually take, with their usual side and drink already chosen ("Your usual meal?"), and items they often buy. Each phone shows only the person signed in on that phone, even at a shared table.
 
@@ -55,9 +63,39 @@ You can switch at any time. Nothing you set up is lost.
 
 We look at your paid bills of the last 90 days. If a category is on at least 30 bills, and another category is on at least one in five of those bills, we show the pair with proof, for example "214 of 380 burger bills also had fries". A skipped pair does not come back for 90 days.
 
+Smarter picks also learn **item pairs**, such as "Nasi lemak with Teh tarik", not only category pairs. An outlet with few bills borrows from its own category pairs and, if you allow it, from patterns across other restaurants (see [Learn from other restaurants](#learn-from-other-restaurants)).
+
 <Note>
   **Automatic** starts at an outlet once it has had at least 150 paid orders in the last 21 days. Until then, guests at that outlet see your own suggestions and best sellers.
 </Note>
+
+## Tell us what each category is
+
+So that picks make sense (a drink or a side with a main dish, never a second main dish), give each category a **role**. Open **Menu → Suggestions → Settings → Category roles**.
+
+| Role | Examples |
+|---|---|
+| **Main dish** | Rice dishes, burgers, noodles |
+| **Side** | Fries, salads |
+| **Drink** | Coffee, tea, juice |
+| **Dessert** | Cakes, ice cream |
+| **Add-on** | Extra egg, extra cheese |
+| **Snack** | Kuih, cookies |
+| **Other** | Anything else |
+
+We fill in a first guess from the category names. Check it once.
+
+## Halal and alcohol
+
+Suggestions respect halal rules and alcohol.
+
+- On each product, set **Halal** to **Halal**, **Not halal** or **Not sure**, and tick **Contains Alcohol** where it applies.
+- To set many products at once, open the products list, select them and choose **Halal and alcohol**. The options are **Leave as it is**, **Halal**, **Not halal** and **Not sure**, plus the alcohol choice. Nothing changes until you apply.
+- In **Settings → Halal and alcohol**, switch on **Only halal items at** an outlet to suggest only halal items there. Switch on **Suggest alcohol at** an outlet only where you want alcohol suggested.
+
+<Warning>
+  An outlet set to halal only suggests nothing automatically until its products are marked **Halal**. Products marked **Not sure** are not suggested there. Your own suggestions follow the same filter.
+</Warning>
 
 ## Add your own suggestion
 
@@ -96,36 +134,56 @@ A row needs at least **three items with a picture** to show, and holds up to eig
 
 ## Settings
 
-| Setting | What it does |
-|---|---|
-| **Suggestions on** | The main switch |
-| **How many at once** | One to three items in the cart block |
-| **Ask about a drink** | If the cart has no drink, suggest one. You pick which categories are drinks; we fill in a first guess from their names |
-| **Bigger size** | Show "Make it Large" under an item sold in sizes |
-| **Best sellers** | Fill empty places with best sellers, and show the word Popular |
-| **A member's usual items / usual meal** | Show members what they usually buy |
-| **Visits needed** | How many visits (3, 5 or 10) before habits count |
-| **QR menus** | Which of your QR menus show suggestions |
-| **Hide suggestions from half of your guests** | See below |
+Open the **Settings** tab. Settings apply to every outlet, so only someone with access to every outlet can change them.
 
-Settings apply to every outlet, so only someone with access to every outlet can change them.
+| Section | Setting | What it does |
+|---|---|---|
+| **Category roles** | Role for each category | Tells us which categories are mains, drinks, desserts and so on |
+| **For every guest** | **Show suggestions in the cart** | The main switch |
+| | **How many at once** | One to three items in the cart block |
+| | **Ask about a drink** | If the cart has no drink, suggest one. You pick the **Drinks categories** |
+| | **Offer a bigger size** | Show "Make it Large" under an item sold in sizes |
+| | **Fill empty places with best sellers** | Use best sellers when there is nothing better, and show the word Popular |
+| **Smarter picks** | Learned pairs and reasons | Use item pairs from your bills and say why each item is shown |
+| **Halal and alcohol** | **Only halal items at** / **Suggest alcohol at** | See [Halal and alcohol](#halal-and-alcohol) |
+| **At the table** | **Another round?** and **Desserts after** | Ask about another round at pay-later tables, and offer desserts after 15, 20 or 30 minutes |
+| **For members** | **Their usual items**, **Their usual meal**, **Start after** | Show members what they usually buy, after 3, 5 or 10 visits |
+| **Where it shows** | QR menus | Which of your QR menus show suggestions |
+| **Check that it works** | **Measure suggestions**, **Guests kept without** | See below |
+| **Learn from other restaurants** | **Share and use anonymous patterns** | See below |
 
 ## Check that it works
 
-Turn on **Hide suggestions from half of your guests** and keep it on for the first weeks. Half of your guests then see no suggestions and no rows, and the **Results** tab compares the two halves.
+Turn on **Measure suggestions** and keep it on for the first weeks. A small share of your guests then sees no automatic suggestions, and the **Results** tab compares them with everyone else.
 
-Results shows, for the last 30 days (you can change the dates):
+Under **Guests kept without**, choose **5%**, **7%**, **10%**, **20%** or **50%**. It starts at 7%. A bigger share gives an answer faster but means fewer guests get suggestions.
+
+The **Results** tab shows, for the last 30 days (you can change the dates):
 
 - **Sales from added items**: what guests added from a suggestion.
-- **Average bill with suggestions** and **without**.
-- A line that tells you whether there are **enough bills to be sure**. If not, it says about how many more are needed and draws no conclusion.
-- A table per suggestion: how often it was shown, added, and the sales.
+- **Average bill with suggestions** and **without**, and the difference, with a 95% range. For example, "RM 2.40 more per bill, likely between RM 1.10 and RM 3.70".
+- A note when there are **not enough bills to be sure**. You need at least 30 paid bills in each group before a result is shown.
+- **Items added most**, and a table for each suggestion: how often it was shown, added, and the sales.
+- **Visits that ordered**: how many visits ended in an order.
 
 Only paid online orders count, and only items still on the final bill. Results show totals. They never show a guest's name.
 
 <Tip>
   A good first result is 8 to 15 out of 100 orders with an added suggestion, and an average bill 3 to 8% higher. Judge by the weeks, not by one busy day.
 </Tip>
+
+## Learn from other restaurants
+
+A new outlet has few bills, so it has little to learn from. **Share and use anonymous patterns** lets DuitPOS count simple patterns across restaurants, such as "a rice dish is often followed by an iced drink", and give them to outlets that are new.
+
+- Only counts leave your outlet. We never share item names, prices, customer details or your sales.
+- Patterns are only made once at least 20 restaurants contribute, so no single restaurant can be recognised.
+- It is **on** by default for each outlet, and you can switch it off at any time in **Settings → Learn from other restaurants**.
+- DuitPOS must also turn it on for everyone. Until then the switch has no effect.
+
+<Note>
+  The kiosk does not show suggestions yet. Suggestions work on QR ordering.
+</Note>
 
 ## Who can use it
 
@@ -139,6 +197,12 @@ The permissions are **Suggestion: View** and **Suggestion: Update**, on the Role
   </Accordion>
   <Accordion title="Can a guest at a shared table see another guest's habits?">
     No. Each phone shows only the habits of the person signed in on that phone.
+  </Accordion>
+  <Accordion title="Why does an outlet suggest nothing?">
+    If **Only halal items at** is on, mark your products **Halal**. Otherwise nothing qualifies. Also check that the outlet has had enough paid orders, or that you added your own suggestions.
+  </Accordion>
+  <Accordion title="Why does Another round? not show?">
+    It shows only at tables that pay later, for a table that has already ordered and has an empty cart. It stays hidden for 20 minutes after a guest taps **No thanks**.
   </Accordion>
   <Accordion title="Can I give a suggested item a special price?">
     Not yet. Suggested items are sold at their normal price.

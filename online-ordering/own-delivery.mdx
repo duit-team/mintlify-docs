@@ -1,0 +1,234 @@
+---
+title: "Own delivery"
+description: "Deliver orders with your own riders. Draw or type your delivery zones, set a fee for each zone, add riders, and see what guests and riders see."
+---
+
+**Own delivery** lets an outlet deliver QR orders with its own riders. You say where you deliver by drawing zones on a map or typing them in. Each zone has its own fee, minimum order and free-delivery amount. Guests see the fee before they pay. Your riders get their orders on their phones.
+
+<Note>
+  Own delivery is different from [Delivery Integration](/online-ordering/delivery-integration), which brings in orders from platforms such as Grab. Own delivery is for orders your own guests place on your QR menu.
+</Note>
+
+## What you need first
+
+- **QR ordering** is set up for the outlet. See [QR setup](/online-ordering/qr-setup).
+- The outlet has a **map pin** on its **General** tab, so we know where the riders start.
+- Each rider is a staff member with a **phone number** on their profile.
+
+## How an order travels
+
+```mermaid
+flowchart LR
+    A[Guest adds an address] --> B{Inside a zone?}
+    B -- No --> C[Guest sees: we don't deliver here]
+    B -- Yes --> D[Zone fee and minimum shown]
+    D --> E[Guest pays or chooses cash on delivery]
+    E --> F[Order goes to a free rider in that zone]
+    F --> G[Rider delivers and marks it delivered]
+    G --> H[Cash handed in at the end of the shift]
+```
+
+## Turn delivery on for an outlet
+
+<Steps>
+  <Step title="Open the Delivery tab">
+    Go to **Locations**, open the outlet, then open the **Delivery** tab.
+  </Step>
+  <Step title="Choose who delivers">
+    Under **Delivery by**, pick one of the choices in the table below.
+  </Step>
+  <Step title="Fill in the settings">
+    Set the kitchen time, payment choices and delivery hours (see below), then press **Save settings**.
+  </Step>
+  <Step title="Add your zones and riders">
+    Add at least one zone and one rider. Without a zone, guests cannot order delivery.
+  </Step>
+</Steps>
+
+| Delivery by | What happens |
+|---|---|
+| **Off** | This outlet does not deliver with its own riders. |
+| **Own riders** | Your riders deliver inside your zones. Outside them, delivery is not offered. |
+| **Own riders, courier outside zones** | Not available yet. It works like **Own riders**, and an address outside your zones is refused. |
+| **Courier only** | A DuitPOS courier delivers. This is for outlets on the nearby list. |
+
+### Outlet settings
+
+| Setting | What it means | Example |
+|---|---|---|
+| **Kitchen time (minutes)** | How long the kitchen needs before a rider can leave. It is added to the travel time to promise the guest a time. | 20 |
+| **Most delivery orders per 15 minutes** | Stops the kitchen from being swamped. Leave it empty for no limit. | 6 |
+| **Give new orders to a rider automatically** | A new order goes to a free rider who covers the zone. Staff can still change it. | On |
+| **Cash on delivery** | The rider collects cash at the door. | On |
+| **Largest cash order** | Cash orders above this amount must be paid online. Leave it empty for no limit. | 150.00 |
+| **Transfer or QR at the door** | The guest pays by DuitNow, PayNow, VietQR or bank transfer, and the rider checks it arrived. | On |
+| **Charge tax on the delivery fee** | Adds the delivery fee to the bill before tax (SST, GST, VAT). Turn it off where delivery fees are not taxed. | On |
+| **Limit delivery hours** | Choose the days and the **From** and **Until** times when you deliver. Off means whenever the outlet is open. | Mon to Fri, 11:00 to 21:00 |
+
+<Tip>
+  Ask your accountant whether your country taxes a restaurant's own delivery fee. The rules differ between Malaysia, Singapore, the Maldives and Vietnam. You can switch **Charge tax on the delivery fee** on or off at any time.
+</Tip>
+
+### Pause deliveries when you are busy
+
+Use the **Busy** menu at the top of the settings card. Choose **Pause 15 min**, **30 min**, **1 h** or **2 h**. New guests see that delivery is not available, and the card shows **Busy until** and the time. Choose **Take orders again** to stop the pause early.
+
+## Delivery zones
+
+A zone is an area with its own fee. Zones are checked from top to bottom, and **the first zone that holds the address wins**. Drag the rows to change the order.
+
+Press **Add zone** and choose how to set the area:
+
+| Way to set the area | Use it when | How |
+|---|---|---|
+| **Draw on the map** | The area has an odd shape | Click the corners of the area on the map. Use **Undo last corner** if you slip. |
+| **Circle around the outlet** | You deliver everything within a distance | Enter the **Distance from the centre (km)**. |
+| **Address + distance** | The circle should be around another place, for example a mall | Search for the address, pick it from the results, then enter the distance. |
+| **Postal codes or areas** | Your country uses codes, islands or wards | Type or paste the list (see below). |
+| **Coordinates or Maps links** | You already have the points | Paste one point per line, as `1.2801, 103.8509` or a Google Maps link. |
+
+You can also search for an address above the map to move the map there, and then draw the shape by hand.
+
+### Lists of areas by country
+
+| Country | What to type | Example |
+|---|---|---|
+| Singapore | Postal codes or sectors. End with `*` to match every code that starts with it. | `018956`, `52*` |
+| Malaysia | Postcodes, with `*` for a whole range. | `50450`, `504*` |
+| Maldives | Island names. | Malé, Hulhumalé, Villimalé |
+| Vietnam | Ward names (phường / xã), one per line. | Bến Nghé |
+
+Capital letters and extra spaces do not matter.
+
+### Fees, minimum order and free delivery
+
+Each zone has its own money rules:
+
+| Field | What it means | Example |
+|---|---|---|
+| **Delivery fee** | One flat fee for the whole zone. `0` means free. | 5.00 |
+| **Fee by distance** | Use bands instead of a flat fee. Press **Add band** and set **Up to (km)** and the fee. Distance is a straight line from the outlet. Further than the last band means not delivered. | 0 to 3 km: 3.00, 3 to 6 km: 6.00 |
+| **Minimum order** | The smallest food total that can be delivered here. Empty means no minimum. | 15.00 |
+| **Take it with a small-order fee** | Below the minimum, the guest can still order and pays an extra **Small-order fee** instead of being refused. | 2.00 |
+| **Free delivery from** | A food total at which the fee becomes free. Empty means never free. | 50.00 |
+| **Travel time (minutes)** | Added to the kitchen time to promise a delivery time. | 25 |
+| **Limit this zone's hours** | Deliver to this zone only on certain days and times. | Far zone: 11:00 to 14:00 |
+| **Riders for this zone** | Which riders cover this zone (see below). | Mei Ling |
+
+<Note>
+  Amounts follow your currency. A currency with no decimals, such as the Vietnamese dong, takes whole numbers. Some currencies, such as the Omani rial, take three decimals.
+</Note>
+
+**Example: two zones for one outlet**
+
+| | Zone A | Zone B |
+|---|---|---|
+| Area | Circle, 3 km | Circle, 6 km |
+| Fee | 5.00 | 8.00 |
+| Minimum order | 15.00 | 20.00 |
+| Free delivery from | 50.00 | 80.00 |
+
+A 25.00 order to an address 2 km away pays 5.00 for delivery. The same order to an address 5 km away pays 8.00. Zone A is first in the list, so addresses inside both circles get Zone A's fee.
+
+### A place you do not deliver to
+
+Choose **Not delivered here** on a zone to cut a hole in the zones below it in the list. Use it for a port or a gated area.
+
+### Try an address
+
+Type an address, or a postal code or area, in the **Try an address** box. It tells you which zone holds it and what the guest would pay.
+
+## Riders
+
+A rider is one of your staff with a rider profile. Open the **Riders** card on the **Delivery** tab and press **Add rider**.
+
+| Field | What it means |
+|---|---|
+| **Staff member** | Pick the person. They sign in with their POS PIN. |
+| **Phone number** | What the rider signs in with, for example `+65 9123 4567`. |
+| **PIN (4 digits)** | The rider's PIN. |
+| **Orders at once** | The most open orders this rider can carry. |
+| **Zones at this outlet** | The zones this rider covers. You can also drag a rider onto a zone on the map. |
+| **Can take orders** | Switch off to stop the rider from signing in. |
+
+New riders get the **Rider** role: the rider page only, with no till access. Removing a rider keeps them on your staff list, and you can make them a rider again later.
+
+### Shifts and cash
+
+Orders only go to riders who are **on shift**. In the **Shifts** card, press **Start shift** next to a rider. Enter the **Cash float for change** if the rider carries change, or leave it empty. Press **End shift** when the rider is done and enter the **Cash handed in**. The card tells you if the rider is **Short by** or **Over by** an amount.
+
+The shift card shows three numbers for each rider:
+
+- **Float**: the change you gave.
+- **Cash taken**: the cash the rider collected at doors.
+- **To hand in**: the float plus the cash taken.
+
+If a rider collected cash in a different currency from the shift, it is shown on its own line, **Also taken in another currency**, and is not added into the totals. Settle that cash by hand.
+
+### How an order is given to a rider
+
+```mermaid
+flowchart TD
+    A[New delivery order] --> B{Rider on shift, available and covering the zone?}
+    B -- Yes --> C[The rider with the fewest open orders gets it]
+    B -- No --> D[Order waits to be assigned]
+    C --> E[Staff can still change the rider]
+```
+
+- If two riders have the same number of open orders, the one who has been free longest gets it.
+- An order that staff gave to a rider is never moved automatically.
+- When a rider goes on a break, orders they have not picked up go back to the queue.
+
+## The rider page
+
+Riders do not need an app. They open the rider page on their phone and can add it to the home screen. The address is your QR ordering address, then your business name, then `/rider`, for example `https://order.example.com/yourbusiness/rider`. Send it to your riders once.
+
+1. They sign in with their **phone number** and **PIN**. After too many wrong PINs, sign-in is locked for 15 minutes.
+2. **Your orders** shows only the orders given to them. A banner says **New order for you** when one arrives.
+3. They open an order to see the address, **Open in Maps**, a call button, the items to **Check at pickup** and the cash to collect (**Collect** and the amount).
+4. They tap through the steps until the order is delivered. A problem such as **Nobody home**, **Guest refused the order** or **Wrong address** can be reported with a note to the outlet.
+5. **Cash to hand in** shows what they owe the outlet at the end of the shift.
+
+If the shift has not started, the rider sees **Shift not started** and gets no orders. The guest's address is removed from the rider's phone after the order is delivered.
+
+## What guests see
+
+- **Address**: the guest adds their address and a map pin. Outside every zone, they see "Sorry, we don't deliver to this address yet" and can choose pickup instead.
+- **Fee**: the zone and fee show before they pay, for example "We deliver here, Zone C, 8.00". The fee is a line on the bill.
+- **Top-up nudge**: "Add 4.00 more for free delivery" or "Add 2.00 more to skip the small-order fee".
+- **Payment**: pay now, **Cash on delivery**, or **Transfer or QR at the door**, depending on what you switched on.
+- **Delivery hours**: outside your hours, the guest sees "Delivery hours: Mon–Fri, 11:00 to 21:00. You can choose pickup instead."
+- **Order page**: a promised time such as "Around 9:20 AM", a "taking a little longer" line when the order is late, and a **Call** button with your outlet's phone number.
+
+### Your outlet phone number
+
+Open **Locations**, edit the outlet and fill in **Phone** on the **General** tab. Guests see it as **Call** on their own-delivery order. Use any country's format, for example `+60 3 2161 1234`. Leave it empty and no call button shows. The rider's phone number is never shown to guests.
+
+## What is not available yet
+
+<Warning>
+  These parts are not built yet.
+</Warning>
+
+- **Delivery card on the POS**: staff cannot yet assign riders or settle cash-on-delivery bills from the till. A cash-on-delivery bill stays open after the rider collects the cash, and the cash is recorded on the rider's shift.
+- **WhatsApp updates**: there is no "out for delivery" message to the guest yet.
+- **Courier outside your zones**: the option is shown but not available.
+- **Choosing a delivery time**: guests cannot yet pick a later time. Orders are delivered as soon as they are ready.
+- **Delivery report**: there is no report yet. Use the **Shifts** card for rider cash.
+
+## Questions
+
+<AccordionGroup>
+  <Accordion title="Can each zone have a different fee?">
+    Yes. Every zone has its own fee, minimum order and free-delivery amount. The first zone in the list that holds the address sets the price.
+  </Accordion>
+  <Accordion title="A guest says we do not deliver to their address, but it is on the map.">
+    Check the order of your zones. A **Not delivered here** zone higher in the list can cover it. Use **Try an address** to see which zone wins.
+  </Accordion>
+  <Accordion title="A new order is not given to any rider.">
+    The order waits in the queue when no rider is on shift, available and covering that zone. Start a shift for a rider, check the rider's zones, or change the rider yourself.
+  </Accordion>
+  <Accordion title="Can a rider see orders that are not theirs?">
+    No. Riders only see orders given to them.
+  </Accordion>
+</AccordionGroup>

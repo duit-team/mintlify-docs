@@ -241,6 +241,7 @@
             "pages": [
               "online-ordering/qr-setup",
               "online-ordering/suggestions",
+              "online-ordering/own-delivery",
               "online-ordering/stripe-setup",
               "online-ordering/sharecommerce-setup",
               "online-ordering/gkash-setup"
