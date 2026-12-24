@@ -21,53 +21,72 @@ All loyalty pages are under **Customers** › **Loyalty**. Your plan needs the `
 
 Open **Customers** › **Loyalty** › **Loyalty Settings**. You need the `TenantApp:Loyalty:ManageSettings` permission (**Loyalty — ManageSettings**).
 
-<Frame>
-  <img src="/images/loyalty-settings.png" alt="The Loyalty Settings page with the points rate, pay-with-points rules and consent wording." />
-</Frame>
+The page reads as sentences. Type your numbers into the gaps. When you change something, a bar at the bottom offers **Save changes** or **Discard**.
 
-Click **Save changes** when you are done. The page has three parts.
+### Buying: how points are earned
 
-### Earning points
+**For every** RM `[1]` **spent, the member gets** `[1]` **point.**
 
-| Field | What it means |
-|-------|---------------|
-| **Points per currency unit** | How many points a member earns for each RM1 they spend. `1` means RM1 = 1 point. `0.3` means RM1 = 0.3 points, so RM100 earns 30 points. `0` turns points off. Between `0` and `1000`. New accounts start at `0` |
+| You want | Amount spent | Points earned |
+|----------|--------------|---------------|
+| 1 point for every RM1 | `1` | `1` |
+| 1 point for every RM2 | `2` | `1` |
+| 5 points for every RM10 | `10` | `5` |
 
-### Pay with points
+Set the points to `0` to turn points off. New accounts start with points off.
 
-Tick **Members can pay part of a bill with points** to let members spend their points as money at the POS, kiosk and online orders. Three more fields appear:
+### Redeeming: paying with points
 
-| Field | What it means |
-|-------|---------------|
-| **Points for RM 1.00** | What a point is worth. `100` means 100 points take RM1.00 off the bill, so one point is worth RM0.01 |
-| **Most of a bill (%)** | The cap. Points can pay at most this share of a bill. `50` means half. From `1` to `100` |
-| **Fewest points at once** | The smallest number of points a member may spend on one bill. `0` is treated as `1`, so there is no real minimum |
+Turn on the switch to let members spend their points as money at the POS, kiosk and online orders.
 
-Under the fields the page shows a sentence that turns your numbers into an example, such as "A member who spends RM 100.00 earns 30 points, worth RM 0.30, a 0.3% reward". Read it before you save. It tells you how generous your rules are.
+| On the page | What it means |
+|-------------|---------------|
+| `[100]` **points take** RM `[1]` **off the bill** | What points are worth. Here one point is worth RM0.01 |
+| **Points can pay up to** `[50]` **% of a bill** | The cap. `50` means half. From `1` to `100` |
+| **A member must use at least** `[30]` **points** | The smallest number of points a member may spend on one bill. `0` means there is no minimum |
+| **Points can buy every item** | Click **Change** to leave some items or categories out |
 
-**Worked example.** You set:
+The **Try it** line turns your numbers into an example. Type a bill amount to see what a member earns, what those points are worth, and how much of that bill points can cover. Read it before you save.
 
-| Field | You enter |
-|-------|-----------|
-| Points per currency unit | `1` |
-| Points for RM 1.00 | `100` |
-| Most of a bill (%) | `50` |
-| Fewest points at once | `100` |
+**Worked example.** A member earns `1` point for every RM1. `100` points take RM1 off. Points can pay up to `50` %. A member must use at least `100` points.
 
-- A member spends RM40. They earn **40 points**, which are worth RM0.40. That is a 1% reward.
-- Later they hold 650 points and pay a RM40 bill. The most points can cover is 50% of RM40 = RM20, which is 2,000 points. They only have 650, so they can spend up to **650 points = RM6.50 off**. The rest is paid the normal way.
-- Another member holds 60 points. That is below **Fewest points at once** (100), so they cannot pay with points yet. Pay-with-points only appears once they have at least 100.
-- A third member holds 5,000 points and pays a RM10 bill. The cap is 50% = RM5, so they can spend at most **500 points**, even though they have more.
+- A member spends RM40. They earn **40 points**, worth RM0.40. That is 1% back.
+- Later they hold 650 points and pay a RM40 bill. Points can cover up to RM20, which is 2,000 points. They have only 650, so they can spend up to **650 points = RM6.50 off**. They pay the rest the normal way.
+- Another member holds 60 points. That is below the minimum of 100, so they cannot pay with points yet.
+- A third member holds 5,000 points and pays a RM10 bill. The cap is RM5, so they spend at most **500 points**.
 
 <Tip>
-  Making points worth more means a bigger reward and a bigger cost to you. Check the percentage in the sentence under the fields. A rate of `1` point per RM1 with `100` points = RM1 is a 1% reward, which is a common starting point.
+  Making points worth more means a bigger reward and a bigger cost to you. Check the percentage on the **Try it** line. 1% back is a common starting point.
 </Tip>
+
+### Membership tiers
+
+Turn on **Membership tiers** to move members who come more up to a higher level. Choose what counts, **Points earned** or **Money spent**, and over how many months. You start with **Silver** and **Gold**, which you can change.
+
+Each tier is a card. **Member** is the card everyone starts on. Click a card to see **What a … member gets**:
+
+- how fast they earn points, and the welcome gift
+- **Only for** that tier: offers for that tier
+- **For every member**: offers everyone gets
+- **Stops when they move up from** the tier below: offers they lose by moving up
+
+Click an offer to open it. To add one, click **New offer for …**. The [promotion](/features/promotions) opens with that tier already chosen. Save your tier changes first.
+
+On the right, **Change …** sets the colour, the name, the amount needed, how many times faster points are earned, and the welcome gift. Click **Add a tier** for another one. You can have up to 10.
+
+<Note>
+  Saving new amounts moves every member to the right tier, without a welcome gift. Removing a tier locks the offers made only for it.
+</Note>
+
+### Check it is really them
+
+With this switch on, a member confirms it is them before a reward is used, with an app code, WhatsApp or email. Joining and ordering stay open.
 
 ### Consent wording
 
 | Field | What it means |
 |-------|---------------|
-| **Shown to the customer at sign-up** | The sentence members agree to when they join, for example "Send me offers and rewards by email". Up to 2,000 characters |
+| **What members agree to when they join** | The wording a customer accepts at sign-up, for example "Send me offers and rewards by email". Up to 2,000 characters |
 
 <Note>
   Have your consent wording reviewed for each country you launch in before you go live.
@@ -81,7 +100,7 @@ Under the fields the page shows a sentence that turns your numbers into an examp
 
 A member earns points when an order linked to them is paid:
 
-- Points = (order subtotal − discounts) × **Points per currency unit**, rounded down to a whole number. For example, with a rate of `1`, a 25.80 order with a 2.00 discount earns 23 points.
+- Points = (order subtotal − discounts) × your earning rule, rounded down to a whole number. For example, at 1 point for every RM1, a 25.80 order with a 2.00 discount earns 23 points.
 - If the order is voided or refunded, the points it earned are taken back.
 - With a rate of `0`, no points are earned.
 
@@ -91,7 +110,7 @@ An order is linked to a member when a signed-in member places it on your [online
 
 Points can be spent in two ways:
 
-- **As money off a bill**, when **Members can pay part of a bill with points** is ticked (see [Pay with points](#pay-with-points)). The cashier picks how many points to use.
+- **As money off a bill**, when paying with points is switched on (see [Redeeming: paying with points](#redeeming-paying-with-points)). The cashier picks how many points to use.
 - **On a member offer that has a points cost** (a promotion set to **Members**), for example "30 points: RM3 off".
 
 In both cases the points are taken when the order is paid, and returned if the order is voided or refunded.
@@ -309,11 +328,11 @@ Closing an issue only records your decision. It does not change the bill, the me
   <Accordion title="Can a member earn and spend points on the same order?">
     Yes. When the order is paid, the points cost of the offer is taken and the points for the order are added.
   </Accordion>
-  <Accordion title="What does Fewest points at once mean?">
+  <Accordion title="What does 'A member must use at least' mean?">
     The smallest number of points a member can spend on one bill. If it is `100`, a member with 80 points cannot pay with points yet, and every payment uses at least 100 points. It stops tiny payments such as 3 points for 3 cents.
   </Accordion>
   <Accordion title="Why can't a member pay with points on this bill?">
-    Check these in order: **Members can pay part of a bill with points** is ticked; the member has at least **Fewest points at once**; the bill is not already fully covered by other discounts. Points can pay at most **Most of a bill (%)** of the total.
+    Check these in order: the **Redeeming: paying with points** switch is on; the member has at least the number in **A member must use at least**; the bill is not already fully covered by other discounts. Points can pay at most the percentage in **Points can pay up to**.
   </Accordion>
   <Accordion title="How do I give new members a welcome gift?">
     Create a promotion set to **Members** on its [Customers tab](/features/promotions#customers-tab), with the **First order** tile on, for example "10% off first order". Or use a [stamp card](/features/stamp-cards) whose reward is a voucher.
