@@ -118,6 +118,19 @@
             ]
           },
           {
+            "group": "Table bookings",
+            "icon": "calendar-check",
+            "pages": [
+              "reservations/overview",
+              "reservations/floor-plan",
+              "reservations/hours-and-rules",
+              "reservations/booking-page",
+              "reservations/bookings",
+              "reservations/experiences",
+              "reservations/reports"
+            ]
+          },
+          {
             "group": "Inventory",
             "icon": "package-check",
             "pages": [
@@ -315,7 +328,8 @@
               "pos-app/floor-plan/tables-overview",
               "pos-app/floor-plan/opening-a-table",
               "pos-app/floor-plan/moving-and-merging-tables",
-              "pos-app/floor-plan/splitting-a-bill"
+              "pos-app/floor-plan/splitting-a-bill",
+              "pos-app/floor-plan/bookings"
             ]
           },
           {
