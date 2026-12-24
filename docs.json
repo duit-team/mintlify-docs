@@ -125,6 +125,7 @@
               "reservations/floor-plan",
               "reservations/hours-and-rules",
               "reservations/booking-page",
+              "reservations/website",
               "reservations/offers",
               "reservations/bookings",
               "reservations/experiences",
