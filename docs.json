@@ -127,6 +127,7 @@
               "reservations/booking-page",
               "reservations/bookings",
               "reservations/experiences",
+              "reservations/food-ahead",
               "reservations/deposits",
               "reservations/reports"
             ]
