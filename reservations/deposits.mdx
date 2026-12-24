@@ -1,0 +1,136 @@
+---
+title: "Deposits"
+description: "Ask guests to pay ahead, take it off their bill by itself, and check the money each day."
+---
+
+## What it is
+
+Guests pay a deposit when they book. The money goes straight into your own online payment account. When they come, it's already taken off their bill.
+
+**Example.** You ask for S$20 per guest on weekends. Tan books for 3 on Saturday and pays S$60. On Saturday the bill is S$220. The till shows S$60 already paid, and Tan pays S$160.
+
+```
+Tan books → pays S$60 → table kept → Tan comes → bill S$220 − S$60 = S$160 to pay
+```
+
+<Warning>
+  Ask your accountant how to handle tax and e-invoices for deposits before you switch this on, also for deposits you keep.
+</Warning>
+
+## Before you start
+
+| You need | Why |
+|---|---|
+| Stripe, Share Commerce or GKash set up under [Payment types](/features/payment-types) | Guests pay into this account |
+| Your booking page switched on | Guests pay there |
+| An up-to-date Duit POS app | An older till doesn't take the deposit off the bill |
+| The **Decide about deposits and refunds** permission | To give money back and do the daily check |
+
+## Ask guests to pay ahead
+
+<Steps>
+  <Step title="Switch it on">
+    Go to **Setup → Hours and rules** and find **Paying ahead**. Switch on **Ask guests to pay ahead**, then choose the account under **Guests pay with**.
+  </Step>
+  <Step title="Choose when to ask">
+    Pick **Every booking**, **Large groups**, **Weekends** or **Special days**. Type the amount, and choose **per guest** or **per booking**.
+  </Step>
+  <Step title="Decide what happens when a guest cancels">
+    The usual rules are filled in. Change them if yours are different.
+  </Step>
+  <Step title="Save and test">
+    Click **Save**. Then open your booking page and check that the right amount shows.
+  </Step>
+</Steps>
+
+You can narrow each deposit to certain days, areas, meals or party sizes. For example, S$35 per guest on the terrace and S$20 inside.
+
+<Note>
+  If more than one deposit fits a booking, guests pay only the highest one. They're never added together.
+</Note>
+
+| Setting | What it means | Filled in |
+|---|---|---|
+| **Everything goes back until** | How long guests can cancel for free | 24 hours before |
+| **Later, you keep** | Your part when they cancel after that | 50% |
+| **They don't come: you keep** | Your part for a no-show | 100% |
+| **Keep the table while they pay** | After this, others can book it | 15 minutes |
+| **Booking fee** | An extra charge that you keep. It never comes off the bill | Off |
+| **Minimum spend** | Guests are told. Nothing is charged | Not added |
+
+If you cancel the booking, the guest always gets everything back, the booking fee too.
+
+### Set menus and events
+
+Go to **Setup → Experiences** and open the experience. Under **Guests pay when they book**, choose **Nothing**, **Half** or **All of it**.
+
+## Bookings by phone
+
+When you add a booking, tick **Ask them to pay … ahead**. The guest gets a link to pay. Their table stays theirs, even if they haven't paid. You decide what to do.
+
+A booking that isn't paid shows **Not paid**. For a regular guest, open the booking and click **They don't have to pay**. You write down why.
+
+## At the till
+
+You don't need to do anything special. Seat the guest and take the order. The payment screen shows what they already paid and what's left.
+
+| What happens | What to do |
+|---|---|
+| The bill is higher than the deposit | Take the rest as usual |
+| The bill is the same as the deposit | Tap **Complete sale** |
+| The bill is lower than the deposit | Tap **Complete sale**. Don't give money from the drawer. It goes back from the **Booking deposits** page |
+| Guests split the bill | The deposit is already counted. They share the rest |
+
+## Give money back
+
+When a guest cancels, your rules decide what goes back. When your staff cancel, they choose **The guest cancels** or **We cancel**.
+
+- **Stripe:** the money goes back by itself.
+- **Share Commerce and GKash:** you send it back in their portal. Then open **Booking deposits** and click **I sent it back**.
+
+## Check the money each day
+
+Open **Reports → Booking deposits**. At the TableHour address, it's **Deposits**.
+
+<Frame>
+  <img src="/images/reservations-deposits.png" alt="The Booking deposits page with payments that need a decision and where the money is." />
+</Frame>
+
+<Steps>
+  <Step title="Clear the Needs you list">
+    Each line tells you what happened and what you can do. When it's empty, every payment has its place.
+  </Step>
+  <Step title="Look at Where the money is">
+    What you held before, plus what came in, minus what left, is what you hold now.
+  </Step>
+  <Step title="Check with your payment company">
+    Type the total they received for that day, before their fees. If it's the same, you're done. If not, you see which payment to look for.
+  </Step>
+</Steps>
+
+| On the list | What it means |
+|---|---|
+| **Paid, but the table was already gone** | The guest took too long to pay. Book them, use it for their other booking, or give it back |
+| **Send this back yourself** | Refund it in the payment company's portal, then tick it off |
+| **The refund did not go through** | Try again, or send it yourself |
+| **Still here after the visit** | It was not taken off a bill. Give it back or keep it, and write down why |
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Does Duit POS take a part of the deposit?">
+    No. The money goes straight to your account. Your payment company may charge its usual fee.
+  </Accordion>
+  <Accordion title="A guest paid but their table isn't booked.">
+    Look at **Needs you** on the **Booking deposits** page. A payment is never lost. If it isn't there, wait a few minutes, because some bank payments take longer.
+  </Accordion>
+  <Accordion title="The guest wants another day. Do they pay again?">
+    No. The deposit moves with the booking. They only pay more if the new day costs more.
+  </Accordion>
+  <Accordion title="I changed the amount. What about bookings already made?">
+    They keep the amount the guest agreed to.
+  </Accordion>
+  <Accordion title="Do requests from large groups pay straight away?">
+    No. They pay after you accept.
+  </Accordion>
+</AccordionGroup>
