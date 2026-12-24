@@ -5,7 +5,7 @@ description: "Send a voucher, bonus points or a message to the right members, ho
 
 A **campaign** sends a gift to a group of members, for example "regulars who are running late" or "members with a birthday next week". It can give a voucher, bonus points or just a message, and it can email them. A few people who qualify are **held back** and get nothing. Comparing the two groups shows how many visits the campaign really brought, not visits that would have happened anyway.
 
-Open **Customers** › **Loyalty** › **Campaigns**. Your plan needs the `loyalty` feature.
+Open **Customers** › **Loyalty** › **Campaigns**. Your plan needs the `loyalty` feature or table bookings. With table bookings only, you can send messages to [guests who booked](#fill-your-tables), but no gifts.
 
 | You want to | Permission |
 |-------------|------------|
@@ -60,6 +60,21 @@ A campaign's status is one of:
 ## Ready-made campaigns
 
 All of them start with **Only members who agreed to offers** on, **Hold back** at 10%, and the email on. Change anything before you start.
+
+### Fill your tables
+
+Shown when you take [table bookings](/reservations/overview). These also reach guests who are not members, if they agreed to hear from you when they booked.
+
+| Campaign | Who gets it | Gift | How it runs | Visits counted within |
+|----------|-------------|------|-------------|-----------------------|
+| **We had no table** | Guests who left your queue, or wanted a time that was full, in the last 14 days | Just a message | Keeps running | 30 days |
+| **Pick another day** | Guests who cancelled or did not come in the last 14 days | Just a message | Keeps running | 30 days |
+| **Celebrate again** | Guests who celebrated with you about a year ago, 3 weeks before the date | Just a message | Keeps running | 35 days |
+| **News for your guests** | Everyone who booked in the last year | Just a message | Sent once | 30 days |
+
+**Example.** Farid celebrated his wife's birthday with you on 20 January. On 30 December he gets "Celebrate with us again, Farid?" with a **Book a table** button.
+
+The button opens your booking page, so only outlets whose page is on are counted. Guests who have booked again are left out. The result shows how many **booked a table**.
 
 ### Bring people back
 
@@ -162,6 +177,7 @@ You cannot switch between **Keep it running** and **Send once** after the campai
 | Field | Description |
 |-------|-------------|
 | **Send an email** | On by default. Emails go to members with an email who agreed to offers. The gift also shows in their member page either way |
+| **Send it on WhatsApp first** | Sends your approved invitation on WhatsApp. The email then goes only to guests WhatsApp can't reach. It needs your own WhatsApp number and an approved marketing template. Click **Set up "Campaign invitation"** to start |
 | **Subject** | Required when the email is on. Up to 150 characters |
 | **Message** | Required when the email is on. Up to 3,000 characters. A blank line starts a new paragraph |
 | **Insert** | Click **First name**, **The gift** or **Your business name** to put it into the message where your cursor is |
