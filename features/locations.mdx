@@ -79,13 +79,68 @@ flowchart TD
   Check that these hours are right before you share your QR code. If the hours say you close at 20:00, Cliq stops taking orders at 20:00, even if you are still serving.
 </Warning>
 
+## Waiting time
+
+On the **Online Ordering** tab, under **Every order**, set how long guests usually wait for their food at this outlet. Each outlet has its own time.
+
+| Field | What it does |
+|-------|-------------|
+| **Usual waiting time** | A number of minutes or hours, up to 4 hours. Leave it empty to show guests no waiting time |
+| **Most items in one order** | The most items a guest can put in one Cliq order. Every piece counts: 3 Nasi Lemak is 3 items. Leave it empty for no limit |
+
+**Where it shows**
+
+- **Cliq:** on the time page, the menu, the cart and the order page. For example "Ready about 15:05".
+- **Kiosk:** in the cart and after the order is placed. For example "25 min".
+- **POS:** at the top of **Incoming**, and on each paid order there. For example "Ready by 15:05".
+
+### When the kitchen is busy
+
+Staff add minutes on the POS. It needs internet.
+
+1. Open **Incoming**.
+2. Tap **+10**, **+15**, **+30** or **+45**.
+3. Choose how long: **30 min**, **1 hour** or **Rest of today**. If you don't choose, it lasts 1 hour.
+
+The time goes back to normal by itself. To end it sooner, tap **Normal**, or click **Back to normal** on the **Online Ordering** tab.
+
+**Example.** Your usual time is 20 minutes. At 14:45 the kitchen is busy, so the cashier taps **+15** for **1 hour**. New guests see a 35 minute wait. A guest who ordered at 14:40 now sees "Ready about 15:15" instead of 15:00. At 15:45 new guests see 20 minutes again.
+
+**Orders for later** change only if the kitchen would cook them during the busy time. An order for tomorrow stays the same. If the wait is longer than **Send to the kitchen before**, the order goes to the kitchen earlier, so it can still be ready on time.
+
+<Note>
+  Staff need the **Incoming Orders: Claim** permission to change the waiting time.
+</Note>
+
 ## Time slots (order for later)
 
 On the **Online Ordering** tab, **Take orders for a later time** lets guests pick a time slot. Guests only see slots that fit inside the opening hours.
 
+**What the guest sees**
+
+1. **As soon as possible**, or a day.
+2. The parts of that day that have slots:
+
+   | Part of the day | Slots that start |
+   |-------|-------------|
+   | **Morning** | Before 12:00 |
+   | **Afternoon** | From 12:00, before 17:00 |
+   | **Evening** | From 17:00, before 21:00 |
+   | **Night** | From 21:00 |
+
+3. The times in that part. A time that has all its orders says **Full**.
+
+The guest can change the time later by tapping it at the top of the menu, or in the cart.
+
+**Example.** Your slots run from 10:00 to 20:00. Guests see Morning, Afternoon and Evening. Night doesn't show, because no slot starts at 21:00 or later.
+
+**What you set**
+
+- **Send to the kitchen before** is how long before the guest's time the order goes to the POS and kitchen. Type any number, then choose minutes, hours or days. For example, with **30 minutes**, an order for 18:30 goes at 18:00.
+- **Stop taking a slot before** is when a slot closes. For example, with **1 hour**, guests can book 18:30 until 17:30. With **0**, they can book until 18:30, unless your waiting time is longer.
 - **Slots outside the opening hours** are marked, with a message above them. Click **Remove them**, or change the opening hours.
 - **Changing "Each slot lasts"** asks if you want to rebuild the slots. For example, 10:00 and 10:30 made for 30 minutes become one 10:00 slot when each slot lasts 60 minutes. Click **Rebuild slots**, or **Keep as they are**.
-- **Guests can cancel until** is the last moment a guest can cancel an order for later. For example, with **2 hours before**, a guest can cancel an order for 12:30 until 10:30. The normal setting is **It goes to the kitchen**. Your staff can always cancel until the order goes to the kitchen.
+- **Guests can cancel until** is the last moment a guest can cancel an order for later. For example, with **2 hours before**, a guest can cancel an order for 12:30 until 10:30. With **0**, guests can cancel until the order goes to the kitchen. Your staff can always cancel until the order goes to the kitchen.
 
 See the orders you have, and cancel one, in [Upcoming orders](/online-ordering/upcoming-orders).
 
