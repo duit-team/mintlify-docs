@@ -1,0 +1,112 @@
+---
+title: "Upcoming orders"
+description: "See the orders guests placed for tomorrow or later, what to prepare for each day, and cancel an order in time."
+---
+
+When an outlet takes [orders for a later time](/features/locations#time-slots-order-for-later), guests can order today and collect tomorrow. **Upcoming orders** shows those orders by the time they are for, so you know what is coming.
+
+**Where:** back office, **Reports**, **Upcoming orders**.
+
+## What you see
+
+| On the page | What it means |
+|-------|-------------|
+| **Outlet list** (top right) | Show every outlet, or only the ones you pick |
+| **Today**, **Tomorrow** and later days | The number is how many orders that day has. Later days show once they have an order |
+| **To prepare** | Every item of that day added up, for example "24 Nasi Lemak" |
+| **Time** | Orders are grouped by the time the guest picked, earliest first |
+| **Guest** | Name and phone number. Tap the number to call |
+| **Order** | Pickup or delivery, the outlet, the queue number, the items with the choices, and the guest's note |
+| **Paid** or **Not paid** | Not paid means the guest pays when they collect |
+| **Waiting to be accepted on the POS** | Your outlet accepts orders first, and nobody has answered this one yet |
+| **Goes to the kitchen** | When the order is sent to the till and kitchen. You can cancel it here until then |
+| **With the kitchen** | The order has gone to the till and kitchen. From now on, handle it on the POS |
+| **Cancelled** | Orders that were cancelled, by whom, why, and what happened to the money |
+
+**Example.** On Monday evening you open **Tomorrow**. It shows 9 orders, and **To prepare** says 24 Nasi Lemak and 10 Teh Tarik. You can buy and prepare for that before you open.
+
+## Until when an order can be cancelled
+
+| Who | Until when |
+|-------|-------------|
+| **Staff**, on this page | Until the order goes to the kitchen |
+| **Staff**, on the POS | After it has gone to the kitchen, void it on the POS |
+| **Guest**, on their order page | Until the time you choose for the outlet |
+
+You choose the guest's time here: **Locations**, open the outlet, **Online Ordering** tab, **Guests can cancel until**.
+
+| Choice | Example: order for tomorrow 12:30, sent to the kitchen 30 minutes before |
+|-------|-------------|
+| **It goes to the kitchen** (normal setting) | The guest can cancel until 12:00 |
+| **2 hours before** | The guest can cancel until 10:30 |
+| **1 day before** | The guest can cancel until today 12:30 |
+
+```mermaid
+flowchart TD
+  A[Order for tomorrow 12:30] --> B{Has it gone to the kitchen?}
+  B -- Yes --> E[Void it on the POS]
+  B -- No --> S[Staff can cancel]
+  B -- No --> C{Is the guest's cancel time over?}
+  C -- No --> G[The guest can cancel too]
+  C -- Yes --> N[Only staff can cancel]
+```
+
+<Note>
+  A new cancel time also counts for orders you already have. If you change it from 2 hours to 1 day, some guests may not be able to cancel any more.
+</Note>
+
+## Cancel an order for a guest
+
+<Steps>
+  <Step title="Find the order">
+    Open **Upcoming orders** and pick the day.
+  </Step>
+  <Step title="Click Cancel order">
+    Type a reason, or click **The guest asked**, **Sold out** or **Outlet closed**. The guest is told this reason.
+  </Step>
+  <Step title="Check how the guest is told">
+    The window says which messages we send, for example "We send an email to sam@example.com and a WhatsApp to +60123456789". If we can't send any, it asks you to call.
+  </Step>
+  <Step title="Confirm">
+    Click **Cancel order**. You can't undo this. The time slot is free again, and an online payment is refunded right away.
+  </Step>
+</Steps>
+
+<Note>
+  You need permission to void tickets to cancel an order.
+</Note>
+
+### Messages to the guest
+
+| Message | When it is sent |
+|-------|-------------|
+| **Email** | Always, when the guest typed an email address at checkout. Nothing to set up |
+| **WhatsApp** | When the guest gave a phone number **and** you switched on **Order for later cancelled** |
+
+To switch on WhatsApp you need a connected WhatsApp number and a template approved by Meta (see [Messaging](/features/messaging)). Then open **Messaging**, **Automatic Messages**, find **Order for later cancelled**, choose the template and click **Switch on**. The template can use these, in this order:
+
+1. Customer name
+2. Order or queue number
+3. Outlet name
+4. Time the order was for
+5. Reason
+
+**Example template:** "Hi {`{{1}}`}, your order {`{{2}}`} at {`{{3}}`} for {`{{4}}`} was cancelled. Reason: {`{{5}}`}."
+
+## When a guest cancels
+
+The guest opens their order page on the phone they ordered with, taps **Cancel order** and confirms. The button is there only until the guest's cancel time. After that, the page says the order can no longer be cancelled, until when they could, and the outlet's phone number if you set one. On another phone the button does not show, so nobody else can cancel the order.
+
+The time slot is free again. If they paid online, the refund starts by itself. You don't need to approve anything.
+
+**Example.** Ben paid 12.50 for tomorrow 12:30 and cancels tonight. His money goes back, someone else can book 12:30, and you see Ben's order under **Cancelled**.
+
+## What happened to the money
+
+| Text next to a cancelled order | What to do |
+|-------|-------------|
+| **12.50 refund is on its way** | Nothing. The payment company is working on it |
+| **12.50 refunded** | Nothing. The money was sent back |
+| **Refund 12.50 by hand** | This payment company can't refund from here. Refund it in their own portal |
+| **The 12.50 refund failed** | Refund it in the payment company's portal |
+| **12.50 was paid. Refund it by hand.** | The money was not taken online, so give it back yourself |

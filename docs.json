@@ -257,6 +257,7 @@
             "icon": "qr-code",
             "pages": [
               "online-ordering/qr-setup",
+              "online-ordering/upcoming-orders",
               "online-ordering/suggestions",
               "online-ordering/own-delivery",
               "online-ordering/stripe-setup",
