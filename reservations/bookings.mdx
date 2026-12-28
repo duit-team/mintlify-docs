@@ -38,6 +38,10 @@ On a computer, choose what to see on the right. On a phone or a small tablet, th
 | **Day** | See each table's bookings by the hour, and how many seats are taken |
 | **Calendar** | See how full each day of the month is. Tap a day to open it |
 
+**A note for the team.** Click **Add a note for the team** under the date, such as "Lift is broken, seat wheelchairs downstairs". Everyone sees it on that day.
+
+**All your outlets.** If you have more than one, choose **All outlets** at the top. You see today's bookings, how full each outlet is, and what needs an answer. Tap an outlet to open it.
+
 ## Table colours
 
 | Colour | Meaning |
@@ -46,6 +50,19 @@ On a computer, choose what to see on the right. On a phone or a small tablet, th
 | Amber | Reserved. It turns amber 60 minutes before, unless you changed this. **Clean it** means the last party left |
 | Green | Guests are seated |
 | Red | Needs you: the guest is late, or a party is staying longer than planned |
+
+If your main till has the newest version, the table also shows how far the meal is:
+
+| Word | Meaning |
+|---|---|
+| **No order** | They sit, but nothing is ordered yet |
+| **Ordered** | The kitchen is cooking |
+| **Food ready** | Every dish is done. This needs a kitchen screen |
+| **Bill** | The bill is printed. The table is free soon |
+
+**Example.** All tables are taken and a couple walks in. T4 says **Bill**, so you tell them "about 10 minutes".
+
+Tap the table to see who took the order and how much is on the bill.
 
 ## Add a phone booking
 
@@ -79,6 +96,8 @@ On a computer, choose what to see on the right. On a phone or a small tablet, th
 | **Area, length of stay, repeat** | A certain area, a longer stay, or the same booking every week |
 | **Email** | For the confirmation |
 
+If you see "Farah moves to T1 to make room", another party changes table when you save. To choose yourself, tap **Pick a table number**.
+
 If the booking breaks a rule, such as outside your hours, you're told why. With the **Book outside the rules** permission you can go ahead anyway.
 
 ## Seat guests
@@ -101,6 +120,30 @@ Large groups appear under **Needs you**. No table is kept until you answer.
 | **Accept** | A table is kept and the guest is told |
 | **Other time** | You choose another time for them |
 | **Decline** | The guest is told there's no table |
+| **Send a quote** | The guest gets your menu, price and deposit, and says yes or no on their phone |
+
+### Send a quote
+
+Use it for a birthday, a company dinner or any group with its own price.
+
+| Field | What to enter |
+|---|---|
+| **What Mei gets** (your guest's name) | The menu and what is included. The guest reads these words |
+| Price | An amount **per guest** or **per booking** |
+| **Deposit when they say yes** | Leave it empty for none |
+| **They can say yes for** | How many days the offer stands |
+
+```
+Request → you send a quote → guest says yes → table booked → guest pays the deposit
+```
+
+**Example.** Mei asks for 12 guests. You send "Set menu B for everyone, tea included", S$ 120 per guest and a deposit of S$ 300. Mei sees S$ 1,440 for 12 guests and taps **Yes, book it**.
+
+If Mei says no, you see **Said no to the quote** and can send another one.
+
+<Note>
+  No table is kept until the guest says yes. The price is not put on the bill by itself: your team sees it in the note on the till.
+</Note>
 
 ## Run the waiting list
 
@@ -118,11 +161,23 @@ Large groups appear under **Needs you**. No table is kept until you answer.
 
 Move a party up or down with the arrows. If they don't come in time, you see **Time is up**. Tap **Give to next** or **Skip**.
 
-**Waiting for a full time** lists guests who asked for a time that was full. When a table frees up, tap **Book it**.
+**Waiting for a full time** lists guests who asked for a time that was full. When a table frees up, the first guest is asked by itself and you see "offered T1 until 12:30 pm". You don't have to do anything. Did they call you? Tap **Book it**.
+
+If you switched this off in [Hours and rules](/reservations/hours-and-rules#when-a-time-is-full), you see "T1 is free now". Tap **Book it** yourself.
 
 ## Late guests and no-shows
 
 A guest who is 15 minutes late turns red. Nothing is cancelled by itself. Call them, wait, or mark **No-show** to free the table.
+
+Do you forget to mark them? Turn on **Mark no-shows by itself** in [Hours and rules](/reservations/hours-and-rules#booking-rules).
+
+**Answers on WhatsApp.** Guests can answer the reminder.
+
+| They write | What happens |
+|---|---|
+| "Yes", "OK" or "Ya" | The booking is confirmed |
+| "No" or "Tak" | The booking shows **Can't come**. Tap **Cancel booking** to give the table away |
+| Anything else | You read it in your WhatsApp inbox |
 
 ## Know your guests
 
@@ -139,6 +194,51 @@ Tap a booking, then **About the guest**.
   Guests may ask what you keep about them. Keep tags and notes kind. If a guest asks you to forget their allergy, tap **Delete what we keep**.
 </Warning>
 
+### The same guest twice
+
+Open the guest from **Customers**, or tap **About the guest** on a booking. Under **Maybe the same guest** you see entries with the same phone or email. You can also search by name. Tap **Merge** and both become one.
+
+**Example.** "Mei" and "Mei Tan" have the same email. After merging, Mei has all bookings and bills, and the other name and number are in the note.
+
+It can't be undone, so check that it is the same person. An entry with points, a voucher or a prepaid card can't be added to another. Open that entry and merge the other way round.
+
+### Delete a guest's data
+
+If a guest asks you to forget them, tap **Delete this guest's data**. Name, phone, email, birthday, notes, allergies and messages are removed at all outlets. Points and vouchers are lost. Bills stay, without a name.
+
+First finish what is still open: a booking to come, an open bill, a deposit, or money on a prepaid card. You see what is in the way.
+
+## Bring your guests over
+
+Coming from another booking system? Take your guests and coming bookings with you.
+
+<Steps>
+  <Step title="Download your list">
+    In your old system, download your guests or bookings as a CSV file.
+  </Step>
+  <Step title="Open the import">
+    Go to **Customers** and click **Import**. Choose the outlet at the top.
+  </Step>
+  <Step title="Choose the file">
+    Click **Choose a file**, or copy the rows from Excel with the headings and paste them.
+  </Step>
+  <Step title="Check, then add">
+    You see what will be added and which rows have a problem. Nothing is saved until you click **Add**.
+  </Step>
+</Steps>
+
+| In your file | What happens |
+|---|---|
+| Name, phone, email, birthday, notes, tags | Added. A phone number is needed |
+| Date, time, number of guests, table, status | Added as a booking, if it is still to come |
+| Allergies | Not added. Ask your guests, because they must agree that you keep them |
+| Past or cancelled bookings | Skipped |
+| A guest you already have | Only empty fields are filled |
+
+Guests get no message about the import. The usual reminder before a booking still goes out.
+
+If you see "What does 03/04 mean in this list?", choose **3 April** or **4 March**, so bookings land on the right day.
+
 ## Block a table
 
 Tap a free table and then **Block**. Choose until when, or **The whole day**. Nobody can book it or be seated there until then. Tap **Open this table again** to undo it.
@@ -151,6 +251,9 @@ Tap a free table and then **Block**. Choose until when, or **The whole day**. No
   </Accordion>
   <Accordion title="It says 'Till tables last updated' with an old time. What does it mean?">
     Your main till has no internet. Check its connection. Bookings still work, but tables in use may be out of date.
+  </Accordion>
+  <Accordion title="Why is a booking at another table than before?">
+    It moved to make room for more guests. Tap the booking and then **What happened** to see it. To keep a guest at a table, tap **Move table** and choose it: a table you chose stays.
   </Accordion>
   <Accordion title="What does No table mean next to a guest?">
     Their table was taken or removed. Tap the guest and then **Pick another table**.
