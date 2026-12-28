@@ -79,6 +79,47 @@ Once you create a group, the **Modifier Items** tab shows a CRUD table of indivi
   </Step>
 </Steps>
 
+## Import Groups and Items from a File
+
+Create or update many groups and their items at once with a single Excel or CSV file.
+
+<Steps>
+  <Step title="Download the template">
+    Go to **Catalog → Modifiers**, click **Import**, then choose **Excel Template** or **CSV Template**. The Excel template has drop-downs for true/false columns and an **Instructions** sheet that explains every column.
+  </Step>
+  <Step title="Fill in one row per item">
+    Replace the sample rows. Put the item in **Name** and its group in **Group Name**. Repeat the same group name on every item of that group.
+  </Step>
+  <Step title="Upload and check the preview">
+    Upload the file. The preview shows which rows are new, which will update an existing item, and which have errors or warnings. Nothing is saved yet.
+  </Step>
+  <Step title="Confirm">
+    Click **Import**. Rows with errors are left out. Follow the progress in the panel, or open **Import History** later.
+  </Step>
+</Steps>
+
+| Name | Price | Item Sort Order | Group Name | Group Min Selections | Group Max Selections |
+|------|-------|-----------------|------------|----------------------|----------------------|
+| Small | 0 | 0 | Size | 1 | 1 |
+| Large | 1.50 | 1 | Size | | |
+| Extra Cheese | 0.50 | 0 | Add-ons | 0 | 5 |
+
+**How the import works:**
+- **Name** and **Group Name** are the only required columns
+- A group that does not exist is created. Upper and lower case do not matter, so `size` goes into `Size`
+- An item already in the group is updated, not added again, so you can upload the same file twice
+- A blank cell keeps the current value
+- Group settings only need to be filled in on one row of each group. If rows disagree, the preview warns you and the last value is used
+- The BCRS Deposit group cannot be changed by import
+
+<Tip>
+  To edit many modifiers at once, click **Export CSV**, change the file, and import it again. Renaming an item or group in the file creates a new one, so rename those on the Modifiers page instead.
+</Tip>
+
+<Note>
+  You need permission to run imports, and to create and edit both modifier groups and modifiers. After importing, use **Mappings** to attach new groups to products.
+</Note>
+
 ## Mappings
 
 After creating a Modifier Group and its items, you need to attach (map) that group to products or categories so it appears on the POS checkout screen. The **Mappings** tab shows how many products currently have this group and lets you bulk-assign or remove it.

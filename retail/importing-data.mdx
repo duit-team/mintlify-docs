@@ -1,9 +1,9 @@
 ---
 title: "Importing Retail Data"
-description: "Bulk-add your units, currencies, exchange rates, customers and suppliers, chart of accounts, and product stock settings from a CSV file. Includes every column explained."
+description: "Bulk-add your units, currencies, exchange rates, customers and suppliers, chart of accounts, and product stock settings from an Excel or CSV file. Includes every column explained."
 ---
 
-Instead of adding records one at a time, you can load many at once from a **CSV file** (a spreadsheet saved as comma-separated text). The system gives you a template, checks every row **before** saving anything, and tells you exactly what is wrong.
+Instead of adding records one at a time, you can load many at once from an **Excel file** (.xlsx) or a **CSV file** (a spreadsheet saved as comma-separated text). The system gives you a template, checks every row **before** saving anything, and tells you exactly what is wrong.
 
 ## Where the Import button is
 
@@ -32,15 +32,15 @@ The small **clock** button next to **Import** opens the import history for that 
 | L | Litre | true |
 | BOX | Box | false |
 
-3. Save as CSV. Click **Upload File** and choose it.
+3. Save it as Excel (.xlsx) or CSV. Click **Upload File** and choose it.
 4. The preview says **4 rows found, 4 valid**. Click **Import 4 valid rows**.
 
 ## The steps
 
 <Steps>
   <Step title="Click Import">On the list page. The **Import Data** box opens.</Step>
-  <Step title="Step 1: Download Template">The CSV has the correct column headings and an example row. Always use it.</Step>
-  <Step title="Fill it in">One row per record. Only **.csv** files are accepted.</Step>
+  <Step title="Step 1: Download Template">Choose **Excel Template** or **CSV Template**. Both have the correct column headings and an example row, and the Excel one also explains every column. Always use one of them.</Step>
+  <Step title="Fill it in">One row per record. **.xlsx** and **.csv** files are accepted.</Step>
   <Step title="Step 2: Upload File">The system reads the file and opens **Import Preview**.</Step>
   <Step title="Read the preview">It says how many rows were found, how many are valid, and how many have errors. Each row is marked **Valid**, **Will update existing** or **Error**, with the reason for any error.</Step>
   <Step title="Confirm">Click **Import N valid rows**. Rows with errors are skipped. Fix them in your file and upload again.</Step>
@@ -155,7 +155,7 @@ Products imported without any stock columns still get a default stock profile (t
     No. Import is for master data only. Documents go through their own draft, submit and cancel steps.
   </Accordion>
   <Accordion title="The file will not upload.">
-    Only **.csv** files are accepted. In your spreadsheet choose Save as, then CSV.
+    Only **.xlsx** and **.csv** files are accepted. In your spreadsheet choose Save as, then Excel Workbook (.xlsx) or CSV.
   </Accordion>
 </AccordionGroup>
 
