@@ -9,7 +9,7 @@ A **Location** represents a physical outlet or branch — a restaurant, a kiosk,
   <img src="/images/locations.png" alt="Locations list screen showing branch names, addresses, and active status" />
 </Frame>
 
-The location edit screen has two tabs, plus a **Delivery** tab if you deliver with your own riders. **General** covers the basics every tenant sees — Code, Name, Brand, address, and pricing settings. **E-Invoice** only appears for Malaysia-registered tenants, and is where you configure this location's tax identity and connect it to LHDN's MyInvois system. Because the E-Invoice tab is the part most owners get stuck on, it gets its own deep section below — read it before you go looking for TIN or address fields and can't find them on General.
+The location edit screen has several tabs, including **Opening hours**, **Online Ordering** and, if you deliver with your own riders, **Delivery**. **General** covers the basics every tenant sees — Code, Name, Brand, address, and pricing settings. **E-Invoice** only appears for Malaysia-registered tenants, and is where you configure this location's tax identity and connect it to LHDN's MyInvois system. Because the E-Invoice tab is the part most owners get stuck on, it gets its own deep section below — read it before you go looking for TIN or address fields and can't find them on General.
 
 ## General Tab
 
@@ -50,6 +50,43 @@ Every non-Malaysia tenant fills in the address here on General: Address Line 1/2
 ### Delivery tab
 
 If you deliver with your own riders, the location edit screen also has a **Delivery** tab for delivery zones, fees, riders and shifts. See [Own delivery](/online-ordering/own-delivery).
+
+## Opening hours tab
+
+Everything about when the outlet is open is on this one page. Cliq (your QR ordering page) follows it: guests can't order outside these hours, and they see when you open next, for example "Opens tomorrow at 10:00".
+
+| Section | What it does |
+|---------|--------------|
+| **Opening hours** | Pick the days, then the **Opens** and **Closes** times. Closed in the afternoon? Click **Add another period**, for example 10:00 to 14:00 and 17:00 to 20:00. Up to 3 periods a day |
+| **Cliq waits for the till to open** | On: guests can order during the opening hours only after a business day and a shift are open on the till. Off: guests can order during the opening hours even if nobody has opened the till yet |
+| **Closed days** | Days you are closed although you normally open, such as Hari Raya or a renovation. Pick one day or several, type a reason, click **Add closed day** |
+| **Channels** | Every channel follows the outlet's hours. Click **Add a channel** to give one different hours, for example Cliq from 11:00 when the shop opens at 10:00 |
+
+```mermaid
+flowchart TD
+  A[Guest opens Cliq] --> B{Closed day today?}
+  B -- Yes --> X[Can't order now. Can book a time on another day]
+  B -- No --> C{Inside the opening hours?}
+  C -- No --> X
+  C -- Yes --> D{Must the till be open, and is it closed?}
+  D -- Yes --> X
+  D -- No --> E[Guest can order]
+```
+
+**Example.** You open Monday to Friday, 10:00 to 20:00, and add 28 December as a closed day. On 28 December guests can't order and can't pick a time on that day. On 29 December everything is back to normal by itself.
+
+<Warning>
+  Check that these hours are right before you share your QR code. If the hours say you close at 20:00, Cliq stops taking orders at 20:00, even if you are still serving.
+</Warning>
+
+## Time slots (order for later)
+
+On the **Online Ordering** tab, **Take orders for a later time** lets guests pick a time slot. Guests only see slots that fit inside the opening hours.
+
+- **Slots outside the opening hours** are marked, with a message above them. Click **Remove them**, or change the opening hours.
+- **Changing "Each slot lasts"** asks if you want to rebuild the slots. For example, 10:00 and 10:30 made for 30 minutes become one 10:00 slot when each slot lasts 60 minutes. Click **Rebuild slots**, or **Keep as they are**.
+
+Click **Save** when you are done.
 
 ## Create a Location
 
