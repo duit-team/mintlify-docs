@@ -16,9 +16,9 @@ Go to **Menu → Upselling**.
 
 | Tab | What it is for |
 |---|---|
+| **Dashboard** | How much upselling added, and how much of it is really extra |
 | **Ideas** | What could sell better at each outlet, with a ready offer to check |
 | **On now** | Everything guests see now: your offers and suggestions |
-| **Results** | Offers that ended and whether they paid, and what suggestions added |
 | **Menu rows** | Rows at the top of your QR menu |
 
 **Settings** is a button at the top right. If you have more than one outlet, choose one in the list next to it to see only that outlet.
@@ -189,11 +189,11 @@ If you close the panel with changes you did not save, we ask first.
 
 ### Did the offer pay?
 
-Open **Results** and press **See result** on an offer that ended.
+Open **Dashboard** and find the card **Did your offers pay?**. Press an offer that ended to see its result.
 
 For offers with a condition, 1 guest in 5 is not shown the offer. We compare what you keep from both groups, so you see whether the offer earned more, not only whether it sold. Phones at one table always see the same. You can turn this off under **Settings → Learning → Measure offers**.
 
-Offers for every guest are compared with the same hours in the four weeks before, which is less certain. With few orders the page says **Too few orders to say**.
+Offers for every guest are compared with the same hours in the four weeks before, which is less certain. With few orders the card says **Too few orders to say**.
 
 <Tip>
   Start small. Offer one item with a main dish at about 15% off, with a limit of 1 per order. A 20% cut on an item that keeps 70% of its price needs 40% more sales just to earn the same.
@@ -333,19 +333,87 @@ This works only for a product sold in sizes, where the size names are words we k
 
 ## Check that it works
 
-Turn on **Measure the extra sales** and keep it on for the first weeks. A small share of your guests then sees no automatic suggestions, and the **Results** tab compares them with everyone else.
+Open **Menu → Upselling**. The **Dashboard** opens first. It shows the last 90 days. Change the dates at the top right, or choose one outlet.
 
-Under **Guests with no offers**, choose **5%**, **7%**, **10%**, **20%** or **50%**. It starts at 7%. A bigger share gives an answer faster but means fewer guests get suggestions.
+### The three main numbers
 
-The **Results** tab shows, for the last 30 days (you can change the dates):
+| Number | What it means | Example |
+|---|---|---|
+| **Guests added** (also called **Everything added**) | All sales from suggestions and offers | 20,817.40 |
+| **Extra sales** | The part you would not have sold without upselling | about 13,300 |
+| **You keep** | What is left of the extra sales after the cost of the items | about 8,700 |
 
-- **Sales from added items**: what guests added from a suggestion.
-- **Average bill with suggestions** and **without**, and the difference, with a 95% range. For example, "RM 2.40 more per bill, likely between RM 1.10 and RM 3.70".
-- A note when there are **not enough bills to be sure**. You need at least 30 paid bills in each group before a result is shown.
-- **Items added most**, and a table for each suggestion: how often it was shown, added, and the sales.
-- **Visits that ordered**: how many visits ended in an order.
+Why are the first two different? Some guests would have ordered that drink anyway. Only the rest is really extra.
 
-Only paid online orders count, and only items still on the final bill. Results show totals. They never show a guest's name.
+**Extra sales** and **You keep** are always "about". They stay on **Not clear yet** until there are enough bills to be sure. A small outlet may see this for a long time. **Guests added** always shows.
+
+**You keep** needs a cost price on most of the items guests add.
+
+### Measure the extra sales
+
+To know what is really extra, some guests must see no automatic suggestions. We then compare their bills with everyone else's.
+
+```mermaid
+flowchart LR
+  A[5 guests order] --> B[4 see suggestions]
+  A --> C[1 sees none]
+  B --> D[Average bill 37.68]
+  C --> E[Average bill 35.13]
+  D --> F[2.55 more on each bill]
+  E --> F
+```
+
+1. Go to **Settings → Learning** and turn on **Measure the extra sales**. It is off until you turn it on.
+2. Under **Guests with no offers**, choose **5%**, **7%**, **10%**, **20%** or **50%**. It starts at 20%, which is 1 guest in 5. If you were already measuring, your share stays as it was. A bigger share gives an answer sooner, but fewer guests see suggestions.
+3. Press **Save** and leave it on for some weeks.
+
+Suggestions you add yourself, your menu rows and the bigger size still show to every guest, so they count in **Guests added** but not in **Extra sales**.
+
+If the number is below zero, bills were lower with suggestions. Look at **Which suggestions work** and switch off the weak ones.
+
+### The cards
+
+| Card | What it shows |
+|---|---|
+| **Sales added** | Suggestions and offers over time |
+| **Do this next** | Small changes that can add more, with a button that takes you there |
+| **Which suggestions work** | Sales from each kind, such as a drink, a bigger size or your offers |
+| **Most added items** | The items guests added most |
+| **Is it really extra?** | The average bill with and without suggestions |
+| **Did your offers pay?** | Each offer that ended, and whether you kept more money |
+| **When guests say yes** (hidden at first) | The best days and hours |
+| **Sales added by outlet** (hidden at first) | Your outlets side by side, if you have more than one |
+
+Only paid online orders count, and only items still on the final bill. The dashboard shows totals. It never shows a guest's name.
+
+### Make the dashboard yours
+
+Press **Customise**. Only you see your changes, and they save by themselves.
+
+| You want to | Do this |
+|---|---|
+| Move a card | Drag it by the dots, or use the arrow keys |
+| Make a card bigger or smaller | Pull its bottom right corner (on a computer) |
+| Change the chart, the numbers, the name or the colours | Press the pencil |
+| Hide a card | Press the eye. It waits under **Hidden** at the top. Press its name to bring it back |
+| Add a card | Press **Add card**. Pick a ready-made one, or **Build your own** |
+| Go back one step | Press **Undo** |
+| Change everything at once | Choose a **Layout**: **Standard**, **Offers first** or **Just the numbers** |
+| Keep your own layout | Press **Save layout** |
+| Change the big numbers on top | Choose **Top**: **Story**, **Four numbers**, **One line** or **Hidden** |
+
+**Example: which hour brings the most?** Press **Customise → Add card → Build your own**. Under **Start with a question**, choose **When should I upsell?**. Press **Add card**, then **Done**.
+
+In the editor, pale charts do not suit the numbers you chose. Pick other numbers and they become available. Colours outside your theme are under **More colours**.
+
+### Save it as a file
+
+Press **Export** and choose:
+
+- **Excel**: totals, suggestions, offers, items and outlets, each on its own sheet.
+- **CSV** or **PDF**: the totals and one line per outlet.
+
+The file uses the dates and the outlet you chose.
 
 <Tip>
   A good first result is 8 to 15 out of 100 orders with an added suggestion, and an average bill 3 to 8% higher. Judge by the weeks, not by one busy day.
@@ -365,7 +433,7 @@ A new outlet has few bills, so it has little to learn from. **Start with ideas f
 
 ## Who can use it
 
-The permissions are **Suggestions — View** and **Suggestions — Update**, on the [Roles page](/setup/permissions#online-ordering). Admin roles have both. A user limited to some outlets sees pairs and Results for their outlets only, can start offers at their own outlets, can change only the offers and suggestions whose outlets are all theirs, and cannot change Settings.
+The permissions are **Suggestions — View** and **Suggestions — Update**, on the [Roles page](/setup/permissions#online-ordering). Admin roles have both. A user limited to some outlets sees pairs and the dashboard for their outlets only, can start offers at their own outlets, can change only the offers and suggestions whose outlets are all theirs, and cannot change Settings.
 
 ## Questions
 
