@@ -1,0 +1,410 @@
+---
+title: "Bookings API for other POS systems"
+description: "Connect another POS to your table bookings: read bookings, tell us who arrived, show live tables and take deposits off the bill."
+---
+
+{/* Made from docs/integrations/partner-api/README.md in the API repo. Change the text there. */}
+
+<Card title="Download this guide as a PDF" icon="download" href="/files/bookings-api-guide.pdf">
+  Send it to the company that makes your other POS.
+</Card>
+
+<Note>
+**For restaurants:** you make the key yourself on **Connect your POS** in the dashboard. You need a role that may change booking settings, and a plan with API access.
+</Note>
+
+For the developers of a POS. Your customer takes table bookings with us and keeps your POS for everything else. With this API your POS:
+
+- shows the bookings, with the deposit, the offer and the food ordered ahead;
+- tells us who arrived, sat down and left;
+- shows your live tables on the restaurant's booking screens;
+- takes the deposit off the bill.
+
+All names, ids, keys and addresses on this page are made up.
+
+## Start
+
+<Steps>
+  <Step title="Get a key">
+    The restaurant opens **Connect your POS**, makes a key and gives it to you. They choose what the key may do and for which outlets.
+  </Step>
+  <Step title="Find the address">
+    The same page shows the address of the API. It ends in `/api/<restaurant>/partner/v1`.
+  </Step>
+  <Step title="Send the key with every call">
+    Send the key with every call, from your server or till software. Never put it in a web page or in an address.
+  </Step>
+</Steps>
+
+```bash
+curl "https://api.example.com/api/example-restaurant/partner/v1/outlets" \
+  -H "X-API-Key: YOUR_KEY"
+```
+
+| The key may | Scope | Good to know |
+|---|---|---|
+| See bookings | `bookings:read` | The phone is masked. No name, no note |
+| See guests | `guests:read` | Name, full phone, notes, occasion, their answer to the restaurant's question |
+| See allergies | `allergens:read` | Health data. Ask for it only if your kitchen sees it |
+| Make and change bookings | `bookings:write` | |
+| Send live tables | `tables:write` | |
+| Send bills | `bills:write` | Uses up deposits |
+
+`guests:read`, `allergens:read`, `bookings:write` and `bills:write` always come with `bookings:read`.
+
+## The whole visit
+
+| What happens | Your POS does | The booking is |
+|---|---|---|
+| Your POS starts | `GET outlets`, `GET tables` (match them with your tables), `GET bookings` for today and the next days | |
+| A guest books online | Gets a message or asks `GET bookings/changes` | `booked` |
+| They say they will come | The same | `confirmed` |
+| They arrive | `POST steps`: `arrive` | `arrived` |
+| They sit down | `POST steps`: `seat` with the tables, then `PUT tables/live` with `stage: "seated"` | `seated` |
+| They order | `PUT tables/live`: `ordered`, `spent` | `seated` |
+| All food is out | `PUT tables/live`: `served` | `seated` |
+| They ask for the bill | `PUT tables/live`: `bill` | `seated` |
+| They pay | `PUT bills/:billId`: `paid`, with `deposit_used` | `seated` |
+| They leave | `POST steps`: `finish`, then `PUT tables/live` without this table | `completed` |
+
+<Tip>
+**Walk-in:** `POST bookings` with `kind: "walk_in"` and the tables. Then the same as above from "They order".
+</Tip>
+
+## How we write things
+
+- **Times** are instants in UTC: `2027-03-12T11:30:00.000Z`. Show them in the `timezone` of the outlet.
+- **Days** (`service_date`, `from`, `to`) are working days of the outlet: a booking at half past midnight can belong to the day before.
+- **Amounts** are text in the normal unit of the currency: `"86.40"`. Send them as text too.
+- **Ids** are UUIDs. You make the id of a booking you create and the `key` of a step.
+- Fields we don't know are ignored. We may add fields, statuses and codes at any time, so ignore what you don't know. We never remove or rename one in `v1`.
+
+## Reading
+
+### `GET /me`: what this key is for (any key)
+
+```json
+{
+  "restaurant": "example-restaurant",
+  "key": { "name": "Example Till", "scopes": ["bookings:read", "bookings:write"], "expires_at": null, "calls_per_second": 10 },
+  "outlet_ids": null
+}
+```
+
+`outlet_ids: null` means every outlet.
+
+### `GET /outlets` (any key)
+
+```json
+[{ "id": "11111111-1111-4111-8111-111111111111", "name": "Harbour", "timezone": "Asia/Singapore", "currency": "SGD" }]
+```
+
+### `GET /outlets/:outletId/tables` (any key)
+
+```json
+{
+  "areas": [{ "id": "22222222-2222-4222-8222-222222222222", "name": "Garden" }],
+  "tables": [
+    { "id": "33333333-3333-4333-8333-333333333333", "name": "G4", "area_id": "22222222-2222-4222-8222-222222222222", "seats": 4, "min_guests": 2 }
+  ]
+}
+```
+
+Read it again once a day and whenever a booking has a table you don't know.
+
+### `GET /outlets/:outletId/bookings` (`bookings:read`)
+
+| Query | Means | Left out |
+|---|---|---|
+| `from`, `to` | Working days, `to` included, at most 31 | Today |
+| `limit` | 1 to 200 | 100 |
+| `page` | Starts at 1 | 1 |
+
+```json
+{ "bookings": [ … ], "next_page": null, "changes_after": "c1.48213.00000000-0000-0000-0000-000000000000" }
+```
+
+Keep `changes_after` of the **first** page: it is where `bookings/changes` starts.
+
+### `GET /outlets/:outletId/bookings/:id` (`bookings:read`)
+
+One booking:
+
+```json
+{
+  "id": "44444444-4444-4444-8444-444444444444",
+  "outlet_id": "11111111-1111-4111-8111-111111111111",
+  "kind": "booking",
+  "status": "confirmed",
+  "code": "K7M2P",
+  "service_date": "2027-03-12",
+  "start": "2027-03-12T11:30:00.000Z",
+  "end": "2027-03-12T13:30:00.000Z",
+  "guests": { "adults": 2, "seniors": 0, "children": 1, "babies": 0, "high_chairs": 1, "came": null },
+  "tables": ["33333333-3333-4333-8333-333333333333"],
+  "guest": {
+    "name": "Alex Example", "phone": "+6500000001", "phone_masked": "+65•••••0001",
+    "occasion": "Birthday", "note": "By the window", "answer": null
+  },
+  "allergens": { "list": ["shellfish"], "note": null },
+  "items": [{ "name": "Set dinner", "quantity": 2, "price": "68.00", "per": "adult" }],
+  "table_price": { "table_id": "33333333-3333-4333-8333-333333333333", "name": "Window table", "price": "20.00" },
+  "agreed_price": null,
+  "offer": { "name": "10% before 7 pm", "type": "TicketDiscount", "rules": { } },
+  "food": {
+    "pay": "one",
+    "lines": [{ "name": "Laksa", "quantity": 1, "unit_price": "14.00", "modifiers": [{ "name": "Extra egg", "quantity": 1, "price": "1.50" }], "guest": null, "note": "Not spicy" }]
+  },
+  "deposit": { "currency": "SGD", "paid": "60.00", "can_use": "60.00", "still_to_pay": "0.00", "minimum_spend": null },
+  "bills": [],
+  "arrived_at": null, "seated_at": null, "finished_at": null,
+  "changed_at": "2027-03-10T02:14:09.120Z"
+}
+```
+
+| Field | Use it for |
+|---|---|
+| `kind` | `booking` (also a walk-in), `queue` (waits at the door), `block` (staff keep the table empty: no guest) |
+| `status` | `requested`, `booked`, `confirmed`, `waiting`, `wanted`, `arrived`, `seated`, `completed`, `declined`, `cancelled`, `no_show`, `left` |
+| `guests.came` | How many really came |
+| `tables` | The tables they have, or had last |
+| `allergens` | **Missing** when the key may not see it: say "not known", never "none". `null` when the guest named none |
+| `items` | Put these on the bill: the set menu and extras they booked. `per` is `adult`, `child`, `guest` or `one`. `price: null`: no fixed price |
+| `table_price` | Put it on the bill only when they sit at this very table. `null` when it no longer counts |
+| `agreed_price` | Text to show staff, such as `SGD 120.00 per guest` |
+| `offer` | Promised online. Show it to the cashier. `rules` is for information; your POS works out the discount |
+| `food` | Ordered ahead. `pay`: one bill for all, or `each` pays their own |
+| `deposit.can_use` | What a bill can take off now |
+| `deposit.minimum_spend` | They promised to spend at least this |
+
+### `GET /bookings/changes?after=…` (`bookings:read`)
+
+Every booking that changed since you last asked, of all outlets of the key. Each comes whole, as above.
+
+```json
+{ "bookings": [ … ], "next": "c1.48259.44444444-4444-4444-8444-444444444444", "more": false }
+```
+
+1. Start with `changes_after` of the list. Or leave `after` out to start now.
+2. Save the bookings, then save `next`. Send it as `after` next time. Don't read anything into its text.
+3. `more: true`: ask again at once. Otherwise once a minute is enough, or when a message arrives ([the messages we send](#we-tell-you-when-a-booking-changes)).
+
+The same booking can come twice with nothing new in it. Nothing is ever left out. With **410** `start_again`, read the bookings again and go on from the new `changes_after`.
+
+## Writing
+
+### `POST /outlets/:outletId/bookings` (`bookings:write`)
+
+```json
+{
+  "id": "55555555-5555-4555-8555-555555555555",
+  "kind": "booking",
+  "at": "2027-03-14T11:00:00.000Z",
+  "guests": { "adults": 4, "children": 1 },
+  "name": "Sam Example",
+  "phone": "+6500000002",
+  "note": "Pram"
+}
+```
+
+| Field | Notes |
+|---|---|
+| `id` | Made by you. Sending the same booking twice makes it once |
+| `kind` | `booking`, `walk_in` (they sit down now) or `waiting` (they queue at the door) |
+| `at` | Start. Needed for `booking` |
+| `guests` | `adults`, `seniors`, `children`, `babies`, `high_chairs` |
+| `minutes` | 15 to 1440. Left out: the restaurant's usual time |
+| `table_ids` | Exactly these tables. Left out: we choose the best free one |
+| `area_id` | Only a table in this area |
+| `name`, `phone`, `occasion`, `note` | At most 160, 32, 40 and 500 characters |
+| `force` | `true`: also when we answered with `can_force: true`. Ask your staff first |
+
+<Warning>
+The answer is the booking. **The guest gets the restaurant's usual message**, so don't try this with a real phone number.
+</Warning>
+
+### `POST /outlets/:outletId/steps` (`bookings:write`)
+
+What your staff did, in order, at most 100 at a time.
+
+```json
+{
+  "steps": [
+    { "key": "66666666-6666-4666-8666-666666666666", "id": "44444444-4444-4444-8444-444444444444", "action": "arrive", "at": "2027-03-12T11:28:00.000Z" },
+    { "key": "77777777-7777-4777-8777-777777777777", "id": "44444444-4444-4444-8444-444444444444", "action": "seat", "at": "2027-03-12T11:31:00.000Z",
+      "table_ids": ["33333333-3333-4333-8333-333333333333"], "came": 3 }
+  ]
+}
+```
+
+```json
+{
+  "done": [
+    { "key": "66666666-6666-4666-8666-666666666666", "ok": true, "code": null },
+    { "key": "77777777-7777-4777-8777-777777777777", "ok": true, "code": null }
+  ]
+}
+```
+
+| `action` | Means |
+|---|---|
+| `arrive` | They are at the door |
+| `seat` | They sit at `table_ids`. Left out: the tables they booked. `came`: how many really came |
+| `move` | They change to `table_ids`, seated or not |
+| `finish` | They left, the table is free |
+| `no_show` | They did not come |
+| `cancel` | The restaurant cancels, with an optional `reason`. **The guest gets a message and the deposit goes back to them** |
+| `undo` | Takes back the last step of this booking |
+
+- `id` is the booking. `key` is new for every step. When you got no answer, send the same step with the same `key`: it counts once (we remember it for 24 hours).
+- `at` is when it happened, so you can send steps later, after a break without internet. Older than 24 hours or in the future counts as now.
+- `seat` is about something that has already happened. We don't refuse a taken table: your party keeps it, and the other booking gets another table.
+- One refused step does not stop the others. `ok: false` with `code`: `gone` (we don't know this booking at this outlet), `status` (not possible any more) or a code from [When we say no](#when-we-say-no). Don't send a refused step again; read the booking.
+
+### `PUT /outlets/:outletId/tables/live` (`tables:write`)
+
+**Every** table in use right now. It replaces what you sent before, so an empty list means nobody sits.
+
+```json
+{
+  "tables": [
+    { "id": "33333333-3333-4333-8333-333333333333", "guests": 3, "opened_at": "2027-03-12T11:31:00.000Z",
+      "booking_id": "44444444-4444-4444-8444-444444444444", "stage": "ordered", "spent": "86.40", "waiter": "Robin" }
+  ]
+}
+```
+
+```json
+{ "kept": 1, "unknown_tables": [], "unknown_bookings": [] }
+```
+
+- `stage`: `seated` (nothing ordered yet), `ordered`, `served` (all food is out), `bill` (the bill is printed). `spent`: on the open bills so far.
+- Send it after every change, and **at least every 5 minutes**. After 10 minutes without it we don't trust it any more, and the tables count as free.
+- For a walk-in, make the booking first and then send the table. The other way round the table is already taken, by your own guest.
+- Only one POS per outlet may send this. A second one would replace the first.
+
+### `PUT /outlets/:outletId/bookings/:id/bills/:billId` (`bills:write`)
+
+`billId` is your own bill number: 1 to 64 letters, digits, `.`, `-` or `_`. Send the bill whenever it changes; the last one counts.
+
+```json
+{ "status": "paid", "total": "240.00", "paid": "180.00", "deposit_used": "60.00" }
+```
+
+- `status`: `open`, `paid` or `void`. `total`: the whole bill, before the deposit. `paid`: paid at your POS, without the deposit.
+- `deposit_used`: at most `deposit.can_use`, otherwise **409** `deposit`. It counts only on a `paid` bill. `void` gives it back to the booking.
+- What is left of the deposit after the visit goes back to the guest by the restaurant's usual rules. Never pay it out of the drawer.
+- Several bills for one booking are fine, at most 50.
+
+The answer is the booking, with its `bills` and the new `can_use`.
+
+## We tell you when a booking changes
+
+Give the restaurant one `https://` address for each key. They save it on **Connect your POS** and get a **secret** for you, shown once. **Send test** sends a message with `"type": "test"` and `"booking": null`.
+
+```http
+POST /hooks/bookings
+content-type: application/json
+webhook-id: 88888888-8888-8888-a888-888888888888
+webhook-timestamp: 1804851000
+webhook-signature: v1,VJ0c…=
+```
+
+```json
+{
+  "id": "88888888-8888-8888-a888-888888888888",
+  "type": "booking.changed",
+  "created_at": "2027-03-12T11:30:00.000Z",
+  "tenant": "example-restaurant",
+  "outlet_id": "11111111-1111-4111-8111-111111111111",
+  "booking": { "id": "44444444-4444-4444-8444-444444444444", "status": "arrived", "changed_at": "2027-03-12T11:29:59.480Z" }
+}
+```
+
+There is never anything about the guest in it. Read the booking, or better `bookings/changes`, to get the rest.
+
+**Check the signature** before you believe a message. It follows [Standard Webhooks](https://www.standardwebhooks.com), so its ready-made libraries work too.
+
+```js
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+/** `rawBody` is the text as it came in, before JSON.parse. */
+export function isFromUs(secret, headers, rawBody, now = Date.now()) {
+  const id = headers["webhook-id"];
+  const at = headers["webhook-timestamp"];
+  if (Math.abs(now / 1000 - Number(at)) > 300) return false; // also refuses a missing time
+  const key = Buffer.from(secret.replace("whsec_", ""), "base64");
+  const right = createHmac("sha256", key).update(`${id}.${at}.${rawBody}`).digest();
+  return String(headers["webhook-signature"] ?? "")
+    .split(" ")
+    .some((part) => {
+      const sent = Buffer.from(part.replace("v1,", ""), "base64");
+      return sent.length === right.length && timingSafeEqual(sent, right);
+    });
+}
+```
+
+To try your own code:
+
+| Item | Value |
+|---|---|
+| Secret | `whsec_ZXhhbXBsZS1zZWNyZXQtb25seS1mb3ItdGhlLWRvY3M=` |
+| `webhook-id` | `88888888-8888-8888-a888-888888888888` |
+| `webhook-timestamp` | `1804851000` |
+| Body | `{"type":"test"}` |
+| `webhook-signature` | `v1,UVVtEQvug5hRJyhsV5FEXG3AfQCunp+WTUVMn3qilWo=` |
+
+**Rules**
+
+- Answer with any 2xx within 10 seconds, and do the work afterwards. A redirect counts as a failure.
+- A message can come twice or out of order. Remember `webhook-id`, and always take the booking as you read it.
+- No 2xx: we try again after 1, 5 and 15 minutes, then 1, 3, 6 and 12 hours. After 8 tries we drop the message.
+- Nothing arrived for 48 hours: we stop, and the restaurant sees it. They switch it on again on the same page.
+- So messages are a doorbell, not the list. Also ask `bookings/changes` every few minutes: that never misses anything.
+- Your address needs a public name or IP and the normal https port (443).
+- **New secret** replaces the old one at once.
+
+## When we say no
+
+```json
+{ "statusCode": 409, "code": "taken", "message": "This table is taken at that time. Choose another one.", "details": { "can_force": false } }
+```
+
+Decide on `statusCode` and `code`. `message` is for people and may change; for **400** it can be a list. There can be more fields.
+
+| Status | `code` | Means | Do |
+|---|---|---|---|
+| 400 | | Something in the call is wrong | Correct it. Sending it again won't help |
+| 401 | | The key is wrong, stopped, expired or for another restaurant | Ask the restaurant for a key |
+| 403 | `scope` | The key may not do this | Ask for a key that may |
+| 403 | `feature_off` | Not switched on for this restaurant | Ask the restaurant |
+| 404 | | Outlet or booking not found, or not for this key | Read the list again |
+| 409 | `taken` | The table has somebody at that time | Choose another table |
+| 409 | `soon` | Somebody booked this table and comes soon | Another table, or `force` |
+| 409 | `small` | The party doesn't fit at this table | Another table, or `force` |
+| 409 | `no_table` | No table is free | Another time, or `kind: "waiting"` |
+| 409 | `check` | Against a rule of the restaurant, such as closed or full | Show `message`; `force` if allowed |
+| 409 | `status` | Not possible any more | Read the booking |
+| 409 | `deposit` | Not that much left of the deposit | Read `deposit.can_use` |
+| 409 | `bills` | This booking has 50 bills | |
+| 410 | `start_again` | This `after` can't be used any more | Read the bookings again |
+| 429 | `too_many` | Too many calls | Wait as many seconds as `Retry-After` says |
+| 5xx | | Our side | Try again, waiting longer each time |
+
+`force: true` helps only when `details.can_force` is `true`.
+
+## Limits
+
+| Item | Value |
+|---|---|
+| Calls for each key | 10 per second |
+| Days in one list | 31 |
+| Bookings on a page | 200, changes 100 |
+| Steps in one call | 100 |
+| Tables in one call | 1,000 |
+
+## Guests' data
+
+- Keep names and phone numbers only as long as you need them for the visit, and allergies no longer than the visit.
+- Don't write keys, secrets or phone numbers in your logs.
+- A key got out? Tell the restaurant. They stop it on **Connect your POS**, which works at once.
