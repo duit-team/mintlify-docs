@@ -273,7 +273,8 @@
               "features/alerts",
               "online-ordering/delivery-integration",
               "features/data-feeds",
-              "features/ai-connections"
+              "features/ai-connections",
+              "features/bookings-api"
             ]
           },
           {
