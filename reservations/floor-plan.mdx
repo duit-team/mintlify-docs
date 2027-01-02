@@ -24,7 +24,7 @@ The floor plan is a drawing of your room. Staff see it on the **Bookings** scree
 
 <Steps>
   <Step title="Open the floor plan">
-    Go to **Setup → Floor plan**. If you have several outlets, choose one at the top.
+    Go to **Reservations → Floor plan**. If you have several outlets, choose one at the top.
   </Step>
   <Step title="Add your tables">
     Enter the number of **Tables** and **Seats at most tables**, then click **Draw**. If you already have tables in Duit POS, click **Place my 12 tables** instead (you see your own number).
@@ -41,7 +41,7 @@ The floor plan is a drawing of your room. Staff see it on the **Bookings** scree
 </Steps>
 
 <Tip>
-  To copy your real room, click an empty spot, then choose **Trace a photo**. Your photo or drawing appears under the plan. It stays on your device and is never saved.
+  To copy your real room, click an empty spot, then choose **Draw over a photo**. Your photo or drawing appears under the plan. It stays on your device and is never saved.
 </Tip>
 
 ## Table settings
@@ -53,10 +53,10 @@ Click a table to change it. Hold **Shift** to choose several and change them tog
 | **Name or number** | What staff call it, such as `T5` |
 | **Shape** | Round, Square, Long, Booth, Sofa or Bar stool |
 | **Seats** | The most guests who sit here comfortably |
-| **Smallest party** | The fewest guests who may book it. Set 5 on a table for 8 so a couple doesn't take it |
+| **Smallest group** | The fewest guests who may book it. Set 5 on a table for 8 so a couple doesn't take it |
 | **Who can book it** | **Guests and staff**, **Staff only**, or **Nobody, walk-ins only** |
 | **Good to know** | By the window, Quiet, Wheelchair friendly |
-| **When guests choose it** | What guests read and pay. See [What guests see](#what-guests-see) |
+| **Price and text for guests** | What guests read and pay. See [What guests see](#what-guests-see) |
 | **Area** | The part of the restaurant, such as Terrace |
 | **Turn**, **Copy**, **Delete** | Turn the table, make another one like it, or remove it |
 
@@ -69,24 +69,28 @@ Choose two or more tables to see **Large parties**:
 
 ## Areas
 
-Each area, such as Main room or Terrace, has its own tab. Click **Area** next to the tabs to add one. Click an empty spot in the room to change its size, or to use **Add many at once** for a group of tables.
+Each area, such as Main room or Terrace, has its own tab. Click **Area** next to the tabs to add one. Click an empty spot in the room to change its size, or to use **Add several tables**.
+
+On the right, each group shows its setting, such as **Who can book it: Guests and staff**. Tap it to change it.
 
 ## What guests see
 
 If you turn on **Guests may choose their exact table**, guests see your room on their phone, drawn from this plan. They tap a table, "sit down" there and look around. The more you fill in here, the more it looks like your place.
 
-Click a table that **Guests and staff** can book:
+Click a table that **Guests and staff** can book, and open **Price and text for guests**:
 
 | Field | What to enter |
 |---|---|
 | **What guests read** | One or two short lines, such as "Right at the glass, best at sunset." |
-| **Costs extra** | A menu item, such as "Window seat". Leave it empty for no extra |
+| **Costs extra** | A price for the whole table. Leave it empty to use the price of its tag or its area. Type 0 for no extra |
+| **Price tag** | One price that several tables share. See "One price for a group of tables" below |
 
 Click an empty spot in the room:
 
 | Field | What to enter |
 |---|---|
-| **In the open air** | On for a terrace, garden or rooftop |
+| **Price for this area → Each table costs extra** | One price for every table in this area. Leave it empty for no extra |
+| **View for guests → In the open air** | On for a terrace, garden or rooftop |
 | **Around it** | Only in the open air: sea, city, street, garden or hills |
 | **Where the sun sets** | The side of the plan where the sun goes down in the evening. Guests then see the evening light from there |
 
@@ -98,25 +102,50 @@ Click a window:
 
 Click **Publish** when you're done. Guests don't see your changes before that.
 
-**Example.** T1 stands at the window with a sea view and costs S$20 more.
+**Example.** Every terrace table costs S$15 more. R1 has the best view and costs S$20.
 
-1. In your menu, add an item "Window seat" for S$20.
-2. Click T1. Under **Costs extra**, choose "Window seat". Under **What guests read**, write "Right at the glass, best at sunset."
-3. Click the window and choose **Sea, lake or river**. Then click **Publish**.
+1. Open the **Terrace** tab and click an empty spot. Under **Each table costs extra**, type 15.
+2. Click R1. Under **Costs extra**, type 20. Under **What guests read**, write "Right at the water, best at sunset."
+3. Click **Publish**.
 
 ```
-Guest chooses T1 → sees + S$20 → sits down at T1 → "Window seat" is on the bill
+Guest chooses R1 → sees + S$20 → sits down at R1 → "Terrace, R1  S$20" is on the bill
 ```
+
+You don't need a menu item for this. The price is a charge on the bill, apart from the food.
+
+### One price for a group of tables
+
+Use a **price tag** when some tables in a room cost more than others. A tag has a name, a price and a colour. You don't need a new area, and your tables keep their names and QR codes.
+
+**Example.** One room with 12 tables. T01 to T04 by the stage cost RM 30, T05 to T08 in the middle cost RM 15, and the rest cost nothing extra.
+
+1. Click T01, hold **Shift** and click T02, T03 and T04.
+2. Under **Price tag**, click **New price tag**. Type "Stage" and 30, then save it.
+3. Do the same for T05 to T08 with "Middle" and 15.
+4. Click **Publish**.
+
+The plan shows each tag's colour and price on its tables.
+
+| You want to | What to do |
+|---|---|
+| Change the price of a group | Click an empty spot, then click the tag under **Price tags** and type the new price. All its tables follow |
+| Give one table another price | Click it and type a price under **Costs extra**. This wins over the tag |
+| Take a table out of a group | Click it and choose **No tag**. It then costs what its area costs |
+| Delete a tag | Open the tag and delete it. Its tables then cost what their area costs |
+
+A table has one price tag at most, and you can make up to 12 tags for an outlet.
 
 **When do guests pay the extra?**
 
 | What happens | Extra on the bill |
 |---|---|
-| They chose T1 and sit at T1 | Yes, once for the whole table |
-| They chose T1, and you seat them somewhere else | No |
-| They didn't choose a table, and you give them T1 | No |
-| They sit at T1 first and you move them later | Yes. Remove it from the bill yourself |
-| You change the price after they booked | They see the price from when they chose. Check the bill, because the till uses today's menu price |
+| They chose R1 and sit at R1 | Yes, once for the whole table, on their first bill |
+| They chose R1, and you seat them somewhere else | No |
+| They didn't choose a table, and you give them R1 | No |
+| They sit at R1 first and you move them before they pay | No, it goes off the bill by itself |
+| You change the price after they booked | They pay the price from when they chose |
+| You want to let them off | Give a discount on the bill |
 
 <Warning>
   Ask your accountant about the tax on a table charge before you use **Costs extra**. Your till also needs the version with table bookings.

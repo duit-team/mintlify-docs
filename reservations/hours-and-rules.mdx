@@ -1,44 +1,58 @@
 ---
-title: "Hours and rules"
-description: "Set when guests can book, how long tables are kept, closed days and every booking rule."
+title: "Booking settings"
+description: "Set when guests can book, which tables they can book, and every booking rule."
 ---
 
 ## What it is
 
-This page decides when guests can book and what happens to their table. You choose a style to start with, so most owners only correct the meal times.
+This page decides when guests can book and what happens to their table. The topics are on the left, each with its current setting. Tap one to open it. On a phone, you see the list first.
 
-The box **What this means** sums up your settings in plain words, such as "Guests can book up to 30 days ahead, and until 1 hour before." On a phone, tap it to open it.
+Only the three steps under **Start here** are needed. Everything else is filled in for you.
 
-## Set your hours
+```
+1 Booking hours  →  2 Tables and areas  →  3 Booking page  →  Guests can book
+```
+
+The line at the top says **Guests can book online**, or what is still missing, with a link to it.
+
+<Frame>
+  <img src="/images/reservations-rules.png" alt="Booking settings. The topics are on the left with three numbered steps on top. The booking hours are on the right." />
+</Frame>
+
+## Start here
 
 <Steps>
   <Step title="Open the page">
-    Go to **Setup → Hours and rules**. If you have several outlets, choose one at the top.
+    Go to **Reservations → Booking settings**. If you have several outlets, choose one at the top.
   </Step>
-  <Step title="Start from a style">
-    Choose the one closest to your restaurant. It fills in the meals and the main rules.
+  <Step title="Set your booking hours">
+    Click **Use my opening hours**, or **Add hours** to type your own. Check the name, days and times.
   </Step>
-  <Step title="Correct your meals">
-    Change the name, days and times. Add a meal if you need one.
+  <Step title="Draw your tables">
+    Open **Tables and areas** and click **Open the floor plan**. Guests can only book tables that are on it.
+  </Step>
+  <Step title="Open your booking page">
+    Open **Booking page** and switch on **Guests can book online**.
   </Step>
   <Step title="Save">
-    Click **Save**. Until then, the page says **Not saved yet** and guests see the old hours.
+    Click **Save**. Until then, the page says **Not saved yet** and guests see the old settings.
   </Step>
 </Steps>
 
-| Style | Meals | Guests stay (1–3, 4–6, 7 or more) | Book ahead | Latest booking | Booked at once |
-|---|---|---|---|---|---|
-| **Café** | Breakfast 8:00 am–11:30 am, Lunch 11:30 am–5:30 pm | 60, 90, 120 min | 14 days | 30 min before | Up to 6 guests |
-| **Casual dining** | Lunch 11:30 am–2:30 pm, Dinner 5:30 pm–10:30 pm | 90, 120, 150 min | 30 days | 1 hour before | Up to 8 guests |
-| **Fine dining** | Dinner 6:00 pm–11:00 pm | 150, 180, 210 min | 60 days | 4 hours before | Up to 6 guests |
+## Booking hours
 
-<Tip>
-  The end of a meal is when guests should be done, not the last time they can sit down. If dinner ends at 10:30 pm and a couple stays 90 minutes, the last time they can book is 9:00 pm.
-</Tip>
+The times guests can book in a normal week. A restaurant that serves lunch and dinner has two rows.
 
-<Frame>
-  <img src="/images/reservations-rules.png" alt="Hours and rules, with the three styles, the meals and the summary box." />
-</Frame>
+| Field | What to enter | Example |
+|---|---|---|
+| **Name guests see** | What you call this time | Dinner |
+| **First guests arrive** | The first time guests can book | 6:00 pm |
+| **Last guests leave by** | When guests should be done | 10:00 pm |
+| Days | The days these hours count | Mon to Sun |
+
+Under each row you read the last time two guests can book. If dinner ends at 10:00 pm and they stay 1 hour 30 minutes, that is 8:30 pm.
+
+**Use my opening hours** takes the hours from your outlet, under **Locations**. It replaces the rows on this page. Nothing changes until you save.
 
 ## Special days
 
@@ -47,57 +61,75 @@ A special day replaces your normal hours on that date only.
 | Choice | What happens |
 |---|---|
 | **Closed** | Nobody can book |
-| **Own hours** | You set different meals for the day |
-| **Usual hours** | Your normal hours, with a name such as "Mother's Day" shown to staff |
+| **Other hours** | Only the times you type count on that day |
+| **Usual hours** | Your normal hours, with a name such as "Mother's Day" shown to guests and staff |
 | **Only experiences** | Guests can book an experience, but not a normal table. Staff still can |
+
+### Add public holidays
+
+You don't have to type them one by one.
+
+1. Click **Add public holidays**.
+2. In Malaysia, choose your state. Holidays differ from state to state.
+3. Untick the days you don't want.
+4. Choose **Usual hours** or **Closed** for all of them. You can change one day later with the pencil.
+5. Click **Add days**, then **Save**.
+
+Guests see the next holidays on your booking page. A closed day says **Closed**.
+
+<Note>
+  Some holidays depend on the moon and can move by a day. Check the dates again when they come near.
+</Note>
+
+## Can guests book?
+
+If a guest says they can't book, check it here.
+
+1. Choose the day.
+2. Choose the number of guests.
+3. Read the answer for each time.
+
+| Answer | What it means |
+|---|---|
+| **Yes, they can book** | The table is booked at once |
+| **They ask, you decide** | They send a request, and you say yes or no |
+| **Full** | Every table is taken |
+| **No** | You read why, such as "There is no table that guests can book online" |
+
+The button beside an answer opens the setting behind it.
+
+<Note>
+  This check uses your saved settings. Click **Save** first if you just changed something.
+</Note>
 
 ## Booking rules
 
 | Rule | What it does | Filled in |
 |---|---|---|
-| **Guests can book ahead** | How many days in advance the page is open | 30 days |
-| **Latest booking before the meal** | How close to the time guests can still book | 1 hour |
-| **Largest party booked without asking you** | Larger groups send a request, and you accept or decline | 8 guests |
-| **Guests can cancel until** | After this, they can still cancel, but you see it as a late cancel | 2 hours before |
-| **How long guests stay** | How long the table is kept, by party size | 90, 120 and 150 min |
+| **How long guests stay** | How long the table is kept, by number of guests | 1 hr 30 min, 2 hr and 2 hr 30 min |
+| **How early guests can book** | How many days ahead the page is open | 30 days ahead |
+| **How late guests can book** | How close to the time guests can still book | 1 hr before |
+| **Guests can cancel until** | After this, they can still cancel, but you see it as a late cancel | 2 hr before |
+| **Largest group that can book without asking you** | Larger groups send a request, and you accept or decline | 8 guests |
 
-**How long do guests really stay?** After 20 visits, the page shows it under each party size, such as "Your guests stay 1 hr 45 min (22 visits)". Tap **Use 1 hr 45 min** to take it over. Nothing changes until you save.
+**How long do guests really stay?** After 20 visits, the page shows it under each group size, such as "Your guests stay 1 hr 45 min (22 visits)". Tap **Use 1 hr 45 min** to take it over. Nothing changes until you save.
 
-Under **More rules, already filled in**:
+## More options
 
-| Rule | What it does | Filled in |
-|---|---|---|
-| **Time between booking times** | 15 minutes gives 6:00, 6:15, 6:30 and so on | 15 min |
-| **Free time between two bookings** | Time to clear the table | None |
-| **Guests can change until** | After this, the page asks them to call you | 2 hours before |
-| **Show a table as Reserved** | When the table turns amber for staff | 60 min before |
-| **Call a party late after** | When the table turns red. It is never given away by itself | 15 min |
-| **Keep a table for a waiting party** | How long you keep a table after telling them it's ready | 10 min |
-| **Extra chairs you can add to a table** | Lets staff seat 5 at a table for 4 | 1 |
-| **Bookings one phone number can have a day** | Stops one person taking many tables | 1 |
-| **Tell guests you answer a request within** | Shown to large groups | 24 hours |
-| **Remind guests** | One reminder before the booking | 24 hours before |
-| **Limit guests who start at the same time** | Protects your kitchen. With 20, the 7:00 pm time is full after 20 guests | Off |
-| **High chairs you have** | A note for staff of how many you own. Bookings aren't stopped when they run out | Off |
-| **Mark no-shows by itself** | The next morning, guests nobody seated become no-shows. Never one with a deposit or a bill: you decide | Off |
-| **Ask staff if the table is clean** | A table is offered again only after staff tap **Table is clean** | On |
+These are at the bottom of **Booking rules**, in three groups that open when you tap them. Most restaurants never change them.
 
-**Example.** A couple books 7:00 pm and stays 90 minutes. With 15 minutes of free time between bookings, the next party can book that table from 8:45 pm.
-
-## When a time is full
-
-Three ways to seat more guests at the same tables.
+### When a time is full
 
 | Setting | What it does | Filled in |
 |---|---|---|
-| **Move bookings to make room** | Moves a party to another table that fits them, so a new party gets theirs | On |
-| **Offer a shorter stay** | When the usual time doesn't fit, guests can book until the next party comes | Off |
-| **Never shorter than** | The shortest stay you allow | 60 min |
-| **Offer freed tables by itself** | After a cancellation, the first guest on the list gets a message | On |
-| **We keep it for them** | How long that guest has to answer | 30 min |
+| **Swap tables to fit more guests** | Moves a booking to another table that fits, so new guests get theirs | On |
+| **Offer a shorter stay** | When the usual time doesn't fit, guests can book until the next guests come | Off |
+| **Never shorter than** | The shortest stay you allow | 1 hr |
+| **Offer a cancelled table to the waiting list** | After a cancellation, the first guest on the list gets a message | On |
+| **Time to answer** | How long that guest has to take the table | 30 min |
 | **Ask your regulars first** | Regulars go before the others on the list | Off |
 
-**Example: moving.** A couple is booked at a table for 4. Then a family of 4 wants the same time, and only a table for 2 is free. The couple goes to the table for 2 and the family gets the table for 4.
+**Example: swapping.** A couple is booked at a table for 4. Then a family of 4 wants the same time, and only a table for 2 is free. The couple goes to the table for 2 and the family gets the table for 4.
 
 ```
 Couple at T2 (4 seats)  →  moves to T1 (2 seats)
@@ -110,32 +142,66 @@ We never move a table you chose yourself, a table the guest asked for, or guests
 
 **Example: freed table.** Farid wants Friday at 7:00 pm, but it's full. At noon somebody cancels. Farid gets a message and taps **Take the table**. If he doesn't answer within 30 minutes, the next guest is asked. Messages go out from 9 am to 10 pm.
 
+### For your team
+
+| Setting | What it does | Filled in |
+|---|---|---|
+| **Show a table as Reserved** | When the table turns amber for staff | 1 hr before |
+| **Show guests as late after** | When the table turns red. It is never given away by itself | 15 min |
+| **Keep a ready table for guests from the queue** | How long you keep a table after telling them it's ready | 10 min |
+| **Mark no-shows by itself** | The next morning, guests nobody seated become no-shows. Never one with a deposit or a bill: you decide | Off |
+| **Ask staff if the table is clean** | A table is offered again only after staff tap **Table is clean** | On |
+
+### More limits
+
+| Setting | What it does | Filled in |
+|---|---|---|
+| **Times guests can choose** | Every 15 min gives 6:00, 6:15, 6:30 and so on | Every 15 min |
+| **Cleaning time between two bookings** | Time to clear the table | None |
+| **Guests can change their booking until** | After this, the page asks them to call you | 2 hr before |
+| **Tell guests you answer a request within** | Shown to large groups | 1 day |
+| **Extra chairs you can add to a table** | Lets staff seat 5 at a table for 4 | 1 |
+| **Bookings one phone number can have a day** | Stops one person taking many tables | 1 |
+| **Limit guests who start at the same time** | Protects your kitchen. With 20, the 7:00 pm time is full after 20 guests | Off |
+
+**Example.** A couple books 7:00 pm and stays 1 hour 30 minutes. With 15 minutes of cleaning time, the next guests can book that table from 8:45 pm.
+
 ## Areas
 
-Under **Areas**, each part of your restaurant can have its own rules.
+An area is a part of your restaurant, such as the main room, the terrace or upstairs. You draw it on the [floor plan](/reservations/floor-plan). Guests can choose where they want to sit.
+
+Under **Tables and areas**, tap an area to give it a photo or its own rules.
 
 | Setting | What it does |
 |---|---|
 | **Guests can choose this area** | Shows the area on your booking page |
 | Description and photo | What guests read and see, such as "Open air, sea view" |
-| **Its own hours** | For example, the terrace only in the evening. They must be inside your meal hours |
+| **Its own hours** | For example, the terrace only in the evening. They must be inside your booking hours |
 | **Only for some party sizes** | For example, a private room for 6 to 12 |
 | **Its own dining time** | For example, 3 hours in the private room |
 | **Its own latest booking** | For example, the private room only until 24 hours before. Your staff can still book it later |
 
-## Your guests
+## Regulars and tags
 
 These marks appear next to a booking so staff know who is coming.
 
 | Setting | What it does | Filled in |
 |---|---|---|
-| **Regular from** | Visits before a guest is marked **Regular** | 3 visits |
-| **Back after a while: not seen for** | Days without a visit | 60 days |
+| **Regular after** | Visits before a guest is marked **Regular** | 3 visits |
+| **Back after a while** | Days without a visit | 60 days |
 | **Mark the guests who spend the most** | The share of guests marked **Top spender**. It starts once 10 known guests have bills | 20% |
-| **Ask guests how it was** | A message after the visit with a link to rate it | Off |
 | Your own tags | Such as VIP or Prefers window. All outlets share them | None |
 
-## Morning email
+## Messages
+
+| Setting | What it does | Filled in |
+|---|---|---|
+| **Remind guests** | One message before the booking, with a cancel button | 1 day before |
+| **Ask guests how it was** | A message after the visit with a link to rate it | Off |
+| **Send booking messages by SMS** | For guests you can't reach on WhatsApp or by email. Your SMS provider charges you | Off |
+| **Answer "table for 4 tonight" on WhatsApp** | The guest gets a link to your booking page with the day, time and guests filled in | Off |
+
+### Morning email to you
 
 Get the day ahead in your inbox: how many bookings and guests, the first booking, allergies and what to prepare. It never contains guest names.
 
@@ -145,22 +211,14 @@ Get the day ahead in your inbox: how many bookings and guests, the first booking
 | **Send to** | Up to 5 email addresses, separated by commas |
 | **At** | The hour, from 4 am to 12 noon at the outlet |
 
-## Same settings at your other outlets
+## Copy to other outlets
 
 Set up one outlet well, then copy it.
 
-1. Choose what to copy, such as **Meals and special days** and **Deposits**.
+1. Choose what to copy, such as **Booking hours and special days** and **Deposits**.
 2. Choose the outlets.
 3. Click **Copy to 2 outlets**, then **Yes, copy**.
 
-Each outlet keeps its own areas, photo, words, morning email, and how many guests and high chairs it can take. An offer for an area the other outlet doesn't have is left out, and you see which one.
+Each outlet keeps its own areas, photo, words, morning email, and how many guests it can take. An offer for an area the other outlet doesn't have is left out, and you see which one.
 
 Bookings already made stay as they are.
-
-## Why can't guests book?
-
-If a guest says they can't book, choose the day here. You see every party size at every time. Tap a square to read the reason and go to the setting behind it.
-
-<Note>
-  This check uses your saved rules. Click **Save** first if you just changed something.
-</Note>
